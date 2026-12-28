@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<!--
+		  命名空间不沿用 RootNamespace 默认值（Mxui.Dbus.SystemTheme → MicroSugar.Mxui.SystemTheme）：
+		  那会与 Core 里的 SystemTheme 枚举（MicroSugar.Mxui.SystemTheme）撞名 ——
+		  在本工程内部写 SystemTheme? 会被解析成"命名空间"而不是"枚举类型"（CS0118）。
+		  改名 MicroSugar.Mxui.PortalTheme：仍是平台特定命名空间（portal 通道），
+		  满足"SystemThemeProvider 类放平台特定命名空间"的约定，且不再遮蔽 Core 类型。
+		-->
+		<RootNamespace>MicroSugar.Mxui.PortalTheme</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Tmds.DBus.Protocol" />
+		<ProjectReference Include="..\..\Core\Core\Core.csproj" />
+	</ItemGroup>
+</Project>

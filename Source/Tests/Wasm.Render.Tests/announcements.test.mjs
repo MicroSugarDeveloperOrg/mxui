@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+const source = await readFile(new URL('../../Bridges/Mxui.Wasm.Render/wwwroot/render.js', import.meta.url), 'utf8');
+const api = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+test('polite status coalesces, keeps text inert and never takes focus', async () => {
+    let element, focus = 0;
+    globalThis.document = { createElement() { return { style: {}, attrs: {}, setAttribute(k,v) { this.attrs[k] = v; }, focus() { focus++; } }; } };
+    const canvas = { isConnected: true, parentElement: { appendChild(value) { element = value; } } };
+    const state = { canvas };
+    api.attachSemantics(state, () => {}, () => {}, () => {}, () => {}, () => {});
+    api.announce(canvas, 'old'); api.announce(canvas, '<candidate>');
+    assert.equal(element.attrs['aria-live'], 'polite'); assert.equal(element.attrs['aria-atomic'], 'true');
+    await new Promise(resolve => setTimeout(resolve, 40));
+    assert.equal(element.textContent, '<candidate>'); assert.equal(focus, 0);
+    api.announce(canvas, 'old page'); api.clearAnnouncement(canvas);
+    await new Promise(resolve => setTimeout(resolve, 40)); assert.equal(element.textContent, '');
+    api.announce(canvas, 'retired'); state.disposed = true;
+    await new Promise(resolve => setTimeout(resolve, 40)); assert.equal(element.textContent, '');
+});

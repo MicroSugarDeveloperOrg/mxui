@@ -1,0 +1,8 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingDataGridColumnDropIndicator}" TargetType="{x:Type d:DrawingDataGridColumnDropIndicator}">
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingBorder Width="2" IsVisible="{TemplateBinding IsActive}"
+          Background="{Binding OwnerGrid.Foreground, RelativeSource={RelativeSource TemplatedParent}}" />
+    </ControlTemplate></Setter>
+  </ControlTheme>
+</ResourceDictionary>

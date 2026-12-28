@@ -1,0 +1,163 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:media="using:MicroSugar.Mxui.Media"
+                    xmlns:nav="using:MicroSugar.Mxui.GallerySample.Navigation"
+                    xmlns:vm="using:MicroSugar.Mxui.GallerySample.ViewModels"
+                    xmlns:antd="using:MicroSugar.Mxui.DrawControls.Styles"
+                    x:Class="MicroSugar.Mxui.GallerySample.GalleryShell" Classes="gallery-root"
+                    x:DataType="vm:GalleryWindowViewModel">
+  <DrawingUserControl.Resources>
+    <TreeDataTemplate x:Key="GalleryNavigationItem" DataType="nav:GalleryNavNode" ItemsSource="{Binding Children}">
+      <DrawingMenuItem Header="{Binding Title}" Key="{Binding Key}" IsGroupHeader="{Binding IsGroup}"
+                       IsVisible="{Binding MatchesSearch}" Command="{Binding NavigationInvokedCommand}" />
+    </TreeDataTemplate>
+    <DataTemplate x:Key="GalleryDrawerNavigation" DataType="vm:GalleryWindowViewModel">
+      <DrawingMenu Classes="gallery-menu" Mode="Inline" IsNavigationEnabled="True" antd:MenuAssist.GroupIndent="16"
+                   ItemsSource="{Binding DrawerNavigation}" ItemTemplate="{StaticResource GalleryNavigationItem}"
+                   SelectedKey="{Binding SelectedKey, Mode=TwoWay}" />
+    </DataTemplate>
+    <DrawingPathShape x:Key="ThemeMoonIcon" Width="14" Height="14" Data="M12,1 A7,7 0 1,0 15,12 A6,6 0 0,1 12,1 Z" Fill="#ffd666" Stretch="Uniform" />
+    <DrawingPathShape x:Key="ThemeSunIcon" Width="14" Height="14" Data="M8,4 A4,4 0 1,0 8,12 A4,4 0 1,0 8,4 Z M7,0 L9,0 L9,2 L7,2 Z M7,14 L9,14 L9,16 L7,16 Z M0,7 L2,7 L2,9 L0,9 Z M14,7 L16,7 L16,9 L14,9 Z M1,2 L2,1 L4,3 L3,4 Z M12,13 L13,12 L15,14 L14,15 Z M1,14 L3,12 L4,13 L2,15 Z M12,3 L14,1 L15,2 L13,4 Z" Fill="#ffd666" Stretch="Uniform" />
+    <!--
+      antd 的 A 形标志：官方 SVG 的四层（左蓝 / 右蓝 / 红色笔锋 / 中心圆点），
+      共用 200×200 的 viewBox 坐标系。四条渐变轴的比例也照抄官方 SVG，
+      只把渐变对象换成 DrawingPathShape 能吃的 LinearGradientBrush。
+      四条图形叠在同一个 200×200 的格子里，再整体缩到 26×26。
+    -->
+    <media:LinearGradientBrush x:Key="AntLogoBlueDeep" StartPoint="0.621,0" EndPoint="1.082,0.379">
+      <media:LinearGradientBrush.GradientStops>
+        <media:GradientStop Offset="0" Color="#4285EB" />
+        <media:GradientStop Offset="1" Color="#2EC7FF" />
+      </media:LinearGradientBrush.GradientStops>
+    </media:LinearGradientBrush>
+    <media:LinearGradientBrush x:Key="AntLogoBlueLight" StartPoint="0.696,0" EndPoint="0.540,1.085">
+      <media:LinearGradientBrush.GradientStops>
+        <media:GradientStop Offset="0" Color="#29CDFF" />
+        <media:GradientStop Offset="0.379" Color="#148EFF" />
+        <media:GradientStop Offset="1" Color="#0A60FF" />
+      </media:LinearGradientBrush.GradientStops>
+    </media:LinearGradientBrush>
+    <media:LinearGradientBrush x:Key="AntLogoRedStroke" StartPoint="0.697,-0.130" EndPoint="0.167,1.174">
+      <media:LinearGradientBrush.GradientStops>
+        <media:GradientStop Offset="0" Color="#FA816E" />
+        <media:GradientStop Offset="0.415" Color="#F74A5C" />
+        <media:GradientStop Offset="1" Color="#F51D2C" />
+      </media:LinearGradientBrush.GradientStops>
+    </media:LinearGradientBrush>
+    <media:LinearGradientBrush x:Key="AntLogoRedDot" StartPoint="0.681,-0.357" EndPoint="0.304,1.149">
+      <media:LinearGradientBrush.GradientStops>
+        <media:GradientStop Offset="0" Color="#FA8E7D" />
+        <media:GradientStop Offset="0.513" Color="#F74A5C" />
+        <media:GradientStop Offset="1" Color="#F51D2C" />
+      </media:LinearGradientBrush.GradientStops>
+    </media:LinearGradientBrush>
+
+    <DrawingGeometry x:Key="AntLogoLeft">F0 M91.5880863,4.17652823 L4.17996544,91.5127728 C-0.519240605,96.2081146 -0.519240605,103.791885 4.17996544,108.487227 L91.5880863,195.823472 C96.2872923,200.518814 103.877304,200.518814 108.57651,195.823472 L145.225487,159.204632 C149.433969,154.999611 149.433969,148.181924 145.225487,143.976903 C141.017005,139.771881 134.193707,139.771881 129.985225,143.976903 L102.20193,171.737352 C101.032305,172.906015 99.2571609,172.906015 98.0875359,171.737352 L28.285908,101.993122 C27.1162831,100.824459 27.1162831,99.050775 28.285908,97.8821118 L98.0875359,28.1378823 C99.2571609,26.9692191 101.032305,26.9692191 102.20193,28.1378823 L129.985225,55.8983314 C134.193707,60.1033528 141.017005,60.1033528 145.225487,55.8983314 C149.433969,51.69331 149.433969,44.8756232 145.225487,40.6706018 L108.58055,4.05574592 C103.862049,-0.537986846 96.2692618,-0.500797906 91.5880863,4.17652823 Z</DrawingGeometry>
+    <DrawingGeometry x:Key="AntLogoRight">F0 M91.5880863,4.17652823 L4.17996544,91.5127728 C-0.519240605,96.2081146 -0.519240605,103.791885 4.17996544,108.487227 L91.5880863,195.823472 C96.2872923,200.518814 103.877304,200.518814 108.57651,195.823472 L145.225487,159.204632 C149.433969,154.999611 149.433969,148.181924 145.225487,143.976903 C141.017005,139.771881 134.193707,139.771881 129.985225,143.976903 L102.20193,171.737352 C101.032305,172.906015 99.2571609,172.906015 98.0875359,171.737352 L28.285908,101.993122 C27.1162831,100.824459 27.1162831,99.050775 28.285908,97.8821118 L98.0875359,28.1378823 C100.999864,25.6271836 105.751642,20.541824 112.729652,19.3524487 C117.915585,18.4685261 123.585219,20.4140239 129.738554,25.1889424 C125.624663,21.0784292 118.571995,14.0340304 108.58055,4.05574592 C103.862049,-0.537986846 96.2692618,-0.500797906 91.5880863,4.17652823 Z</DrawingGeometry>
+    <DrawingGeometry x:Key="AntLogoAccent">F0 M153.685633,135.854579 C157.894115,140.0596 164.717412,140.0596 168.925894,135.854579 L195.959977,108.842726 C200.659183,104.147384 200.659183,96.5636133 195.960527,91.8688194 L168.690777,64.7181159 C164.472332,60.5180858 157.646868,60.5241425 153.435895,64.7316526 C149.227413,68.936674 149.227413,75.7543607 153.435895,79.9593821 L171.854035,98.3623765 C173.02366,99.5310396 173.02366,101.304724 171.854035,102.473387 L153.685633,120.626849 C149.47715,124.83187 149.47715,131.649557 153.685633,135.854579 Z</DrawingGeometry>
+    <!-- 中心圆点：官方是一个 ellipse(cx 100.519, cy 100.437, r 23.6/23.58)，这里写成等效的两段圆弧。 -->
+    <DrawingGeometry x:Key="AntLogoDot">F0 M100.519,76.856 A23.6,23.581 0 1,1 100.519,124.018 A23.6,23.581 0 1,1 100.519,76.856 Z</DrawingGeometry>
+  </DrawingUserControl.Resources>
+
+
+    <!--
+      注意子节点顺序：侧边导航排在顶栏之前。
+      场景获得焦点时（DrawingScene.OnGotFocus）会把焦点交给树序里第一个可聚焦元素，
+      若顶栏在前，搜索框会在启动瞬间拿到焦点并画出插入符、占位文字也随之隐藏。
+      两个区域不重叠，顺序不影响绘制，这里用顺序把「首个 Tab 停靠点」让给侧栏菜单。
+    -->
+
+    <!-- ① 侧边导航：七组控件，SelectedKey 双向绑定，选中样式由主题的 :navigation-selected 负责 -->
+  <DrawingBorder x:Name="LayoutSidebar" Classes="gallery-sider" ClipToBounds="True">
+    <DrawingGrid x:Name="SidebarGrid" ColumnDefinitions="Auto,1">
+      <DrawingScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                           Margin="8,16,8,24">
+        <DrawingMenu x:Name="SidebarMenu" Classes="gallery-menu" Mode="Inline" IsNavigationEnabled="True" antd:MenuAssist.GroupIndent="16" Width="{Binding NavigationMenuWidth}" IsInlineCollapsed="{Binding IsNavigationCollapsed, Mode=TwoWay}"
+                     ItemsSource="{Binding Navigation}" ItemTemplate="{StaticResource GalleryNavigationItem}"
+                     SelectedKey="{Binding SelectedKey, Mode=TwoWay}" />
+      </DrawingScrollViewer>
+      <DrawingBorder Classes="sider-rule" Width="1" DrawingGrid.Column="1" />
+    </DrawingGrid>
+  </DrawingBorder>
+
+  <!-- 内容填充侧栏剩余空间，随菜单宽度过渡重新布局。 -->
+  <DrawingInputPaneAvoidance x:Name="LayoutContent" ClipToBounds="True">
+    <DrawingScrollViewer x:Name="PageScroll" Classes="gallery-content"
+                         VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <DrawingBorder Classes="page-frame" Padding="{OnWidth Breakpoint=600, Default='40,32,40,64', Below='8,12,8,24'}">
+        <DrawingStack Spacing="12">
+          <DrawingBorder x:Name="AdditionalHost" />
+          <DrawingBorder x:Name="PageHost" />
+        </DrawingStack>
+      </DrawingBorder>
+    </DrawingScrollViewer>
+  </DrawingInputPaneAvoidance>
+
+
+  <!-- ② 顶栏：品牌 / 一级导航 / 搜索 / 主题，全部横向对齐到 64 高 -->
+  <DrawingBorder x:Name="LayoutHeader" Classes="gallery-header" ClipToBounds="True">
+    <DrawingGrid RowDefinitions="*,1">
+      <DrawingGrid ColumnDefinitions="Auto,Auto,*,Auto,Auto" Margin="{OnWidth Breakpoint=760, Default='40,0', Below='8,0'}" DrawingGrid.Row="0">
+
+        <DrawingStack Orientation="Horizontal" Spacing="10" VerticalAlignment="Center" DrawingGrid.Column="0">
+          <!--
+            四个图形必须在同一个 200×200 坐标系里叠放（官方 SVG 的 viewBox），
+            再整体缩到 26×26。若给每条路径单独写 Stretch="Uniform"，
+            每条会被独立缩放去填满格子，A 形就散成了叉。
+          -->
+          <DrawingViewbox Width="26" Height="26" VerticalAlignment="Center">
+            <DrawingGrid Width="200" Height="200">
+              <DrawingPathShape Data="{StaticResource AntLogoLeft}" Fill="{StaticResource AntLogoBlueDeep}" />
+              <DrawingPathShape Data="{StaticResource AntLogoRight}" Fill="{StaticResource AntLogoBlueLight}" />
+              <DrawingPathShape Data="{StaticResource AntLogoAccent}" Fill="{StaticResource AntLogoRedStroke}" />
+              <DrawingPathShape Data="{StaticResource AntLogoDot}" Fill="{StaticResource AntLogoRedDot}" />
+            </DrawingGrid>
+          </DrawingViewbox>
+          <DrawingTextBlock Classes="header-wordmark" IsVisible="{OnWidth Breakpoint=360, Default=True, Below=False}" Text="Mxui" FontSize="19" FontWeight="Bold" VerticalAlignment="Center" />
+          <DrawingTextBlock Classes="header-wordmark-sub" IsVisible="{OnWidth Breakpoint=900, Default=True, Below=False}" Text="自绘控件" FontSize="13" VerticalAlignment="Center" />
+        </DrawingStack>
+
+        <DrawingStack Orientation="Horizontal" Spacing="0" Margin="28,0,0,0"
+                      IsVisible="{OnWidth Breakpoint=900, Default=True, Below=False}"
+                      VerticalAlignment="Stretch" DrawingGrid.Column="1">
+          <DrawingBorder Classes="nav-link" Padding="20,0" VerticalAlignment="Stretch">
+            <DrawingTextBlock Classes="nav-text" Text="设计" FontSize="14" VerticalAlignment="Center" HorizontalAlignment="Center" />
+          </DrawingBorder>
+          <DrawingBorder Classes="nav-link nav-link-active" Padding="20,0" VerticalAlignment="Stretch">
+            <DrawingGrid RowDefinitions="*,2">
+              <DrawingTextBlock Classes="nav-text-active" Text="组件" FontSize="14" VerticalAlignment="Center" HorizontalAlignment="Center" />
+              <DrawingBorder Classes="nav-underline" DrawingGrid.Row="1" Height="2" />
+            </DrawingGrid>
+          </DrawingBorder>
+          <DrawingBorder Classes="nav-link" Padding="20,0" VerticalAlignment="Stretch">
+            <DrawingTextBlock Classes="nav-text" Text="示例" FontSize="14" VerticalAlignment="Center" HorizontalAlignment="Center" />
+          </DrawingBorder>
+          <DrawingBorder Classes="nav-link" Padding="20,0" VerticalAlignment="Stretch">
+            <DrawingTextBlock Classes="nav-text" Text="资源" FontSize="14" VerticalAlignment="Center" HorizontalAlignment="Center" />
+          </DrawingBorder>
+        </DrawingStack>
+
+        <DrawingTextBox x:Name="SearchBox" Classes="header-search" Width="{OnWidth Breakpoint=600, Default=220, Below=124}" Height="{OnWidth Breakpoint=600, Default=32, Below=44}" Placeholder="搜索组件"
+                        Text="{Binding SearchText, Mode=TwoWay}"
+                        VerticalAlignment="Center" DrawingGrid.Column="3" />
+
+        <DrawingStack Orientation="Horizontal" Spacing="8" Margin="12,0,0,0" VerticalAlignment="Center" DrawingGrid.Column="4">
+          <DrawingButton x:Name="DesktopNavigationToggle" Classes="text" Content="☰" Height="32"
+                         Command="{Binding ToggleNavigationCommand}" AutomationName="收起或展开侧边导航" />
+          <DrawingButton x:Name="NavigationToggle" Classes="text" Content="☰" Width="44" Height="44"
+                         Command="{Binding OpenNavigationDrawerCommand}" AutomationName="打开组件导航" />
+          <DrawingSwitch x:Name="ThemeSwitch" Width="58" IsChecked="{Binding IsDarkTheme, Mode=TwoWay}" AutomationName="深色主题" VerticalAlignment="Center"
+                         CheckedContent="{StaticResource ThemeMoonIcon}" UncheckedContent="{StaticResource ThemeSunIcon}">
+            <DrawingSwitch.Styles>
+              <Style Selector="^:checked /template/ antd|AntDesignSwitchPresenter"><Setter Property="ThumbBrush" Value="{DynamicResource antd.surface-elevated}" /></Style>
+              <Style Selector="^:unchecked /template/ antd|AntDesignSwitchPresenter"><Setter Property="ThumbBrush" Value="{DynamicResource antd.surface-elevated}" /></Style>
+            </DrawingSwitch.Styles>
+          </DrawingSwitch>
+        </DrawingStack>
+      </DrawingGrid>
+
+      <DrawingBorder Classes="header-rule" Height="1" DrawingGrid.Row="1" />
+    </DrawingGrid>
+  </DrawingBorder>
+
+</DrawingUserControl>

@@ -1,0 +1,17 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Column filter editor (core control); this theme only lays out its parts. -->
+  <ControlTheme x:Key="{x:Type d:DrawingDataGridColumnFilterEditor}" TargetType="{x:Type d:DrawingDataGridColumnFilterEditor}">
+    <Setter Property="Template"><ControlTemplate>
+        <d:DrawingStack Spacing="8" Width="260">
+          <d:DrawingTextBlock x:Name="PART_Title" Wrapping="Wrap" />
+          <d:DrawingComboBox x:Name="PART_Operation" />
+          <d:DrawingTextBox x:Name="PART_Value" />
+          <d:DrawingTextBox x:Name="PART_UpperValue" />
+          <d:DrawingTextBlock x:Name="PART_Error" Wrapping="Wrap" Foreground="{DynamicResource antd.error}" />
+          <d:DrawingButton x:Name="PART_Apply" />
+          <d:DrawingButton x:Name="PART_Clear" />
+          <d:DrawingButton x:Name="PART_Cancel" />
+        </d:DrawingStack>
+      </ControlTemplate></Setter>
+  </ControlTheme>
+</ResourceDictionary>

@@ -1,0 +1,4 @@
+<ControlTemplate xmlns="urn:mxui:drawing-template" xmlns:d="urn:mxui:drawing"
+                 TargetType="DrawingContentControl">
+  <d:DrawingPanel><d:DrawingButton content="Theme" /></d:DrawingPanel>
+</ControlTemplate>

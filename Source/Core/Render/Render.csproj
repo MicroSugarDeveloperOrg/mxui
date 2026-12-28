@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<RootNamespace>MicroSugar.Mxui.Rendering</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<InternalsVisibleTo Include="Mxui.Render3D" />
+		<ProjectReference Include="..\Core\Core.csproj" />
+		<!-- Render exposes spans and numerics directly; do not rely on a caller's
+		     stale/transitive restore graph to provide the netstandard contracts. -->
+		<PackageReference Include="System.Memory" />
+	</ItemGroup>
+	<Import Project="../../Shared/ProjectTextBidiShared/ProjectTextBidiShared.projitems" Label="Shared" />
+</Project>

@@ -1,0 +1,4 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Add resources with x:Key here. -->
+</ResourceDictionary>

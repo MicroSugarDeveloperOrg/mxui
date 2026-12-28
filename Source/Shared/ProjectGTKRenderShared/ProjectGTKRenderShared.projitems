@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>f80adcf9-e59c-47a4-8c24-68a0a4fb6567</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>ProjectGTKRenderShared</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(GtkCairoHostOnly)' == 'true'">
+    <Compile Include="$(MSBuildThisFileDirectory)GtkPangoDrawing.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GtkFontCoverage.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GtkCairoTextContext.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GtkCairoRasterFrame.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(GtkCairoHostOnly)' != 'true'">
+    <!-- Each consuming bridge references only its own GTK/Cairo/Pango binding.
+         MXUI_GTK4_GL selects GirCore; GTK3 compiles the GtkSharp branch. -->
+    <Compile Include="$(MSBuildThisFileDirectory)GtkOpenGlRenderSurfaceHost.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GtkWaylandHdrRenderSurfaceHost.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WaylandHdrEglContext.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GtkGlyphRasterizer.cs" />
+  </ItemGroup>
+</Project>

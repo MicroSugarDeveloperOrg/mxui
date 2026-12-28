@@ -1,0 +1,19 @@
+<Project>
+	<!-- Only the running host's snapshot implementation is required. -->
+	<Choose>
+		<When Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+			<PropertyGroup><DefineConstants>$(DefineConstants);SNAPSHOT_GDI</DefineConstants></PropertyGroup>
+			<ItemGroup><ProjectReference Include="$(MSBuildThisFileDirectory)../../Core/Render.Gdi/Render.Gdi.csproj" Aliases="SnapshotEngine" /></ItemGroup>
+		</When>
+		<When Condition="$([MSBuild]::IsOSPlatform('OSX'))">
+			<!-- CoreGraphics needs an application of the macOS target framework; macOS.Render.Tests covers that back end. -->
+			<PropertyGroup><DefineConstants>$(DefineConstants);SNAPSHOT_NONE</DefineConstants></PropertyGroup>
+		</When>
+		<Otherwise>
+			<ItemGroup><ProjectReference Include="$(MSBuildThisFileDirectory)../../Bridges/Mxui.GTK.Render/Mxui.GTK.Render.csproj" Aliases="SnapshotEngine" /></ItemGroup>
+		</Otherwise>
+	</Choose>
+    <ItemGroup>
+        <Compile Include="$(MSBuildThisFileDirectory)TestSnapshots.cs" Link="Shared/TestSnapshots.cs" />
+    </ItemGroup>
+</Project>

@@ -1,0 +1,48 @@
+<Styles xmlns="http://www.microsugar.com/mxui"
+        xmlns:d="using:MicroSugar.Mxui.DrawControls"
+        xmlns:sample="using:MicroSugar.Mxui.RenderSample"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Style Selector="d|DrawingButton.compat-slot">
+    <Setter Property="Theme" Value="{StaticResource {x:Type d:DrawingButton}}" />
+    <Setter Property="Background" Value="{DynamicResource antd.surface}" />
+    <Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource antd.border}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Padding" Value="8,4" />
+    <Setter Property="Template">
+      <!-- TargetType is inferred from the terminal type in this Style selector. -->
+      <ControlTemplate>
+        <DrawingBorder Name="PART_CompatChrome" Background="{TemplateBinding Background}"
+                       BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                       CornerRadius="6" Padding="{TemplateBinding Padding, Converter=sample:CompatibilityConverters.ScalePadding, ConverterParameter=1.25}" IsHitTestVisible="False">
+          <DrawingContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                                   HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+        </DrawingBorder>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:not(.excluded):nth-child(odd)">
+      <Setter Property="Background" Value="#e6f4ff" />
+    </Style>
+    <Style Selector="^:nth-last-child(-n + 2)">
+      <Setter Property="BorderBrush" Value="#52c41a" />
+    </Style>
+    <!-- Equal XAML priority: the later declaration wins, regardless of ID specificity. -->
+    <Style Selector="^#CompatibilityNamed">
+      <Setter Property="Background" Value="#fff1f0" />
+    </Style>
+    <Style Selector="^.later">
+      <Setter Property="Background" Value="#f9f0ff" />
+    </Style>
+    <Style Selector="^:pointerover /template/ d|DrawingBorder#PART_CompatChrome">
+      <Setter Property="BorderBrush" Value="#1677ff" />
+    </Style>
+    <Style Selector="^ /template/ d|DrawingContentPresenter">
+      <Setter Property="Foreground" Value="{Binding BorderBrush, ElementName=PART_CompatChrome}" />
+      <Setter Property="Background" Value="{Binding Background, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type d:DrawingBorder}}}" />
+    </Style>
+  </Style>
+  <Style Selector="sample|CompatibilityCaptionButton">
+    <Setter Property="Theme" Value="{StaticResource {x:Type d:DrawingButton}}" />
+    <Setter Property="Content" Value="{Binding Caption.Text, RelativeSource={RelativeSource Self}, Converter={StaticResource {x:Type sample:CompatibilityCaptionConverter}}, ConverterParameter={DynamicResource {x:Type x:String}}}" />
+  </Style>
+</Styles>

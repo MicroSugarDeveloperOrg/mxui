@@ -1,0 +1,44 @@
+<!--/-:msbuild-conditional:noEmit -->
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+		<OutputType>WinExe</OutputType>
+		<RootNamespace>MxuiProject.WinUI</RootNamespace>
+		<UseWinUI>true</UseWinUI>
+		<WinUISDKReferences>false</WinUISDKReferences>
+		<EnableMsixTooling>false</EnableMsixTooling>
+		<WindowsPackageType>None</WindowsPackageType>
+		<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+		<Platforms>x64;x86;ARM64</Platforms>
+		<PlatformTarget Condition="'$(PlatformTarget)' == '' or '$(PlatformTarget)' == 'AnyCPU'">x64</PlatformTarget>
+		<RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-$([System.String]::Copy('$(PlatformTarget)').ToLowerInvariant())</RuntimeIdentifier>
+		<ApplicationManifest>app.manifest</ApplicationManifest>
+		<DebuggerFlavor>ProjectDebugger</DebuggerFlavor>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../MxuiPathNameToken.Shared/MxuiPathNameToken.Shared.csproj" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(MxuiSourceRoot)' == ''">
+		<PackageReference Include="Mxui.WinUI" Version="$(MxuiVersion)" />
+
+
+	</ItemGroup>
+	<ItemGroup Condition="'$(MxuiSourceRoot)' != ''">
+		<ProjectReference Include="$(MxuiSourceRoot)/Source/Bridges/Mxui.WinUI/Mxui.WinUI.csproj" />
+
+
+	</ItemGroup>
+	<ItemGroup Condition="'$(Configuration)' == 'Debug' and '$(PublishAot)' != 'true' and '$(RunAOTCompilation)' != 'true' and '$(MxuiEnableHotReload)' != 'false'">
+		<PackageReference Include="Mxui.HotReload" Version="$(MxuiVersion)" PrivateAssets="all" Condition="'$(MxuiSourceRoot)' == ''" />
+		<ProjectReference Include="$(MxuiSourceRoot)/Source/Core/Mxui.HotReload/Mxui.HotReload.csproj" Condition="'$(MxuiSourceRoot)' != ''" />
+	</ItemGroup>
+	<Import Project="$(MxuiSourceRoot)/Build/Mxui.HotReload.targets" Condition="'$(MxuiSourceRoot)' != ''" />
+	<ItemGroup>
+		<!-- Mxui.WinUI supplies compatible WindowsAppSDK and BuildTools dependencies. -->
+		<ProjectCapability Include="LaunchProfiles" />
+		<Manifest Include="$(ApplicationManifest)" />
+	</ItemGroup>
+	<PropertyGroup><MxuiHost>WinUI</MxuiHost><MxuiGpuSuffix>Win2D</MxuiGpuSuffix></PropertyGroup>
+	<Import Project="../Build/Mxui.Render.targets" />
+	<Import Project="$(MxuiSourceRoot)/Source/Bridges/Mxui.WinUI/buildTransitive/Mxui.WinUI.targets" Condition="'$(MxuiSourceRoot)' != '' and '$(MxuiWinUIPublishTargetsImported)' != 'true'" />
+</Project>

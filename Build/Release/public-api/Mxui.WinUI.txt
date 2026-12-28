@@ -1,0 +1,247 @@
+package Mxui.WinUI
+assembly lib/net10.0-windows10.0.19041/Mxui.WinUI.dll
+protected internal override bool MicroSugar.Mxui.WinUI.MxuiDispatcher.CanPushFrame { get; }
+protected override MicroSugar.Mxui.IViewFocusAdapter? MicroSugar.Mxui.WinUI.ViewHandlerProvider.FocusAdapter { get; }
+protected override MicroSugar.Mxui.IViewHandler? MicroSugar.Mxui.WinUI.ViewHandlerProvider.OnCreateViewHandler(System.Type! type)
+protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.WinUI.FileDialogPlatform!>! MicroSugar.Mxui.WinUI.FileDialogHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.WinUI.MessageBoxPlatform!>! MicroSugar.Mxui.WinUI.MessageBoxHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.WinUI.WinUITrayIcon!>! MicroSugar.Mxui.WinUI.TrayIconHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Button!>! MicroSugar.Mxui.WinUI.ButtonHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Canvas!>! MicroSugar.Mxui.WinUI.Hosting.ForeignWindowHostStubHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Canvas!>! MicroSugar.Mxui.WinUI.NativeViewHostHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Canvas!>! MicroSugar.Mxui.WinUI.PanelHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Image!>! MicroSugar.Mxui.WinUI.ImageHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Primitives.Popup!>! MicroSugar.Mxui.WinUI.PopupHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.ScrollViewer!>! MicroSugar.Mxui.WinUI.ScrollViewerHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.TextBlock!>! MicroSugar.Mxui.WinUI.TextBlockHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.TextBox!>! MicroSugar.Mxui.WinUI.TextBoxHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Window!>! MicroSugar.Mxui.WinUI.WindowHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.SystemUiPreferencesSnapshot! MicroSugar.Mxui.WinUI.SystemUiPreferencesProvider.ReadCurrent()
+protected override System.Threading.Tasks.Task<MicroSugar.Mxui.ExternalOpenResult!>! MicroSugar.Mxui.WinUI.ExternalOpenProvider.OpenCoreAsync(MicroSugar.Mxui.ExternalOpenRequest! request, System.Threading.CancellationToken cancellationToken)
+protected override string? MicroSugar.Mxui.PlatformPreferences.WindowsSystemLanguageSource.ReadLanguage()
+protected override string? MicroSugar.Mxui.WinUI.SystemLanguageProvider.ReadLanguage()
+protected override void MicroSugar.Mxui.PlatformPreferences.WindowsSystemLanguageSource.StartCore()
+protected override void MicroSugar.Mxui.PlatformPreferences.WindowsSystemLanguageSource.StopCore()
+protected override void MicroSugar.Mxui.WinUI.ButtonHandler.ConnectHandler(MicroSugar.Mxui.IButton! virtualView, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Button!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.ButtonHandler.DisconnectHandler(MicroSugar.Mxui.IButton! virtualView, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Button!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.FileDialogHandler.ConnectHandler(MicroSugar.Mxui.IFileDialog! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.WinUI.FileDialogPlatform!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.FileDialogHandler.DisconnectHandler(MicroSugar.Mxui.IFileDialog! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.WinUI.FileDialogPlatform!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.Hosting.ForeignWindowHostStubHandler.ConnectHandler(MicroSugar.Mxui.Hosting.IForeignWindowHost! virtualView, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Canvas!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.Hosting.ForeignWindowHostStubHandler.DisconnectHandler(MicroSugar.Mxui.Hosting.IForeignWindowHost! virtualView, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Canvas!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.ImageHandler.ConnectHandler(MicroSugar.Mxui.IImage! virtualView, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Image!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.ImageHandler.DisconnectHandler(MicroSugar.Mxui.IImage! virtualView, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Image!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.MessageBoxHandler.ConnectHandler(MicroSugar.Mxui.IMessageBox! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.WinUI.MessageBoxPlatform!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.MessageBoxHandler.DisconnectHandler(MicroSugar.Mxui.IMessageBox! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.WinUI.MessageBoxPlatform!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.MxuiDispatcher.Post(System.Action! action)
+protected override void MicroSugar.Mxui.WinUI.MxuiDispatcher.RunFrame(MicroSugar.Mxui.DispatcherFrame! frame)
+protected override void MicroSugar.Mxui.WinUI.MxuiDispatcher.WakeFrame()
+protected override void MicroSugar.Mxui.WinUI.NativeViewHostHandler.ConnectHandler(MicroSugar.Mxui.Hosting.INativeViewHost! virtualView, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Canvas!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.NativeViewHostHandler.DisconnectHandler(MicroSugar.Mxui.Hosting.INativeViewHost! virtualView, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Canvas!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.PanelHandler.ConnectHandler(MicroSugar.Mxui.IPanel! virtualView, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Canvas!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.PanelHandler.DisconnectHandler(MicroSugar.Mxui.IPanel! virtualView, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Canvas!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.PopupHandler.ConnectHandler(MicroSugar.Mxui.IPopup! virtualView, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Primitives.Popup!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.PopupHandler.DisconnectHandler(MicroSugar.Mxui.IPopup! virtualView, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Primitives.Popup!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.ScrollViewerHandler.ConnectHandler(MicroSugar.Mxui.IScrollViewer! virtualView, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.ScrollViewer!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.ScrollViewerHandler.DisconnectHandler(MicroSugar.Mxui.IScrollViewer! virtualView, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.ScrollViewer!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.SystemLanguageProvider.StartCore()
+protected override void MicroSugar.Mxui.WinUI.SystemLanguageProvider.StopCore()
+protected override void MicroSugar.Mxui.WinUI.SystemUiPreferencesProvider.StartCore(long version)
+protected override void MicroSugar.Mxui.WinUI.SystemUiPreferencesProvider.StopCore()
+protected override void MicroSugar.Mxui.WinUI.TextBlockHandler.ConnectHandler(MicroSugar.Mxui.ITextBlock! virtualView, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.TextBlock!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.TextBlockHandler.DisconnectHandler(MicroSugar.Mxui.ITextBlock! virtualView, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.TextBlock!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.TextBoxHandler.ConnectHandler(MicroSugar.Mxui.ITextBox! virtualView, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.TextBox!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.TextBoxHandler.DisconnectHandler(MicroSugar.Mxui.ITextBox! virtualView, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.TextBox!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.TrayIconHandler.ConnectHandler(MicroSugar.Mxui.ITrayIcon! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.WinUI.WinUITrayIcon!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.TrayIconHandler.DisconnectHandler(MicroSugar.Mxui.ITrayIcon! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.WinUI.WinUITrayIcon!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.WindowHandler.ConnectHandler(MicroSugar.Mxui.IWindow! virtualView, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Window!>! platformView)
+protected override void MicroSugar.Mxui.WinUI.WindowHandler.DisconnectHandler(MicroSugar.Mxui.IWindow! virtualView, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Window!>! platformView)
+public MicroSugar.Mxui.Display? MicroSugar.Mxui.WinUI.DisplayProvider.FromPoint(double logicalX, double logicalY)
+public MicroSugar.Mxui.HardwareKeyboardPresence MicroSugar.Mxui.WinUI.KeyboardProvider.HardwareKeyboard { get; }
+public MicroSugar.Mxui.IApplicationStateSource! MicroSugar.Mxui.WinUI.ApplicationLifeCycle.ApplicationStateSource { get; }
+public MicroSugar.Mxui.Input.SoftKeyboardCapabilities! MicroSugar.Mxui.WinUI.TextBoxHandler.SoftKeyboardCapabilities { get; }
+public MicroSugar.Mxui.Input.SoftKeyboardResult! MicroSugar.Mxui.WinUI.TextBoxHandler.SetSoftKeyboardVisible(bool visible)
+public MicroSugar.Mxui.Platform.WindowsInputPaneObservation.WindowsInputPaneObservation(MicroSugar.Mxui.IWindow! window, System.Func<nint>! getHwnd, System.Action! invalidated)
+public MicroSugar.Mxui.Platform.WindowsInputPaneObservation.WindowsInputPaneObservation(MicroSugar.Mxui.IWindow! window, nint hwnd, System.Action! invalidated)
+public MicroSugar.Mxui.PlatformPreferences.WindowsSystemLanguageSource.WindowsSystemLanguageSource()
+public MicroSugar.Mxui.Point!? MicroSugar.Mxui.WinUI.WindowHandler.ScreenToLocal(double screenX, double screenY)
+public MicroSugar.Mxui.PointerMonitorMode MicroSugar.Mxui.WinUI.PointerMonitorProvider.Mode { get; }
+public MicroSugar.Mxui.PointerState? MicroSugar.Mxui.WinUI.PointerMonitorProvider.Poll()
+public MicroSugar.Mxui.Size! MicroSugar.Mxui.WinUI.ImageMeasurer.Measure(MicroSugar.Mxui.ImageSource! source)
+public MicroSugar.Mxui.Size! MicroSugar.Mxui.WinUI.TextMeasurer.Measure(MicroSugar.Mxui.Rendering.TextLayoutRequest! request)
+public MicroSugar.Mxui.SystemTheme? MicroSugar.Mxui.WinUI.SystemThemeProvider.GetCurrentTheme()
+public MicroSugar.Mxui.WinUI.ApplicationLifeCycle.ApplicationLifeCycle()
+public MicroSugar.Mxui.WinUI.ButtonHandler.ButtonHandler()
+public MicroSugar.Mxui.WinUI.ClipboardPlatform.ClipboardPlatform()
+public MicroSugar.Mxui.WinUI.DisplayProvider.DisplayProvider()
+public MicroSugar.Mxui.WinUI.DragDropProvider.DragDropProvider()
+public MicroSugar.Mxui.WinUI.ExternalOpenProvider.ExternalOpenProvider()
+public MicroSugar.Mxui.WinUI.FileDialogHandler.FileDialogHandler()
+public MicroSugar.Mxui.WinUI.FileDialogPlatform.FileDialogPlatform()
+public MicroSugar.Mxui.WinUI.Hosting.ForeignWindowHostStubHandler.ForeignWindowHostStubHandler()
+public MicroSugar.Mxui.WinUI.ImageHandler.ImageHandler()
+public MicroSugar.Mxui.WinUI.ImageMeasurer.ImageMeasurer()
+public MicroSugar.Mxui.WinUI.KeyboardProvider.KeyboardProvider()
+public MicroSugar.Mxui.WinUI.MessageBoxHandler.MessageBoxHandler()
+public MicroSugar.Mxui.WinUI.MessageBoxPlatform.MessageBoxPlatform()
+public MicroSugar.Mxui.WinUI.MxuiDispatcher.MxuiDispatcher()
+public MicroSugar.Mxui.WinUI.MxuiDispatcher.MxuiDispatcher(Microsoft.UI.Dispatching.DispatcherQueue! queue)
+public MicroSugar.Mxui.WinUI.NativeViewHostHandler.NativeViewHostHandler()
+public MicroSugar.Mxui.WinUI.PanelHandler.PanelHandler()
+public MicroSugar.Mxui.WinUI.PickedFileBookmarkProvider.PickedFileBookmarkProvider()
+public MicroSugar.Mxui.WinUI.PointerMonitorProvider.PointerMonitorProvider()
+public MicroSugar.Mxui.WinUI.PopupHandler.PopupHandler()
+public MicroSugar.Mxui.WinUI.ScrollViewerHandler.ScrollViewerHandler()
+public MicroSugar.Mxui.WinUI.SystemLanguageProvider.SystemLanguageProvider()
+public MicroSugar.Mxui.WinUI.SystemThemeProvider.SystemThemeProvider()
+public MicroSugar.Mxui.WinUI.SystemUiPreferencesProvider.SystemUiPreferencesProvider()
+public MicroSugar.Mxui.WinUI.TextBlockHandler.TextBlockHandler()
+public MicroSugar.Mxui.WinUI.TextBoxHandler.TextBoxHandler()
+public MicroSugar.Mxui.WinUI.TextMeasurer.TextMeasurer()
+public MicroSugar.Mxui.WinUI.TrayIconHandler.TrayIconHandler()
+public MicroSugar.Mxui.WinUI.ViewHandlerProvider.ViewHandlerProvider()
+public MicroSugar.Mxui.WinUI.WindowHandler.WindowHandler()
+public MicroSugar.Mxui.WindowEnvironmentSnapshot! MicroSugar.Mxui.Platform.WindowsInputPaneObservation.Read([double contentTopInset = 0])
+public Microsoft.UI.Xaml.Controls.ContentDialog? MicroSugar.Mxui.WinUI.MessageBoxPlatform.Native { get; }
+public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Display!>! MicroSugar.Mxui.WinUI.DisplayProvider.GetAllDisplays()
+public System.IDisposable! MicroSugar.Mxui.WinUI.WindowHandler.ShowOverlay(MicroSugar.Mxui.IView! content, MicroSugar.Mxui.Rect! clientBounds)
+public System.IDisposable? MicroSugar.Mxui.WinUI.DragDropProvider.BindDragSource(MicroSugar.Mxui.IPlatformView! view, MicroSugar.Mxui.ISystemDragSource! source)
+public System.Threading.Tasks.Task<MicroSugar.Mxui.ClipboardImage?>! MicroSugar.Mxui.WinUI.ClipboardPlatform.GetImageAsync()
+public System.Threading.Tasks.Task<MicroSugar.Mxui.DataTransferPackage?>! MicroSugar.Mxui.WinUI.ClipboardPlatform.GetDataAsync(System.Collections.Generic.IReadOnlyList<string!>! formats, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<MicroSugar.Mxui.FileDialogResult?>! MicroSugar.Mxui.WinUI.FileDialogHandler.ShowAsync(MicroSugar.Mxui.IVirtualView? owner)
+public System.Threading.Tasks.Task<MicroSugar.Mxui.FileImportBatch?>! MicroSugar.Mxui.WinUI.ClipboardPlatform.GetFileImportsAsync([System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<MicroSugar.Mxui.MessageBoxResult!?>! MicroSugar.Mxui.WinUI.MessageBoxHandler.ShowAsync(MicroSugar.Mxui.IVirtualView? owner)
+public System.Threading.Tasks.Task<MicroSugar.Mxui.PickedFile?>! MicroSugar.Mxui.WinUI.PickedFileBookmarkProvider.RestoreAsync(MicroSugar.Mxui.PickedFileBookmark! bookmark, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.WinUI.ClipboardPlatform.SetDataAsync(MicroSugar.Mxui.DataTransferPackage! data, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.WinUI.ClipboardPlatform.SetFilesAsync(MicroSugar.Mxui.FileExportBatch! files, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.WinUI.ClipboardPlatform.SetImageAsync(MicroSugar.Mxui.ClipboardImage! image)
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.WinUI.ClipboardPlatform.SetTextAsync(string? text)
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.WinUI.PickedFileBookmarkProvider.RevokeAsync(MicroSugar.Mxui.PickedFileBookmark! bookmark, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<string?>! MicroSugar.Mxui.WinUI.ClipboardPlatform.GetTextAsync()
+public bool MicroSugar.Mxui.WinUI.ApplicationLifeCycle.TrySetMainWindow(MicroSugar.Mxui.IWindow! window)
+public bool MicroSugar.Mxui.WinUI.ClipboardPlatform.CanPublishFiles { get; }
+public bool MicroSugar.Mxui.WinUI.ClipboardPlatform.IsChangedNotificationSupported { get; }
+public bool MicroSugar.Mxui.WinUI.ClipboardPlatform.IsImageSupported { get; }
+public bool MicroSugar.Mxui.WinUI.ClipboardPlatform.IsSupported { get; }
+public bool MicroSugar.Mxui.WinUI.ClipboardPlatform.IsTextSupported { get; }
+public bool MicroSugar.Mxui.WinUI.ClipboardPlatform.SetText(string? text)
+public bool MicroSugar.Mxui.WinUI.DisplayProvider.IsSupported { get; }
+public bool MicroSugar.Mxui.WinUI.DragDropProvider.IsDragSourceSupported { get; }
+public bool MicroSugar.Mxui.WinUI.DragDropProvider.IsSupported { get; }
+public bool MicroSugar.Mxui.WinUI.FileDialogPlatform.AlignTo(MicroSugar.Mxui.FileDialogMode? mode)
+public bool MicroSugar.Mxui.WinUI.ImageMeasurer.IsSupported { get; }
+public bool MicroSugar.Mxui.WinUI.KeyboardProvider.IsKeyDown(MicroSugar.Mxui.Input.Key key)
+public bool MicroSugar.Mxui.WinUI.KeyboardProvider.IsSupported { get; }
+public bool MicroSugar.Mxui.WinUI.MessageBoxPlatform.CloseButtonPressed { get; }
+public bool MicroSugar.Mxui.WinUI.PanelHandler.IsPointerLocked { get; }
+public bool MicroSugar.Mxui.WinUI.PointerMonitorProvider.IsPointerDown(MicroSugar.Mxui.Input.MouseButton button)
+public bool MicroSugar.Mxui.WinUI.PointerMonitorProvider.IsSupported { get; }
+public bool MicroSugar.Mxui.WinUI.SystemThemeProvider.IsSupported { get; }
+public bool MicroSugar.Mxui.WinUI.TextBoxHandler.IsComposing { get; }
+public bool MicroSugar.Mxui.WinUI.TextMeasurer.IsSupported { get; }
+public class MicroSugar.Mxui.WinUI.ApplicationLifeCycle implements MicroSugar.Mxui.IApplicationLifeCycle implements MicroSugar.Mxui.IApplicationMainWindowLifeCycle implements MicroSugar.Mxui.IApplicationStateLifeCycle implements MicroSugar.Mxui.IHostedLifeCycle
+public class MicroSugar.Mxui.WinUI.ButtonHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Button!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IForegroundSetter implements MicroSugar.Mxui.IIntrinsicSizeReporter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Button!>!>
+public class MicroSugar.Mxui.WinUI.ImageHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Image!>!> implements MicroSugar.Mxui.INativeImageHandler implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Image!>!>
+public class MicroSugar.Mxui.WinUI.ImageMeasurer implements MicroSugar.Mxui.ICapability implements MicroSugar.Mxui.IMeasureCapability<MicroSugar.Mxui.ImageSource!>
+public class MicroSugar.Mxui.WinUI.NativeViewHostHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Canvas!>!> implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Canvas!>!>
+public class MicroSugar.Mxui.WinUI.PanelHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Canvas!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IBorderSetter implements MicroSugar.Mxui.IClipBoundsSetter implements MicroSugar.Mxui.ICursorSetter implements MicroSugar.Mxui.IPointerLocker implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Canvas!>!>
+public class MicroSugar.Mxui.WinUI.PopupHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Primitives.Popup!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IPopupBackdropSetter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Primitives.Popup!>!>
+public class MicroSugar.Mxui.WinUI.ScrollViewerHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.ScrollViewer!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IClipBoundsSetter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.ScrollViewer!>!>
+public class MicroSugar.Mxui.WinUI.TextBlockHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.TextBlock!>!> implements MicroSugar.Mxui.IForegroundSetter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.TextBlock!>!>
+public class MicroSugar.Mxui.WinUI.TextBoxHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.TextBox!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IForegroundSetter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.TextBox!>!> implements MicroSugar.Mxui.Input.IKeyboardCompositionSource implements MicroSugar.Mxui.Input.ISoftKeyboardController
+public class MicroSugar.Mxui.WinUI.TextMeasurer implements MicroSugar.Mxui.ICapability implements MicroSugar.Mxui.IMeasureCapability<MicroSugar.Mxui.Rendering.TextLayoutRequest!>
+public class MicroSugar.Mxui.WinUI.ViewHandlerProvider base MicroSugar.Mxui.ViewHandlerProviderBase implements MicroSugar.Mxui.IViewHandlerProvider
+public class MicroSugar.Mxui.WinUI.WindowHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Window!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IClipBoundsSetter implements MicroSugar.Mxui.INativeWindowOverlayHost implements MicroSugar.Mxui.INativeWindowOwner implements MicroSugar.Mxui.IScreenCoordinateMapper implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Window!>!>
+public event System.EventHandler<MicroSugar.Mxui.DisplayChangedEventArgs!>? MicroSugar.Mxui.WinUI.DisplayProvider.Changed
+public event System.EventHandler<MicroSugar.Mxui.PointerStateChangedEventArgs!>? MicroSugar.Mxui.WinUI.PointerMonitorProvider.Changed
+public event System.EventHandler<MicroSugar.Mxui.ThemeChangedEventArgs!>? MicroSugar.Mxui.WinUI.SystemThemeProvider.Changed
+public event System.EventHandler? MicroSugar.Mxui.WinUI.ClipboardPlatform.Changed
+public event System.EventHandler? MicroSugar.Mxui.WinUI.KeyboardProvider.HardwareKeyboardChanged
+public event System.EventHandler? MicroSugar.Mxui.WinUI.PanelHandler.PointerLockChanged
+public nint MicroSugar.Mxui.WinUI.WinUITrayIcon.Handle { get; }
+public object? MicroSugar.Mxui.WinUI.FileDialogPlatform.Native { get; }
+public override MicroSugar.Mxui.ExternalOpenCapabilities MicroSugar.Mxui.WinUI.ExternalOpenProvider.Capabilities { get; }
+public override MicroSugar.Mxui.SystemUiPreferenceCapabilities? MicroSugar.Mxui.WinUI.SystemUiPreferencesProvider.Capabilities { get; }
+public override MicroSugar.Mxui.SystemUiPreferenceCapabilities? MicroSugar.Mxui.WinUI.SystemUiPreferencesProvider.NotificationCapabilities { get; }
+public override bool MicroSugar.Mxui.WinUI.MxuiDispatcher.IsInvokeRequired { get; }
+public sealed [EditorBrowsable(Never)] class MicroSugar.Mxui.Platform.WindowsInputPaneObservation implements System.IDisposable
+public sealed class MicroSugar.Mxui.PlatformPreferences.WindowsSystemLanguageSource base MicroSugar.Mxui.Localization.PlatformSystemLanguageSource
+public sealed class MicroSugar.Mxui.WinUI.ClipboardPlatform implements MicroSugar.Mxui.IClipboardContent implements MicroSugar.Mxui.IClipboardContentLifetime implements MicroSugar.Mxui.IClipboardDataProvider implements MicroSugar.Mxui.IClipboardFileExportProvider implements MicroSugar.Mxui.IClipboardFileImportProvider implements MicroSugar.Mxui.IClipboardProvider implements MicroSugar.Mxui.ITextClipboard implements System.IDisposable
+public sealed class MicroSugar.Mxui.WinUI.DisplayProvider implements MicroSugar.Mxui.IDisplayProvider
+public sealed class MicroSugar.Mxui.WinUI.DragDropProvider implements MicroSugar.Mxui.IDragDropProvider implements MicroSugar.Mxui.ISystemDragSourceProvider
+public sealed class MicroSugar.Mxui.WinUI.ExternalOpenProvider base MicroSugar.Mxui.ExternalOpenProviderBase
+public sealed class MicroSugar.Mxui.WinUI.FileDialogHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.WinUI.FileDialogPlatform!>!> implements MicroSugar.Mxui.IFileDialogPresenter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.WinUI.FileDialogPlatform!>!>
+public sealed class MicroSugar.Mxui.WinUI.FileDialogPlatform implements System.IDisposable
+public sealed class MicroSugar.Mxui.WinUI.Hosting.ForeignWindowHostStubHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.Hosting.IForeignWindowHost!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Canvas!>!>
+public sealed class MicroSugar.Mxui.WinUI.KeyboardProvider implements MicroSugar.Mxui.IHardwareKeyboardSource implements MicroSugar.Mxui.IKeyboardProvider
+public sealed class MicroSugar.Mxui.WinUI.MessageBoxHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.WinUI.MessageBoxPlatform!>!> implements MicroSugar.Mxui.IMessageBoxPresenter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.WinUI.MessageBoxPlatform!>!>
+public sealed class MicroSugar.Mxui.WinUI.MessageBoxPlatform implements System.IDisposable
+public sealed class MicroSugar.Mxui.WinUI.MxuiDispatcher base MicroSugar.Mxui.MxuiDispatcherBase
+public sealed class MicroSugar.Mxui.WinUI.PickedFileBookmarkProvider implements MicroSugar.Mxui.IPickedFileBookmarkProvider implements MicroSugar.Mxui.IPickedFileBookmarkRevoker
+public sealed class MicroSugar.Mxui.WinUI.PointerMonitorProvider implements MicroSugar.Mxui.IPointerMonitorProvider
+public sealed class MicroSugar.Mxui.WinUI.SystemLanguageProvider base MicroSugar.Mxui.Localization.PlatformSystemLanguageSource
+public sealed class MicroSugar.Mxui.WinUI.SystemThemeProvider implements MicroSugar.Mxui.ISystemThemeProvider
+public sealed class MicroSugar.Mxui.WinUI.SystemUiPreferencesProvider base MicroSugar.Mxui.SystemUiPreferencesProviderBase
+public sealed class MicroSugar.Mxui.WinUI.TrayIconHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.ITrayIcon!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.WinUI.WinUITrayIcon!>!> implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITrayIcon!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.WinUI.WinUITrayIcon!>!>
+public sealed class MicroSugar.Mxui.WinUI.WinUITrayIcon implements System.IDisposable
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.WinUI.WinUIApplicationRegistration.UseWinUI(this MicroSugar.Mxui.ApplicationBuilder! builder)
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Canvas!>!>!>! MicroSugar.Mxui.WinUI.NativeViewHostHandler.NativeViewHostCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Button!>!>!>! MicroSugar.Mxui.WinUI.ButtonHandler.ButtonCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Image!>!>!>! MicroSugar.Mxui.WinUI.ImageHandler.ImageCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Canvas!>!>!>! MicroSugar.Mxui.WinUI.PanelHandler.PanelCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Primitives.Popup!>!>!>! MicroSugar.Mxui.WinUI.PopupHandler.PopupCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.ScrollViewer!>!>!>! MicroSugar.Mxui.WinUI.ScrollViewerHandler.ScrollViewerCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.TextBlock!>!>!>! MicroSugar.Mxui.WinUI.TextBlockHandler.TextBlockCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.TextBox!>!>!>! MicroSugar.Mxui.WinUI.TextBoxHandler.TextBoxCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Window!>!>!>! MicroSugar.Mxui.WinUI.WindowHandler.WindowCommandMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Canvas!>!>!>! MicroSugar.Mxui.WinUI.NativeViewHostHandler.NativeViewHostMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Button!>!>!>! MicroSugar.Mxui.WinUI.ButtonHandler.ButtonMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Image!>!>!>! MicroSugar.Mxui.WinUI.ImageHandler.ImageMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Canvas!>!>!>! MicroSugar.Mxui.WinUI.PanelHandler.PanelMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.Primitives.Popup!>!>!>! MicroSugar.Mxui.WinUI.PopupHandler.PopupMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.ScrollViewer!>!>!>! MicroSugar.Mxui.WinUI.ScrollViewerHandler.ScrollViewerMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.TextBlock!>!>!>! MicroSugar.Mxui.WinUI.TextBlockHandler.TextBlockMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Controls.TextBox!>!>!>! MicroSugar.Mxui.WinUI.TextBoxHandler.TextBoxMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.PlatformView<Microsoft.UI.Xaml.Window!>!>!>! MicroSugar.Mxui.WinUI.WindowHandler.WindowMapper
+public static MicroSugar.Mxui.Input.SoftKeyboardCapabilities MicroSugar.Mxui.Platform.WindowsInputPane.Capabilities(nint hwnd)
+public static MicroSugar.Mxui.Input.SoftKeyboardResult MicroSugar.Mxui.Platform.WindowsInputPane.Request(nint hwnd, bool visible)
+public static Microsoft.UI.Xaml.Window? MicroSugar.Mxui.WinUI.WindowExtensions.GetPlatformWindow(this MicroSugar.Mxui.IWindow! window)
+public static [EditorBrowsable(Never)] class MicroSugar.Mxui.Platform.WindowsInputPane
+public static [EditorBrowsable(Never)] class MicroSugar.Mxui.WinUI.WinUISoftKeyboard
+public static class MicroSugar.Mxui.WinUI.WinUIApplicationRegistration
+public static class MicroSugar.Mxui.WinUI.WinUIFonts
+public static class MicroSugar.Mxui.WinUI.WindowExtensions
+public static nint MicroSugar.Mxui.WinUI.WinUISoftKeyboard.WindowFor(Microsoft.UI.Xaml.XamlRoot? root)
+public static readonly MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.Hosting.IForeignWindowHost!, MicroSugar.Mxui.WinUI.Hosting.ForeignWindowHostStubHandler!>! MicroSugar.Mxui.WinUI.Hosting.ForeignWindowHostStubHandler.CommandMapper
+public static readonly MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.WinUI.FileDialogPlatform!>!>!>! MicroSugar.Mxui.WinUI.FileDialogHandler.FileDialogCommandMapper
+public static readonly MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.WinUI.MessageBoxPlatform!>!>!>! MicroSugar.Mxui.WinUI.MessageBoxHandler.MessageBoxCommandMapper
+public static readonly MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.ITrayIcon!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITrayIcon!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.WinUI.WinUITrayIcon!>!>!>! MicroSugar.Mxui.WinUI.TrayIconHandler.TrayCommandMapper
+public static readonly MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.Hosting.IForeignWindowHost!, MicroSugar.Mxui.WinUI.Hosting.ForeignWindowHostStubHandler!>! MicroSugar.Mxui.WinUI.Hosting.ForeignWindowHostStubHandler.Mapper
+public static readonly MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.WinUI.FileDialogPlatform!>!>!>! MicroSugar.Mxui.WinUI.FileDialogHandler.FileDialogMapper
+public static readonly MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.WinUI.MessageBoxPlatform!>!>!>! MicroSugar.Mxui.WinUI.MessageBoxHandler.MessageBoxMapper
+public static readonly MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.ITrayIcon!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITrayIcon!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.WinUI.WinUITrayIcon!>!>!>! MicroSugar.Mxui.WinUI.TrayIconHandler.TrayMapper
+public static string? MicroSugar.Mxui.WinUI.WinUIFonts.Resolve(MicroSugar.Mxui.Typography.FontDescriptor! style)
+public static void MicroSugar.Mxui.WinUI.WinUIFonts.Apply(Microsoft.UI.Xaml.Controls.Control! target, MicroSugar.Mxui.Typography.FontDescriptor! style)
+public static void MicroSugar.Mxui.WinUI.WindowExtensions.SetExtendsContentIntoTitleBar(this MicroSugar.Mxui.IWindow! window, bool extend, [Microsoft.UI.Xaml.UIElement? customTitleBarElement = null])
+public static void MicroSugar.Mxui.WinUI.WindowExtensions.SetSystemBackdrop(this MicroSugar.Mxui.IWindow! window, Microsoft.UI.Xaml.Media.SystemBackdrop? backdrop)
+public static void MicroSugar.Mxui.WinUI.WindowExtensions.SetTaskbarProgress(this MicroSugar.Mxui.IWindow! window, ulong progressValue, ulong progressTotal)
+public static void MicroSugar.Mxui.WinUI.WindowExtensions.SetTitleBarColors(this MicroSugar.Mxui.IWindow! window, [Windows.UI.Color!? backgroundColor = null], [Windows.UI.Color!? foregroundColor = null], [Windows.UI.Color!? buttonBackgroundColor = null], [Windows.UI.Color!? buttonHoverBackgroundColor = null], [Windows.UI.Color!? buttonPressedBackgroundColor = null], [Windows.UI.Color!? buttonForegroundColor = null])
+public static void MicroSugar.Mxui.WinUI.WindowExtensions.SoftSetMinMaxSize(this MicroSugar.Mxui.IWindow! window, [double minWidth = 0], [double minHeight = 0], [double maxWidth = 0], [double maxHeight = 0])
+public string! MicroSugar.Mxui.WinUI.PickedFileBookmarkProvider.ProviderId { get; }
+public void MicroSugar.Mxui.Platform.WindowsInputPaneObservation.Dispose()
+public void MicroSugar.Mxui.Platform.WindowsInputPaneObservation.Start()
+public void MicroSugar.Mxui.WinUI.ClipboardPlatform.Dispose()
+public void MicroSugar.Mxui.WinUI.ClipboardPlatform.StartWatching()
+public void MicroSugar.Mxui.WinUI.ClipboardPlatform.StopWatching()
+public void MicroSugar.Mxui.WinUI.DisplayProvider.StartWatching()
+public void MicroSugar.Mxui.WinUI.DisplayProvider.StopWatching()
+public void MicroSugar.Mxui.WinUI.FileDialogPlatform.Dispose()
+public void MicroSugar.Mxui.WinUI.MessageBoxPlatform.Dispose()
+public void MicroSugar.Mxui.WinUI.MessageBoxPlatform.ResetForShow()
+public void MicroSugar.Mxui.WinUI.PanelHandler.LockPointer()
+public void MicroSugar.Mxui.WinUI.PanelHandler.UnlockPointer()
+public void MicroSugar.Mxui.WinUI.PointerMonitorProvider.StartWatching()
+public void MicroSugar.Mxui.WinUI.PointerMonitorProvider.StopWatching()
+public void MicroSugar.Mxui.WinUI.SystemThemeProvider.StartWatching()
+public void MicroSugar.Mxui.WinUI.SystemThemeProvider.StopWatching()
+public void MicroSugar.Mxui.WinUI.TextBoxHandler.ResetSoftKeyboardPolicy()
+public void MicroSugar.Mxui.WinUI.WinUITrayIcon.Dispose()

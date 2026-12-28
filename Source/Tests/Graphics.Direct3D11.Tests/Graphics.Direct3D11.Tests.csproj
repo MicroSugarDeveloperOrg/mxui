@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<IsPackable>false</IsPackable>
+		<UseWindowsForms>true</UseWindowsForms>
+	</PropertyGroup>
+	<Import Project="$(BuildToolsDirectory)Directory.build.common.test.props" />
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NET.Test.Sdk" />
+		<PackageReference Include="MSTest.TestAdapter" />
+		<PackageReference Include="MSTest.TestFramework" />
+		<ProjectReference Include="../../Core/Render.Direct3D11/Render.Direct3D11.csproj" />
+		<Compile Include="../../Tools/Mxui.Shader.Compiler/ShaderPackageCompiler.cs" Link="ShaderPackageCompiler.cs" />
+		<Compile Include="../../Tools/Mxui.Shader.Compiler/BasicMeshPackageCompiler.cs" Link="BasicMeshPackageCompiler.cs" />
+		<None Include="../../Shaders/BasicMesh/*" Link="shaders/BasicMesh/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+		<Compile Include="../Native3D.Desktop.Tests/GpuPixelProbe.cs" Link="GpuPixelProbe.cs" />
+		<Compile Include="../Shared/TestD3D11Native.cs" Link="TestD3D11Native.cs" />
+		<None Include="../../Shaders/VertexColor/*" Link="shaders/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+</Project>

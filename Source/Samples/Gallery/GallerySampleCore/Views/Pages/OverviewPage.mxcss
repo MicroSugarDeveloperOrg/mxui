@@ -1,0 +1,4 @@
+/* 总览页专用样式：宽屏下限制内容宽度（antd 的内容区也不会无限拉宽）。 */
+DrawingStack.page {
+  max-width: 1280px;
+}

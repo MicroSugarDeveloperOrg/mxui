@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<RootNamespace>MicroSugar.Mxui</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- Public API uses Span. Declare it here: SourceLink otherwise supplies it only while building. -->
+		<PackageReference Include="System.Memory" />
+	</ItemGroup>
+
+  <Import Project="../../Shared/ProjectCssColorShared/ProjectCssColorShared.projitems" Label="Shared" />
+</Project>

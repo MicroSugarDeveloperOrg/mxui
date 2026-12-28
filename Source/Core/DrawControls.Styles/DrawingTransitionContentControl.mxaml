@@ -1,0 +1,13 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="using:MicroSugar.Mxui.DrawControls">
+  <ResourceDictionary.MergedDictionaries><ResourceInclude Source="DrawingContentControl.mxaml" /></ResourceDictionary.MergedDictionaries>
+  <ControlTheme x:Key="{x:Type d:DrawingTransitionContentControl}" TargetType="{x:Type d:DrawingTransitionContentControl}" BasedOn="{StaticResource {x:Type d:DrawingContentControl}}">
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}">
+        <d:DrawingGrid>
+          <d:DrawingTransitionLayer x:Name="PART_OutgoingPresenter" />
+          <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+        </d:DrawingGrid>
+      </d:DrawingBorder>
+    </ControlTemplate></Setter>
+  </ControlTheme>
+</ResourceDictionary>

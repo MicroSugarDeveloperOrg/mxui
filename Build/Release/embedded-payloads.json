@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "components": [
+    {
+      "name": "Mxui",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ],
+      "payloads": {
+        "MicroSugar.Mxui.Drawing.Style.Compiler": [
+          "tools/net10.0/any/Mxui.Drawing.Css.Compiler.dll"
+        ],
+        "MicroSugar.Mxui.Templates": [
+          "content/app/MxuiProject.HarmonyOS/hap/AppScope/app.json5",
+          "content/app/MxuiProject.HarmonyOS/hap/build-profile.json5",
+          "content/app/MxuiProject.HarmonyOS/hap/entry/build-profile.json5",
+          "content/app/MxuiProject.HarmonyOS/hap/entry/hvigorfile.ts",
+          "content/app/MxuiProject.HarmonyOS/hap/entry/oh-package-lock.json5",
+          "content/app/MxuiProject.HarmonyOS/hap/entry/oh-package.json5",
+          "content/app/MxuiProject.HarmonyOS/hap/entry/src/main/cpp/types/libmxui_sample_host/oh-package.json5",
+          "content/app/MxuiProject.HarmonyOS/hap/entry/src/main/ets/Options.ets",
+          "content/app/MxuiProject.HarmonyOS/hap/entry/src/main/ets/entryability/EntryAbility.ets",
+          "content/app/MxuiProject.HarmonyOS/hap/entry/src/main/ets/pages/Index.ets",
+          "content/app/MxuiProject.HarmonyOS/hap/entry/src/main/module.json5",
+          "content/app/MxuiProject.HarmonyOS/hap/hvigor/hvigor-config.json5",
+          "content/app/MxuiProject.HarmonyOS/hap/hvigorfile.ts",
+          "content/app/MxuiProject.HarmonyOS/hap/oh-package.json5",
+          "content/app/MxuiProject.Wasm/wwwroot/main.js",
+          "content/singleproject/Platforms/HarmonyOS/hap/AppScope/app.json5",
+          "content/singleproject/Platforms/HarmonyOS/hap/build-profile.json5",
+          "content/singleproject/Platforms/HarmonyOS/hap/entry/build-profile.json5",
+          "content/singleproject/Platforms/HarmonyOS/hap/entry/hvigorfile.ts",
+          "content/singleproject/Platforms/HarmonyOS/hap/entry/oh-package-lock.json5",
+          "content/singleproject/Platforms/HarmonyOS/hap/entry/oh-package.json5",
+          "content/singleproject/Platforms/HarmonyOS/hap/entry/src/main/cpp/types/libmxui_sample_host/oh-package.json5",
+          "content/singleproject/Platforms/HarmonyOS/hap/entry/src/main/ets/Options.ets",
+          "content/singleproject/Platforms/HarmonyOS/hap/entry/src/main/ets/entryability/EntryAbility.ets",
+          "content/singleproject/Platforms/HarmonyOS/hap/entry/src/main/ets/pages/Index.ets",
+          "content/singleproject/Platforms/HarmonyOS/hap/entry/src/main/module.json5",
+          "content/singleproject/Platforms/HarmonyOS/hap/hvigor/hvigor-config.json5",
+          "content/singleproject/Platforms/HarmonyOS/hap/hvigorfile.ts",
+          "content/singleproject/Platforms/HarmonyOS/hap/oh-package.json5",
+          "content/singleproject/Platforms/Wasm/wwwroot/main.js"
+        ],
+        "Mxui.CSharpMarkup": [
+          "analyzers/dotnet/cs/Mxui.CSharpMarkup.Generator.dll"
+        ],
+        "Mxui.DrawControls": [
+          "analyzers/dotnet/cs/Mxui.DataGrid.Generator.dll"
+        ],
+        "Mxui.Sdk": [
+          "Sdk/HarmonyOS/Build/HarmonyOS/Host.cmake",
+          "Sdk/HarmonyOS/Build/HarmonyOS/prepareHost.ts",
+          "Sdk/HarmonyOS/Scripts/harmonyos/build-ohos.ps1",
+          "Sdk/HarmonyOS/Scripts/harmonyos/build-ohos.sh",
+          "Sdk/HarmonyOS/Scripts/harmonyos/native/ohos_openssl.c",
+          "Sdk/HarmonyOS/Scripts/harmonyos/native/ohos_runtime_shim.c",
+          "Sdk/HarmonyOS/Source/Shared/ProjectHarmonyOSHostShared/ArkTS/MxuiAbility.ets",
+          "Sdk/HarmonyOS/Source/Shared/ProjectHarmonyOSHostShared/ArkTS/MxuiClipboard.ets",
+          "Sdk/HarmonyOS/Source/Shared/ProjectHarmonyOSHostShared/ArkTS/MxuiColorMode.ets",
+          "Sdk/HarmonyOS/Source/Shared/ProjectHarmonyOSHostShared/ArkTS/MxuiFold.ets",
+          "Sdk/HarmonyOS/Source/Shared/ProjectHarmonyOSHostShared/ArkTS/MxuiHost.ets",
+          "Sdk/HarmonyOS/Source/Shared/ProjectHarmonyOSHostShared/ArkTS/MxuiBlock.ets",
+          "Sdk/HarmonyOS/Source/Shared/ProjectHarmonyOSHostShared/ArkTS/MxuiPaste.ets",
+          "Sdk/HarmonyOS/Source/Shared/ProjectHarmonyOSHostShared/ArkTS/MxuiServices.ets",
+          "Sdk/HarmonyOS/Source/Shared/ProjectHarmonyOSHostShared/ArkTS/MxuiWeb.ets",
+          "Sdk/HarmonyOS/Source/Shared/ProjectHarmonyOSHostShared/ArkTS/MxuiWindow.ets",
+          "Sdk/HarmonyOS/Source/Shared/ProjectHarmonyOSHostShared/ArkTS/index.d.ts",
+          "Sdk/HarmonyOS/Source/Shared/ProjectHarmonyOSHostShared/Native/mxui_host.cpp",
+          "Sdk/HarmonyOS/Source/Shared/ProjectHarmonyOSHostShared/ProjectHarmonyOSHostShared.projitems",
+          "Sdk/WasmHotReload.lib.module.js",
+          "tools/net10.0/Mxui.Wasm.Launcher.dll"
+        ],
+        "Mxui.Wasm": [
+          "staticwebassets/mxui.js"
+        ],
+        "Mxui.Wasm.Render": [
+          "staticwebassets/drawing.js",
+          "staticwebassets/hdr-output.js",
+          "staticwebassets/mesh-shaders.js",
+          "staticwebassets/render.js",
+          "staticwebassets/triangle-gpu.js",
+          "staticwebassets/triangle-worker-client.js",
+          "staticwebassets/triangle-worker.js"
+        ],
+        "Mxui.Wasm.Render.Skia": [
+          "staticwebassets/skia-gpu.js"
+        ],
+        "Mxui.Wasm.Render.WebGL2": [
+          "staticwebassets/gpu2d-geometry.js",
+          "staticwebassets/gpu2d.js"
+        ],
+        "Mxui.Wasm.Render3D": [
+          "staticwebassets/webgl3d-worker-client.js",
+          "staticwebassets/webgl3d-worker.js",
+          "staticwebassets/webgl3d.js"
+        ]
+      }
+    },
+    {
+      "name": "Roslyn",
+      "license": "MIT",
+      "notices": [
+        "licenses/Roslyn/Roslyn-LICENSE.txt"
+      ],
+      "payloads": {
+        "MicroSugar.Mxui.Drawing.Style.Compiler": {
+          "tools/net10.0/any/Microsoft.CodeAnalysis.CSharp.dll": "15983b454b1e44608fc22c0d63db7798840548a9c4aef025cde97a23810ca0eb",
+          "tools/net10.0/any/Microsoft.CodeAnalysis.dll": "6ed5b792ea1ec804ee820bb57b5491ec4b54f45f05f05c21cbe418dd31539e6a"
+        }
+      }
+    },
+    {
+      "name": "CanvasKit 0.42.0",
+      "license": "BSD-3-Clause",
+      "notices": [
+        "staticwebassets/canvaskit/LICENSE"
+      ],
+      "payloads": {
+        "Mxui.Wasm.Render.Skia": {
+          "staticwebassets/canvaskit/canvaskit.js": "443777592179808354031cf411d8d43cac9f6b98d1227123c5c22d401b0fbf7f",
+          "staticwebassets/canvaskit/canvaskit.wasm": "25ebed8e60158c5854f8dc807b936daca21354f8bfb6a2231266b0a93812f301"
+        }
+      }
+    },
+    {
+      "name": "OpenSSL 3.5.10",
+      "license": "Apache-2.0",
+      "notices": [
+        "licenses/OpenSSL/LICENSE.txt"
+      ],
+      "payloads": {
+        "Mxui.Runtime.OpenSSL.HarmonyOS": {
+          "native/arm64-v8a/libcrypto.a": "e44289e49f7c9ea806801d934b47a34f8d72c728152d4f3c90fd08c1f2809076",
+          "native/arm64-v8a/libssl.a": "ac9ba54483abb1024b96eaf2842904aac6353929fc01f5b1e5336d6748532b02",
+          "native/x86_64/libcrypto.a": "c635b4a1b2107dd19829f631eeedd6ab885dddcb8c8b1c35c91d384d3a437d33",
+          "native/x86_64/libssl.a": "22f32beb26376824604ea4c9ecbd9d5b6cdc72e246e47b088b054c46d26d1759"
+        }
+      }
+    }
+  ]
+}

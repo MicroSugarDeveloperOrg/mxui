@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-ios</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ApplicationId>com.microsugar.mxui.nativeinputprobe</ApplicationId>
+    <ApplicationTitle>Mxui Native Input Probe</ApplicationTitle>
+    <AppBundleManifest>$(MSBuildThisFileDirectory)Info.plist</AppBundleManifest>
+    <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Bridges/Mxui.iOS/Mxui.iOS.csproj" />
+    <ProjectReference Include="../../Core/Controls/Controls.csproj" />
+    <ProjectReference Include="../../Bridges/Mxui.iOS.Render/Mxui.iOS.Render.csproj" />
+    <PackageReference Include="MSTest.TestFramework" />
+    <Compile Include="../Shared/AppleTextBoxEditingTests.cs" Link="AppleTextBoxEditingTests.cs" />
+    <Compile Include="../Shared/ColorFilterPixelContract.cs" Link="ColorFilterPixelContract.cs" />
+    <Compile Include="../Shared/TextLineEndContract.cs" Link="TextLineEndContract.cs" />
+    <Compile Include="../Shared/EffectTransformProbe.cs" Link="EffectTransformProbe.cs" />
+    <Compile Include="../Shared/AppleImageDrawingTests.cs" Link="AppleImageDrawingTests.cs" />
+  </ItemGroup>
+</Project>

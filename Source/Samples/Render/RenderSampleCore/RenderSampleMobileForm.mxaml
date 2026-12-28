@@ -1,0 +1,21 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sample="using:MicroSugar.Mxui.RenderSample"
+                    x:Class="MicroSugar.Mxui.RenderSample.RenderSampleMobileForm"
+                    x:DataType="sample:MobileFormModel">
+  <DrawingStack Spacing="16">
+    <DrawingWrapPanel ItemWidth="230" ItemSpacing="12" LineSpacing="12">
+      <DrawingStack Spacing="6">
+        <DrawingTextBlock Text="联系人" />
+        <DrawingTextBox AutomationName="联系人" Text="{Binding Contact, Mode=TwoWay}" />
+      </DrawingStack>
+      <DrawingStack Spacing="6">
+        <DrawingTextBlock Text="电子邮箱" />
+        <DrawingTextBox AutomationName="电子邮箱" Text="{Binding Email, Mode=TwoWay}" />
+      </DrawingStack>
+    </DrawingWrapPanel>
+    <DrawingCheckBox Content="同意接收通知" IsChecked="{Binding Notifications, Mode=TwoWay}" />
+    <DrawingButton Classes="primary" Content="保存表单" Command="{Binding SaveCommand}" />
+    <DrawingTextBlock Text="{Binding Status}" Wrapping="Wrap" />
+  </DrawingStack>
+</DrawingUserControl>

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "program": "Mxui.VertexColor",
+  "abiVersion": 1,
+  "vertexStride": 28,
+  "attributes": [
+    { "semantic": "POSITION", "format": "float3", "offset": 0 },
+    { "semantic": "COLOR", "format": "float4", "offset": 12 }
+  ],
+  "transform": { "binding": 0, "bytes": 64, "matrix": "row-major-row-vector", "clipDepth": "zero-to-one" },
+  "targets": [
+    { "backend": "Direct3D11", "source": "VertexColor.hlsl", "stage": "Vertex", "entry": "VS", "profile": "vs_4_0", "output": "Vertex.cso" },
+    { "backend": "Direct3D11", "source": "VertexColor.hlsl", "stage": "Fragment", "entry": "PS", "profile": "ps_4_0", "output": "Fragment.cso" }
+  ]
+}

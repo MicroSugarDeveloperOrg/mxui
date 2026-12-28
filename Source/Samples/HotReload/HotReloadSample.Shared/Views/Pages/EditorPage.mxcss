@@ -1,0 +1,4 @@
+﻿DrawingTextBlock.hot-title {
+  foreground: #1677ff;
+  font-size: 28;
+}

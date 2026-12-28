@@ -1,0 +1,56 @@
+{
+  "menu": {
+    "X": 16,
+    "Y": 70,
+    "Width": 256,
+    "Height": 212
+  },
+  "select": {
+    "X": 320,
+    "Y": 90,
+    "Width": 340,
+    "Height": 32
+  },
+  "multiple": {
+    "X": 320,
+    "Y": 175,
+    "Width": 340,
+    "Height": 32
+  },
+  "date": {
+    "X": 320,
+    "Y": 260,
+    "Width": 340,
+    "Height": 32
+  },
+  "number": {
+    "X": 320,
+    "Y": 345,
+    "Width": 240,
+    "Height": 32
+  },
+  "switch": {
+    "X": 320,
+    "Y": 410,
+    "Width": 44,
+    "Height": 22
+  },
+  "slider": {
+    "X": 320,
+    "Y": 460,
+    "Width": 340,
+    "Height": 32
+  },
+  "anchor": {
+    "X": 1030,
+    "Y": 4,
+    "Width": 60,
+    "Height": 32
+  },
+  "popup": {
+    "X": 850,
+    "Y": 48,
+    "Width": 250,
+    "Height": 56
+  }
+}

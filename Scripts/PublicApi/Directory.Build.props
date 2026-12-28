@@ -1,0 +1,7 @@
+<Project>
+  <!-- This SDK utility is independent of platform builds and release version overrides. -->
+  <PropertyGroup>
+    <ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+</Project>

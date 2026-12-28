@@ -1,0 +1,154 @@
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using MicroSugar.Mxui.DrawControls;
+
+namespace MicroSugar.Mxui.ContractTests;
+[TestClass]
+public sealed class TreeDataGridMarkupTests
+{
+    private const string Models = """
+        using System.Collections.ObjectModel;
+        using System.ComponentModel;
+        namespace TreeMarkup;
+        public class Model:INotifyPropertyChanged {
+          public ObservableCollection<Row> Items{get;}=new(){new Row()};
+          private string _caption="Initial";public string Caption{get=>_caption;set{_caption=value;PropertyChanged?.Invoke(this,new(nameof(Caption)));}}
+          public event PropertyChangedEventHandler? PropertyChanged;
+        }
+        public class Row:INotifyPropertyChanged {
+          public string Name{get;set;}="row";public ObservableCollection<Row> Children{get;}=new(){ };
+          public bool HasChildren=>Children.Count>0;
+          private bool _expanded;public bool Expanded{get=>_expanded;set{_expanded=value;PropertyChanged?.Invoke(this,new(nameof(Expanded)));}}
+          public event PropertyChangedEventHandler? PropertyChanged;
+        }
+        """;
+    private static System.Reflection.Assembly Compile(string xaml)
+    {
+        var root = Path.Combine(Path.GetTempPath(), "mxui-tree-markup-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        try
+        {
+            var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator).Concat(new[] { typeof(DrawingTreeDataGrid).Assembly.Location, typeof(DrawingPanel).Assembly.Location, typeof(MicroSugar.Mxui.BindableObject).Assembly.Location }).Distinct().ToArray();
+            var model = Path.Combine(root, "Model.cs");
+            File.WriteAllText(model, Models);
+            var context = Path.Combine(root, "types.txt");
+            File.WriteAllLines(context, references.Select(path => "R|" + path).Append("S|" + model));
+            var result = BuiltInCompilerMetadataContractTests.Compile(xaml, discoveryContext: context);
+            Assert.AreEqual(0, result.Code, result.Errors);
+            var compilation = CSharpCompilation.Create("TreeMarkup" + Guid.NewGuid().ToString("N"), new[] { CSharpSyntaxTree.ParseText(Models), CSharpSyntaxTree.ParseText(result.Generated) }, references.Select(path => MetadataReference.CreateFromFile(path)), new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+            using var bytes = new MemoryStream();
+            var emitted = compilation.Emit(bytes);
+            Assert.IsTrue(emitted.Success, string.Join("\n", emitted.Diagnostics));
+            return System.Reflection.Assembly.Load(bytes.ToArray());
+        }
+        finally
+        {
+            Directory.Delete(root, true);
+        }
+    }
+
+    [TestMethod]
+    public void DeclarativeColumnsInferRowsSupportBindingElementsAndObserveOwnerProperties()
+    {
+        TestAppContext.EnsureInitialized();
+        var assembly = Compile("""
+            <DrawingTreeDataGrid xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:m="using:TreeMarkup" x:DataType="m:Model" ItemsSource="{Binding Items}">
+              <DrawingTreeDataGridHierarchicalExpanderColumn ChildrenBinding="{Binding Children}" HasChildrenBinding="{Binding HasChildren}" IsExpandedBinding="{Binding Expanded,Mode=TwoWay}">
+                <DrawingTreeDataGridTextColumn x:Name="NameColumn" Header="{Binding Caption}"><DrawingTreeDataGridTextColumn.Binding><Binding Path="Name"/></DrawingTreeDataGridTextColumn.Binding></DrawingTreeDataGridTextColumn>
+              </DrawingTreeDataGridHierarchicalExpanderColumn>
+            </DrawingTreeDataGrid>
+            """);
+        using var grid = (DrawingTreeDataGrid)assembly.GetType("Example.Generated")!.GetMethod("Create")!.Invoke(null, null)!;
+        var model = Activator.CreateInstance(assembly.GetType("TreeMarkup.Model")!)!;
+        grid.DataContext = model;
+        grid.Measure(960, 640);
+        grid.Arrange(new Rect(0, 0, 960, 640));
+        var column = ((DrawingTreeDataGridHierarchicalExpanderColumn)grid.Columns[0]).Inner!;
+        Assert.AreEqual("Initial", column.Header);
+        model.GetType().GetProperty("Caption")!.SetValue(model, "Changed");
+        Assert.AreEqual("Changed", column.Header);
+        Assert.AreSame(column, DrawingTree.GetNearestNameScope(grid)!.FindObject("NameColumn"));
+        var expander = (DrawingTreeDataGridHierarchicalExpanderColumn)grid.Columns[0];
+        var row = grid.Rows![0].Model!;
+        expander.IsExpandedBinding!.Write(row, true);
+        Assert.IsTrue((bool)row.GetType().GetProperty("Expanded")!.GetValue(row)!);
+        ((DrawingTreeDataGridBoundColumn)column).Binding!.Write(row, "edited");
+        Assert.AreEqual("edited", row.GetType().GetProperty("Name")!.GetValue(row));
+    }
+
+    [TestMethod]
+    public void V12ColumnMarkupConvertsWithoutDroppingModelTypesBindingsOrTemplates()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "mxui-tree-convert-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        try
+        {
+            var directory = new DirectoryInfo(AppContext.BaseDirectory);
+            while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "Microsugar.Mxui.slnx")))
+                directory = directory.Parent;
+            Assert.IsNotNull(directory);
+            var data = Path.Combine(directory.FullName, "Source/Tools/Mxui.Avalonia.Converter/Data");
+            var path = Path.Combine(root, "Tree.axaml");
+            var mapPath = Path.Combine(root, "map.json");
+            File.WriteAllText(mapPath, "{}");
+            File.WriteAllText(path, """
+                <UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:m="using:TreeMarkup" x:DataType="m:Model">
+                  <TreeDataGrid ItemsSource="{CompiledBinding Items}" SelectedIndex="0" SelectionMode="Row,Multiple">
+                    <TreeDataGrid.Columns>
+                      <TreeDataGridHierarchicalExpanderColumn Header="Tree" ChildrenBinding="{Binding Children}" HasChildrenBinding="{Binding HasChildren}" IsExpandedBinding="{Binding Expanded,Mode=TwoWay}">
+                        <TreeDataGridHierarchicalExpanderColumn.Inner><TreeDataGridTextColumn x:Name="NameColumn"><TreeDataGridTextColumn.Binding><Binding Path="Name"/></TreeDataGridTextColumn.Binding></TreeDataGridTextColumn></TreeDataGridHierarchicalExpanderColumn.Inner>
+                      </TreeDataGridHierarchicalExpanderColumn>
+                      <TreeDataGridTemplateColumn><TreeDataGridTemplateColumn.Header><TextBlock Text="{Binding Caption}"/></TreeDataGridTemplateColumn.Header><TreeDataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="m:Row"><TextBlock Text="{Binding Name}"/></DataTemplate></TreeDataGridTemplateColumn.CellTemplate></TreeDataGridTemplateColumn>
+                    </TreeDataGrid.Columns>
+                  </TreeDataGrid>
+                </UserControl>
+                """);
+            var report = new MicroSugar.Mxui.AvaloniaConverter.ConversionReport();
+            var converter = new MicroSugar.Mxui.AvaloniaConverter.PageConverter(MicroSugar.Mxui.AvaloniaConverter.LibraryMap.Load(mapPath), new(Path.Combine(data, "mxui.inventory.json")), MicroSugar.Mxui.AvaloniaConverter.MappingSeed.Load(Path.Combine(data, "mapping.seed.json")), report);
+            var document = converter.Convert(path, null);
+            StringAssert.Contains(report.Render("TreeGrid"), "Dropped items: 0");
+            // Execute the converted control subtree; page code-behind creation is a separate compiler contract.
+            var converted = new System.Xml.Linq.XElement(document.Root!.Elements().Single());
+            foreach (var attribute in document.Root.Attributes().Where(a => a.IsNamespaceDeclaration || a.Name.LocalName == "DataType"))
+                converted.SetAttributeValue(attribute.Name, attribute.Value);
+            var assembly = Compile(converted.ToString());
+            using var grid = (DrawingTreeDataGrid)assembly.GetType("Example.Generated")!.GetMethod("Create")!.Invoke(null, null)!;
+            grid.DataContext = Activator.CreateInstance(assembly.GetType("TreeMarkup.Model")!);
+            TestAppContext.EnsureInitialized();
+            using var scene = new DrawingScene();
+            scene.AnimationsEnabled = false;
+            scene.Styles.Add(new MicroSugar.Mxui.DrawControls.Styles.AntDesignTheme());
+            scene.Styles.Add(new MicroSugar.Mxui.DrawControls.TreeDataGrid.Styles.AntDesignTreeDataGridTheme());
+            scene.Content = grid;
+            scene.Measure(960, 640);
+            scene.Arrange(new Rect(0, 0, 960, 640));
+            scene.OnLoaded();
+            scene.UpdateLayout();
+            Assert.AreEqual("Initial", ((DrawingTextBlock)grid.Columns[1].Header!).Text);
+            Assert.AreEqual(2, grid.Columns.Count);
+            Assert.IsNotNull(((DrawingTreeDataGridTemplateColumn)grid.Columns[1]).CellTemplate);
+            Assert.AreEqual(1, grid.Rows!.Count);
+        }
+        finally
+        {
+            Directory.Delete(root, true);
+        }
+    }
+
+    [TestMethod]
+    public void NamedNonvisualColumnCanDriveAnOrdinaryVisualBinding()
+    {
+        var assembly = Compile("""
+            <DrawingStack xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:m="using:TreeMarkup" x:DataType="m:Model">
+              <DrawingTreeDataGrid ItemsSource="{Binding Items}" Height="200"><DrawingTreeDataGridTextColumn x:Name="NameColumn" Header="Name" Binding="{Binding Name}"/></DrawingTreeDataGrid>
+              <DrawingContentControl Content="{Binding Header,ElementName=NameColumn}"/>
+            </DrawingStack>
+            """);
+        using var root = (DrawingStack)assembly.GetType("Example.Generated")!.GetMethod("Create")!.Invoke(null, null)!;
+        var grid = (DrawingTreeDataGrid)root.Children[0];
+        var text = (DrawingContentControl)root.Children[1];
+        Assert.AreEqual("Name", text.Content);
+        grid.Columns[0].Header = "Updated";
+        Assert.AreEqual("Updated", text.Content);
+    }
+}

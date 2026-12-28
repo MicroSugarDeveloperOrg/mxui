@@ -1,0 +1,14 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingDragPreview}" TargetType="{x:Type d:DrawingDragPreview}">
+    <Setter Property="Background" Value="{DynamicResource antd.surface}" />
+    <Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource antd.primary}" />
+    <Setter Property="BorderThickness" Value="1" /><Setter Property="CornerRadius" Value="{DynamicResource antd.corner-radius}" />
+    <Setter Property="Padding" Value="10,6" />
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+        <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Foreground="{TemplateBinding Foreground}" />
+      </d:DrawingBorder>
+    </ControlTemplate></Setter>
+  </ControlTheme>
+</ResourceDictionary>

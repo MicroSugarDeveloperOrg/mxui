@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<RootNamespace>MicroSugar.Mxui.Rendering.Direct3D11</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../Render/Render.csproj" />
+		<!-- DirectWrite font fallback shared by Direct2D and Win2D. -->
+		<PackageReference Include="TerraFX.Interop.Windows" />
+		<InternalsVisibleTo Include="Mxui.Render3D.Direct3D11" />
+		<InternalsVisibleTo Include="Mxui.Render.Win2D" />
+		<InternalsVisibleTo Include="Mxui.WinUI.Render" />
+		<InternalsVisibleTo Include="Mxui.Render.Direct2D" />
+		<InternalsVisibleTo Include="Graphics.Direct2D.Tests" />
+		<InternalsVisibleTo Include="Mxui.WinUI.Render3D" />
+		<InternalsVisibleTo Include="Graphics.Direct3D11.Tests" />
+		<InternalsVisibleTo Include="Graphics.Win2D.Tests" />
+		<InternalsVisibleTo Include="Native3D.Desktop.Tests" />
+	</ItemGroup>
+</Project>

@@ -1,0 +1,38 @@
+package Mxui.Render3D.Direct3D11
+assembly lib/net10.0-windows7.0/Mxui.Render3D.Direct3D11.dll
+public MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease? MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Session.Render(MicroSugar.Mxui.Rendering.RenderFrame! frame)
+public MicroSugar.Mxui.Rendering.GpuMeshUploadDiagnostics! MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11BackgroundRenderer.Commands.MeshDiagnostics { get; }
+public MicroSugar.Mxui.Rendering.GpuMeshUploadDiagnostics! MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Cube.MeshDiagnostics { get; }
+public MicroSugar.Mxui.Rendering.GraphicsDeviceIdentity! MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11BackgroundRenderer.Identity { get; }
+public MicroSugar.Mxui.Rendering.ThreeD.Camera3D! MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Session.Camera { get; set; }
+public MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11BackgroundRenderer.Direct3D11BackgroundRenderer(MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device! owner)
+public MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Cube.Direct3D11Cube(MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device! device)
+public MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Cube.Target! MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Cube.CreateTarget(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! writing)
+public MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Session.Direct3D11Session(System.Action<System.Action!>! dispatchToOwner, [MicroSugar.Mxui.Rendering.ThreeD.Render3DViewportOptions? options = null])
+public MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Session.Direct3D11Session([MicroSugar.Mxui.Rendering.ThreeD.Render3DViewportOptions? options = null])
+public MicroSugar.Mxui.Rendering.ThreeD.IRender3DContent? MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Session.Content { get; set; }
+public MicroSugar.Mxui.Rendering.ThreeD.Render3DCapabilities! MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Session.Capabilities { get; }
+public MicroSugar.Mxui.Rendering.ThreeD.Render3DFrameDiagnostics! MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Session.Diagnostics { get; }
+public bool MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11BackgroundRenderer.TryRecord(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! target, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! batches, System.Numerics.Matrix4x4! viewProjection, bool transparent, out System.Threading.Tasks.Task<MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11BackgroundRenderer.Commands!>? completion)
+public bool MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11BackgroundRenderer.TryRecordScene(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! target, MicroSugar.Mxui.Rendering.GpuScene3DSubmission! submission, bool transparent, out System.Threading.Tasks.Task<MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11BackgroundRenderer.Commands!>? completion)
+public bool MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Cube.HardwareAccelerated { get; }
+public bool MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Session.IsDeviceLost(System.Exception! error)
+public event System.EventHandler? MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Session.FrameRequested
+public sealed class MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11BackgroundRenderer implements System.IDisposable
+public sealed class MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11BackgroundRenderer.Commands implements System.IDisposable
+public sealed class MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Cube implements MicroSugar.Mxui.Rendering.IGpuMeshDiagnosticsFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature implements System.IDisposable
+public sealed class MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Cube.Target implements System.IDisposable
+public sealed class MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Session implements MicroSugar.Mxui.Rendering.IGpuSurfaceProducer implements MicroSugar.Mxui.Rendering.ThreeD.IRender3DDeviceFailureSource implements MicroSugar.Mxui.Rendering.ThreeD.IRender3DSession implements MicroSugar.Mxui.Rendering.ThreeD.IRender3DView implements System.IDisposable
+public string! MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Cube.DeviceDescription { get; }
+public void MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11BackgroundRenderer.Commands.Dispose()
+public void MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11BackgroundRenderer.Commands.Execute(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! target)
+public void MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11BackgroundRenderer.Dispose()
+public void MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Cube.Dispose()
+public void MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Cube.Draw(MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Cube.Target! target, System.Numerics.Matrix4x4! matrix, int width, int height, bool transparent, bool drawCube)
+public void MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Cube.Draw(MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Cube.Target! target, System.Numerics.Matrix4x4! viewProjection, int width, int height, bool transparent, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! batches)
+public void MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Cube.DrawScene(MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Cube.Target! target, int width, int height, bool transparent, MicroSugar.Mxui.Rendering.GpuScene3DSubmission! submission)
+public void MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Cube.Target.Dispose()
+public void MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Session.Attach(MicroSugar.Mxui.Rendering.IRenderSurfaceGpuFeature! device)
+public void MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Session.Detach()
+public void MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Session.Dispose()
+public void MicroSugar.Mxui.Rendering.ThreeD.Direct3D11.Direct3D11Session.Resize(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)

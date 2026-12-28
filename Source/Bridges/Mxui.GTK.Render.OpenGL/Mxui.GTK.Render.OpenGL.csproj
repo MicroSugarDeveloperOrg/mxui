@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<RootNamespace>MicroSugar.Mxui.GTK.Rendering.OpenGL</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../Mxui.GTK.Native/Mxui.GTK.Native.csproj" />
+		<ProjectReference Include="../../Core/Render.OpenGL/Render.OpenGL.csproj" />
+		<ProjectReference Include="../Mxui.GTK.Render/Mxui.GTK.Render.csproj" />
+	</ItemGroup>
+	<Import Project="../../Shared/ProjectGTKRenderShared/ProjectGTKRenderShared.projitems" Label="Shared" />
+</Project>

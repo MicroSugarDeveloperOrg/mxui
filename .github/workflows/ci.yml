@@ -1,0 +1,437 @@
+name: CI
+
+# 触发策略：只能手动运行（目前不使用 GitHub CI）。
+# 回归由 Windows、Linux、Mac 三台主机按任务书执行。
+# 恢复自动运行时，在 on 下加回：
+#   push: { branches: [main] }
+#   pull_request: { branches: [main] }
+on:
+  workflow_dispatch:
+
+# 同一分支连续推送时，取消上一轮未完成的运行 —— CI 分钟数和反馈速度都要紧。
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # 显式关掉 SourceLink：它会在 build 时去探测 git 远端，在浅克隆的 CI 环境里
+  # 只会拖慢还原，对"能不能编译、测试过不过"没有任何影响。
+  # 仓库自己的 .vscode/tasks.json 也是这么做的（-p:SourceLinkEnabled=false）。
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: 'true'
+  DOTNET_NOLOGO: 'true'
+  DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+
+jobs:
+  wasm-text-pixels:
+    name: Wasm glyph pixels (Chromium software GL)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check project output isolation
+        shell: pwsh
+        run: ./Scripts/check-project-outputs.ps1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Restore locked browser and CanvasKit test dependencies
+        run: |
+          npm ci --prefix Source/Tests/Wasm.Render.Tests/browser-tools --ignore-scripts --no-audit --no-fund
+          node Source/Tests/Wasm.Render.Tests/browser-tools/node_modules/playwright/cli.js install --with-deps chromium
+          npm ci --prefix Source/Bridges/Mxui.Wasm.Render.Skia --ignore-scripts --no-audit --no-fund
+          mkdir -p Source/Bridges/Mxui.Wasm.Render.Skia/wwwroot/canvaskit
+          cp Source/Bridges/Mxui.Wasm.Render.Skia/node_modules/canvaskit-wasm/bin/canvaskit.js Source/Bridges/Mxui.Wasm.Render.Skia/wwwroot/canvaskit/
+          cp Source/Bridges/Mxui.Wasm.Render.Skia/node_modules/canvaskit-wasm/bin/canvaskit.wasm Source/Bridges/Mxui.Wasm.Render.Skia/wwwroot/canvaskit/
+          cp Source/Bridges/Mxui.Wasm.Render.Skia/node_modules/canvaskit-wasm/LICENSE Source/Bridges/Mxui.Wasm.Render.Skia/wwwroot/canvaskit/
+      - name: Verify all glyph matrix cases at DPR 1 and 2
+        run: node Source/Tests/Wasm.Render.Tests/browser-text-baseline.mjs
+      - name: Upload glyph pixel evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wasm-text-pixels
+          path: TestResults/wasm-text-pixels/
+          if-no-files-found: warn
+
+  # ---------------------------------------------------------------------------
+  # 1) 平台无关层：Core / Controls / Render / WebView 的构建，以及契约测试。
+  #
+  #    这是整个 CI 的核心。Core.ContractTests 是唯一一套"平台无关 + 全量"
+  #    的测试，框架的所有通用规矩（依赖属性、IsEnabled 合成值、ClickEventArgs
+  #    契约、布局语义……）都在这里守着。它一旦变红，说明动到了公共底座，
+  #    必须立刻修。
+  #
+  #    顺带跑 Wasm 的 JS 测试：它们是 node:test 写的纯 JS（见
+  #    Source/Tests/Wasm.Render.Tests/*.test.mjs），零依赖、毫秒级，
+  #    验证的是 render.js 的生命周期逻辑，跟 .NET 侧无关，放在 Linux 上跑最省。
+  # ---------------------------------------------------------------------------
+  core:
+    name: Core + Contract Tests (Linux)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          # 显式写死 10.0.x。
+          #
+          # 为什么不用 global.json 里 pin 的 7.0.0：
+          # global.json 写的是 version 7.0.0 + rollForward latestMajor，
+          # 本机正是因为这条规则解析到了 11.0.100-preview（构建日志里的
+          # NETSDK1057 "You are using a preview version" 就是证据）。
+          # CI 需要的是"可复现"，不能让任何机器上恰好装了什么 SDK 来左右结果，
+          # 所以这里直接指定正式版 10.0.x —— 它与 DotNetVersion=net10.0 对齐。
+          dotnet-version: '10.0.x'
+          # 不要缓存 global.json 里的版本：这里已经显式覆盖了。
+          cache: false
+
+      # setup-dotnet 会在 PATH 前面放一个只含 10.0.x 的目录吗？
+      # 不会 —— 它把 SDK 装进共享位置。若 runner 自带更高版本的 SDK，
+      # global.json 的 rollForward:latestMajor 仍可能把它选走。
+      # 为此把 global.json 临时改写成只认 10.0.x 且禁止跨大版本前滚，
+      # 保证构建用的就是 10.0.x。
+      - name: Pin SDK for reproducible restore
+        run: |
+          cat > global.json <<'EOF'
+          {
+            "sdk": {
+              "version": "10.0.0",
+              "allowPrerelease": false,
+              "rollForward": "latestFeature"
+            }
+          }
+          EOF
+          dotnet --version
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # dotnet test builds the referenced Core/Controls/Render/WebView projects.
+      # On Linux the shared entry point explicitly records WinForms as skipped.
+      - name: Render automatic validation
+        shell: pwsh
+        run: ./Scripts/verify-render.ps1 -Configuration Release -Restore -DisableSourceLink
+
+      - name: Sample usage boundary checks
+        shell: pwsh
+        run: ./Scripts/verify-samples.ps1 -Configuration Release
+
+      - name: Template focus, factory contracts and allocation guard
+        run: dotnet test Source/Tests/Core.ContractTests -c Release -p:SourceLinkEnabled=false --filter "FullyQualifiedName~DeferredFocusTests|FullyQualifiedName~TemplateFactoryLifecycleTests"
+
+      - name: Upload Render validation results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-validation-linux
+          path: TestResults/render-validation/
+          if-no-files-found: warn
+
+  # The package contract tests pack the compiler, restore it from a local feed,
+  # and build a separate consumer through NuGet's automatic buildTransitive import.
+  # Linux and Windows run them through the Core suite above/below; macOS needs
+  # its own lightweight job to validate the package paths on that host.
+  drawing-package-macos:
+    name: Drawing compiler package (macOS)
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+          cache: false
+
+      - name: Pin SDK
+        run: |
+          cat > global.json <<'EOF'
+          {
+            "sdk": {
+              "version": "10.0.0",
+              "allowPrerelease": false,
+              "rollForward": "latestFeature"
+            }
+          }
+          EOF
+          dotnet --version
+
+      - name: Restore compiler contracts
+        run: dotnet restore Source/Tests/Core.ContractTests/Core.ContractTests.csproj -p:SourceLinkEnabled=false
+
+      - name: Verify package consumer
+        run: >
+          dotnet test Source/Tests/Core.ContractTests/Core.ContractTests.csproj
+          -c Release --no-restore -p:SourceLinkEnabled=false
+          --filter FullyQualifiedName~DrawingCompilerDiagnosticsContractTests
+
+      # This is a reviewable local artifact, not a push to a public feed.
+      - name: Pack Release candidate
+        run: >
+          dotnet pack Source/Tools/Mxui.Drawing.Css.Compiler/Mxui.Drawing.Css.Compiler.csproj
+          -c Release --no-restore -p:SourceLinkEnabled=false
+          -o TestResults/drawing-package
+
+      - name: Upload Release package candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: drawing-compiler-package-macos
+          path: TestResults/drawing-package/*.nupkg
+          if-no-files-found: error
+
+  # ---------------------------------------------------------------------------
+  # 2) GTK / GTK4 渲染层：构建桥接 + 跑 Cairo 渲染及 GTK4 布局回调测试。
+  #
+  #    GTK.Render.Tests / GTK4.Render.Tests 用的是 Cairo 的 ImageSurface ——
+  #    纯内存位图，不需要真实窗口、不需要 GTK 主循环（见 DrawingSessionTests）。
+  #    但 Cairo 类型来自 Mxui.GTK.Native / GirCore 包，运行时仍要能找到原生
+  #    libgtk-3.so / libgtk-4.so 才能完成 P/Invoke 解析，所以先把它们装上。
+  #    这也是本仓库在 Linux 上唯一能真正验证渲染正确性的机会。
+  #    GTK4 布局回调生命周期测试还需要 display，以 Xvfb 提供虚拟显示。
+  # ---------------------------------------------------------------------------
+  gtk:
+    name: GTK Render Tests (Linux)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify generated GTK3 bindings
+        run: python3 Scripts/gtk3/generate.py --check
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+          cache: false
+
+      - name: Pin SDK for reproducible restore
+        run: |
+          cat > global.json <<'EOF'
+          {
+            "sdk": {
+              "version": "10.0.0",
+              "allowPrerelease": false,
+              "rollForward": "latestFeature"
+            }
+          }
+          EOF
+          dotnet --version
+
+      # GTK3 绑定（Mxui.GTK.Native）与 GTK4 绑定（GirCore.Gtk-4.0）分别需要各自的
+      # 原生运行库。libgtk-3-0 / libgtk-4-1 是 Ubuntu 上对应的包名。
+      # 一次装齐，两个测试工程都能跑。
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install native GTK libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libgtk-3-0 \
+            libgtk-4-1 \
+            libcairo2 \
+            libglib2.0-0 \
+            xvfb
+
+      - name: Restore
+        run: |
+          dotnet restore Source/Tests/GTK.Render.Tests/GTK.Render.Tests.csproj
+          dotnet restore Source/Tests/GTK4.Render.Tests/GTK4.Render.Tests.csproj
+          dotnet restore Source/Samples/Render/RenderSample.GTK/RenderSample.GTK.csproj
+          dotnet restore Source/Samples/Render/RenderSample.GTK4/RenderSample.GTK4.csproj
+
+      - name: GTK3 render tests
+        run: >
+          xvfb-run -a -s "-screen 0 1280x1024x24" dotnet test Source/Tests/GTK.Render.Tests/GTK.Render.Tests.csproj
+          -p:SourceLinkEnabled=false
+          --logger "trx;LogFileName=gtk3-render.trx"
+          --results-directory TestResults
+
+      - name: GTK4 render tests
+        run: >
+          xvfb-run -a -s "-screen 0 1280x1024x24" dotnet test Source/Tests/GTK4.Render.Tests/GTK4.Render.Tests.csproj
+          -p:SourceLinkEnabled=false
+          --logger "trx;LogFileName=gtk4-render.trx"
+          --results-directory TestResults
+
+      - name: GTK3 render sample build
+        run: dotnet build Source/Samples/Render/RenderSample.GTK/RenderSample.GTK.csproj --no-restore -p:SourceLinkEnabled=false
+
+      - name: GTK4 render sample build
+        run: dotnet build Source/Samples/Render/RenderSample.GTK4/RenderSample.GTK4.csproj --no-restore -p:SourceLinkEnabled=false
+
+      - name: Build Linux and Wasm bridge families
+        run: node Scripts/verify-bridge-builds.mjs --host linux
+
+      - name: Upload Linux and Wasm bridge evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bridge-builds-linux
+          path: TestResults/bridge-builds/
+          if-no-files-found: warn
+
+      - name: Upload GTK test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gtk-render-test-results
+          path: TestResults/*.trx
+          if-no-files-found: ignore
+
+  # Windows/Android libraries build on Windows; Apple libraries build on macOS.
+  windows:
+    name: Windows + Android bridges and WinForms delivery
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+          cache: false
+
+      # 先钉死 SDK。这一步必须在装 workload 之前 —— 原因见下面 Install workloads
+      # 的注释：workload 只能装到"当前解析到的 band"，而 band 由 global.json 决定，
+      # 所以只有先钉住，安装目标才是确定的 10.0.x。
+      #
+      # 用临时重写 global.json 的方式而不是 `dotnet --version` 环境变量之类的技巧：
+      # setup-dotnet 把 SDK 装进共享位置，runner 自带的更高版本 SDK 仍可能被
+      # 仓库原有的 `7.0.0 + rollForward: latestMajor` 规则选中（本机就是这样解析到
+      # 11.0.100-preview，构建日志里的 NETSDK1057 就是证据）。改写文件是最直接的隔离。
+      - name: Pin SDK for reproducible restore
+        shell: bash
+        run: |
+          cat > global.json <<'EOF'
+          {
+            "sdk": {
+              "version": "10.0.0",
+              "allowPrerelease": false,
+              "rollForward": "latestFeature"
+            }
+          }
+          EOF
+          dotnet --version
+
+      - name: Install Android workload
+        run: dotnet workload install android --skip-manifest-update
+
+      - name: Setup JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'microsoft'
+          java-version: '21'
+
+      # 确认 Android SDK 就绪，避免将来镜像变动导致构建莫名失败。
+      - name: Verify Android SDK
+        shell: bash
+        run: |
+          echo "ANDROID_HOME=${ANDROID_HOME:-<unset>}"
+          echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-<unset>}"
+          if [ -z "${ANDROID_HOME:-}" ] && [ -z "${ANDROID_SDK_ROOT:-}" ]; then
+            echo "::error::Android SDK 未安装到镜像中，需改用 android-actions/setup-android"
+            exit 1
+          fi
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # Same entry point as local validation. Windows also exercises Core and Node contracts.
+      - name: Render automatic validation
+        shell: pwsh
+        run: ./Scripts/verify-render.ps1 -Restore -DisableSourceLink
+
+      - name: Upload Render validation results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-validation-windows
+          path: TestResults/render-validation/
+          if-no-files-found: warn
+
+      # The regular contracts compile generated factories, but only a published
+      # native executable proves the trim/AOT graph and generated calls survive.
+      - name: Drawing NativeAOT publish and smoke
+        shell: pwsh
+        run: |
+          dotnet restore Source/Tools/Mxui.Drawing.Css.Compiler/Mxui.Drawing.Css.Compiler.csproj -p:SourceLinkEnabled=false
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $compilerProject = (Resolve-Path Source/Tools/Mxui.Drawing.Css.Compiler/Mxui.Drawing.Css.Compiler.csproj).Path
+          $compilerCommand = "dotnet run --no-restore --project $compilerProject --no-launch-profile --"
+          dotnet publish Source/Tests/NativeAot.Tests/NativeAot.Tests.csproj -c Release -r win-x64 -o ./Binary/validation/aot-smoke --nologo -p:SourceLinkEnabled=false "-p:DrawingStyleCompilerCommand=$compilerCommand"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & ./Binary/validation/aot-smoke/NativeAot.Tests.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build Windows and Android bridge families
+        shell: bash
+        run: |
+          export PATHEXT='.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC'
+          node Scripts/verify-bridge-builds.mjs --host windows
+
+      - name: Verify packed SDK and template desktop delivery
+        run: node Scripts/verify-singleproject-delivery.mjs
+
+      - name: Upload bridge and delivery evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bridge-delivery-windows
+          path: |
+            TestResults/bridge-builds/
+            TestResults/singleproject-delivery/
+          if-no-files-found: warn
+
+  apple-bridges-delivery:
+    name: Apple bridges and macOS app delivery
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pin SDK
+        run: |
+          cat > global.json <<'EOF'
+          {"sdk":{"version":"10.0.0","allowPrerelease":false,"rollForward":"latestFeature"}}
+          EOF
+          dotnet --version
+      - name: Install Apple workloads
+        run: dotnet workload install macos ios --skip-manifest-update
+      - name: Build all Apple bridge families
+        run: node Scripts/verify-bridge-builds.mjs --host macos
+      - name: Verify Apple Software image pixels
+        run: node Scripts/verify-apple-image-pixels.mjs
+      - name: Verify packed SDK and template app bundle delivery
+        run: node Scripts/verify-singleproject-delivery.mjs
+      - name: Upload bridge and delivery evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bridge-delivery-macos
+          path: |
+            TestResults/bridge-builds/
+            TestResults/singleproject-delivery/
+            TestResults/apple-image-pixels/*.log
+            TestResults/apple-image-pixels/summary.json
+          if-no-files-found: warn

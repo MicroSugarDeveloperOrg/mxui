@@ -1,0 +1,10 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:assists="using:MicroSugar.Mxui.DrawControls.Styles.Assists" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.MergedDictionaries><ResourceInclude Source="DrawingSplitButton.mxaml" /></ResourceDictionary.MergedDictionaries>
+  <!-- Standard ToggleSplitButton: the Ant split button; checked uses the primary outline. -->
+  <ControlTheme x:Key="{x:Type d:DrawingToggleSplitButton}" TargetType="{x:Type d:DrawingToggleSplitButton}" BasedOn="{StaticResource {x:Type d:DrawingSplitButton}}">
+    <Style Selector="^:checked">
+      <Setter Property="BorderBrush" Value="{DynamicResource antd.primary}" />
+      <Setter Property="Foreground" Value="{DynamicResource antd.primary}" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

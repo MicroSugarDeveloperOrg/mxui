@@ -1,0 +1,36 @@
+<Application xmlns="urn:mxui:application"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:themes="using:MicroSugar.Mxui.DrawControls.Styles"
+             x:Class="MicroSugar.Mxui.GallerySample.GallerySampleApp"
+             RequestedThemeVariant="Default">
+  <!--
+    页面不通过 DataTemplates 映射：自绘 ContentControl 的模板创建的视图拿不到 DataContext，
+    统一由 Navigation/GalleryRoutes.cs 装配（先 DataContext、后 InitializeModule）。
+  -->
+  <Application.Styles>
+    <themes:AntDesignTheme />
+  </Application.Styles>
+
+  <!--
+    antd 的 token 里只有 antd.text（正文）和 antd.text-light（彩色底上的白字），
+    没有「次要文字 / 三级文字 / 成功色浅底」这三个语义色，这里按 antd 的
+    colorTextSecondary(0.65) / colorTextTertiary(0.45) / colorSuccessBg 补齐，
+    两个变体各一份，页面里只引用语义名。
+  -->
+  <Application.Resources>
+    <ResourceDictionary>
+      <ThemeDictionary Variant="light">
+        <Brush x:Key="gallery.text-secondary">#A6000000</Brush>
+        <Brush x:Key="gallery.nav-selected-text">#0958D9</Brush>
+        <Brush x:Key="gallery.text-tertiary">#73000000</Brush>
+        <Brush x:Key="gallery.success-surface">#F6FFED</Brush>
+      </ThemeDictionary>
+      <ThemeDictionary Variant="dark">
+        <Brush x:Key="gallery.text-secondary">#A6FFFFFF</Brush>
+        <Brush x:Key="gallery.nav-selected-text">#4096FF</Brush>
+        <Brush x:Key="gallery.text-tertiary">#73FFFFFF</Brush>
+        <Brush x:Key="gallery.success-surface">#162312</Brush>
+      </ThemeDictionary>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>

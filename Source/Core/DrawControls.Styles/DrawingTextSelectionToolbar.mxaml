@@ -1,0 +1,19 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingTextSelectionToolbar}" TargetType="{x:Type d:DrawingTextSelectionToolbar}">
+    <Setter Property="Background" Value="{DynamicResource antd.surface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource antd.border}" />
+    <Setter Property="BorderThickness" Value="1" /><Setter Property="CornerRadius" Value="{DynamicResource antd.corner-radius}" />
+    <Setter Property="CopyText" Value="复制" /><Setter Property="SelectAllText" Value="全选" />
+    <Setter Property="CutText" Value="剪切" /><Setter Property="PasteText" Value="粘贴" />
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" Padding="4">
+        <d:DrawingWrapPanel Orientation="Horizontal" ItemSpacing="4" LineSpacing="4">
+          <d:DrawingTextSelectionButton x:Name="PART_CopyButton" Content="{TemplateBinding CopyText}" MinWidth="64" MinHeight="44" Classes="text" />
+          <d:DrawingTextSelectionButton x:Name="PART_CutButton" Content="{TemplateBinding CutText}" IsVisible="{TemplateBinding CanCut}" MinWidth="64" MinHeight="44" Classes="text" />
+          <d:DrawingTextSelectionButton x:Name="PART_PasteButton" Content="{TemplateBinding PasteText}" IsVisible="{TemplateBinding CanPaste}" MinWidth="64" MinHeight="44" Classes="text" />
+          <d:DrawingTextSelectionButton x:Name="PART_SelectAllButton" Content="{TemplateBinding SelectAllText}" MinWidth="64" MinHeight="44" Classes="text" />
+        </d:DrawingWrapPanel>
+      </d:DrawingBorder>
+    </ControlTemplate></Setter>
+  </ControlTheme>
+</ResourceDictionary>

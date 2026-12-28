@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0-macos</TargetFramework>
+		<RootNamespace>MicroSugar.Mxui.macOS</RootNamespace>
+		<IsTrimmable>true</IsTrimmable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<InternalsVisibleTo Include="Mxui.macOS.Render" />
+		<InternalsVisibleTo Include="macOS.Render.Tests" />
+		<ProjectReference Include="..\..\Core\Core\Core.csproj" />
+	</ItemGroup>
+
+	<Import Project="..\..\Shared\ProjectAppleTypograhyShared\ProjectAppleTypograhyShared.projitems" Label="Shared" />
+	<ItemGroup>
+		<Compile Include="..\..\Shared\ProjectGeneralShared\PickedFileAppleStorage.cs" Link="Shared\PickedFileAppleStorage.cs" />
+		<Compile Include="..\..\Shared\ProjectGeneralShared\ApplePickedFileBookmarks.cs" Link="Shared\ApplePickedFileBookmarks.cs" />
+	</ItemGroup>
+	<Import Project="../../Shared/ProjectApplePlatformServicesShared/ProjectApplePlatformServicesShared.projitems" Label="Shared" />
+</Project>

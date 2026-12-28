@@ -1,0 +1,30 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:MicroSugar.Mxui.RenderSample.ViewModels" x:DataType="vm:TitleBarLauncherModel"
+    x:Class="MicroSugar.Mxui.RenderSample.Views.Pages.RenderSampleTitleBars">
+  <DrawingStack Spacing="16">
+    <DrawingTextBlock Text="统一标题栏 · 自定义内容、逻辑高度与系统按钮状态" FontSize="22" Wrapping="Wrap" />
+    <DrawingTextBlock Text="{Binding Availability}" Wrapping="Wrap" />
+    <DrawingTextBlock Text="WindowStyle.None 移除系统标题栏及外框；自定义 TitleBarContent 是应用内容。只隐藏标题带且保留其内容时使用 TitleBarVisibility.Hidden；Default 恢复平台默认显示状态。" Wrapping="Wrap" />
+    <DrawingStack Spacing="10" IsEnabled="{Binding CanConfigureMain}">
+      <DrawingTextBlock Text="全部平台 · 主窗口标题栏（系统状态栏、浏览器窗口装饰独立）" Wrapping="Wrap" />
+      <DrawingSwitch AutomationName="显示主窗口标题栏" IsChecked="{Binding MainTitleVisible, Mode=TwoWay}" />
+      <DrawingCheckBox Content="主窗口使用自定义标题内容" IsChecked="{Binding MainCustomTitle, Mode=TwoWay}" />
+      <DrawingCheckBox Content="主窗口正文延伸到标题栏下方" IsChecked="{Binding MainOverlay, Mode=TwoWay}" />
+      <DrawingTextBlock Text="{Binding MainHeaderStatus}" Wrapping="Wrap" />
+      <DrawingButton Content="恢复主窗口默认标题栏" Command="{Binding RestoreMainCommand}" HorizontalAlignment="Left" />
+    </DrawingStack>
+    <DrawingButton Content="打开统一标题栏演示窗口" Command="{Binding OpenCommand}" IsEnabled="{Binding CanOpen}" Classes="primary" HorizontalAlignment="Left" />
+    <DrawingTextBlock Text="{Binding Recovery.Summary}" Wrapping="Wrap" IsSelectable="True" />
+    <DrawingSpace Spacing="8">
+      <DrawingButton Content="恢复演示窗口绘制" Command="{Binding Recovery.RetryCommand}" />
+      <DrawingButton Content="注入帧故障" Command="{Binding Recovery.InjectFrameCommand}" />
+      <DrawingButton Content="注入资源重建失败" Command="{Binding Recovery.InjectResourcesCommand}" />
+      <DrawingButton Content="注入呈现重建失败" Command="{Binding Recovery.InjectPresentationCommand}" />
+    </DrawingSpace>
+    <DrawingTextBlock Text="Debug 示例可在此观察独立窗口的标题与正文恢复。故障不影响本页；每次点击恢复只尝试一次，不自动切换绘制模式。" Wrapping="Wrap" />
+    <DrawingTextBlock Text="窗口内可实时调整标题文字、高度、按钮可见性及启用状态；标题带包含自绘输入框和业务按钮。取消自定义内容可对照系统标题栏，再勾选恢复原内容。" Wrapping="Wrap" />
+    <DrawingTextBlock Text="macOS 可调整原生红绿灯的占位矩形及四边边距；其他桌面平台显示实际能力，保持系统按钮位置。Windows WinUI 不支持独立隐藏原生关闭按钮。" Wrapping="Wrap" />
+    <DrawingTextBlock Text="测试建议：拖动标识区域移动窗口；最大化、还原和改变尺寸；隐藏或禁用按钮；在标题栏输入并点击业务按钮；切换明暗。所有操作可在软件、Native GPU 与 Skia 的原有 Gallery 启动配置中重复验证。" Wrapping="Wrap" />
+    <DrawingTextBlock Text="窗口采用普通不透明表面，两个 DrawingContentView 沿用应用注册的绘制后端；不会切换后端或改写其他窗口的标题栏。" Wrapping="Wrap" />
+  </DrawingStack>
+</DrawingUserControl>

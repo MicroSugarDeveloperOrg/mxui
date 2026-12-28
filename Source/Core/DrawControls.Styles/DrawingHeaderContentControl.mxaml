@@ -1,0 +1,36 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingHeaderContentControl}" TargetType="{x:Type d:DrawingHeaderContentControl}">
+    <Setter Property="Background" Value="{DynamicResource antd.surface}" /><Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource antd.fill}" /><Setter Property="BorderThickness" Value="1" /><Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="24" /><Setter Property="FontSize" Value="{DynamicResource antd.font-size}" /><Setter Property="VerticalAlignment" Value="Top" /><Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="Template"><ControlTemplate>
+      <a:AntDesignCardBorder x:Name="PART_Card" CornerRadius="{TemplateBinding CornerRadius}" IsHoverable="{TemplateBinding a:CardAssist.IsHoverable}" Size="{TemplateBinding a:CardAssist.Size}" Variant="{TemplateBinding a:CardAssist.Variant}" IsInner="{TemplateBinding a:CardAssist.IsInner}" IsLoading="{TemplateBinding a:CardAssist.IsLoading}" InnerHeaderBrush="{DynamicResource antd.fill-tertiary}" ShadowBrush="#000000" ClipToBounds="False">
+        <a:AntDesignCardBorder.Transitions><d:Transitions><d:DoubleTransition Property="ShadowAmount" Duration="0:0:0.2" Easing="QuadraticEaseInOut" /></d:Transitions></a:AntDesignCardBorder.Transitions>
+        <d:DrawingBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}">
+          <d:DrawingHeaderContentLayout>
+            <d:DrawingHeaderContentLayout d:DrawingHeaderContentLayout.Part="Header" IsVisible="{TemplateBinding HasHeaderArea}">
+              <d:DrawingBorder x:Name="PART_Header" MinHeight="56" Padding="24,0">
+                <d:DrawingDockPanel>
+                  <d:DrawingHeaderContentPresenter x:Name="PART_HeaderExtraPresenter" d:DrawingDockPanel.Dock="Right" Foreground="{TemplateBinding Foreground}" IsVisible="{TemplateBinding HasHeaderExtra}" Margin="8,0,0,0" FontSize="14" FontWeight="Normal" VerticalContentAlignment="Center" />
+                  <d:DrawingHeaderContentPresenter x:Name="PART_HeaderPresenter" Foreground="{TemplateBinding Foreground}" VerticalContentAlignment="Center" FontSize="16" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+                </d:DrawingDockPanel>
+              </d:DrawingBorder>
+              <d:DrawingBorder d:DrawingHeaderContentLayout.Part="Decoration" Background="{DynamicResource antd.fill}" Height="1" VerticalAlignment="Bottom" IsHitTestVisible="False" />
+            </d:DrawingHeaderContentLayout>
+            <d:DrawingHeaderContentPresenter x:Name="PART_CoverPresenter" d:DrawingHeaderContentLayout.Part="Cover" IsVisible="{TemplateBinding HasCover}" />
+            <d:DrawingBorder d:DrawingHeaderContentLayout.Part="Content" Padding="{TemplateBinding Padding}">
+              <d:DrawingHeaderContentLayout>
+                <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Foreground="{TemplateBinding Foreground}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                <a:AntDesignCardSkeleton x:Name="PART_Loading" IsVisible="False" Height="100" FillBrush="{DynamicResource antd.fill}" IsHitTestVisible="False" />
+              </d:DrawingHeaderContentLayout>
+            </d:DrawingBorder>
+            <d:DrawingHeaderContentLayout d:DrawingHeaderContentLayout.Part="Footer" IsVisible="{TemplateBinding HasFooter}">
+              <d:DrawingHeaderContentPresenter x:Name="PART_FooterPresenter" Foreground="{TemplateBinding Foreground}" Padding="12" VerticalContentAlignment="Center" />
+              <d:DrawingBorder d:DrawingHeaderContentLayout.Part="Decoration" Background="{DynamicResource antd.fill}" Height="1" VerticalAlignment="Top" IsHitTestVisible="False" />
+            </d:DrawingHeaderContentLayout>
+          </d:DrawingHeaderContentLayout>
+        </d:DrawingBorder>
+      </a:AntDesignCardBorder>
+    </ControlTemplate></Setter>
+  </ControlTheme>
+</ResourceDictionary>

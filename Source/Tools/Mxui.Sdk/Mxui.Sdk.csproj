@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<PackageId>Mxui.Sdk</PackageId>
+		<Version Condition="'$(Version)' == ''">0.1.12</Version>
+		<PackageType>MSBuildSdk</PackageType>
+		<Description>Opt-in Mxui single-project build SDK. Platform selection, sources, resources and references.</Description>
+		<IncludeBuildOutput>false</IncludeBuildOutput>
+		<EnableDefaultMxuiItems>false</EnableDefaultMxuiItems>
+		<SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+		<NoPackageAnalysis>true</NoPackageAnalysis>
+		<IsPackable>true</IsPackable>
+	</PropertyGroup>
+	<ItemGroup>
+		<Compile Remove="Sdk/**/*.cs" />
+		<None Remove="Sdk/**/*" />
+		<None Include="Sdk/**/*" Pack="true" PackagePath="Sdk/" />
+	</ItemGroup>
+	<ItemGroup>
+		<!-- Same relative layout as the repository; see Sdk/HarmonyOS.targets. -->
+		<None Include="../../../Build/Mxui.HarmonyOS.Aot.targets" Pack="true" PackagePath="Sdk/HarmonyOS/Build/" />
+		<None Include="../../../Build/HarmonyOS/*" Pack="true" PackagePath="Sdk/HarmonyOS/Build/HarmonyOS/" />
+		<None Include="../../../Scripts/harmonyos/build-ohos.*" Pack="true" PackagePath="Sdk/HarmonyOS/Scripts/harmonyos/" />
+		<None Include="../../../Build/HarmonyOS/openssl/Version.props" Pack="true" PackagePath="Sdk/HarmonyOS/Build/HarmonyOS/openssl/" />
+		<None Include="../../../Scripts/harmonyos/native/*" Pack="true" PackagePath="Sdk/HarmonyOS/Scripts/harmonyos/native/" />
+		<None Include="../../Shared/ProjectHarmonyOSHostShared/**/*" Exclude="../../Shared/ProjectHarmonyOSHostShared/*.shproj" Pack="true" PackagePath="Sdk/HarmonyOS/Source/Shared/ProjectHarmonyOSHostShared/" />
+		<None Include="../../../Build/Mxui.Wasm.Startup.targets" Pack="true" PackagePath="Sdk/Mxui.Wasm.Startup.targets" />
+		<None Include="../../../Build/Tasks/MxuiPrepareWasmStartup.cs" Pack="true" PackagePath="Sdk/Tasks/" />
+		<None Include="$(_MxuiPublishedPackagesFile)" Pack="true" PackagePath="Sdk/PublishedPackages.props" Condition="'$(_MxuiPublishedPackagesFile)' != ''" />
+	</ItemGroup>
+	<Target Name="PackWasmLauncher" BeforeTargets="_GetPackageFiles">
+		<MSBuild Projects="../Mxui.Wasm.Launcher/Mxui.Wasm.Launcher.csproj" Targets="Restore;Build" Properties="Configuration=$(Configuration)" />
+		<ItemGroup>
+			<None Include="$(RepositoryDirectory)Binary/tools/Mxui.Wasm.Launcher/$(Configuration)/net10.0/Mxui.Wasm.Launcher.dll;$(RepositoryDirectory)Binary/tools/Mxui.Wasm.Launcher/$(Configuration)/net10.0/Mxui.Wasm.Launcher.deps.json;$(RepositoryDirectory)Binary/tools/Mxui.Wasm.Launcher/$(Configuration)/net10.0/Mxui.Wasm.Launcher.runtimeconfig.json" Pack="true" PackagePath="tools/net10.0/" />
+		</ItemGroup>
+	</Target>
+</Project>

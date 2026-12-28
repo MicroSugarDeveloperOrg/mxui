@@ -1,0 +1,46 @@
+package Mxui.Wasm.Render3D
+assembly lib/net10.0/Mxui.Wasm.Render3D.dll
+public MicroSugar.Mxui.IPlatformView! MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.PlatformView { get; }
+public MicroSugar.Mxui.Rendering.Composition.GpuBackend! MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.GpuBackend { get; }
+public MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease! MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.CreateGpuSurface(int pixelWidth, int pixelHeight)
+public MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease? MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGl3DSession.Render(MicroSugar.Mxui.Rendering.RenderFrame! frame)
+public MicroSugar.Mxui.Rendering.IRenderSurface! MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.Surface { get; }
+public MicroSugar.Mxui.Rendering.RenderSurfaceInfo! MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.Info { get; }
+public MicroSugar.Mxui.Rendering.ThreeD.Camera3D! MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGl3DSession.Camera { get; set; }
+public MicroSugar.Mxui.Rendering.ThreeD.IRender3DContent? MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGl3DSession.Content { get; set; }
+public MicroSugar.Mxui.Rendering.ThreeD.Render3DCapabilities! MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGl3DSession.Capabilities { get; }
+public MicroSugar.Mxui.Rendering.ThreeD.Render3DFrameDiagnostics! MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGl3DSession.Diagnostics { get; }
+public MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGl3DSession.WasmWebGl3DSession([MicroSugar.Mxui.Rendering.ThreeD.Render3DViewportOptions? options = null])
+public MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.WasmWebGlSurfaceHost()
+public MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.WasmWebGlSurfaceHost(bool useWorker)
+public MicroSugar.Mxui.Wasm.Rendering.ThreeD.WebGlDeviceLostException.WebGlDeviceLostException()
+public MicroSugar.Mxui.Wasm.Rendering.ThreeD.WebGlDeviceLostException.WebGlDeviceLostException(System.Exception! inner)
+public System.Guid MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.DeviceId { get; }
+public System.Runtime.InteropServices.JavaScript.JSObject! MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceResource.Target { get; }
+public TFeature? MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.GetFeature<TFeature>() where TFeature : class!, MicroSugar.Mxui.Rendering.IRenderSurfaceFeature!
+public bool MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGl3DSession.IsDeviceLost(System.Exception! error)
+public bool MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.CanImport(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceDescriptor! descriptor)
+public bool MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.IsAvailable { get; }
+public bool MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.IsVisible { get; }
+public bool MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.TryPresent(MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease! surface, MicroSugar.Mxui.Rect! destination)
+public bool MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.UsesWorker { get; }
+public event System.EventHandler? MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGl3DSession.FrameRequested
+public event System.EventHandler? MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.Frame
+public event System.EventHandler? MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.StateChanged
+public sealed class MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGl3DSession implements MicroSugar.Mxui.Rendering.IGpuSurfaceProducer implements MicroSugar.Mxui.Rendering.ThreeD.IRender3DDeviceFailureSource implements MicroSugar.Mxui.Rendering.ThreeD.IRender3DSession implements MicroSugar.Mxui.Rendering.ThreeD.IRender3DView implements System.IDisposable
+public sealed class MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost implements MicroSugar.Mxui.Rendering.ICompositionSurfaceInteropFeature implements MicroSugar.Mxui.Rendering.IGpuSurfacePresentationFeature implements MicroSugar.Mxui.Rendering.IRenderSurface implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceGpuFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceHost implements System.IDisposable
+public sealed class MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceResource
+public sealed class MicroSugar.Mxui.Wasm.Rendering.ThreeD.WebGlDeviceLostException base System.InvalidOperationException
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGl3DRegistration.UseRender3D(this MicroSugar.Mxui.ApplicationBuilder! builder, [bool worker = false])
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGl3DRegistration.UseWasmWebGl3D(this MicroSugar.Mxui.ApplicationBuilder! builder, [string! renderModuleUrl = "/Mxui.Wasm.Render/render.js"], [string! moduleUrl = "/Mxui.Wasm.Render3D/webgl3d.js"])
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGl3DRegistration.UseWasmWorkerWebGl3D(this MicroSugar.Mxui.ApplicationBuilder! builder, [string! renderModuleUrl = "/Mxui.Wasm.Render/render.js"], [string! moduleUrl = "/Mxui.Wasm.Render3D/webgl3d-worker-client.js"])
+public static System.Threading.Tasks.Task! MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.InitializeAsync([string! moduleUrl = "/Mxui.Wasm.Render3D/webgl3d.js"], [string! renderModuleUrl = "/Mxui.Wasm.Render/render.js"])
+public static class MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGl3DRegistration
+public void MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGl3DSession.Attach(MicroSugar.Mxui.Rendering.IRenderSurfaceGpuFeature! device)
+public void MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGl3DSession.Detach()
+public void MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGl3DSession.Dispose()
+public void MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGl3DSession.Resize(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
+public void MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.CancelFrame()
+public void MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.Dispose()
+public void MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.RequestFrame()
+public void MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.SetFrame(MicroSugar.Mxui.Rect! rect)

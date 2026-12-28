@@ -1,0 +1,8 @@
+# The SHA256 of a list identifies its release, so every host has to check out the same bytes.
+*-current.json text eol=lf
+# These were published before that rule. preview.5 was sealed with the line ends of a Windows checkout.
+fifth-preview-current.json !text !eol
+sixth-preview-current.json !text !eol
+seventh-preview-current.json !text !eol
+# Every host compares its packages with the same bytes.
+public-api/*.txt text eol=lf

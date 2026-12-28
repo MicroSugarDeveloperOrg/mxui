@@ -1,0 +1,18 @@
+package Mxui.WinUI.Render3D
+assembly lib/net10.0-windows10.0.19041/Mxui.WinUI.Render3D.dll
+public MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease? MicroSugar.Mxui.WinUI.Rendering.ThreeD.WinUIDirect3D11Session.Render(MicroSugar.Mxui.Rendering.RenderFrame! frame)
+public MicroSugar.Mxui.Rendering.ThreeD.Camera3D! MicroSugar.Mxui.WinUI.Rendering.ThreeD.WinUIDirect3D11Session.Camera { get; set; }
+public MicroSugar.Mxui.Rendering.ThreeD.IRender3DContent? MicroSugar.Mxui.WinUI.Rendering.ThreeD.WinUIDirect3D11Session.Content { get; set; }
+public MicroSugar.Mxui.Rendering.ThreeD.Render3DCapabilities! MicroSugar.Mxui.WinUI.Rendering.ThreeD.WinUIDirect3D11Session.Capabilities { get; }
+public MicroSugar.Mxui.Rendering.ThreeD.Render3DFrameDiagnostics! MicroSugar.Mxui.WinUI.Rendering.ThreeD.WinUIDirect3D11Session.Diagnostics { get; }
+public MicroSugar.Mxui.WinUI.Rendering.ThreeD.WinUIDirect3D11Session.WinUIDirect3D11Session(System.Action<System.Action!>! dispatchToOwner, [MicroSugar.Mxui.Rendering.ThreeD.Render3DViewportOptions? options = null])
+public MicroSugar.Mxui.WinUI.Rendering.ThreeD.WinUIDirect3D11Session.WinUIDirect3D11Session([MicroSugar.Mxui.Rendering.ThreeD.Render3DViewportOptions? options = null])
+public bool MicroSugar.Mxui.WinUI.Rendering.ThreeD.WinUIDirect3D11Session.IsDeviceLost(System.Exception! error)
+public event System.EventHandler? MicroSugar.Mxui.WinUI.Rendering.ThreeD.WinUIDirect3D11Session.FrameRequested
+public sealed class MicroSugar.Mxui.WinUI.Rendering.ThreeD.WinUIDirect3D11Session implements MicroSugar.Mxui.Rendering.IGpuSurfaceProducer implements MicroSugar.Mxui.Rendering.ThreeD.IRender3DDeviceFailureSource implements MicroSugar.Mxui.Rendering.ThreeD.IRender3DSession implements MicroSugar.Mxui.Rendering.ThreeD.IRender3DView implements System.IDisposable
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.WinUI.Rendering.ThreeD.WinUIRender3DBuilderExtensions.UseRender3D(this MicroSugar.Mxui.ApplicationBuilder! builder)
+public static class MicroSugar.Mxui.WinUI.Rendering.ThreeD.WinUIRender3DBuilderExtensions
+public void MicroSugar.Mxui.WinUI.Rendering.ThreeD.WinUIDirect3D11Session.Attach(MicroSugar.Mxui.Rendering.IRenderSurfaceGpuFeature! device)
+public void MicroSugar.Mxui.WinUI.Rendering.ThreeD.WinUIDirect3D11Session.Detach()
+public void MicroSugar.Mxui.WinUI.Rendering.ThreeD.WinUIDirect3D11Session.Dispose()
+public void MicroSugar.Mxui.WinUI.Rendering.ThreeD.WinUIDirect3D11Session.Resize(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)

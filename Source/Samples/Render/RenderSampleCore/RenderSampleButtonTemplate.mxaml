@@ -1,0 +1,6 @@
+<ControlTemplate xmlns="urn:mxui:drawing-template" xmlns:d="urn:mxui:drawing"
+                 TargetType="DrawingButton">
+  <d:DrawingButtonPresenter Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}" />
+</ControlTemplate>

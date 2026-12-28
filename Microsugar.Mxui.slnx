@@ -1,0 +1,355 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="ARM64" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/.build/">
+    <File Path="Build/Mxui.HotReload.targets" />
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path="Build/Directory.build.common.backstage.props" />
+    <File Path="Build/Directory.build.common.plugins.props" />
+    <File Path="Build/Directory.build.common.present.props" />
+    <File Path="Build/Directory.build.common.props" />
+    <File Path="Build/Directory.build.common.silence.props" />
+    <File Path="Build/Directory.build.common.targets" />
+    <File Path="Build/Directory.build.common.test.props" />
+    <File Path="Build/Directory.build.common.tools.props" />
+    <File Path="Build/Directory.build.metadata.props" />
+    <File Path="Build/Directory.build.tasks.props" />
+    <File Path="Build/Directory.packages.targets" />
+    <File Path="Build/Directory.Publish.aot.targets" />
+    <File Path="Build/Directory.Publish.targets" />
+    <File Path="Build/Mxui.Drawing.Css.targets" />
+    <File Path="Build/Mxui.HarmonyOS.Aot.targets" />
+    <File Path="Build/Mxui.Roslyn.references.targets" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+    <File Path="Directory.buildcpp.props" />
+    <File Path="Directory.buildcppdll.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="LICENSE" />
+    <File Path="NuGet.Config" />
+    <File Path="CONTRIBUTING.md" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/.documents/">
+    <File Path="docs/getting-started.md" />
+    <File Path="docs/framework-guide.md" />
+    <File Path="docs/supported-platforms.md" />
+    <File Path="docs/migration-to-1.0.0-rc.1.md" />
+    <File Path="docs/hot-reload.md" />
+    <File Path="docs/drawing-css-design.md" />
+    <File Path="docs/popup-capability-matrix.md" />
+  </Folder>
+  <Folder Name="/.scripts/">
+    <File Path="Scripts/brew-install.sh" />
+    <File Path="Scripts/build-android.sh" />
+    <File Path="Scripts/install-gtk-deps.sh" />
+  </Folder>
+  <Folder Name="/.tasks/">
+    <Project Path="Tasks/BuildTasks/BuildTasks.csproj" Id="79ef6722-96dd-4c86-b32c-0b0aa847a84d" />
+  </Folder>
+  <Folder Name="/Platforms/Android/">
+    <Project Path="Source/Bridges/Mxui.Android.Render.OpenGLES/Mxui.Android.Render.OpenGLES.csproj" />
+    <Project Path="Source/Bridges/Mxui.Android.Render/Mxui.Android.Render.csproj" />
+    <Project Path="Source/Bridges/Mxui.Android.Render3D/Mxui.Android.Render3D.csproj" />
+    <Project Path="Source/Bridges/Mxui.Android/Mxui.Android.csproj" Id="cdc66dbc-6424-4146-9840-40a57a967a54" />
+  </Folder>
+  <Folder Name="/Platforms/GTK3/">
+    <Project Path="Source/Bridges/Mxui.GTK.Render.OpenGL/Mxui.GTK.Render.OpenGL.csproj" />
+    <Project Path="Source/Bridges/Mxui.GTK.Render/Mxui.GTK.Render.csproj" />
+    <Project Path="Source/Bridges/Mxui.GTK.Render3D/Mxui.GTK.Render3D.csproj" />
+    <Project Path="Source/Bridges/Mxui.GTK/Mxui.GTK.csproj" Id="4d16a01f-619e-4473-87d4-80ff10808137" />
+    <Project Path="Source/Bridges/Mxui.GTK.Native/Mxui.GTK.Native.csproj" />
+  </Folder>
+  <Folder Name="/Platforms/GTK4/">
+    <Project Path="Source/Bridges/Mxui.GTK4.Render.OpenGL/Mxui.GTK4.Render.OpenGL.csproj" />
+    <Project Path="Source/Bridges/Mxui.GTK4.Render/Mxui.GTK4.Render.csproj" />
+    <Project Path="Source/Bridges/Mxui.GTK4.Render3D/Mxui.GTK4.Render3D.csproj" />
+    <Project Path="Source/Bridges/Mxui.GTK4/Mxui.GTK4.csproj" />
+  </Folder>
+  <Folder Name="/Platforms/HarmonyOS/">
+    <Project Path="Source/Bridges/Mxui.HarmonyOS.Native/Mxui.HarmonyOS.Native.csproj" />
+    <Project Path="Source/Bridges/Mxui.HarmonyOS.Render.OpenGLES/Mxui.HarmonyOS.Render.OpenGLES.csproj" />
+    <Project Path="Source/Bridges/Mxui.HarmonyOS.Render/Mxui.HarmonyOS.Render.csproj" />
+    <Project Path="Source/Bridges/Mxui.HarmonyOS/Mxui.HarmonyOS.csproj" />
+  </Folder>
+  <Folder Name="/Platforms/iOS/">
+    <Project Path="Source/Bridges/Mxui.iOS.Render.Metal/Mxui.iOS.Render.Metal.csproj" />
+    <Project Path="Source/Bridges/Mxui.iOS.Render/Mxui.iOS.Render.csproj" />
+    <Project Path="Source/Bridges/Mxui.iOS.Render3D/Mxui.iOS.Render3D.csproj" />
+    <Project Path="Source/Bridges/Mxui.iOS/Mxui.iOS.csproj" Id="c04a9912-7cf6-404e-baa9-c75b728a12f1" />
+  </Folder>
+  <Folder Name="/Platforms/Linux/">
+    <Project Path="Source/Bridges/Mxui.Dbus.StatusNotifier/Mxui.Dbus.StatusNotifier.csproj" />
+    <Project Path="Source/Bridges/Mxui.Dbus.SystemTheme/Mxui.Dbus.SystemTheme.csproj" />
+  </Folder>
+  <Folder Name="/Platforms/macOS/">
+    <Project Path="Source/Bridges/Mxui.macOS.Render.Metal/Mxui.macOS.Render.Metal.csproj" />
+    <Project Path="Source/Bridges/Mxui.macOS.Render/Mxui.macOS.Render.csproj" />
+    <Project Path="Source/Bridges/Mxui.macOS.Render3D/Mxui.macOS.Render3D.csproj" />
+    <Project Path="Source/Bridges/Mxui.macOS/Mxui.macOS.csproj" Id="4cac70cf-61c5-49d4-b510-921b438b0b9b" />
+  </Folder>
+  <Folder Name="/Platforms/Wasm/">
+    <Project Path="Source/Bridges/Mxui.Wasm.Render.Skia/Mxui.Wasm.Render.Skia.csproj" />
+    <Project Path="Source/Bridges/Mxui.Wasm.Render.Dom/Mxui.Wasm.Render.Dom.csproj" />
+    <Project Path="Source/Bridges/Mxui.Wasm.Render.WebGL2/Mxui.Wasm.Render.WebGL2.csproj" />
+    <Project Path="Source/Bridges/Mxui.Wasm.Render/Mxui.Wasm.Render.csproj" />
+    <Project Path="Source/Bridges/Mxui.Wasm.Render3D/Mxui.Wasm.Render3D.csproj" />
+    <Project Path="Source/Bridges/Mxui.Wasm/Mxui.Wasm.csproj" Id="c1745ba8-79f0-40af-9506-534656ed1621" />
+  </Folder>
+  <Folder Name="/Platforms/WinForms/">
+    <Project Path="Source/Bridges/Mxui.WinForms.Render.Win2D/Mxui.WinForms.Render.Win2D.csproj" />
+    <Project Path="Source/Bridges/Mxui.WinForms.Render.Direct2D/Mxui.WinForms.Render.Direct2D.csproj" />
+    <Project Path="Source/Bridges/Mxui.WinForms.Render/Mxui.WinForms.Render.csproj" />
+    <Project Path="Source/Bridges/Mxui.WinForms.Render3D/Mxui.WinForms.Render3D.csproj" />
+    <Project Path="Source/Bridges/Mxui.WinForms/Mxui.WinForms.csproj" />
+  </Folder>
+  <Folder Name="/Platforms/WinUI/">
+    <Project Path="Source/Bridges/Mxui.WinUI.Render.Win2D/Mxui.WinUI.Render.Win2D.csproj" />
+    <Project Path="Source/Bridges/Mxui.WinUI.Render/Mxui.WinUI.Render.csproj" />
+    <Project Path="Source/Bridges/Mxui.WinUI.Render3D/Mxui.WinUI.Render3D.csproj" />
+    <Project Path="Source/Bridges/Mxui.WinUI/Mxui.WinUI.csproj" Id="db1d73b9-2eb4-484a-8792-4273210ccef8" />
+  </Folder>
+  <Folder Name="/Renders/">
+    <Project Path="Source/Core/Render.Composition.Gpu/Render.Composition.Gpu.csproj" />
+    <Project Path="Source/Core/Render.Composition.Windows/Render.Composition.Windows.csproj" />
+    <Project Path="Source/Core/Render/Render.csproj" />
+  </Folder>
+  <Folder Name="/Renders/2D/">
+    <Project Path="Source/Core/Render.Direct3D11/Render.Direct3D11.csproj" />
+    <Project Path="Source/Core/Render.Gdi/Render.Gdi.csproj" />
+    <Project Path="Source/Core/Render.OpenGL/Render.OpenGL.csproj" />
+    <Project Path="Source/Core/Render.OpenGLES/Render.OpenGLES.csproj" />
+    <Project Path="Source/Core/Render.Win2D/Render.Win2D.csproj" />
+    <Project Path="Source/Core/Render.Direct2D/Render.Direct2D.csproj" />
+  </Folder>
+  <Folder Name="/Renders/3D/">
+    <Project Path="Source/Core/Render.Shaders/Render.Shaders.csproj" />
+    <Project Path="Source/Core/Render3D.Direct3D11/Render3D.Direct3D11.csproj" />
+    <Project Path="Source/Core/Render3D.OpenGL/Render3D.OpenGL.csproj" />
+    <Project Path="Source/Core/Render3D/Render3D.csproj" />
+  </Folder>
+  <Folder Name="/Samples/Gallery/">
+    <Project Path="Source/Samples/Gallery/GallerySample.Android/GallerySample.Android.csproj">
+      <Deploy Solution="Debug|Any CPU" />
+    </Project>
+    <Project Path="Source/Samples/Gallery/GallerySample.GTK/GallerySample.GTK.csproj" />
+    <Project Path="Source/Samples/Gallery/GallerySample.GTK4/GallerySample.GTK4.csproj" />
+    <Project Path="Source/Samples/Gallery/GallerySample.HarmonyOS/GallerySample.HarmonyOS.csproj" />
+    <Project Path="Source/Samples/Gallery/GallerySample.iOS/GallerySample.iOS.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Source/Samples/Gallery/GallerySample.macOS/GallerySample.macOS.csproj" />
+    <Project Path="Source/Samples/Gallery/GallerySample.Wasm/GallerySample.Wasm.csproj" />
+    <Project Path="Source/Samples/Gallery/GallerySample.WinForms/GallerySample.WinForms.csproj" />
+    <Project Path="Source/Samples/Gallery/GallerySample.WinUI/GallerySample.WinUI.csproj">
+      <Platform Solution="*|Any CPU" Project="x64" />
+      <Platform Solution="*|ARM64" Project="ARM64" />
+      <Platform Solution="*|x64" Project="x64" />
+      <Platform Solution="*|x86" Project="x86" />
+    </Project>
+    <Project Path="Source/Samples/Gallery/GallerySampleCore/GallerySampleCore.csproj" />
+  </Folder>
+  <Folder Name="/Samples/Shared/">
+    <Project Path="Source/Samples/Shared/ProjectAndroidRenderSampleShared/ProjectAndroidRenderSampleShared.shproj" Id="82441598-a7a1-44b5-956e-f3ed04d0d3c2" />
+    <Project Path="Source/Samples/Shared/ProjectAppleRenderSampleShared/ProjectAppleRenderSampleShared.shproj" Id="ab2d1e63-5ce0-4997-a97d-76217613e362" />
+    <Project Path="Source/Samples/Shared/ProjectWasmRenderSampleShared/ProjectWasmRenderSampleShared.shproj" />
+    <Project Path="Source/Samples/Shared/ProjectWindowsRenderSampleShared/ProjectWindowsRenderSampleShared.shproj" Id="bfb2d876-6437-44b9-94fd-3b6eb8f4cf1f" />
+    <Project Path="Source/Samples/Shared/ProjectWinUIRenderSampleShared/ProjectWinUIRenderSampleShared.shproj" Id="d9d54365-42c5-4ce7-8a31-8ee6e30213d7" />
+  </Folder>
+  <Folder Name="/Samples/Render/2D/">
+    <Project Path="Source/Samples/Render/RenderSample.Android/RenderSample.Android.csproj">
+      <Deploy Solution="Debug|Any CPU" />
+    </Project>
+    <Project Path="Source/Samples/Render/RenderSample.GTK/RenderSample.GTK.csproj" />
+    <Project Path="Source/Samples/Render/RenderSample.GTK4/RenderSample.GTK4.csproj" />
+    <Project Path="Source/Samples/Render/RenderSample.HarmonyOS/RenderSample.HarmonyOS.csproj" />
+    <Project Path="Source/Samples/Render/RenderSample.iOS/RenderSample.iOS.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Source/Samples/Render/RenderSample.macOS/RenderSample.macOS.csproj" />
+    <Project Path="Source/Samples/Render/RenderSample.Wasm/RenderSample.Wasm.csproj" />
+    <Project Path="Source/Samples/Render/RenderSample.WinForms/RenderSample.WinForms.csproj" />
+    <Project Path="Source/Samples/Render/RenderSample.WinUI/RenderSample.WinUI.csproj">
+      <Platform Solution="*|Any CPU" Project="x64" />
+      <Platform Solution="*|ARM64" Project="ARM64" />
+      <Platform Solution="*|x64" Project="x64" />
+      <Platform Solution="*|x86" Project="x86" />
+    </Project>
+    <Project Path="Source/Samples/Render/RenderSampleCore/RenderSampleCore.csproj" />
+  </Folder>
+  <Folder Name="/Samples/Render/2DSkia/">
+    <Project Path="Source/Samples/Render/RenderSample.Skia.Wasm/RenderSample.Skia.Wasm.csproj" />
+  </Folder>
+  <Folder Name="/Samples/Sample/">
+    <Project Path="Source/Samples/Sample/Sample.Android/Sample.Android.csproj" Id="5af170dd-d4a5-4ecd-99e1-fda4e42a1ed3">
+      <Deploy />
+    </Project>
+    <Project Path="Source/Samples/Sample/Sample.GTK/Sample.GTK.csproj" Id="377a25c9-b4d1-4ad5-8ab9-d1fd207fb434" />
+    <Project Path="Source/Samples/Sample/Sample.GTK4/Sample.GTK4.csproj" Id="d8014178-a72a-478b-b41f-e5ecb5cce640" />
+    <Project Path="Source/Samples/Sample/Sample.HarmonyOS/Sample.HarmonyOS.csproj" />
+    <Project Path="Source/Samples/Sample/Sample.iOS/Sample.iOS.csproj" Id="e69ac33e-d41e-4ebf-af31-f44d73a6c99a">
+      <Deploy />
+    </Project>
+    <Project Path="Source/Samples/Sample/Sample.macOS/Sample.macOS.csproj" Id="26014fd9-2b97-4798-a7be-8f80e48eb5e3" />
+    <Project Path="Source/Samples/Sample/Sample.Wasm/Sample.Wasm.csproj" Id="d09cc2e0-0758-4be3-a683-1923599955c9" />
+    <Project Path="Source/Samples/Sample/Sample.WinForms/Sample.WinForms.csproj" />
+    <Project Path="Source/Samples/Sample/Sample.WinUI/Sample.WinUI.csproj" Id="2b9a507e-b76f-44b4-a704-782deb1d1bd2">
+      <Platform Solution="*|Any CPU" Project="x64" />
+      <Platform Solution="*|ARM64" Project="ARM64" />
+      <Platform Solution="*|x64" Project="x64" />
+      <Platform Solution="*|x86" Project="x86" />
+      <Deploy />
+    </Project>
+    <Project Path="Source/Samples/Sample/SampleCore/SampleCore.csproj" />
+  </Folder>
+  <Folder Name="/Shared/">
+    <Project Path="Source/Shared/ProjectHarmonyOSHostShared/ProjectHarmonyOSHostShared.shproj" Id="da7bea86-457e-4395-ad4f-1fc991958df6" />
+    <Project Path="Source/Shared/ProjectAppleMetalRenderShared/ProjectAppleMetalRenderShared.shproj" Id="3fe6cb02-714a-4c41-a4df-11ac57b74572" />
+    <Project Path="Source/Shared/ProjectApplePlatformServicesShared/ProjectApplePlatformServicesShared.shproj" Id="85eaf5f7-e891-4597-a0cd-bbb89690e503" />
+    <Project Path="Source/Shared/ProjectAppleRender3DShared/ProjectAppleRender3DShared.shproj" Id="125c882f-7fdf-445e-b032-9084dfbdf393" />
+    <Project Path="Source/Shared/ProjectAppleRenderShared/ProjectAppleRenderShared.shproj" Id="58954ae2-c4f8-42d0-bbaf-d068b099c8ad" />
+    <Project Path="Source/Shared/ProjectAppleTypograhyShared/ProjectAppleTypograhyShared.shproj" Id="a988384b-4cc3-42a1-a2df-dc4d9fcafb39" />
+    <Project Path="Source/Shared/ProjectCssColorShared/ProjectCssColorShared.shproj" />
+    <Project Path="Source/Shared/ProjectDrawingMotionShared/ProjectDrawingMotionShared.shproj" />
+    <Project Path="Source/Shared/ProjectGeneralShared/ProjectGeneralShared.shproj" Id="35908c81-6b1e-4bdb-8678-57a7e0dffa31" />
+    <Project Path="Source/Shared/ProjectGTKPlatformServicesShared/ProjectGTKPlatformServicesShared.shproj" Id="adb50140-e8ae-40f1-9c16-925c7489bfbb" />
+    <Project Path="Source/Shared/ProjectGTKRenderShared/ProjectGTKRenderShared.shproj" Id="f80adcf9-e59c-47a4-8c24-68a0a4fb6567" />
+    <Project Path="Source/Shared/ProjectGTKTypograhyShared/ProjectGTKTypograhyShared.shproj" Id="23d7cbb8-dca8-45cf-a8e3-fc9c94233f15" />
+    <Project Path="Source/Shared/ProjectIdeBridgeShared/ProjectIdeBridgeShared.shproj" Id="091c5c27-3320-474a-a235-72331d8766bd" />
+    <Project Path="Source/Shared/ProjectOpenGlRenderShared/ProjectOpenGlRenderShared.shproj" Id="6cb1d8f1-cc3b-4c14-9341-e6b3963affbc" />
+    <Project Path="Source/Shared/ProjectRenderShared/ProjectRenderShared.shproj" Id="3cdff145-ec41-43b2-9249-5f6929ec8692" />
+    <Project Path="Source/Shared/ProjectTextBidiShared/ProjectTextBidiShared.shproj" Id="e7c22082-fb81-4a65-91c5-fb1e2b930d2e" />
+    <Project Path="Source/Shared/ProjectWasmRenderShared/ProjectWasmRenderShared.shproj" Id="460c86b2-33b4-4b00-af04-5ba1430650b4" />
+    <Project Path="Source/Shared/ProjectWin2DInteropShared/ProjectWin2DInteropShared.shproj" Id="6defbc50-a460-4108-bc17-8ccb9fde6226" />
+    <Project Path="Source/Shared/ProjectWindowsImagingShared/ProjectWindowsImagingShared.shproj" Id="c30035fe-c6c0-466a-aaf9-24046b485757" />
+    <Project Path="Source/Shared/ProjectWindowsInputShared/ProjectWindowsInputShared.shproj" Id="3973c8bc-b403-4284-8576-5355f7b2803b" />
+    <Project Path="Source/Shared/ProjectWindowsUiPreferencesShared/ProjectWindowsUiPreferencesShared.shproj" Id="b9fd974f-1539-42b9-88b0-4afec2a95d40" />
+    <Project Path="Source/Shared/ProjectWinForms3DShared/ProjectWinForms3DShared.shproj" Id="8ed9f411-9c32-4574-b540-71567c610ed9" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Source/Tests/Android.ContractTests/Android.ContractTests.csproj" />
+    <Project Path="Source/Tests/Android.Render.Tests/Android.Render.Tests.csproj" />
+    <Project Path="Source/Tests/ApplicationServices.Tests/ApplicationServices.Tests.csproj" />
+    <Project Path="Source/Tests/Badge.Tests/Badge.Tests.csproj" />
+    <Project Path="Source/Tests/Render3D.Tests/Render3D.Tests.csproj" />
+    <Project Path="Source/Tests/TreeDataGrid.Tests/TreeDataGrid.Tests.csproj" />
+    <Project Path="Source/Tests/Core.ContractTests/Core.ContractTests.csproj" />
+    <Project Path="Source/Tests/NativeAot.Tests/NativeAot.Tests.csproj" />
+    <Project Path="Source/Tests/HarmonyOS.ContractTests/HarmonyOS.ContractTests.csproj" />
+    <Project Path="Source/Tests/HarmonyOS.Device.Tests/HarmonyOS.Device.Tests.csproj" />
+    <Project Path="Source/Tests/HarmonyOS.Native.Tests/HarmonyOS.Native.Tests.csproj" />
+    <Project Path="Source/Tests/HarmonyOS.Render.Tests/HarmonyOS.Render.Tests.csproj" />
+    <Project Path="Source/Tests/Graphics.Direct3D11.Tests/Graphics.Direct3D11.Tests.csproj" />
+    <Project Path="Source/Tests/Graphics.Win2D.Tests/Graphics.Win2D.Tests.csproj" />
+    <Project Path="Source/Tests/Graphics.Direct2D.Tests/Graphics.Direct2D.Tests.csproj" />
+    <Project Path="Source/Tests/GTK.Render.Tests/GTK.Render.Tests.csproj" />
+    <Project Path="Source/Tests/GTK4.Render.Tests/GTK4.Render.Tests.csproj" />
+    <Project Path="Source/Tests/HotReload.Tests/HotReload.Tests.csproj" />
+    <Project Path="Source/Tests/HotReload.Watch.Tests/HotReload.Watch.Tests.csproj" />
+    <Project Path="Source/Tests/HotReload.Watch.IntegrationTests/HotReload.Watch.IntegrationTests.csproj" />
+    <Project Path="Source/Tests/Wasm.Launcher.Tests/Wasm.Launcher.Tests.csproj" />
+    <Project Path="Source/Tests/iOS.ContractTests/iOS.ContractTests.csproj" />
+    <Project Path="Source/Tests/iOS.Render.Tests/iOS.Render.Tests.csproj" />
+    <Project Path="Source/Tests/macOS.ContractTests/macOS.ContractTests.csproj" />
+    <Project Path="Source/Tests/macOS.Render.Tests/macOS.Render.Tests.csproj" />
+    <Project Path="Source/Tests/Native3D.Desktop.Tests/Native3D.Desktop.Tests.csproj" />
+    <Project Path="Source/Tests/Render.Metal.Tests/Render.Metal.Tests.csproj" />
+    <Project Path="Source/Tests/Render.OpenGL.Tests/Render.OpenGL.Tests.csproj" />
+    <Project Path="Source/Tests/Render.OpenGLES.Tests/Render.OpenGLES.Tests.csproj" />
+    <Project Path="Source/Tests/StatusNotifier.ContractTests/StatusNotifier.ContractTests.csproj" />
+    <Project Path="Source/Tests/Wasm.ContractTests/Wasm.ContractTests.csproj" />
+    <Project Path="Source/Tests/Wasm.Render.ContractTests/Wasm.Render.ContractTests.csproj" />
+    <Project Path="Source/Tests/WinForms.ContractTests/WinForms.ContractTests.csproj" />
+    <Project Path="Source/Tests/WinForms.Render.Tests/WinForms.Render.Tests.csproj" />
+    <Project Path="Source/Tests/WinUI.Platform.Tests/WinUI.Platform.Tests.csproj" />
+    <Project Path="Source/Tests/GTK.Native.Tests/GTK.Native.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Tests/Platform/">
+    <Project Path="Source/Tests/Android.NativeEditing.Tests/Android.NativeEditing.Tests.csproj" />
+    <Project Path="Source/Tests/Android.PointerInput.Tests/Android.PointerInput.Tests.csproj" />
+    <Project Path="Source/Tests/Android.SoftwareDamage.Tests/Android.SoftwareDamage.Tests.csproj" />
+    <Project Path="Source/Tests/Apple.Image.Tests/Apple.Image.Tests.csproj" />
+    <Project Path="Source/Tests/iOS.NativeInput.Tests/iOS.NativeInput.Tests.csproj" />
+    <Project Path="Source/Tests/macOS.NativeInput.Tests/macOS.NativeInput.Tests.csproj" />
+    <Project Path="Source/Tests/macOS.WindowLifecycle.Tests/macOS.WindowLifecycle.Tests.csproj" />
+    <Project Path="Source/Tests/Wasm.NativeAotLlvm/InteropLibrary/InteropLibrary.csproj" />
+    <Project Path="Source/Tests/Wasm.NativeAotLlvm/Interop.Tests/Interop.Tests.csproj" />
+    <Project Path="Source/Tests/Wasm.NativeEditing.Tests/Wasm.NativeEditing.Tests.csproj" />
+    <Project Path="Source/Tests/WindowActivation.WinUI.Tests/WindowActivation.WinUI.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Tests/Shared/">
+    <Project Path="Source/Tests/Shared/ProjectGlRenderTestShared/ProjectGlRenderTestShared.shproj" Id="35e860b5-57b0-48db-a22f-f8c6839090c0" />
+    <Project Path="Source/Tests/Shared/ProjectGpuCapabilityTestShared/ProjectGpuCapabilityTestShared.shproj" Id="bbd35271-3655-4aa2-a408-48b16067cc5c" />
+    <Project Path="Source/Tests/Shared/ProjectGtkGpuInteractionTestShared/ProjectGtkGpuInteractionTestShared.shproj" Id="a6428ed2-1028-4eed-b7fa-c78b0e4bfc5a" />
+  </Folder>
+  <Folder Name="/Tools/">
+    <Project Path="Source/Tools/Mxui.Drawing.Css.Compiler/Mxui.Drawing.Css.Compiler.csproj" />
+    <Project Path="Source/Tools/Mxui.CSharpMarkup.Generator/Mxui.CSharpMarkup.Generator.csproj" />
+    <Project Path="Source/Tools/Mxui.DataGrid.Generator/Mxui.DataGrid.Generator.csproj" />
+    <Project Path="Source/Tools/Mxui.SampleBoundary.Check/Mxui.SampleBoundary.Check.csproj" />
+    <Project Path="Source/Tools/Mxui.Avalonia.Converter/Mxui.Avalonia.Converter.csproj" />
+    <Project Path="Source/Tools/Mxui.Avalonia.Inventory/Mxui.Avalonia.Inventory.csproj" />
+    <Project Path="Source/Tools/Mxui.HotReload.Watch/Mxui.HotReload.Watch.csproj" />
+    <Project Path="Source/Tools/Mxui.LanguageServer/Mxui.LanguageServer.csproj" />
+    <Project Path="Source/Tools/Mxui.Shader.Compiler/Mxui.Shader.Compiler.csproj" />
+    <Project Path="Source/Tools/Mxui.Templates/Mxui.Templates.csproj" />
+    <Project Path="Source/Tools/Mxui.Sdk/Mxui.Sdk.csproj" />
+    <Project Path="Source/Tools/Mxui.Wasm.Launcher/Mxui.Wasm.Launcher.csproj" />
+    <Project Path="Source/Tools/Mxui.Mcp/Mxui.Mcp.csproj" />
+  </Folder>
+  <Folder Name="/Tests/CSharpMarkup/">
+    <Project Path="Source/Tests/CSharpMarkup.Tests/CSharpMarkup.Tests.csproj" />
+  </Folder>
+  <Folder Name="/TreeDataGrid/">
+    <Project Path="Source/Core/DrawControls.TreeDataGrid/DrawControls.TreeDataGrid.csproj" />
+    <Project Path="Source/Core/DrawControls.TreeDataGrid.Styles/DrawControls.TreeDataGrid.Styles.csproj" />
+  </Folder>
+
+  <Folder Name="/Development/">
+    <Project Path="Source/Core/Mxui.HotReload/Mxui.HotReload.csproj" />
+  </Folder>
+  <Folder Name="/Samples/HotReload/">
+    <Project Path="Source/Samples/HotReload/HotReloadSample.Shared/HotReloadSample.Shared.csproj" />
+    <Project Path="Source/Samples/HotReload/HotReloadSample.WinForms/HotReloadSample.WinForms.csproj" />
+  </Folder>
+  <Folder Name="/Tests/RenderRegistration/">
+    <Project Path="Source/Tests/Render.Registration.Tests/Render.Registration.Tests.csproj">
+      <Platform Solution="*|ARM64" Project="ARM64" />
+      <Platform Solution="*|x64" Project="x64" />
+      <Platform Solution="*|x86" Project="x86" />
+    </Project>
+  </Folder>
+  <Folder Name="/Extensions/Fonts/" Id="53a3ec6e-8637-7baa-9780-d62fb0641e8a">
+  </Folder>
+  <Folder Name="/Tests/DataGridSpans/">
+    <Project Path="Source/Tests/DataGrid.Spans.Tests/DataGrid.Spans.Tests.csproj" />
+  </Folder>
+  <Folder Name="/ApplicationServices/">
+    <Project Path="Source/Core/Mxui.Imaging/Mxui.Imaging.csproj" />
+  </Folder>
+  <Folder Name="/Samples/Designer/">
+    <File Path="Source/Samples/Designer/README.md" />
+  </Folder>
+  <Folder Name="/Tests/IndependentTemplates/">
+    <Project Path="Source/Tests/IndependentTemplates/IndependentTemplates.csproj" />
+  </Folder>
+  <Folder Name="/Tools/Shared/">
+    <Project Path="Source/Tools/Shared/ProjectIdeHotReloadShared/ProjectIdeHotReloadShared.shproj" Id="0d7d4ae3-1675-42a5-a018-c110ca7852de" />
+    <Project Path="Source/Tools/Shared/ProjectIdePreviewShared/ProjectIdePreviewShared.shproj" />
+  </Folder>
+  <Project Path="Source/Core/Controls/Controls.csproj" Id="b5b0349b-b117-449a-9941-9dfbd9457167" />
+  <Project Path="Source/Core/Core/Core.csproj" Id="66f44e54-caef-4ed9-b2e0-430d03938aea" />
+  <Project Path="Source/Core/DrawControls.Styles/DrawControls.Styles.csproj" />
+  <Project Path="Source/Core/Mxui.Headless/Mxui.Headless.csproj" />
+  <Project Path="Source/Core/Mxui.Headless.MSTest/Mxui.Headless.MSTest.csproj" />
+  <Project Path="Source/Core/Mxui.Headless.XUnit/Mxui.Headless.XUnit.csproj" />
+  <Project Path="Source/Core/DrawControls/DrawControls.csproj" />
+  <Project Path="Source/Core/Mxui.CSharpMarkup/Mxui.CSharpMarkup.csproj" />
+  <Project Path="Source/Core/Mxui.Markups/Mxui.Markups.csproj" />
+</Solution>

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <ApplicationId>com.microsugar.mxui.damageprobe</ApplicationId>
+    <ApplicationTitle>Mxui Software Damage Probe</ApplicationTitle>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <AndroidFastDeployment>false</AndroidFastDeployment>
+    <AndroidDebugType>none</AndroidDebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/FirstMeasureContract.cs" Link="FirstMeasureContract.cs" />
+    <ProjectReference Include="../../Bridges/Mxui.Android.Render/Mxui.Android.Render.csproj" />
+    <ProjectReference Include="../../Core/DrawControls/DrawControls.csproj" />
+    <ProjectReference Include="../../Core/Controls/Controls.csproj" />
+    <ProjectReference Include="../../Bridges/Mxui.Android.Render.OpenGLES/Mxui.Android.Render.OpenGLES.csproj" />
+  </ItemGroup>
+</Project>

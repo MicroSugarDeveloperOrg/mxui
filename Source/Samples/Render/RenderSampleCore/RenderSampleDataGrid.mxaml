@@ -1,0 +1,75 @@
+<DrawingUserControl Background="{DynamicResource antd.surface}" xmlns="http://www.microsugar.com/mxui" xmlns:m="using:MicroSugar.Mxui.RenderSample" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="MicroSugar.Mxui.RenderSample.RenderSampleDataGrid" x:DataType="m:RenderSampleDataGridModel">
+  <DrawingStack x:Name="ControlLayout" Spacing="8">
+    <DrawingStack Orientation="Horizontal" Spacing="8">
+      <DrawingTextBox AutomationName="Toolkit 生成属性" Width="240" Text="{Binding DraftName, Mode=TwoWay}" />
+      <DrawingButton Content="Toolkit 命令修改首行" Command="{Binding RenameFirstCommand}" />
+      <DrawingButton Content="Toolkit 参数命令" Command="{Binding AppendDraftCommand}" CommandParameter=" + 参数" />
+      <DrawingButton Content="Toolkit 异步命令" Command="{Binding ResetDraftCommand}" />
+    </DrawingStack>
+    <DrawingTextBlock Text="DataGrid：20,000 行、可见行列虚拟化、模型按需创建。点击表头排序，Shift+点击追加排序键；拖动表头重排列，拖动右缘调整列宽；F2 编辑、Enter 提交、Escape 取消。区域模式支持 Shift+方向键、Ctrl/Cmd+C/V；拖动选区或表头到视口边缘可自动滚动；滚轮/触屏滚动按帧合并。鼠标进入表格显示细滚动条，进入边缘展开箭头与滑块，离开表格恢复隐藏。" Wrapping="Wrap" />
+    <DrawingTextBlock Text="多区域：Ctrl/Cmd+点击增减，配合拖动选择区域；Shift 扩展当前区域并保留其他区域。复制保留空洞为空值；多区域粘贴支持单值填充，矩阵请使用单个矩形。全量导出／打印快照独立读取分页查询，不填充视口缓存。" Wrapping="Wrap" />
+    <DrawingDataGrid x:Name="Table" AutomationName="库存示例表格" FrozenColumnCount="2" Height="360" ColumnHeaderHeight="{OnWidth Breakpoint=600, Default=40, Below={DynamicResource antd.touch-target.compact}}" ItemsSource="{Binding Items}" CellSelection="{Binding CellSelection, Mode=TwoWay}" MergedCellsSource="{Binding MergeRegions}" GroupDescriptionsSource="{Binding GroupDefinitions}" ExpandedRowDetailsSource="{Binding DetailRows, Mode=TwoWay}" PageGrouping="{Binding PageGroups}" SelectionMode="Multiple">
+      <DrawingDataGrid.Columns>
+        <DrawingDataGridTextColumn x:DataType="m:RenderSampleDataGridRowModel" Header="ID" Width="90" CanUserReorder="False" Binding="{Binding Id, Mode=OneWay}" />
+        <DrawingDataGridTextColumn x:DataType="m:RenderSampleDataGridRowModel" Header="Name 名称" Width="180" Binding="{Binding Name}">
+          <DrawingDataGridTextColumn.CellEditingTemplate>
+            <DataTemplate x:DataType="d:DrawingDataGridEditContext"><DrawingTextBox Text="{Binding Text, Mode=TwoWay}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" /></DataTemplate>
+          </DrawingDataGridTextColumn.CellEditingTemplate>
+        </DrawingDataGridTextColumn>
+        <DrawingDataGridTextColumn x:DataType="m:RenderSampleDataGridRowModel" Header="Amount 金额" Width="140" Binding="{Binding Amount}" StringFormat="F2" HorizontalContentAlignment="Right" />
+        <DrawingDataGridTemplateColumn Header="状态模板" Width="140" CanUserSort="False">
+          <DrawingDataGridTemplateColumn.CellTemplate>
+            <DataTemplate x:DataType="m:RenderSampleDataGridRowModel"><DrawingTextBlock Text="{Binding Status}" Classes="grid-status" /></DataTemplate>
+          </DrawingDataGridTemplateColumn.CellTemplate>
+        </DrawingDataGridTemplateColumn>
+      </DrawingDataGrid.Columns>
+      <DrawingDataGrid.RowDetailsTemplate>
+        <DataTemplate x:DataType="m:RenderSampleDataGridRowModel">
+          <DrawingStack Spacing="4"><DrawingTextBlock Text="行详情：只在展开且进入可视区时创建" /><DrawingTextBlock Text="{Binding Name}" /></DrawingStack>
+        </DataTemplate>
+      </DrawingDataGrid.RowDetailsTemplate>
+    </DrawingDataGrid>
+    <DrawingTextBlock Text="MVVM 组合验证：合并、分组、详情和分页元数据均由 MXAML 绑定 ViewModel；本地分组使用 80 行；分页组合保留 20,000 行，每 10 行一个服务端分组。合并跨分组及详情时分段显示，F2 编辑同一原始锚点；可用下方按钮折叠、展开和切换详情。" Wrapping="Wrap" />
+    <DrawingWrapPanel ItemSpacing="8" LineSpacing="8">
+      <DrawingButton Content="合并 + 本地分组 + 详情" Command="{Binding MergedLocalCommand}" />
+      <DrawingButton Content="合并 + 分页分组 + 详情" Command="{Binding MergedPagedCommand}" />
+      <DrawingButton Content="清除正文合并" Command="{Binding ClearMergesCommand}" />
+      <DrawingButton x:Name="LastRow" Content="定位最后一行和列" />
+      <DrawingButton x:Name="EditCell" Content="编辑当前单元格" />
+      <DrawingButton x:Name="CommitCell" Content="提交" />
+      <DrawingButton x:Name="CancelCell" Content="取消" />
+      <DrawingButton x:Name="AddRow" Content="增加一行" />
+      <DrawingButton x:Name="RemoveRow" Content="删除选中行" />
+      <DrawingButton x:Name="ToggleTheme" Content="局部 Light / Dark" />
+      <DrawingButton x:Name="ToggleFrozen" Content="切换冻结前两列" />
+      <DrawingButton x:Name="ToggleFlowDirection" Content="切换表格阅读方向" />
+      <DrawingButton x:Name="LoadLongRange" Content="载入长程表格" />
+      <DrawingButton x:Name="JumpLongRange" Content="定位长程表格" />
+      <DrawingButton x:Name="ReadLongRange" Content="读取表格位置" />
+      <DrawingButton x:Name="ToggleGridLines" Content="网格线：无 / 全部 / 仅横线" />
+      <DrawingButton x:Name="MultiSort" Content="名称升序 + 金额降序" />
+      <DrawingButton x:Name="ClearSort" Content="恢复源顺序" />
+      <DrawingButton x:Name="FilterRows" Content="筛选 Ready / 全部" />
+      <DrawingButton x:Name="GroupRows" Content="按状态分组 / 清除分组" />
+      <DrawingButton x:Name="ExpandGroups" Content="折叠 / 展开分组" />
+      <DrawingButton x:Name="CellRange" Content="单元格区域 / 行选择" />
+      <DrawingButton Content="MVVM 多区域选择" Command="{Binding MultiRangeCommand}" />
+      <DrawingButton x:Name="CopyCells" Content="复制选中 TSV" />
+      <DrawingButton x:Name="PasteCells" Content="粘贴 TSV" />
+      <DrawingButton x:Name="BeginRow" Content="开始行事务" />
+      <DrawingButton x:Name="CommitRow" Content="提交整行" />
+      <DrawingButton x:Name="CancelRow" Content="回滚整行" />
+      <DrawingButton x:Name="Details" Content="展开 / 收起当前行详情" />
+      <DrawingButton x:Name="VariableHeight" Content="固定 / 交替行高" />
+      <DrawingButton x:Name="RemoteRows" Content="本地 / 异步分页" />
+      <DrawingButton Content="清空数据" Command="{Binding ClearRowsCommand}" />
+      <DrawingButton Content="恢复示例数据" Command="{Binding RestoreRowsCommand}" />
+      <DrawingButton Content="演示加载失败" Command="{Binding FailRowsCommand}" />
+      <DrawingButton Content="重试加载" Command="{Binding RetryRowsCommand}" />
+      <DrawingButton x:Name="ExportRows" Content="全量 CSV 导出" />
+      <DrawingButton x:Name="PrintSnapshot" Content="生成全量打印快照" />
+      <DrawingButton x:Name="CancelExport" Content="取消导出 / 快照" />
+    </DrawingWrapPanel>
+    <DrawingTextBlock x:Name="Status" Wrapping="Wrap" />
+  </DrawingStack>
+</DrawingUserControl>

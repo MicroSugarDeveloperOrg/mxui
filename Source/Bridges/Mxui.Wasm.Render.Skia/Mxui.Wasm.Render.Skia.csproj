@@ -1,0 +1,28 @@
+﻿<Project>
+	<Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk.StaticWebAssets" />
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<IsTrimmable>true</IsTrimmable>
+		<StaticWebAssetBasePath>Mxui.Wasm.Render.Skia</StaticWebAssetBasePath>
+		<RootNamespace>MicroSugar.Mxui.Wasm.Rendering.Skia</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../Mxui.Wasm.Render/Mxui.Wasm.Render.csproj" />
+	</ItemGroup>
+	<Import Project="../../Shared/ProjectRenderShared/ProjectRenderShared.projitems" Label="Shared" />
+	<Import Project="../../Shared/ProjectWasmRenderShared/ProjectWasmRenderShared.projitems" Label="Shared" />
+	<ItemGroup>
+		<Content Remove="wwwroot/canvaskit/**" />
+		<Content Include="wwwroot/canvaskit/canvaskit.js;wwwroot/canvaskit/canvaskit.wasm;wwwroot/canvaskit/LICENSE"
+				 Condition="'$(DesignTimeBuild)' != 'true'" />
+		<None Update="package.json;package-lock.json" CopyToOutputDirectory="Never" />
+	</ItemGroup>
+	<Import Project="../../../Build/Mxui.CanvasKit.targets" />
+	<Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk.StaticWebAssets" />
+	<!-- Repository targets replace DefineConstants. Append after those imports so
+       both build and design-time compilation select the independent GPU backend. -->
+	<PropertyGroup>
+		<DefineConstants>$(DefineConstants);MXUI_WASM_SKIA</DefineConstants>
+	</PropertyGroup>
+</Project>

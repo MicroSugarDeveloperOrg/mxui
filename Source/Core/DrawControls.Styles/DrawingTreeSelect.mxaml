@@ -1,0 +1,14 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingTreeSelect}" TargetType="{x:Type d:DrawingTreeSelect}">
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingButton x:Name="PART_DropDownButton" Focusable="False" IsSemanticVisible="False" Content="{TemplateBinding SelectionText}" Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}"
+          d:DrawingTextElement.TextTrimming="CharacterEllipsis"
+          BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" HorizontalContentAlignment="Left" Padding="12,4" />
+    </ControlTemplate></Setter>
+    <Setter Property="Background" Value="{DynamicResource antd.surface}" /><Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource antd.border}" /><Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource antd.corner-radius}" /><Setter Property="Height" Value="{DynamicResource antd.control-height}" /><Setter Property="MinWidth" Value="180" />
+    <Style Selector="^:focus-within"><Setter Property="BorderBrush" Value="{DynamicResource antd.focus}" /></Style>
+    <Style Selector="^:disabled"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

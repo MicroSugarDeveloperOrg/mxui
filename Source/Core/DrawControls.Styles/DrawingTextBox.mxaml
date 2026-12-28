@@ -1,0 +1,57 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTemplate x:Key="AntDesignInputClearTemplate" DeferUntilVisible="True" TargetType="{x:Type d:DrawingButton}">
+    <a:AntDesignInputGlyph Kind="Clear" Width="14" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource antd.text-disabled}" IsHitTestVisible="False" />
+  </ControlTemplate>
+  <ControlTemplate x:Key="AntDesignInputRevealTemplate" DeferUntilVisible="True" TargetType="{x:Type d:DrawingButton}">
+    <a:AntDesignInputGlyph Kind="Reveal" Width="14" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource antd.text-disabled}" IsHitTestVisible="False" />
+  </ControlTemplate>
+  <ControlTheme x:Key="{x:Type d:DrawingTextBox}" TargetType="{x:Type d:DrawingTextBox}">
+    <Setter Property="Cursor" Value="IBeam" />
+    <Style Selector="^:disabled"><Setter Property="Cursor" Value="No" /></Style>
+    <Setter Property="Template"><ControlTemplate>
+      <a:AntDesignInputLayout x:Name="PART_InputLayout" ClipToBounds="False"
+          Size="{TemplateBinding a:InputAssist.Size}" Variant="{TemplateBinding a:InputAssist.Variant}" Status="{TemplateBinding a:InputAssist.Status}"
+          AllowClear="{TemplateBinding a:InputAssist.AllowClear}" ShowCount="{TemplateBinding a:InputAssist.ShowCount}" CountLimit="{TemplateBinding a:InputAssist.CountLimit}"
+          ShowPasswordToggle="{TemplateBinding a:InputAssist.ShowPasswordToggle}">
+        <a:AntDesignInteractionBorder x:Name="PART_FocusHalo" IsHitTestVisible="False" ClipToBounds="False" HaloEnabled="True" WaveEnabled="False"
+            HaloBrush="{DynamicResource antd.primary}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+            BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}">
+          <a:AntDesignInteractionBorder.Transitions><d:Transitions>
+            <d:BrushTransition Property="Background" Duration="0:0:0.15" Easing="QuadraticEaseOut" />
+            <d:BrushTransition Property="BorderBrush" Duration="0:0:0.15" Easing="QuadraticEaseOut" />
+          </d:Transitions></a:AntDesignInteractionBorder.Transitions>
+          <d:DrawingTextBoxPresenter x:Name="PART_TextPresenter" ClipToBounds="False" />
+        </a:AntDesignInteractionBorder>
+        <d:DrawingContentPresenter x:Name="PART_Prefix" Content="{TemplateBinding a:InputAssist.Prefix}" Foreground="{TemplateBinding Foreground}" />
+        <d:DrawingButton x:Name="PART_ClearButton" Theme="{x:Null}" Template="{StaticResource AntDesignInputClearTemplate}" Width="16" Height="16" Padding="0" BorderThickness="0" Focusable="False" Cursor="Hand" IsVisible="False" ClipToBounds="False" AutomationName="清除输入" />
+        <d:DrawingButton x:Name="PART_RevealButton" Theme="{x:Null}" Template="{StaticResource AntDesignInputRevealTemplate}" Width="16" Height="16" Padding="0" BorderThickness="0" Focusable="False" Cursor="Hand" IsVisible="False" ClipToBounds="False" AutomationName="切换密码可见性" />
+        <d:DrawingContentPresenter x:Name="PART_Suffix" Content="{TemplateBinding a:InputAssist.Suffix}" Foreground="{TemplateBinding Foreground}" />
+        <d:DrawingTextBlock x:Name="PART_Count" FontSize="{TemplateBinding FontSize}" IsHitTestVisible="False" IsVisible="False" />
+      </a:AntDesignInputLayout>
+    </ControlTemplate></Setter>
+    <Setter Property="Background" Value="{DynamicResource antd.surface}" />
+    <Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="CaretBrush" Value="{DynamicResource antd.caret}" />
+    <Setter Property="SelectionBrush" Value="{DynamicResource antd.selection}" />
+    <Setter Property="SelectionHandleBrush" Value="{DynamicResource antd.primary}" />
+    <Setter Property="SelectionHandlePresenter" Value="{x:Static d:DrawingTextSelectionHandlePresenter.Default}" />
+    <Setter Property="IsSelectionMagnifierEnabled" Value="True" />
+    <Setter Property="PlaceholderBrush" Value="{DynamicResource antd.placeholder}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource antd.border}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource antd.corner-radius}" />
+    <Setter Property="Padding" Value="11,4" />
+    <Setter Property="MinHeight" Value="{OnPlatform Default=0, Android={DynamicResource antd.touch-target.android}, IOS={DynamicResource antd.touch-target.ios}}" />
+    <Setter Property="Height" Value="{OnInteraction Default={DynamicResource antd.control-height}, Touch={DynamicResource antd.touch-target.coarse}}" />
+    <Setter Property="FontSize" Value="{DynamicResource antd.font-size}" />
+    <Setter Property="LineHeight" Value="22" />
+    <Setter Property="ClipToBounds" Value="False" />
+    <Style Selector="^.small"><Setter Property="a:InputAssist.Size" Value="Small" /></Style>
+    <Style Selector="^.large"><Setter Property="a:InputAssist.Size" Value="Large" /></Style>
+    <Style Selector="^.filled"><Setter Property="a:InputAssist.Variant" Value="Filled" /></Style>
+    <Style Selector="^.borderless"><Setter Property="a:InputAssist.Variant" Value="Borderless" /></Style>
+    <Style Selector="^.underlined"><Setter Property="a:InputAssist.Variant" Value="Underlined" /></Style>
+    <Style Selector="^.error"><Setter Property="a:InputAssist.Status" Value="Error" /></Style>
+    <Style Selector="^.warning"><Setter Property="a:InputAssist.Status" Value="Warning" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

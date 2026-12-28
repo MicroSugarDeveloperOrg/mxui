@@ -1,0 +1,6 @@
+<DrawingPanel xmlns="urn:mxui:drawing" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" width="30">
+  <DrawingButton x:Name="pathTarget" width="{Binding ElementName=pathSource, Path=Content.Width, FallbackValue=5}" />
+  <DrawingContentControl x:Name="pathSource"><DrawingButton width="12" /></DrawingContentControl>
+  <DrawingButton x:Name="ancestorTarget" width="{Binding width, RelativeSource=Ancestor, AncestorType=DrawingPanel}" />
+  <DrawingButton x:Name="selfTarget" content="Hi" width="{Binding content, RelativeSource=Self, Converter=TextLength, ConverterParameter=2}" />
+</DrawingPanel>

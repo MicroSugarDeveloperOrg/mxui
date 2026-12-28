@@ -1,0 +1,4 @@
+<ControlTheme xmlns="urn:mxui:drawing-theme" TargetType="DrawingContentControl"
+              TemplateFactory="global::MicroSugar.Mxui.AotSmoke.GeneratedXamlThemeTemplateSmoke.Create">
+  <Setter Property="width" Value="12" />
+</ControlTheme>

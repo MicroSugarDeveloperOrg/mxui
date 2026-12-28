@@ -1,0 +1,19 @@
+<ControlTemplate xmlns="urn:mxui:drawing-template" xmlns:d="urn:mxui:drawing"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 TargetType="DrawingContentControl">
+  <d:DrawingPanel>
+    <d:DrawingPanel.Resources>
+      <x:String x:Key="caption">Root</x:String>
+      <x:Double x:Key="size">7</x:Double>
+      <d:DrawingButton x:Key="dynamicButton" x:Shared="False"
+                       content="{DynamicResource caption}" width="{DynamicResource size}" />
+    </d:DrawingPanel.Resources>
+    <d:DrawingContentControl x:Name="firstHost">
+      <d:DrawingContentControl.Resources><x:String x:Key="caption">Inner</x:String></d:DrawingContentControl.Resources>
+      <d:DrawingContentControl.Content>{StaticResource dynamicButton}</d:DrawingContentControl.Content>
+    </d:DrawingContentControl>
+    <d:DrawingContentControl x:Name="secondHost">
+      <d:DrawingContentControl.Content>{StaticResource dynamicButton}</d:DrawingContentControl.Content>
+    </d:DrawingContentControl>
+  </d:DrawingPanel>
+</ControlTemplate>

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Mxui Gallery
+Exec=SingleProjectSample
+Icon=mxui-app
+Terminal=false
+Categories=Development;

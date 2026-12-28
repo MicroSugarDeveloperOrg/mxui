@@ -1,0 +1,21 @@
+﻿<DrawingScrollViewer xmlns="http://www.microsugar.com/mxui"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Name="page_scroll">
+	<DrawingStack Spacing="14" Background="Green">
+		<DrawingTextBlock x:Name="title" Classes="hot-title" Text="Hot Reload editor" />
+		<DrawingTextBlock Text="Edit EditorPage.mxaml, EditorPage.mxcss or Window.cs; keep the editor focused and scrolled." />
+		<DrawingTextBox x:Name="editor" Text="Select this text, type, then change the page source." Height="100" AcceptsReturn="True" />
+		<DrawingTextBlock x:Name="readonly" Text="Read-only selection also survives a page replacement." IsSelectable="True" />
+		<DrawingButton x:Name="counter" Content="ViewModel clicks" Height="44" />
+		<DrawingTemplatedControl x:Name="badge" Height="50" />
+		<DrawingBorder Height="140" />
+		<DrawingTextBlock Text="Scroll position checkpoint 1" />
+		<DrawingBorder Height="140" />
+		<DrawingTextBlock Text="Scroll position checkpoint 2" />
+		<DrawingBorder Height="140" />
+		<DrawingTextBlock Text="Scroll position checkpoint 3" />
+		<DrawingBorder Height="140" />
+		<DrawingTextBox x:Name="bottom_editor" Text="A second editor near the bottom.1112" Height="70"/>
+		<DrawingTextBlock Text="End of page" Foreground="Green" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+		<DrawingBorder Background="Green"/>
+	</DrawingStack>
+</DrawingScrollViewer>

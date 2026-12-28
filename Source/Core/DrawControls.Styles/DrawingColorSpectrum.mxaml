@@ -1,0 +1,16 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingColorSpectrum}" TargetType="{x:Type d:DrawingColorSpectrum}">
+    <Setter Property="Template"><ControlTemplate>
+        <d:DrawingGrid>
+        <d:DrawingBorder ClipToBounds="True" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <a:AntDesignColorSpectrumPresenter x:Name="PART_Spectrum" MarkerBrush="White" MarkerDiameter="12" />
+        </d:DrawingBorder>
+          <d:DrawingFocusAdorner x:Name="PART_FocusAdorner" Opacity="0" IsInset="True" Offset="1" BorderThickness="1" BorderBrush="{DynamicResource antd.focus}" CornerRadius="{TemplateBinding CornerRadius}" />
+        </d:DrawingGrid>
+      </ControlTemplate></Setter>
+    <Setter Property="MinWidth" Value="120" /><Setter Property="MinHeight" Value="100" />
+    <Setter Property="BorderBrush" Value="{DynamicResource antd.border}" /><Setter Property="BorderThickness" Value="0" /><Setter Property="Padding" Value="0" /><Setter Property="CornerRadius" Value="{DynamicResource antd.corner-radius}" />
+    <Style Selector="^:focus-visible /template/ d|DrawingFocusAdorner#PART_FocusAdorner"><Setter Property="Opacity" Value="1" /></Style>
+    <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.5" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

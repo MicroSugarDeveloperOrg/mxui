@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <RootNamespace>HarmonyOS.Device.Tests</RootNamespace>
+    <AssemblyName>mxui_probe_harmonyos</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MSTest.TestFramework" />
+    <ProjectReference Include="../../Bridges/Mxui.HarmonyOS/Mxui.HarmonyOS.csproj" />
+    <ProjectReference Include="../../Bridges/Mxui.HarmonyOS.Render/Mxui.HarmonyOS.Render.csproj" />
+    <ProjectReference Include="../../Bridges/Mxui.HarmonyOS.Render.OpenGLES/Mxui.HarmonyOS.Render.OpenGLES.csproj" />
+    <ProjectReference Include="../../Core/Controls/Controls.csproj" />
+    <ProjectReference Include="../../Core/DrawControls.Styles/DrawControls.Styles.csproj" />
+    <EmbeddedResource Include="../Shared/ProjectImageCodecTestShared/animation.webp" LogicalName="assets/image-codec-animation.webp" />
+  </ItemGroup>
+
+  <Import Project="../Shared/ProjectImageCodecTestShared/ProjectImageCodecTestShared.projitems" Label="Shared" />
+  <Import Project="../../Shared/ProjectHarmonyOSHostShared/ProjectHarmonyOSHostShared.projitems" Label="Shared" />
+  <Import Project="$(MSBuildThisFileDirectory)../../../Build/Mxui.HarmonyOS.Aot.targets" />
+</Project>

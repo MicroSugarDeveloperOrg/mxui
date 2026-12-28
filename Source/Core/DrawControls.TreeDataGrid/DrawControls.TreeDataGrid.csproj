@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<RootNamespace>MicroSugar.Mxui.DrawControls</RootNamespace>
+		<Description>Independent virtualized tree and table control with declarative columns and replaceable templates.</Description>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../DrawControls/DrawControls.csproj" />
+	</ItemGroup>
+</Project>

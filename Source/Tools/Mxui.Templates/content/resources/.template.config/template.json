@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "MicroSugar",
+  "classifications": [
+    "Mxui",
+    "XAML"
+  ],
+  "name": "Mxui Resource Dictionary",
+  "identity": "MicroSugar.Mxui.resources",
+  "shortName": "mxui.resources",
+  "tags": {
+    "language": "C#",
+    "type": "item"
+  },
+  "sourceName": "MxuiItem",
+  "defaultName": "Resources",
+  "preferDefaultName": true,
+  "primaryOutputs": [
+    {
+      "path": "MxuiItem.mxaml"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+﻿<Window xmlns="using:MicroSugar.Mxui"
+        xmlns:d="using:MicroSugar.Mxui.DrawControls"
+        xmlns:dr="urn:mxui:drawing"
+        xmlns:sample="using:MicroSugar.Mxui.RenderSample"
+        xmlns:r="urn:mxui:render"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MicroSugar.Mxui.RenderSample.RenderSampleWindow"
+        Title="Mxui Render sample" Width="1100" Height="760">
+  <Window.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="/Assets/SharedPalette.mxaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <ControlTemplate x:Key="WindowButtonTemplate" TargetType="d:DrawingButton">
+        <d:DrawingButtonPresenter Background="{TemplateBinding Background}"
+                                  BorderBrush="{TemplateBinding BorderBrush}"
+                                  BorderThickness="{TemplateBinding BorderThickness}" />
+      </ControlTemplate>
+      <ControlTheme x:Key="{x:Type d:DrawingButton}" TargetType="d:DrawingButton">
+        <Setter Property="Template" Value="{StaticResource WindowButtonTemplate}" />
+      </ControlTheme>
+    </ResourceDictionary>
+  </Window.Resources>
+  <!-- This declaration supplies drawing descendants, not the native window's appearance. -->
+  <Window.DataTemplates>
+    <d:DataTemplate DataType="sample:CompatibilityNativeCaption">
+      <d:DrawingTextBlock Text="{Binding Text}" Foreground="{StaticResource library.accent}" />
+    </d:DataTemplate>
+  </Window.DataTemplates>
+  <StackPanel x:Name="Shell" Spacing="8">
+    <r:DrawingContentView Width="640" Height="148">
+      <d:DrawingScene><sample:RenderSampleAccessKeys /></d:DrawingScene>
+    </r:DrawingContentView>
+    <r:DrawingContentView Width="640" Height="150">
+      <d:DrawingScene><sample:RenderSampleTransitions /></d:DrawingScene>
+    </r:DrawingContentView>
+    <r:DrawingContentView Width="640" Height="208">
+      <d:DrawingScene><sample:RenderSampleItemsPanels /></d:DrawingScene>
+    </r:DrawingContentView>
+    <r:DrawingContentView Width="640" Height="420">
+      <d:DrawingScene>
+        <sample:RenderSampleDataTemplates />
+      </d:DrawingScene>
+    </r:DrawingContentView>
+    <r:DrawingContentView Width="640" Height="248">
+      <d:DrawingScene>
+        <sample:RenderSampleStyleCompatibility />
+      </d:DrawingScene>
+    </r:DrawingContentView>
+    <r:DrawingContentView x:Name="MarkupDrawingView" Width="640" Height="64">
+      <d:DrawingScene x:Name="MarkupScene">
+        <d:DrawingButton Content="Drawing from XAML (no CSS)" Width="240" Height="32"
+                         Background="{DynamicResource library.accent}" Foreground="White" FocusIndicatorBrush="Gold" />
+      </d:DrawingScene>
+    </r:DrawingContentView>
+    <r:DrawingContentView Width="640" Height="44">
+      <d:DrawingScene x:Name="MarkupEditorScene">
+        <d:DrawingScene.Resources>
+          <dr:FactoryResource x:Key="EditorBase" Factory="RenderSampleTextBoxTheme" />
+          <dr:ControlTheme x:Key="{x:Type d:DrawingTextBox}" TargetType="d:DrawingTextBox" BasedOn="{StaticResource EditorBase}">
+            <dr:ControlTheme.Resources>
+              <dr:Brush x:Key="editor.surface">White</dr:Brush>
+            </dr:ControlTheme.Resources>
+            <dr:Setter Property="background" Value="{DynamicResource editor.surface}" />
+          </dr:ControlTheme>
+        </d:DrawingScene.Resources>
+        <d:DrawingTextBox Width="240" Height="32" Placeholder="Drawing TextBox from XAML" AutomationName="{x:Null}" />
+      </d:DrawingScene>
+    </r:DrawingContentView>
+    <r:DrawingContentView Height="64">
+      <r:DrawingContentView.Width><x:Double>640</x:Double></r:DrawingContentView.Width>
+      <d:DrawingScene>
+        <sample:RenderSampleDrawingUserControl />
+      </d:DrawingScene>
+    </r:DrawingContentView>
+    <!-- Layout declarations are compiled directly; no symbols or C# property setup. -->
+    <Grid Width="820" Height="88" ColumnDefinitions="160,*" RowDefinitions="*" ColumnSpacing="12">
+      <Button Grid.Column="0" Content="Native Grid cell" Width="140" Height="32" />
+      <r:DrawingContentView Grid.Column="1" Width="640" Height="88">
+        <d:DrawingScene>
+          <d:DrawingGrid x:Name="MarkupLayoutGrid" Width="620" Height="80" ColumnSpacing="12" RowDefinitions="*">
+            <d:DrawingGrid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" MinWidth="250" />
+              <ColumnDefinition Width="2*" MinWidth="280" />
+            </d:DrawingGrid.ColumnDefinitions>
+            <d:DrawingStack d:DrawingGrid.Column="0" Orientation="Horizontal" Spacing="8">
+              <d:DrawingTextBlock Text="XAML layout" Width="110" Height="32" TextAlignment="Center"
+                                 Wrapping="NoWrap" Foreground="{DynamicResource library.accent}" />
+              <d:DrawingTextBlock Text="row / column" Width="120" Height="32" ZIndex="1"
+                                 Trimming="CharacterEllipsis" Foreground="{DynamicResource library.accent}" />
+            </d:DrawingStack>
+            <d:DrawingStack d:DrawingGrid.Column="1" Orientation="Vertical" Spacing="4">
+              <d:DrawingTextBlock Text="Native Stack and DrawingStack share Orientation"
+                                 Width="280" Height="64" Wrapping="Wrap" Direction="Auto"
+                                 MaxLines="2" LineHeight="24" Language="{x:Null}" Background="{x:Null}" BorderBrush="{x:Null}"
+                                 Foreground="{DynamicResource library.accent}" />
+            </d:DrawingStack>
+          </d:DrawingGrid>
+        </d:DrawingScene>
+      </r:DrawingContentView>
+    </Grid>
+    <r:DrawingContentView Width="640" Height="48">
+      <d:DrawingScene x:Name="DiscoveredBindingScene" x:DataType="sample:RenderSampleBindingModel">
+        <d:DrawingStack Orientation="Horizontal" Spacing="8">
+          <d:DrawingButton x:Name="ToggleBindingButton" Content="Toggle typed brush" Width="180" Height="32" />
+          <d:DrawingTextBlock Text="Discovered XAML binding" Width="260" Height="32"
+                             Foreground="{Binding Accent, Converter=sample:RenderSampleBindingConverters.Identity}" />
+          <d:DrawingImageView Width="32" Height="32" Source="{Binding Icon, TargetNullValue={x:Null}}" />
+        </d:DrawingStack>
+      </d:DrawingScene>
+    </r:DrawingContentView>
+    <r:DrawingContentView Width="640" Height="88">
+      <d:DrawingScene x:Name="DynamicGridScene" x:DataType="sample:RenderSampleBindingModel">
+        <d:DrawingStack Orientation="Vertical" Spacing="4">
+          <d:DrawingButton Content="Change track / add / replace collection" Width="360" Height="32" />
+          <d:DrawingGrid Width="620" Height="44" ColumnDefinitions="{Binding Columns}" ColumnSpacing="8">
+            <d:DrawingGrid.RowDefinitions><RowDefinition Height="{Binding TrackHeight}" /></d:DrawingGrid.RowDefinitions>
+            <d:DrawingTextBlock Text="Dynamic first column" Foreground="{Binding Accent}" />
+            <d:DrawingTextBlock Text="Observable collection / typed GridLength" d:DrawingGrid.Column="1" Foreground="{Binding Accent}" />
+          </d:DrawingGrid>
+        </d:DrawingStack>
+      </d:DrawingScene>
+    </r:DrawingContentView>
+    <r:DrawingContentView Width="640" Height="64">
+      <r:DrawingContentView.Styles>
+        <Style Selector="DrawingButton.value-object-demo">
+          <Setter Property="Background"><Setter.Value>
+            <m:LinearGradientBrush xmlns:m="using:MicroSugar.Mxui.Media" StartPoint="0,0" EndPoint="1,0">
+              <m:LinearGradientBrush.GradientStops>
+                <m:GradientStop Offset="0"><m:GradientStop.Color>#1677ff</m:GradientStop.Color></m:GradientStop>
+                <m:GradientStop Offset="1" Color="#4096ff"/>
+              </m:LinearGradientBrush.GradientStops>
+            </m:LinearGradientBrush>
+          </Setter.Value></Setter>
+          <Setter Property="FontFamily"><Setter.Value><FontFamily xmlns="using:MicroSugar.Mxui.Typography">system</FontFamily></Setter.Value></Setter>
+          <Setter Property="FontWeight"><Setter.Value><FontWeight xmlns="using:MicroSugar.Mxui.Typography">bold</FontWeight></Setter.Value></Setter>
+          <Setter Property="CornerRadius"><Setter.Value><CornerRadius xmlns="using:MicroSugar.Mxui" TopLeft="6" TopRight="6" BottomRight="6" BottomLeft="6"/></Setter.Value></Setter>
+          <Setter Property="button-padding"><Setter.Value><Thickness xmlns="using:MicroSugar.Mxui" Left="15" Top="5" Right="15" Bottom="5"/></Setter.Value></Setter>
+        </Style>
+      </r:DrawingContentView.Styles>
+      <d:DrawingScene x:Name="CustomValueScene" x:DataType="sample:RenderSampleMetricModel">
+        <d:DrawingStack Orientation="Vertical" Spacing="4">
+          <d:DrawingButton x:Name="AdvanceMetricButton" Classes="value-object-demo" Content="Advance third-party metric" Width="420" Height="28" />
+          <sample:DrawingSampleMeter SampleReading="{Binding Reading}" SampleRange="0, 100" Width="620" Height="28">
+            <sample:DrawingSampleMeter.FontFamily><FontFamily xmlns="using:MicroSugar.Mxui.Typography">system</FontFamily></sample:DrawingSampleMeter.FontFamily>
+            <sample:DrawingSampleMeter.FontWeight><FontWeight xmlns="using:MicroSugar.Mxui.Typography">bold</FontWeight></sample:DrawingSampleMeter.FontWeight>
+            <sample:DrawingSampleMeter.CornerRadius><CornerRadius xmlns="using:MicroSugar.Mxui">6</CornerRadius></sample:DrawingSampleMeter.CornerRadius>
+            <sample:DrawingSampleMeter.SampleLayout>
+              <sample:SampleMeterLayout>
+                <sample:SampleMeterLayout.Insets><Thickness xmlns="using:MicroSugar.Mxui" Left="4" Right="4"/></sample:SampleMeterLayout.Insets>
+                <sample:SampleMeterLayout.Track><GridLength xmlns="using:MicroSugar.Mxui" Value="2" GridUnitType="Star"/></sample:SampleMeterLayout.Track>
+                <sample:SampleMeterLayout.Corners>6</sample:SampleMeterLayout.Corners>
+              </sample:SampleMeterLayout>
+            </sample:DrawingSampleMeter.SampleLayout>
+            <sample:DrawingSampleMeter.Resources>
+              <sample:SampleTextAppearance x:Key="MeterAppearance" Family="system" Weight="bold" Style="normal">
+                <sample:SampleTextAppearance.Foreground>
+                  <SolidColorBrush xmlns="using:MicroSugar.Mxui.Media" Color="#1677ff" />
+                </sample:SampleTextAppearance.Foreground>
+              </sample:SampleTextAppearance>
+            </sample:DrawingSampleMeter.Resources>
+            <sample:DrawingSampleMeter.SamplePresets>
+              <sample:SampleMetric>3</sample:SampleMetric><sample:SampleMetric>9</sample:SampleMetric>
+            </sample:DrawingSampleMeter.SamplePresets>
+          </sample:DrawingSampleMeter>
+        </d:DrawingStack>
+      </d:DrawingScene>
+    </r:DrawingContentView>
+    <Grid x:Name="NativeDynamicGrid" Width="640" Height="32" ColumnSpacing="8">
+      <Button Content="Native shared tracks" Grid.Column="0" />
+      <Button Content="Same observable source, native layout" Grid.Column="1" />
+    </Grid>
+    <r:DrawingContentView Width="640" Height="104">
+      <d:DrawingScene x:Name="FontAssetScene" FontFamily="embedded(&quot;sample-body&quot;), Segoe UI, DejaVu Sans, Helvetica Neue, system">
+        <d:DrawingStack Orientation="Vertical" Spacing="4">
+          <d:DrawingButton Content="Font: application candidates (click to switch)" Width="460" Height="32"/>
+          <d:DrawingTextBlock Text="Font asset / ordered fallback: Hello 中文 café Ω" Width="620" Height="28"/>
+          <d:DrawingTextBox Text="Edit: 中文 é Ω — caret and selection use the same font" Width="620" Height="32"/>
+        </d:DrawingStack>
+      </d:DrawingScene>
+    </r:DrawingContentView>
+    <TextBlock x:Name="NativeFontExample" Text="Native uses the same font request: Hello 中文 café Ω" Height="28">
+      <TextBlock.Width><x:Double>640</x:Double></TextBlock.Width>
+    </TextBlock>
+  </StackPanel>
+</Window>

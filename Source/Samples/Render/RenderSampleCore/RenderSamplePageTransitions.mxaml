@@ -1,0 +1,49 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="MicroSugar.Mxui.RenderSample.RenderSamplePageTransitions">
+  <DrawingStack x:Name="TransitionLayout" Spacing="12">
+    <DrawingTextBlock Text="Composition · 页面切换" FontSize="24" />
+    <DrawingTextBlock Text="仿照 WinUI Page transitions：进入、同级滑动、深入 / 返回和无动画。两页共用一个裁剪视口；动效只改变显示值，不修改布局或模型绑定。" Wrapping="Wrap" />
+    <DrawingGrid ColumnDefinitions="*,*" RowDefinitions="44,44" ColumnSpacing="8" RowSpacing="8">
+      <DrawingButton x:Name="EntranceMode" Content="进入 Entrance" />
+      <DrawingButton x:Name="SlideMode" Content="滑动 Slide" DrawingGrid.Column="1" />
+      <DrawingButton x:Name="DrillMode" Content="深入 Drill" DrawingGrid.Row="1" />
+      <DrawingButton x:Name="SuppressMode" Content="无动画 Suppress" DrawingGrid.Row="1" DrawingGrid.Column="1" />
+    </DrawingGrid>
+    <DrawingTextBlock x:Name="ModeDescription" Text="当前：进入 · 上滑 + 淡入" Wrapping="Wrap" />
+    <DrawingGrid ColumnDefinitions="*,*,*" ColumnSpacing="8" Height="44">
+      <DrawingButton x:Name="FirstPage" Content="首页" />
+      <DrawingButton x:Name="NextPage" Content="详情" DrawingGrid.Column="1" />
+      <DrawingButton x:Name="BackPage" Content="返回" DrawingGrid.Column="2" IsEnabled="False" />
+    </DrawingGrid>
+    <DrawingGrid x:Name="PageViewport" Height="380" ClipToBounds="True" Background="#e6f4ff">
+      <DrawingBorder x:Name="OverviewPage" Background="#143d66" Padding="20" DrawingComposition.CacheMode="Commands">
+        <DrawingStack Spacing="14">
+          <DrawingTextBlock Text="01 · Overview" FontSize="26" Foreground="#ffffff" />
+          <DrawingTextBlock Text="选择动效后打开详情页。快速反复切换不会累积动画，也不会把旧页面留在屏幕上。" Foreground="#d6eaff" Wrapping="Wrap" />
+          <DrawingBorder Background="#285b89" Padding="12" CornerRadius="8" Height="76">
+            <DrawingTextBlock Text="Mxui · ONE SHARED SCENE" Foreground="#ffffff" FontSize="18" Wrapping="Wrap" VerticalAlignment="Center" />
+          </DrawingBorder>
+          <DrawingButton x:Name="OpenDetails" Content="查看详情 →" Height="44" />
+          <DrawingTextBlock Text="页面内容、操作和样式均来自 RenderSampleCore。" Foreground="#d6eaff" Wrapping="Wrap" />
+        </DrawingStack>
+      </DrawingBorder>
+      <DrawingBorder x:Name="DetailsPage" Background="#185b4a" Padding="20" IsVisible="False" DrawingComposition.CacheMode="Commands">
+        <DrawingStack Spacing="14">
+          <DrawingTextBlock Text="02 · Details" FontSize="26" Foreground="#ffffff" />
+          <DrawingTextBlock Text="Drill 模式前进时从较小比例进入，返回时从较大比例恢复；Slide 模式返回方向相反。" Foreground="#dcfff2" Wrapping="Wrap" />
+          <DrawingBorder Background="#287a65" Padding="12" CornerRadius="8" Height="76">
+            <DrawingTextBlock Text="同一布局 · 不同显示位置" Foreground="#ffffff" FontSize="18" Wrapping="Wrap" VerticalAlignment="Center" />
+          </DrawingBorder>
+          <DrawingButton x:Name="DetailsAction" Content="详情操作：0" Height="44" />
+          <DrawingTextBlock Text="操作计数在本示例前进 / 返回后保留。" Foreground="#dcfff2" Wrapping="Wrap" />
+        </DrawingStack>
+      </DrawingBorder>
+    </DrawingGrid>
+    <DrawingGrid ColumnDefinitions="*,*" ColumnSpacing="8" Height="44">
+      <DrawingButton x:Name="PauseTransition" Content="暂停 / 继续" />
+      <DrawingButton x:Name="FinishTransition" Content="完成当前切换" DrawingGrid.Column="1" />
+    </DrawingGrid>
+    <DrawingButton x:Name="ResetNavigation" Content="重置页面与历史" Height="44" />
+    <DrawingTextBlock x:Name="TransitionStatus" Text="首页已显示；选择模式后点击详情。共享 Composition 不等于原生独立线程卸载。" Wrapping="Wrap" />
+  </DrawingStack>
+</DrawingUserControl>

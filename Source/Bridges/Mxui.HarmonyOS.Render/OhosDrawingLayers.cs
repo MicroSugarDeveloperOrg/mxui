@@ -1,0 +1,176 @@
+using MicroSugar.Mxui.HarmonyOS.Native;
+using MicroSugar.Mxui.Media;
+using MicroSugar.Mxui.Rendering;
+
+namespace MicroSugar.Mxui.HarmonyOS.Rendering;
+
+public sealed unsafe partial class OhosDrawingSnapshotBackend
+{
+    internal sealed partial class OhosDrawingContext
+    {
+        private sealed record Shadow(Shadow? Parent, int Depth, nint Canvas, nint Bitmap, int Width, int Height,
+            Rect Bounds, Point Scale, double Sigma, double X, double Y, Color Color);
+        private Shadow? _shadow;
+
+        public bool SupportsBlendMode(DrawingBlendMode mode) => mode is >= DrawingBlendMode.SourceOver and <= DrawingBlendMode.Luminosity;
+
+        internal static int Blend(DrawingBlendMode mode) => mode switch
+        {
+            DrawingBlendMode.Source => 1,
+            DrawingBlendMode.Destination => 2,
+            >= DrawingBlendMode.DestinationOver and <= DrawingBlendMode.Plus => (int)mode + 1,
+            >= DrawingBlendMode.Screen and <= DrawingBlendMode.Luminosity => (int)mode + 2,
+            _ => 3
+        };
+
+        public IDrawingState PushOpacity(double opacity) => Layer(opacity, DrawingBlendMode.SourceOver, null, 0, long.MaxValue);
+        public IDrawingState PushOpacity(double opacity, Rect sourceBounds) => Layer(opacity, DrawingBlendMode.SourceOver, sourceBounds, 0, long.MaxValue);
+        public IDrawingState PushBlendLayer(double opacity, DrawingBlendMode blendMode, Rect? sourceBounds, long budgetBytes)
+            => Layer(opacity, blendMode, sourceBounds, 0, budgetBytes);
+        public IDrawingState PushBlur(double sigma, long budgetBytes) => Layer(1, DrawingBlendMode.SourceOver, null, sigma, budgetBytes);
+        public IDrawingState PushBlur(double sigma, long budgetBytes, Rect sourceBounds)
+            => Layer(1, DrawingBlendMode.SourceOver, sourceBounds, sigma, budgetBytes);
+
+        private Rect ClipBounds()
+        {
+            nint rect = Require(CreateRect(default));
+            try
+            {
+                Abi.OH_Drawing_CanvasGetLocalClipBounds(canvas, rect);
+                double x = Abi.OH_Drawing_RectGetLeft(rect), y = Abi.OH_Drawing_RectGetTop(rect);
+                return new Rect(x, y, Abi.OH_Drawing_RectGetRight(rect) - x, Abi.OH_Drawing_RectGetBottom(rect) - y);
+            }
+            finally { Abi.OH_Drawing_RectDestroy(rect); }
+        }
+
+        private IDrawingState Layer(double opacity, DrawingBlendMode mode, Rect? bounds, double sigma, long budget)
+        {
+            Check();
+            if (!double.IsFinite(opacity) || opacity < 0 || opacity > 1) throw new ArgumentOutOfRangeException(nameof(opacity));
+            if (sigma != 0) _ = new DrawingBlurEffect(sigma);
+            if (budget != long.MaxValue) Measure(bounds ?? ClipBounds(), sigma, RasterScale, budget);
+            nint brush = Require(Abi.OH_Drawing_BrushCreate()), rect = 0;
+            try
+            {
+                if (bounds.HasValue) rect = Require(CreateRect(bounds.Value));
+                Abi.OH_Drawing_BrushSetAlpha(brush, (byte)Math.Round(opacity * 255));
+                Abi.OH_Drawing_BrushSetBlendMode(brush, Blend(mode));
+                if (sigma > 0) Filter(brush, sigma, sigma, null);
+                Abi.OH_Drawing_CanvasSaveLayer(canvas, rect, brush);
+                _saveDepth++;
+                return new StateScope(this);
+            }
+            finally
+            {
+                if (rect != 0) Abi.OH_Drawing_RectDestroy(rect);
+                Abi.OH_Drawing_BrushDestroy(brush);
+            }
+        }
+
+        private static nint Require(nint handle) => handle != 0 ? handle : throw new InvalidOperationException("OH_Drawing layer allocation failed.");
+
+        internal static (int Width, int Height) Measure(Rect bounds, double sigma, Point scale, long budget)
+        {
+            int width = Math.Max(1, checked((int)Math.Ceiling(bounds.Width * scale.X)));
+            int height = Math.Max(1, checked((int)Math.Ceiling(bounds.Height * scale.Y)));
+            double bytes = 4 * (width + 2 * Math.Ceiling(3 * sigma * scale.X)) * (height + 2 * Math.Ceiling(3 * sigma * scale.Y));
+            if (bytes > budget) throw new InvalidOperationException("HarmonyOS effect exceeds the layer budget.");
+            return (width, height);
+        }
+
+        private static void Filter(nint brush, double sx, double sy, Color? color)
+        {
+            nint filter = Require(Abi.OH_Drawing_FilterCreate()), blur = 0, tint = 0;
+            try
+            {
+                if (sx > 0 || sy > 0)
+                {
+                    blur = Require(Abi.OH_Drawing_ImageFilterCreateBlur((float)sx, (float)sy, 3, 0)); // DECAL
+                    Abi.OH_Drawing_FilterSetImageFilter(filter, blur);
+                }
+                if (color.HasValue)
+                {
+                    tint = Require(Abi.OH_Drawing_ColorFilterCreateBlendMode(ToArgb(color.Value), 5)); // SRC_IN
+                    Abi.OH_Drawing_FilterSetColorFilter(filter, tint);
+                }
+                Abi.OH_Drawing_BrushSetFilter(brush, filter);
+            }
+            finally
+            {
+                if (blur != 0) Abi.OH_Drawing_ImageFilterDestroy(blur);
+                if (tint != 0) Abi.OH_Drawing_ColorFilterDestroy(tint);
+                Abi.OH_Drawing_FilterDestroy(filter);
+            }
+        }
+
+        public IDrawingState PushDropShadow(double sigma, double offsetX, double offsetY, Color color, long budgetBytes)
+        {
+            Check();
+            return PushDropShadow(sigma, offsetX, offsetY, color, budgetBytes, ClipBounds());
+        }
+
+        public IDrawingState PushDropShadow(double sigma, double offsetX, double offsetY, Color color, long budgetBytes, Rect sourceBounds)
+        {
+            Check();
+            _ = new DrawingDropShadowEffect(sigma, offsetX, offsetY, color);
+            if (color.A == 0 || sourceBounds.IsEmpty) return Save();
+            var (width, height) = Measure(sourceBounds, sigma, RasterScale, budgetBytes);
+            nint bitmap = shadows?.Take(width, height) ?? 0, child = 0;
+            try
+            {
+                if (bitmap == 0)
+                {
+                    bitmap = Require(Abi.OH_Drawing_BitmapCreate());
+                    var format = new OhosDrawingBitmapFormat { ColorFormat = OhosColorFormat.Rgba8888, AlphaFormat = OhosAlphaFormat.Premul };
+                    Abi.OH_Drawing_BitmapBuild(bitmap, (uint)width, (uint)height, (nint)(&format));
+                    Require(Abi.OH_Drawing_BitmapGetPixels(bitmap));
+                }
+                child = Require(Abi.OH_Drawing_CanvasCreate());
+                Abi.OH_Drawing_CanvasBind(child, bitmap);
+                Abi.OH_Drawing_CanvasClear(child, 0);
+                Abi.OH_Drawing_CanvasScale(child, (float)RasterScale.X, (float)RasterScale.Y);
+                Abi.OH_Drawing_CanvasTranslate(child, (float)-sourceBounds.X, (float)-sourceBounds.Y);
+                _shadow = new Shadow(_shadow, ++_saveDepth, canvas, bitmap, width, height, sourceBounds, RasterScale, sigma, offsetX, offsetY, color);
+                canvas = child;
+                return new StateScope(this);
+            }
+            catch
+            {
+                if (child != 0) Abi.OH_Drawing_CanvasDestroy(child);
+                if (bitmap != 0) Abi.OH_Drawing_BitmapDestroy(bitmap);
+                throw;
+            }
+        }
+
+        private void FinishShadow(Shadow shadow)
+        {
+            _shadow = shadow.Parent;
+            Abi.OH_Drawing_CanvasDestroy(canvas);
+            canvas = shadow.Canvas;
+            nint brush = 0;
+            try
+            {
+                if (_disposed) return;
+                brush = Require(Abi.OH_Drawing_BrushCreate());
+                Filter(brush, shadow.Sigma * shadow.Scale.X, shadow.Sigma * shadow.Scale.Y, shadow.Color);
+                Abi.OH_Drawing_CanvasSave(canvas);
+                try
+                {
+                    Abi.OH_Drawing_CanvasTranslate(canvas, (float)shadow.Bounds.X, (float)shadow.Bounds.Y);
+                    Abi.OH_Drawing_CanvasScale(canvas, (float)(1 / shadow.Scale.X), (float)(1 / shadow.Scale.Y));
+                    Abi.OH_Drawing_CanvasAttachBrush(canvas, brush);
+                    try { Abi.OH_Drawing_CanvasDrawBitmap(canvas, shadow.Bitmap, (float)(shadow.X * shadow.Scale.X), (float)(shadow.Y * shadow.Scale.Y)); }
+                    finally { Abi.OH_Drawing_CanvasDetachBrush(canvas); }
+                    Abi.OH_Drawing_CanvasDrawBitmap(canvas, shadow.Bitmap, 0, 0);
+                }
+                finally { Abi.OH_Drawing_CanvasRestore(canvas); }
+            }
+            finally
+            {
+                if (brush != 0) Abi.OH_Drawing_BrushDestroy(brush);
+                if (shadows == null || _disposed) Abi.OH_Drawing_BitmapDestroy(shadow.Bitmap);
+                else shadows.Return(shadow.Bitmap, shadow.Width, shadow.Height);
+            }
+        }
+    }
+}

@@ -1,0 +1,20 @@
+<DrawingContentControl xmlns="urn:mxui:drawing">
+  <DrawingContentControl.Decorations>
+    <DrawingContentControl>
+      <DrawingContentControl.Resources>
+        <DrawingButton x:Key="sharedDecoration" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" content="Resource" />
+      </DrawingContentControl.Resources>
+      <DrawingContentControl.Decorations>
+        <DrawingButton content="Before" />
+        {StaticResource sharedDecoration} <SmokeTrackedPanel />
+        <DrawingContentControl>
+          <DrawingContentControl.Decorations>
+            <SmokeTrackedPanel /> {BorrowedObject externalNestedDecoration}
+          </DrawingContentControl.Decorations>
+        </DrawingContentControl>
+        {BorrowedObject externalDecoration}
+        <DrawingButton content="After" />
+      </DrawingContentControl.Decorations>
+    </DrawingContentControl>
+  </DrawingContentControl.Decorations>
+</DrawingContentControl>

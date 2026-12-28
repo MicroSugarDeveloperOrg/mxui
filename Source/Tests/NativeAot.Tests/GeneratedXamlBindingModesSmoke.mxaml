@@ -1,0 +1,11 @@
+<DrawingPanel xmlns="urn:mxui:drawing" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <DrawingButton x:Name="twoWay" content="{Binding Profile.Caption, Mode=TwoWay}" />
+  <DrawingButton x:Name="oneTime" content="{Binding Caption, Mode=OneTime, FallbackValue=Frozen}" />
+  <DrawingButton x:Name="source" content="Original" />
+  <DrawingButton x:Name="treeTwoWay" content="{Binding content, ElementName=source, Mode=TwoWay}" />
+  <DrawingButton x:Name="convertedTwoWay" content="{Binding Profile.Caption, Mode=TwoWay, Converter=RoundTrip, ConverterParameter=Pre}" />
+  <DrawingButton x:Name="sourceOnly" content="{Binding Caption, Mode=OneWayToSource}" />
+  <DrawingButton x:Name="externalStatic" content="{Binding Caption, Source={StaticResource vm}, FallbackValue=Wait}" />
+  <DrawingButton x:Name="externalDynamic" content="{Binding Caption, Source={DynamicResource vm}, Mode=TwoWay, FallbackValue=Wait}" />
+  <DrawingButton x:Name="externalOneTime" content="{Binding Caption, Source={DynamicResource vm}, Mode=OneTime, FallbackValue=Wait}" />
+</DrawingPanel>

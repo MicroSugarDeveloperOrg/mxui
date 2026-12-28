@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<RootNamespace>MicroSugar.Mxui.Rendering.ThreeD</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<InternalsVisibleTo Include="Mxui.Render3D.Direct3D11" />
+		<InternalsVisibleTo Include="Mxui.WinUI.Render3D" />
+		<InternalsVisibleTo Include="Mxui.Wasm.Render3D" />
+		<ProjectReference Include="../Render/Render.csproj" />
+	</ItemGroup>
+</Project>

@@ -1,0 +1,70 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sample="using:MicroSugar.Mxui.RenderSample" x:Class="MicroSugar.Mxui.RenderSample.RenderSampleComposition">
+  <DrawingUserControl.Styles>
+    <Style Selector="DrawingCanvas.auto-xaml">
+      <Setter Property="DrawingComposition.PreferNativeStyleAnimations" Value="True" />
+      <Style.Animations>
+        <Animation Duration="0:0:1" FillMode="Both" Easing="Linear">
+          <KeyFrame Cue="0%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+          <KeyFrame Cue="100%"><Setter Property="Opacity" Value="0.35" /></KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+    <Style Selector="DrawingCanvas.transform-scale">
+      <Setter Property="DrawingComposition.PreferNativeStyleAnimations" Value="True" />
+      <Style.Animations>
+        <Animation Duration="0:0:1" FillMode="Both" Easing="EaseInOut">
+          <KeyFrame Cue="0%"><Setter Property="RenderTransform" Value="scale(1, 1)" /></KeyFrame>
+          <KeyFrame Cue="100%"><Setter Property="RenderTransform" Value="scale(1.25, 0.8)" /></KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+    <!-- Diagnostic declarations are not attached to the interactive button or activated automatically. -->
+    <Style Selector="DrawingBorder.offload-xaml-probe">
+      <Style.Animations>
+        <Animation Duration="0:0:1" Delay="0:0:0.05" IterationCount="2" PlaybackDirection="Alternate" FillMode="Both" Easing="EaseInOut">
+          <KeyFrame Cue="0%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+          <KeyFrame Cue="100%"><Setter Property="Opacity" Value="0.35" /></KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+  </DrawingUserControl.Styles>
+  <DrawingStack x:Name="CompositionLayout" Spacing="12">
+    <DrawingTextBlock Text="Composition：显示位移 / 缩放 / 透明度与布局、Binding 分离。Native 和可选 Skia 共用；不宣称所有后端有独立动画或 GPU。" Wrapping="Wrap" />
+    <DrawingAdornerDecorator x:Name="CompositionAdornerScope" Height="180">
+      <DrawingDecorator Padding="12">
+        <sample:CompositionCounterButton x:Name="CompositedButton" Content="点击移动后的按钮" Width="200" Height="44" HorizontalAlignment="Left" VerticalAlignment="Top" DrawingComposition.CacheMode="Commands">
+          <sample:CompositionCounterButton.Flyout>
+            <DrawingFlyout Placement="Bottom">
+              <DrawingTextBlock Text="弹层跟随当前显示位置；这不是越过原生 WebView 的全局浮层。" Wrapping="Wrap" />
+            </DrawingFlyout>
+          </sample:CompositionCounterButton.Flyout>
+        </sample:CompositionCounterButton>
+      </DrawingDecorator>
+    </DrawingAdornerDecorator>
+    <DrawingButton x:Name="AnimatePresentation" Content="位移 + 缩放 + 透明度（可重定向）" Height="44" />
+    <DrawingButton x:Name="CancelPresentation" Content="取消并恢复初始显示值" Height="44" />
+    <DrawingButton x:Name="PausePresentation" Content="暂停 / 继续" Height="44" />
+    <DrawingButton x:Name="AnimateLayout" Content="对比：Width 走原有布局动画" Height="44" />
+    <DrawingButton x:Name="ChangeContent" Content="修改内容（只重录变化内容）" Height="44" />
+    <DrawingButton x:Name="ShowCompositionStats" Content="显示后端能力 / 保留内容统计" Height="44" />
+    <DrawingButton x:Name="AnalyzeOffload" Content="分析 XAML/CSS 动画卸载资格（不启动）" Height="44" />
+    <DrawingButton x:Name="PublishDeclared" Content="发布 CSS 装饰动画（不可用时共享播放）" Height="44" />
+    <DrawingButton x:Name="InvalidateDeclared" Content="撤销装饰发布并切回共享动画" Height="44" />
+    <DrawingButton x:Name="AnimateIndependent" Content="原生独立装饰动画（支持时）" Height="44" />
+    <DrawingButton x:Name="PauseIndependent" Content="独立装饰动画：暂停 / 继续" Height="44" />
+    <DrawingButton x:Name="CancelIndependent" Content="移除独立装饰层" Height="44" />
+    <DrawingButton x:Name="SnapshotSubtree" Content="完整非交互子树：快照接管 / 共享回退" Height="44" />
+    <DrawingButton x:Name="RestoreSubtree" Content="撤销快照：恢复原树共享绘制" Height="44" />
+    <DrawingButton x:Name="AutoCssAnimation" Content="CSS opt-in：自动调度完整非交互子树" Height="44" />
+    <DrawingButton x:Name="AutoXamlAnimation" Content="XAML opt-in：自动调度同一子树" Height="44" />
+    <DrawingButton x:Name="StopAutoAnimation" Content="撤销自动动画选择器并恢复共享绘制" Height="44" />
+    <DrawingButton x:Name="ShowAutoAnimation" Content="查看自动调度状态 / 回退原因" Height="44" />
+    <DrawingButton x:Name="AnalyzeTransformOffload" Content="分析位移 / 缩放：数学兼容不等于可卸载" Height="44" />
+    <DrawingButton x:Name="AutoTranslationAnimation" Content="CSS 位移：保留精确共享矩阵动画" Height="44" />
+    <DrawingButton x:Name="AutoScaleAnimation" Content="XAML 缩放：保留共享重绘 / 效果语义" Height="44" />
+    <DrawingButton x:Name="ShowGpuSurface" Content="显示 GPU 生产者表面（平台支持时）" Height="44" />
+    <DrawingBorder x:Name="GpuSurfaceSlot" Height="80" BorderBrush="#1677ff" BorderThickness="1" IsHitTestVisible="False" />
+    <DrawingTextBlock x:Name="CompositionStatus" Text="点按钮开始。装饰框随显示变换，点击坐标与显示位置一致。" Wrapping="Wrap" />
+  </DrawingStack>
+</DrawingUserControl>

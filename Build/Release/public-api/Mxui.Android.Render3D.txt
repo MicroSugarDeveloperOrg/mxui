@@ -1,0 +1,20 @@
+package Mxui.Android.Render3D
+assembly lib/net10.0-android36.0/Mxui.Android.Render3D.dll
+protected override void MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidGlSurfaceHost.DisposeNative()
+protected override void MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidGlSurfaceHost.Submitted()
+public MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidGlSurfaceHost.AndroidGlSurfaceHost(Android.Content.Context! context)
+public MicroSugar.Mxui.Android.Rendering.ThreeD.Resource.Resource()
+public MicroSugar.Mxui.Rendering.GpuMeshUploadDiagnostics! MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidGlSurfaceHost.MeshDiagnostics { get; }
+public class MicroSugar.Mxui.Android.Rendering.ThreeD.Resource base _Microsoft.Android.Resource.Designer.Resource
+public override bool MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidGlSurfaceHost.RequestFocus()
+public override string! MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidGlSurfaceHost.Backend { get; }
+public override void MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidGlSurfaceHost.CancelFrame()
+public override void MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidGlSurfaceHost.ReleasePointer()
+public override void MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidGlSurfaceHost.RequestFrame()
+public override void MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidGlSurfaceHost.SetFrame(MicroSugar.Mxui.Rect! rect)
+public sealed class MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidGlSurfaceHost base MicroSugar.Mxui.Rendering.ThreeD.NativeRender3DSurfaceHost implements MicroSugar.Mxui.Rendering.IGpuMeshDiagnosticsFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidRender3DBuilderExtensions.UseRender3D(this MicroSugar.Mxui.ApplicationBuilder! builder)
+public static class MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidRender3DBuilderExtensions
+public void MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidGlSurfaceHost.Pause()
+public void MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidGlSurfaceHost.RefreshDisplay()
+public void MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidGlSurfaceHost.Resume()

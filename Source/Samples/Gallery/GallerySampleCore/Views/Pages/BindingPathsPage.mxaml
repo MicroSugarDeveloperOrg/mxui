@@ -1,0 +1,88 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="using:MicroSugar.Mxui.GallerySample.ViewModels.Pages" xmlns:d="using:MicroSugar.Mxui.DrawControls"
+                    x:Class="MicroSugar.Mxui.GallerySample.BindingPathsPage" x:DataType="vm:BindingPathsPageViewModel">
+  <DrawingUserControl.Resources>
+    <ResourceDictionary>
+      <ControlTemplate x:Key="ContactStack" TargetType="d:DrawingContentControl">
+        <DrawingStack Spacing="6">
+          <DrawingTextBlock Text="模板联系人"/>
+          <DrawingTextBox x:Name="PART_ContactEditor" x:DataType="vm:BindingPathsPageViewModel"
+                          AutomationName="模板联系人" Text="{Binding TemplateContact, Mode=TwoWay}"/>
+        </DrawingStack>
+      </ControlTemplate>
+      <ControlTemplate x:Key="ContactGrid" TargetType="d:DrawingContentControl">
+        <DrawingGrid RowDefinitions="Auto,Auto,Auto" RowSpacing="6">
+          <DrawingTextBlock Text="模板联系人"/>
+          <DrawingStack DrawingGrid.Row="1" Spacing="6">
+            <DrawingGrid>
+              <DrawingTextBox x:Name="PART_ContactEditor" x:DataType="vm:BindingPathsPageViewModel"
+                              AutomationName="模板联系人" Text="{Binding TemplateContact, Mode=TwoWay}"/>
+            </DrawingGrid>
+            <DrawingComboBox x:Name="PART_ContactChoice" x:DataType="vm:BindingPathsPageViewModel"
+                             ItemsSource="{Binding TemplateChoices}" IsEnabled="{Binding !IsBusy}" PlaceholderText="选择模板联系人类型"/>
+          </DrawingStack>
+          <DrawingButton DrawingGrid.Row="2" x:DataType="vm:BindingPathsPageViewModel"
+                         Content="填入模板联系人" Command="{Binding RenameTemplateContact}"/>
+        </DrawingGrid>
+      </ControlTemplate>
+    </ResourceDictionary>
+  </DrawingUserControl.Resources>
+  <DrawingStack Classes="page" Spacing="18">
+    <DrawingTextBlock Classes="page-title" Text="{Binding Title}" FontSize="30" FontWeight="Bold"/>
+    <DrawingTextBlock Classes="page-description" Text="{Binding Description}" Wrapping="Wrap"/>
+    <DrawingContentControl x:Name="ContactHost" StyleId="contact-stack" Width="420" HorizontalAlignment="Left"/>
+    <DrawingTextBlock Text="{Binding TemplateContact}"/>
+    <DrawingStack Orientation="Horizontal" Spacing="8">
+      <DrawingButton Content="替换联系人模板" x:Name="ReplaceContactTemplate" Focusable="False"/>
+      <DrawingButton Content="修改模板联系人" Command="{Binding RenameTemplateContact}"/>
+      <DrawingButton Content="切换模板选项可用状态" Command="{Binding ToggleBusy}"/>
+    </DrawingStack>
+    <DrawingTextBlock Text="People[0].Name：输入框与模型双向同步，插入、删除、替换集合或条目属性变化后自动跟随。" Wrapping="Wrap"/>
+    <DrawingTextBox x:Name="FirstPerson" Text="{Binding People[0].Name, FallbackValue='集合为空'}" IsEnabled="{Binding !IsEmpty}" Width="420" HorizontalAlignment="Left"/>
+    <DrawingTextBlock x:Name="FirstPersonEcho" Text="{Binding People[0].Name, FallbackValue='集合为空'}"/>
+    <DrawingStack Orientation="Horizontal" Spacing="10">
+      <DrawingButton Content="头部插入" Command="{Binding Insert}"/>
+      <DrawingButton Content="删除首项" Command="{Binding Remove}"/>
+      <DrawingButton Content="替换集合" Command="{Binding Replace}"/>
+      <DrawingButton Content="模型修改名称" Command="{Binding Rename}"/>
+    </DrawingStack>
+    <DrawingTextBlock Text="Contacts['primary'].Name：键使用引号，支持嵌套属性与双向写回。" Wrapping="Wrap"/>
+    <DrawingTextBox x:Name="PrimaryContact" Text="{Binding Contacts['primary'].Name}" Width="420" HorizontalAlignment="Left"/>
+    <DrawingButton Content="替换联系人字典" Command="{Binding ReplaceContact}" HorizontalAlignment="Left"/>
+    <DrawingTextBlock Text="布尔取反 !IsBusy：支持双向模式，反向写回也执行取反。" Wrapping="Wrap"/>
+    <DrawingStack Orientation="Horizontal" Spacing="14">
+      <DrawingTextBlock Text="忙碌状态" VerticalAlignment="Center"/>
+      <DrawingSwitch x:Name="BusySwitch" IsChecked="{Binding IsBusy, Mode=TwoWay}"/>
+      <DrawingButton x:Name="ReadyButton" Content="空闲时可操作" IsEnabled="{Binding !IsBusy}"/>
+    </DrawingStack>
+    <DrawingTextBlock Text="空路径 {Binding}：将当前条目作为数据交给内容控件；无需转换器。" Wrapping="Wrap"/>
+    <DrawingItemsControl ItemsSource="{Binding People}">
+      <DrawingItemsControl.ItemTemplate>
+        <DataTemplate DataType="vm:BindingPathPerson">
+          <DrawingContentControl Content="{Binding}">
+            <DrawingContentControl.ContentTemplate><DataTemplate DataType="vm:BindingPathPerson">
+              <DrawingTextBlock Text="{Binding Name}" Margin="0,4"/>
+            </DataTemplate></DrawingContentControl.ContentTemplate>
+          </DrawingContentControl>
+        </DataTemplate>
+      </DrawingItemsControl.ItemTemplate>
+    </DrawingItemsControl>
+    <DrawingTextBlock Text="数据模板布局：尺寸、内边距、间距、透明度与 Grid 跨列使用同一组模型绑定。" Wrapping="Wrap"/>
+    <DrawingStack Orientation="Horizontal" Spacing="8">
+      <DrawingButton Content="切换条目布局" Command="{Binding ToggleLayout}"/>
+      <DrawingButton Content="切换纯色／渐变" Command="{Binding TogglePaint}"/>
+    </DrawingStack>
+    <DrawingItemsControl ItemsSource="{Binding LayoutSamples}">
+      <DrawingItemsControl.ItemTemplate>
+        <DataTemplate DataType="vm:BindingPathPerson">
+          <DrawingBorder Width="{Binding CardWidth}" Padding="{Binding Insets}" Margin="0,4" Opacity="{Binding TileOpacity}" Background="{Binding Fill}">
+            <DrawingGrid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="{Binding Gap}">
+              <DrawingTextBlock Text="{Binding Name}" DrawingGrid.ColumnSpan="2"/>
+              <DrawingTextBlock Text="模型驱动布局" DrawingGrid.Row="1" DrawingGrid.ColumnSpan="{Binding CellSpan}"/>
+            </DrawingGrid>
+          </DrawingBorder>
+        </DataTemplate>
+      </DrawingItemsControl.ItemTemplate>
+    </DrawingItemsControl>
+  </DrawingStack>
+</DrawingUserControl>

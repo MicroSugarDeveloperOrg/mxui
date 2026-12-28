@@ -1,0 +1,35 @@
+<ControlTemplate xmlns="urn:mxui:drawing-template" xmlns:d="urn:mxui:drawing"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 TargetType="DrawingContentControl">
+  <d:DrawingPanel>
+    <d:DrawingPanel.Resources>
+      <d:DrawingButton x:Key="sharedDecoration" content="Resource" />
+    </d:DrawingPanel.Resources>
+    <d:DrawingContentControl x:Name="borrowedCollectionHost">
+      <d:DrawingContentControl.Decorations>
+        <d:DrawingButton content="Before" />
+        {StaticResource sharedDecoration} <d:SmokeTrackedPanel />
+        <d:DrawingContentControl>
+          <d:DrawingContentControl.Decorations>
+            <d:SmokeTrackedPanel /> {BorrowedObject externalNestedDecoration}
+          </d:DrawingContentControl.Decorations>
+        </d:DrawingContentControl>
+        {BorrowedObject externalDecoration}
+        <d:DrawingButton content="After" />
+      </d:DrawingContentControl.Decorations>
+    </d:DrawingContentControl>
+    <d:DrawingContentControl x:Name="borrowedContentHost">
+      <d:DrawingContentControl.Content>{BorrowedObject externalContent}</d:DrawingContentControl.Content>
+    </d:DrawingContentControl>
+    <d:DrawingContentControl x:Name="borrowedNestedContentHost">
+      <d:DrawingContentControl.Content>
+        <d:DrawingContentControl>
+          <d:DrawingContentControl.Content>{BorrowedObject externalNestedContent}</d:DrawingContentControl.Content>
+        </d:DrawingContentControl>
+      </d:DrawingContentControl.Content>
+    </d:DrawingContentControl>
+    <d:DrawingScrollViewer x:Name="borrowedScroll">
+      <d:DrawingScrollViewer.Items>{BorrowedObject externalItems}</d:DrawingScrollViewer.Items>
+    </d:DrawingScrollViewer>
+  </d:DrawingPanel>
+</ControlTemplate>

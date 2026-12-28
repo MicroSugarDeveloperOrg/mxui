@@ -1,0 +1,21 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.MergedDictionaries><ResourceInclude Source="DrawingButton.mxaml" /></ResourceDictionary.MergedDictionaries>
+  <ControlTheme x:Key="AntDesignDataGridFilterButtonTheme" TargetType="{x:Type d:DrawingButton}" BasedOn="{StaticResource {x:Type d:DrawingButton}}">
+    <Setter Property="Width" Value="26" />
+    <Setter Property="Height" Value="26" />
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingDataGridColumnHeader}" TargetType="{x:Type d:DrawingDataGridColumnHeader}">
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingGrid ColumnDefinitions="*,Auto,6" Background="{TemplateBinding Background}">
+        <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Padding="8,0" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
+        <d:DrawingButton x:Name="PART_FilterButton" Theme="{StaticResource AntDesignDataGridFilterButtonTheme}" DrawingGrid.Column="1" Content="▽" Padding="0" BorderThickness="0" Foreground="{TemplateBinding Foreground}" IsVisible="{TemplateBinding CanFilter}" d:DrawingControlText.AutomationNameKey="Grid.Filter" />
+        <d:DrawingBorder DrawingGrid.Column="2" Width="1" HorizontalAlignment="Right" Margin="0,8" IsHitTestVisible="False" Background="{TemplateBinding SeparatorBrush}" IsVisible="{TemplateBinding AreSeparatorsVisible}" />
+        <d:DrawingThumb x:Name="PART_ResizeThumb" IsVisible="{TemplateBinding CanResize}" DrawingGrid.Column="2" Cursor="SizeLeftRight" Width="Auto" Height="Auto" Background="{DynamicResource antd.border}" />
+      </d:DrawingGrid>
+    </ControlTemplate></Setter>
+    <Setter Property="Background" Value="{DynamicResource antd.surface-disabled}" /><Setter Property="SeparatorBrush" Value="{DynamicResource antd.border}" /><Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="Cursor" Value="Hand" /><Setter Property="Height" Value="Auto" /><Setter Property="MinWidth" Value="0" />
+    <Style Selector="^:hover"><Setter Property="Background" Value="{DynamicResource antd.fill-tertiary}" /></Style>
+    <Style Selector="^[IsFiltered=true]"><Setter Property="Foreground" Value="{DynamicResource antd.primary}" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

@@ -1,0 +1,19 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingTimePickerPresenter}" TargetType="{x:Type d:DrawingTimePickerPresenter}">
+    <Setter Property="Template"><ControlTemplate>
+      <a:AntDesignTimePickerLayout><d:DrawingGrid RowDefinitions="auto,auto">
+
+        <d:DrawingStack Orientation="Horizontal" Spacing="0">
+          <d:DrawingListBox x:Name="PART_Hour" Width="{DynamicResource antd.time-picker.column-width}" Height="{DynamicResource antd.time-picker.column-height}" ItemExtent="{DynamicResource antd.time-picker.cell-height}" BorderThickness="0" CornerRadius="0" d:DrawingControlText.AutomationNameKey="Time.Hour" />
+          <d:DrawingListBox x:Name="PART_Minute" Width="{DynamicResource antd.time-picker.column-width}" Height="{DynamicResource antd.time-picker.column-height}" ItemExtent="{DynamicResource antd.time-picker.cell-height}" BorderThickness="0" CornerRadius="0" d:DrawingControlText.AutomationNameKey="Time.Minute" />
+          <d:DrawingListBox x:Name="PART_Second" Width="{DynamicResource antd.time-picker.column-width}" Height="{DynamicResource antd.time-picker.column-height}" ItemExtent="{DynamicResource antd.time-picker.cell-height}" BorderThickness="0" CornerRadius="0" IsVisible="{TemplateBinding UseSeconds}" d:DrawingControlText.AutomationNameKey="Time.Second" />
+          <d:DrawingListBox x:Name="PART_PeriodList" Width="{DynamicResource antd.time-picker.column-width}" Height="{DynamicResource antd.time-picker.column-height}" ItemExtent="{DynamicResource antd.time-picker.cell-height}" BorderThickness="0" CornerRadius="0" IsVisible="{TemplateBinding IsTwelveHourClock}" />
+        </d:DrawingStack>
+        <d:DrawingGrid d:DrawingGrid.Row="1" ColumnDefinitions="*,auto" Margin="8" MinHeight="32">
+          <d:DrawingButton x:Name="PART_NowButton" d:DrawingControlText.ContentKey="Time.Now" Classes="link" HorizontalAlignment="Left" />
+          <d:DrawingButton x:Name="PART_AcceptButton" IsEnabled="{TemplateBinding CanConfirm}" IsVisible="{TemplateBinding IsConfirmationRequired}" d:DrawingGrid.Column="1" d:DrawingControlText.ContentKey="Common.Ok" Classes="primary small" />
+        </d:DrawingGrid>
+      </d:DrawingGrid></a:AntDesignTimePickerLayout>
+    </ControlTemplate></Setter>
+  </ControlTheme>
+</ResourceDictionary>

@@ -1,0 +1,49 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources"
+                    xmlns:d="using:MicroSugar.Mxui.DrawControls"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingCheckBox}" TargetType="{x:Type d:DrawingCheckBox}">
+    <Setter Property="Cursor" Value="Hand" />
+    <Style Selector="^:disabled"><Setter Property="Cursor" Value="No" /></Style>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <d:DrawingGrid ColumnDefinitions="24,*" IsHitTestVisible="False">
+          <d:DrawingCheckIndicator x:Name="PART_Indicator" Width="16" Height="16" VerticalAlignment="Center"
+              CornerRadius="3" IsRound="False"
+              IsChecked="{TemplateBinding IsChecked}"
+              Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+              BorderThickness="{TemplateBinding BorderThickness}" />
+          <d:DrawingContentPresenter x:Name="PART_ContentPresenter" DrawingGrid.Column="1"
+              RecognizesAccessKey="True"
+              Padding="{TemplateBinding Padding}"
+              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+          <d:DrawingFocusAdorner x:Name="PART_FocusAdorner" Opacity="0" IsInset="True" Width="16" Height="16" HorizontalAlignment="Left" VerticalAlignment="Center" BorderThickness="1" BorderBrush="{DynamicResource antd.focus}" CornerRadius="3" />
+        </d:DrawingGrid>
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="Background" Value="{DynamicResource antd.surface}" />
+    <Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource antd.border}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource antd.corner-radius}" />
+    <Setter Property="MinHeight" Value="{OnPlatform Default=0, Android={DynamicResource antd.touch-target.android}, IOS={DynamicResource antd.touch-target.ios}}" />
+    <Setter Property="Height" Value="{OnInteraction Default={DynamicResource antd.control-height}, Touch={DynamicResource antd.touch-target.coarse}}" />
+    <Setter Property="FontSize" Value="{DynamicResource antd.font-size}" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Style Selector="^:pointerover"><Setter Property="BorderBrush" Value="{DynamicResource antd.primary-hover}" /></Style>
+    <Style Selector="^:checked"><Setter Property="BorderBrush" Value="{DynamicResource antd.primary}" />
+      <Setter Property="Background" Value="{DynamicResource antd.primary}" />
+    </Style>
+    <Style Selector="^:indeterminate"><Setter Property="BorderBrush" Value="{DynamicResource antd.primary}" />
+      <Setter Property="Background" Value="{DynamicResource antd.primary}" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ d|DrawingFocusAdorner#PART_FocusAdorner"><Setter Property="Opacity" Value="1" /></Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Background" Value="{DynamicResource antd.surface-disabled}" />
+      <Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource antd.border}" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

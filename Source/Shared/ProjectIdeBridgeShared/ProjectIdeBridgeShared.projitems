@@ -1,0 +1,4 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup><HasSharedItems>true</HasSharedItems><SharedGUID>{091C5C27-3320-474A-A235-72331D8766BD}</SharedGUID></PropertyGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)IdeBridgeWire.cs" /></ItemGroup>
+</Project>

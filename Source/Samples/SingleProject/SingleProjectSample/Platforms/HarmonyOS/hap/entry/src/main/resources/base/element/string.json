@@ -1,0 +1,7 @@
+{
+  "string": [
+    { "name": "module_desc", "value": "Mxui HarmonyOS 5.0 Sample" },
+    { "name": "EntryAbility_desc", "value": "Mxui Sample EntryAbility" },
+    { "name": "EntryAbility_label", "value": "MxuiSingleProject" }
+  ]
+}

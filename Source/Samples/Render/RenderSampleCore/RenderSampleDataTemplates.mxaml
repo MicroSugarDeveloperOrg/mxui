@@ -1,0 +1,96 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sample="using:MicroSugar.Mxui.RenderSample"
+                    xmlns:media="using:MicroSugar.Mxui.Media"
+                    x:Class="MicroSugar.Mxui.RenderSample.RenderSampleDataTemplates">
+  <DrawingUserControl.Resources>
+    <ResourceDictionary>
+      <media:SolidColorBrush x:Key="CaptionBrush" Color="#1677ff" />
+      <DataTemplate x:Key="CaptionTemplate" DataType="sample:CompatibilityCaption">
+        <DrawingBorder Name="CaptionChrome" Padding="8,4" BorderBrush="{DynamicResource CaptionBrush}" BorderThickness="1" CornerRadius="4">
+          <DrawingTextBlock Name="CaptionPart" Text="{Binding Text}" Foreground="{Binding BorderBrush, ElementName=CaptionChrome}" />
+        </DrawingBorder>
+      </DataTemplate>
+      <ItemsPanelTemplate x:Key="HorizontalItems">
+        <DrawingStack Orientation="Horizontal" Spacing="8" />
+      </ItemsPanelTemplate>
+      <ControlTheme x:Key="InlineCaptionTheme" TargetType="DrawingContentControl">
+        <Setter Property="ContentTemplate">
+          <Setter.Value>
+            <DataTemplate DataType="sample:CompatibilityCaption">
+              <DrawingTextBlock Name="CaptionPart" Text="{Binding Text}" Foreground="#fa8c16" />
+            </DataTemplate>
+          </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+          <ControlTemplate>
+            <DrawingContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+          </ControlTemplate>
+        </Setter>
+      </ControlTheme>
+    </ResourceDictionary>
+  </DrawingUserControl.Resources>
+  <DrawingUserControl.DataTemplates>
+    <!-- First match wins, so the derived class deliberately precedes the interface. -->
+    <DataTemplate DataType="sample:CompatibilityFeaturedCaption">
+      <DrawingTextBlock Name="CaptionPart" Text="{Binding Text}" Foreground="#eb2f96" />
+    </DataTemplate>
+    <DataTemplate DataType="sample:ICompatibilityCaption">
+      <DrawingTextBlock Name="CaptionPart" Text="{Binding Text}" Foreground="{StaticResource CaptionBrush}" />
+    </DataTemplate>
+  </DrawingUserControl.DataTemplates>
+  <DrawingStack x:Name="TemplateLayout" Spacing="8">
+    <DrawingTextBlock Text="Static DataTemplate / shared factories / replaceable ItemsPanel" />
+    <DrawingStack Orientation="Horizontal" Spacing="8">
+      <DrawingButton x:Name="AddItem" Content="Add item" Width="100" />
+      <DrawingButton x:Name="MoveItem" Content="Move first" Width="110" />
+      <DrawingButton x:Name="SwapPanel" Content="Swap panel" Width="110" />
+      <DrawingButton x:Name="ChangeCaption" Content="Update data" Width="110" />
+      <DrawingButton x:Name="ToggleScope" Content="Toggle local" Width="120" />
+    </DrawingStack>
+    <DrawingItemsControl x:Name="TemplateItems" ItemTemplate="{StaticResource CaptionTemplate}"
+                         ItemsPanel="{StaticResource HorizontalItems}" Spacing="4" />
+    <DrawingContentPresenter x:Name="InlineCaption">
+      <DrawingContentPresenter.ContentTemplate>
+        <DataTemplate DataType="{x:Type sample:CompatibilityCaption}">
+          <DataTemplate.Content>
+            <DrawingTextBlock Name="CaptionPart" Text="{Binding Text}" Foreground="#52c41a" />
+          </DataTemplate.Content>
+        </DataTemplate>
+      </DrawingContentPresenter.ContentTemplate>
+    </DrawingContentPresenter>
+    <DrawingItemsControl x:Name="InlineItems">
+      <DrawingItemsControl.ItemTemplate>
+        <DataTemplate DataType="sample:CompatibilityCaption">
+          <DrawingTextBlock Text="{Binding Text}" />
+        </DataTemplate>
+      </DrawingItemsControl.ItemTemplate>
+      <DrawingItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+          <DrawingStack Orientation="Horizontal" Spacing="12" />
+        </ItemsPanelTemplate>
+      </DrawingItemsControl.ItemsPanel>
+    </DrawingItemsControl>
+    <DrawingContentControl x:Name="ThemeCaption" Theme="{StaticResource InlineCaptionTheme}" />
+    <DrawingTextBlock Text="Implicit templates: nearest scope, derived/interface, then Window/Application" />
+    <DrawingItemsControl x:Name="ImplicitItems" Orientation="Horizontal" Spacing="16" />
+    <DrawingStack x:Name="ImplicitScope" Orientation="Horizontal" Spacing="16">
+      <DrawingStack.DataTemplates>
+        <DataTemplate DataType="sample:ICompatibilityCaption">
+          <!-- CaptionBrush is declared on the ancestor page, not on this stack. -->
+          <DrawingTextBlock Name="CaptionPart" Text="{Binding Text}" Foreground="{StaticResource CaptionBrush}" />
+        </DataTemplate>
+      </DrawingStack.DataTemplates>
+      <DrawingContentPresenter x:Name="ScopedCaption">
+        <DrawingContentPresenter.Resources>
+          <ResourceDictionary>
+            <!-- A consuming element cannot shadow the template declaration's StaticResource. -->
+            <media:SolidColorBrush x:Key="CaptionBrush" Color="#ff4d4f" />
+          </ResourceDictionary>
+        </DrawingContentPresenter.Resources>
+      </DrawingContentPresenter>
+      <DrawingContentPresenter x:Name="NativeCaption" />
+      <DrawingContentPresenter x:Name="ApplicationCaption" />
+    </DrawingStack>
+  </DrawingStack>
+</DrawingUserControl>

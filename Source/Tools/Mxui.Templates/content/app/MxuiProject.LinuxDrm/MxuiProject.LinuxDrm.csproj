@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <MxuiPlatform>LinuxDrm</MxuiPlatform>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../MxuiPathNameToken.Shared/MxuiPathNameToken.Shared.csproj" />
+    <PackageReference Include="Mxui.Linux.Drm" Version="$(MxuiExtensionsVersion)" Condition="'$(MxuiSourceRoot)' == ''" />
+    <ProjectReference Include="$(MxuiExtensionsSourceRoot)/Source/Bridges/Mxui.Linux.Drm/Mxui.Linux.Drm.csproj" Condition="'$(MxuiSourceRoot)' != ''" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0-android</TargetFramework>
+		<SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+		<IsTrimmable>true</IsTrimmable>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<RootNamespace>MicroSugar.Mxui.Android.Rendering</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../../Core/Render/Render.csproj" />
+        <ProjectReference Include="../../Core/Render.Composition.Gpu/Render.Composition.Gpu.csproj" />
+		<ProjectReference Include="../Mxui.Android/Mxui.Android.csproj" />
+	</ItemGroup>
+	<Import Project="..\..\Shared\ProjectRenderShared\ProjectRenderShared.projitems" Label="Shared" />
+</Project>

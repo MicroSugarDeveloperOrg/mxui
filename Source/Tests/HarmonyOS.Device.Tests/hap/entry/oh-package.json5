@@ -1,0 +1,8 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "Mxui HarmonyOS 5.0 Sample entry module",
+  "dependencies": {
+    "libmxui_sample_host.so": "file:./src/main/cpp/types/libmxui_sample_host"
+  }
+}

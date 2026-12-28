@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>b9fd974f-1539-42b9-88b0-4afec2a95d40</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>ProjectWindowsUiPreferencesShared</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)WindowsUiPreferenceReader.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WindowsUiPreferenceWatch.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WindowsSystemThemeProvider.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)NativeApplicationThemeSession.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WindowsCaptionAppearance.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WindowsSystemLanguageSource.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WindowsDragPreview.cs" Condition="'$(UseWindowsForms)' == 'true'" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,11 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingLabel}" TargetType="{x:Type d:DrawingLabel}">
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingContentPresenter x:Name="PART_ContentPresenter" RecognizesAccessKey="True" Foreground="{TemplateBinding Foreground}"
+          Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+    </ControlTemplate></Setter>
+    <Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </ControlTheme>
+</ResourceDictionary>

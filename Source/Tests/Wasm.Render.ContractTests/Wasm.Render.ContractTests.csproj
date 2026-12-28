@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <Import Project="$(BuildToolsDirectory)Directory.build.common.test.props" />
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="MSTest.TestAdapter" />
+    <PackageReference Include="MSTest.TestFramework" />
+    <ProjectReference Include="../../Core/Render/Render.csproj" />
+    <!-- Execute the actual binding with an interop double, without creating a JSObject. -->
+    <Compile Include="../../Bridges/Mxui.Wasm/ViewCallbacks.cs" Link="Bridge/ViewCallbacks.cs" />
+    <Compile Include="../../Bridges/Mxui.Wasm.Render/WasmSurfaceInput.cs" Link="Bridge/WasmSurfaceInput.cs" />
+  </ItemGroup>
+</Project>

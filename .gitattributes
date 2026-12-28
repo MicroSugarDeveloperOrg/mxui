@@ -1,0 +1,2 @@
+# Packed into Mxui.Sdk and run by bash on Linux and macOS, also when packed on Windows.
+Scripts/harmonyos/*.sh text eol=lf

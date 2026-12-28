@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>MicroSugar.Mxui.HarmonyOS.Native</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>true</IsPackable>
+    <PackageId>Mxui.HarmonyOS.Native</PackageId>
+    <Description>Generated native HarmonyOS 5.0 (API 12+) C-ABI bindings and handle lifetime wrappers for the Mxui HarmonyOS bridge.</Description>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="HarmonyOS.Native.Tests" />
+    <InternalsVisibleTo Include="HarmonyOS.ContractTests" />
+    <InternalsVisibleTo Include="Mxui.HarmonyOS" />
+    <InternalsVisibleTo Include="Mxui.HarmonyOS.Render" />
+    <InternalsVisibleTo Include="Mxui.HarmonyOS.Render.OpenGLES" />
+  </ItemGroup>
+</Project>

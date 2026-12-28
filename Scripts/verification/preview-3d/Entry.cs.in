@@ -1,0 +1,80 @@
+using System.Numerics;
+using MicroSugar.Mxui;
+using MicroSugar.Mxui.Rendering;
+using MicroSugar.Mxui.Rendering.Hosting;
+using MicroSugar.Mxui.Rendering.ThreeD;
+using MicroSugar.Mxui.@Bridge@;
+using MicroSugar.Mxui.@Bridge@.Rendering.ThreeD;
+@Imports@
+
+internal static class Entry
+{
+#if DESKTOP
+    [STAThread]
+    public static void Main() => RunAsync().GetAwaiter().GetResult();
+#elif WASM
+    public static async Task Main() => await RunAsync();
+#endif
+
+    internal static Task<bool> RunAsync()
+    {
+        var builder = ApplicationBuilder.UseMxuiApp<ProbeApp>().Use@Platform@();
+        @Register@
+        return builder.Build().RunAsync();
+    }
+}
+
+internal sealed class ProbeApp : MxuiApplication
+{
+    private IRender3DView? _view;
+    protected override Task<bool> OnStarting() => Task.FromResult(true);
+    protected override Task<bool> OnStopping() => Task.FromResult(true);
+    protected override Task<bool> OnStopped()
+    {
+        _view?.Dispose();
+        return Task.FromResult(true);
+    }
+
+    protected override Task<IVirtualView?> OnCreating()
+    {
+        var view = _view = Render3DApplication.For(this).CreateView();
+        view.Content = ProbeScene.Create();
+        IRenderSurfaceRenderer renderer = view is IRender3DSession session
+            ? new GpuSurfaceRenderer(new Render3DSurfaceProducer(session))
+            : (IRenderSurfaceRenderer)view;
+        var viewport = new Viewport3D { Renderer = renderer };
+        viewport.RenderFailed += (_, _) => Console.Error.WriteLine(viewport.LastRenderError);
+        view.FrameRequested += (_, _) => viewport.InvalidateVisual();
+        return Task.FromResult<IVirtualView?>(new MicroSugar.Mxui.Window
+        {
+#if MACOS
+            // AppKit suspends GPU composition while a background probe is fully occluded.
+            TopMost = true,
+#endif
+            Title = "Mxui C143", Width = 512, Height = 512, Content = viewport
+        });
+    }
+}
+
+#if WINUI
+namespace Probe
+{
+    public partial class App : Microsoft.UI.Xaml.Application
+    {
+        public App() => InitializeComponent();
+        protected override async void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
+            => await Entry.RunAsync();
+    }
+}
+#elif ANDROID
+[Android.App.Activity(MainLauncher = true, Exported = true,
+    ConfigurationChanges = MxuiActivity.DefaultConfigurationChanges)]
+public sealed class ProbeActivity : MxuiActivity
+{
+    protected override void OnCreate(Android.OS.Bundle? state)
+    {
+        base.OnCreate(state);
+        _ = Entry.RunAsync();
+    }
+}
+#endif

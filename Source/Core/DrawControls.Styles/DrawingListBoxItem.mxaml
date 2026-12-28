@@ -1,0 +1,28 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources"
+                    xmlns:d="using:MicroSugar.Mxui.DrawControls"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingListBoxItem}" TargetType="{x:Type d:DrawingListBoxItem}">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Background="{TemplateBinding Background}"
+            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}"
+            CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}"
+            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="Padding" Value="12,5" />
+    <Setter Property="FontSize" Value="{DynamicResource antd.font-size}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Style Selector="^:pointerover"><Setter Property="Background" Value="{DynamicResource antd.fill-tertiary}" /></Style>
+    <Style Selector="^:pressed"><Setter Property="Background" Value="{DynamicResource antd.fill}" /></Style>
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="{DynamicResource antd.selection}" />
+      <Setter Property="Foreground" Value="{DynamicResource antd.primary}" />
+    </Style>
+    <Style Selector="^:disabled"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0-ios</TargetFramework>
+		<DefineConstants>$(DefineConstants);MXUI_TEST_PIXEL_EFFECTS</DefineConstants>
+		<SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+		<IsPackable>false</IsPackable>
+		<ApplicationId>com.microsugar.mxui.iosrendertests</ApplicationId>
+		<AppBundleManifest>$(MSBuildThisFileDirectory)Info.plist</AppBundleManifest>
+		<OutputType>Exe</OutputType>
+		<DefineConstants Condition="'$(MxuiTestMetalEffects)' == 'true'">$(DefineConstants);MXUI_TEST_METAL_EFFECTS</DefineConstants>
+		<DefineConstants Condition="'$(MxuiTestViewLifetime)' == 'true' Or '$(MxuiTestThemeScope)' == 'true'">$(DefineConstants);MXUI_TEST_VIEW_LIFETIME</DefineConstants>
+	</PropertyGroup>
+	<Import Project="$(BuildToolsDirectory)Directory.build.common.test.props" />
+	<ItemGroup>
+		<ProjectReference Include="../../Core/DrawControls/DrawControls.csproj" />
+		<Compile Include="../Shared/AppleMountedTextAccess.cs" Link="AppleMountedTextAccess.cs" />
+		<Compile Include="../Shared/AppleRenderTestHost.cs" Link="AppleRenderTestHost.cs" />
+		<Compile Include="../Shared/AppleViewLifetimeTests.cs" Link="AppleViewLifetimeTests.cs" Condition="'$(MxuiTestViewLifetime)' == 'true'" />
+		<Compile Include="../Shared/AppleThemeScopeTests.cs" Link="AppleThemeScopeTests.cs" Condition="'$(MxuiTestThemeScope)' == 'true'" />
+		<ProjectReference Include="../../Core/Controls/Controls.csproj" Condition="'$(MxuiTestViewLifetime)' == 'true' Or '$(MxuiTestThemeScope)' == 'true'" />
+		<Compile Include="../Shared/TextLayoutAccessContract.cs" Link="TextLayoutAccessContract.cs" />
+		<Compile Include="../Shared/AppleTextAccessTests.cs" Link="AppleTextAccessTests.cs" />
+		<ProjectReference Include="../../Bridges/Mxui.iOS.Render.Metal/Mxui.iOS.Render.Metal.csproj" Condition="'$(MxuiTestMetalEffects)' == 'true'" />
+		<Compile Include="../Shared/ColorFilterPixelContract.cs" Link="ColorFilterPixelContract.cs" />
+		<Compile Include="../Shared/TextLineEndContract.cs" Link="TextLineEndContract.cs" />
+		<Compile Include="../Shared/PixelEffectPixelContract.cs" Link="PixelEffectPixelContract.cs" />
+		<Compile Include="../Shared/EffectTransformProbe.cs" Link="EffectTransformProbe.cs" />
+		<PackageReference Include="MSTest.TestFramework" />
+		<ProjectReference Include="../../Bridges/Mxui.iOS.Render/Mxui.iOS.Render.csproj" />
+		<ProjectReference Include="../../Core/DrawControls/DrawControls.csproj" />
+		<Compile Include="../Shared/FormattedLinePixels.cs" Link="FormattedLinePixels.cs" />
+		<Compile Include="../Shared/AppleTextLayoutTests.cs" Link="AppleTextLayoutTests.cs" />
+		<Compile Include="../Shared/AppleImageDrawingTests.cs" Link="AppleImageDrawingTests.cs" />
+		<Compile Include="../Shared/AppleRenderTestProgram.cs" Link="AppleRenderTestProgram.cs" />
+	</ItemGroup>
+</Project>

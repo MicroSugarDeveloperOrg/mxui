@@ -1,0 +1,19 @@
+<Project>
+  <!-- Imported before project items so Update/Remove work like SDK default items.
+       Metadata is filled later, after RootNamespace and output paths are known. -->
+  <PropertyGroup>
+    <_MxuiDefaultItemsImported>true</_MxuiDefaultItemsImported>
+    <_MxuiDefaultExcludes>$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder);bin/**;obj/**;.vs/**;Binary/**;node_modules/**</_MxuiDefaultExcludes>
+    <_MxuiDefaultExcludes Condition="'$(BaseIntermediateOutputPath)' != ''">$(_MxuiDefaultExcludes);$(BaseIntermediateOutputPath)**</_MxuiDefaultExcludes>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(EnableDefaultItems)' != 'false' and '$(EnableDefaultMxuiItems)' != 'false'">
+    <MxuiXaml Include="**/*.mxaml"
+              Exclude="$(_MxuiDefaultExcludes);@(MxuiXaml);@(DrawingStyleSource)">
+      <_MxuiDefaultItem>true</_MxuiDefaultItem>
+    </MxuiXaml>
+    <MxuiCss Include="**/*.mxcss"
+             Exclude="$(_MxuiDefaultExcludes);@(MxuiCss);@(DrawingStyleSource)">
+      <_MxuiDefaultItem>true</_MxuiDefaultItem>
+    </MxuiCss>
+  </ItemGroup>
+</Project>

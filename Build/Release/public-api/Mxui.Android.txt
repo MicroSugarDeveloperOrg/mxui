@@ -1,0 +1,331 @@
+package Mxui.Android
+assembly lib/net10.0-android36.0/Mxui.Android.dll
+protected override MicroSugar.Mxui.AdaptiveEnvironmentSnapshot? MicroSugar.Mxui.Android.AdaptiveEnvironmentProvider.ReadCurrent()
+protected override MicroSugar.Mxui.IViewFocusAdapter? MicroSugar.Mxui.Android.ViewHandlerProvider.FocusAdapter { get; }
+protected override MicroSugar.Mxui.IViewHandler? MicroSugar.Mxui.Android.ViewHandlerProvider.OnCreateViewHandler(System.Type! type)
+protected override MicroSugar.Mxui.PlatformView<Android.Widget.Button!>! MicroSugar.Mxui.Android.ButtonHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<Android.Widget.EditText!>! MicroSugar.Mxui.Android.TextBoxHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<Android.Widget.FrameLayout!>! MicroSugar.Mxui.Android.Hosting.ForeignWindowHostStubHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<Android.Widget.FrameLayout!>! MicroSugar.Mxui.Android.NativeViewHostHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<Android.Widget.FrameLayout!>! MicroSugar.Mxui.Android.PanelHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<Android.Widget.ImageView!>! MicroSugar.Mxui.Android.ImageHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<Android.Widget.PopupWindow!>! MicroSugar.Mxui.Android.PopupHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<Android.Widget.TextView!>! MicroSugar.Mxui.Android.TextBlockHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<AndroidX.Core.Widget.NestedScrollView!>! MicroSugar.Mxui.Android.ScrollViewerHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.AndroidWindow!>! MicroSugar.Mxui.Android.WindowHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.FileDialogPlatform!>! MicroSugar.Mxui.Android.FileDialogHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.MessageBoxPlatform!>! MicroSugar.Mxui.Android.MessageBoxHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.TrayNotificationPlatform!>! MicroSugar.Mxui.Android.TrayIconHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.SystemUiPreferencesSnapshot! MicroSugar.Mxui.Android.SystemUiPreferencesProvider.ReadCurrent()
+protected override System.Threading.Tasks.Task<MicroSugar.Mxui.ExternalOpenResult!>! MicroSugar.Mxui.Android.ExternalOpenProvider.OpenCoreAsync(MicroSugar.Mxui.ExternalOpenRequest! request, System.Threading.CancellationToken cancellationToken)
+protected override string? MicroSugar.Mxui.Android.SystemLanguageProvider.ReadLanguage()
+protected override void MicroSugar.Mxui.Android.AdaptiveEnvironmentProvider.StartCore(long version)
+protected override void MicroSugar.Mxui.Android.AdaptiveEnvironmentProvider.StopCore()
+protected override void MicroSugar.Mxui.Android.ButtonHandler.ConnectHandler(MicroSugar.Mxui.IButton! virtualView, MicroSugar.Mxui.PlatformView<Android.Widget.Button!>! platformView)
+protected override void MicroSugar.Mxui.Android.ButtonHandler.DisconnectHandler(MicroSugar.Mxui.IButton! virtualView, MicroSugar.Mxui.PlatformView<Android.Widget.Button!>! platformView)
+protected override void MicroSugar.Mxui.Android.FileDialogHandler.ConnectHandler(MicroSugar.Mxui.IFileDialog! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.FileDialogPlatform!>! platformView)
+protected override void MicroSugar.Mxui.Android.FileDialogHandler.DisconnectHandler(MicroSugar.Mxui.IFileDialog! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.FileDialogPlatform!>! platformView)
+protected override void MicroSugar.Mxui.Android.Hosting.ForeignWindowHostStubHandler.ConnectHandler(MicroSugar.Mxui.Hosting.IForeignWindowHost! virtualView, MicroSugar.Mxui.PlatformView<Android.Widget.FrameLayout!>! platformView)
+protected override void MicroSugar.Mxui.Android.Hosting.ForeignWindowHostStubHandler.DisconnectHandler(MicroSugar.Mxui.Hosting.IForeignWindowHost! virtualView, MicroSugar.Mxui.PlatformView<Android.Widget.FrameLayout!>! platformView)
+protected override void MicroSugar.Mxui.Android.ImageHandler.ConnectHandler(MicroSugar.Mxui.IImage! virtualView, MicroSugar.Mxui.PlatformView<Android.Widget.ImageView!>! platformView)
+protected override void MicroSugar.Mxui.Android.ImageHandler.DisconnectHandler(MicroSugar.Mxui.IImage! virtualView, MicroSugar.Mxui.PlatformView<Android.Widget.ImageView!>! platformView)
+protected override void MicroSugar.Mxui.Android.MessageBoxHandler.ConnectHandler(MicroSugar.Mxui.IMessageBox! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.MessageBoxPlatform!>! platformView)
+protected override void MicroSugar.Mxui.Android.MessageBoxHandler.DisconnectHandler(MicroSugar.Mxui.IMessageBox! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.MessageBoxPlatform!>! platformView)
+protected override void MicroSugar.Mxui.Android.MxuiActivity.OnActivityResult(int requestCode, Android.App.Result? resultCode, Android.Content.Intent? data)
+protected override void MicroSugar.Mxui.Android.MxuiActivity.OnCreate(Android.OS.Bundle? savedInstanceState)
+protected override void MicroSugar.Mxui.Android.MxuiActivity.OnDestroy()
+protected override void MicroSugar.Mxui.Android.MxuiActivity.OnNewIntent(Android.Content.Intent? intent)
+protected override void MicroSugar.Mxui.Android.MxuiActivity.OnResume()
+protected override void MicroSugar.Mxui.Android.MxuiDispatcher.Post(System.Action! action)
+protected override void MicroSugar.Mxui.Android.NativeViewHostHandler.ConnectHandler(MicroSugar.Mxui.Hosting.INativeViewHost! virtualView, MicroSugar.Mxui.PlatformView<Android.Widget.FrameLayout!>! platformView)
+protected override void MicroSugar.Mxui.Android.NativeViewHostHandler.DisconnectHandler(MicroSugar.Mxui.Hosting.INativeViewHost! virtualView, MicroSugar.Mxui.PlatformView<Android.Widget.FrameLayout!>! platformView)
+protected override void MicroSugar.Mxui.Android.PanelHandler.ConnectHandler(MicroSugar.Mxui.IPanel! virtualView, MicroSugar.Mxui.PlatformView<Android.Widget.FrameLayout!>! platformView)
+protected override void MicroSugar.Mxui.Android.PanelHandler.DisconnectHandler(MicroSugar.Mxui.IPanel! virtualView, MicroSugar.Mxui.PlatformView<Android.Widget.FrameLayout!>! platformView)
+protected override void MicroSugar.Mxui.Android.PopupHandler.ConnectHandler(MicroSugar.Mxui.IPopup! virtualView, MicroSugar.Mxui.PlatformView<Android.Widget.PopupWindow!>! platformView)
+protected override void MicroSugar.Mxui.Android.PopupHandler.DisconnectHandler(MicroSugar.Mxui.IPopup! virtualView, MicroSugar.Mxui.PlatformView<Android.Widget.PopupWindow!>! platformView)
+protected override void MicroSugar.Mxui.Android.ScrollViewerHandler.ConnectHandler(MicroSugar.Mxui.IScrollViewer! virtualView, MicroSugar.Mxui.PlatformView<AndroidX.Core.Widget.NestedScrollView!>! platformView)
+protected override void MicroSugar.Mxui.Android.ScrollViewerHandler.DisconnectHandler(MicroSugar.Mxui.IScrollViewer! virtualView, MicroSugar.Mxui.PlatformView<AndroidX.Core.Widget.NestedScrollView!>! platformView)
+protected override void MicroSugar.Mxui.Android.SystemLanguageProvider.StartCore()
+protected override void MicroSugar.Mxui.Android.SystemLanguageProvider.StopCore()
+protected override void MicroSugar.Mxui.Android.SystemUiPreferencesProvider.StartCore(long version)
+protected override void MicroSugar.Mxui.Android.SystemUiPreferencesProvider.StopCore()
+protected override void MicroSugar.Mxui.Android.TextBlockHandler.ConnectHandler(MicroSugar.Mxui.ITextBlock! virtualView, MicroSugar.Mxui.PlatformView<Android.Widget.TextView!>! platformView)
+protected override void MicroSugar.Mxui.Android.TextBlockHandler.DisconnectHandler(MicroSugar.Mxui.ITextBlock! virtualView, MicroSugar.Mxui.PlatformView<Android.Widget.TextView!>! platformView)
+protected override void MicroSugar.Mxui.Android.TextBoxHandler.ConnectHandler(MicroSugar.Mxui.ITextBox! virtualView, MicroSugar.Mxui.PlatformView<Android.Widget.EditText!>! platformView)
+protected override void MicroSugar.Mxui.Android.TextBoxHandler.DisconnectHandler(MicroSugar.Mxui.ITextBox! virtualView, MicroSugar.Mxui.PlatformView<Android.Widget.EditText!>! platformView)
+protected override void MicroSugar.Mxui.Android.TrayIconHandler.ConnectHandler(MicroSugar.Mxui.ITrayIcon! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.TrayNotificationPlatform!>! platformView)
+protected override void MicroSugar.Mxui.Android.TrayIconHandler.DisconnectHandler(MicroSugar.Mxui.ITrayIcon! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.TrayNotificationPlatform!>! platformView)
+protected override void MicroSugar.Mxui.Android.WindowHandler.ConnectHandler(MicroSugar.Mxui.IWindow! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.AndroidWindow!>! platformView)
+protected override void MicroSugar.Mxui.Android.WindowHandler.DisconnectHandler(MicroSugar.Mxui.IWindow! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.AndroidWindow!>! platformView)
+protected virtual void MicroSugar.Mxui.Android.MxuiActivity.OnDestroying()
+protected virtual void MicroSugar.Mxui.Android.MxuiActivity.OnUnhandledActivityResult(int requestCode, Android.App.Result? resultCode, Android.Content.Intent? data)
+protected virtual void MicroSugar.Mxui.Android.MxuiActivity.OnUnhandledRequestPermissionsResult(int requestCode, string![]? permissions, Android.Content.PM.Permission?[]? grantResults)
+public (int Width, int Height) MicroSugar.Mxui.Android.AndroidWindow.GetSize()
+public (int X, int Y) MicroSugar.Mxui.Android.AndroidWindow.GetPosition()
+public Android.App.Activity? MicroSugar.Mxui.Android.AndroidWindow.Activity { get; }
+public Android.App.Dialog? MicroSugar.Mxui.Android.AndroidWindow.Dialog { get; }
+public Android.App.Result? MicroSugar.Mxui.Android.AndroidActivityResult.Result { get; }
+public Android.Content.Context? MicroSugar.Mxui.Android.AndroidWindow.Context { get; }
+public Android.Content.Intent? MicroSugar.Mxui.Android.AndroidActivityResult.Data { get; }
+public Android.Content.Intent? MicroSugar.Mxui.Android.FileDialogPlatform.Native { get; }
+public Android.Views.View? MicroSugar.Mxui.Android.AndroidWindow.ContentView { get; }
+public Android.Views.Window? MicroSugar.Mxui.Android.AndroidWindow.Window { get; }
+public MicroSugar.Mxui.Android.AdaptiveEnvironmentProvider.AdaptiveEnvironmentProvider(MicroSugar.Mxui.IMxuiApplication! application)
+public MicroSugar.Mxui.Android.AndroidClipboardPlatform.AndroidClipboardPlatform()
+public MicroSugar.Mxui.Android.AndroidExportContentProvider.AndroidExportContentProvider()
+public MicroSugar.Mxui.Android.AndroidWindow.AndroidWindow(Android.App.Activity! activity)
+public MicroSugar.Mxui.Android.AndroidWindow.AndroidWindow(Android.App.Dialog! dialog)
+public MicroSugar.Mxui.Android.ApplicationLifeCycle.ApplicationLifeCycle()
+public MicroSugar.Mxui.Android.ButtonHandler.ButtonHandler()
+public MicroSugar.Mxui.Android.DisplayProvider.DisplayProvider()
+public MicroSugar.Mxui.Android.DragDropProvider.DragDropProvider()
+public MicroSugar.Mxui.Android.ExternalOpenProvider.ExternalOpenProvider()
+public MicroSugar.Mxui.Android.FileDialogHandler.FileDialogHandler()
+public MicroSugar.Mxui.Android.FileDialogPlatform.FileDialogPlatform()
+public MicroSugar.Mxui.Android.Hosting.ForeignWindowHostStubHandler.ForeignWindowHostStubHandler()
+public MicroSugar.Mxui.Android.ImageHandler.ImageHandler()
+public MicroSugar.Mxui.Android.ImageMeasurer.ImageMeasurer()
+public MicroSugar.Mxui.Android.KeyboardProvider.KeyboardProvider()
+public MicroSugar.Mxui.Android.MessageBoxHandler.MessageBoxHandler()
+public MicroSugar.Mxui.Android.MessageBoxPlatform.MessageBoxPlatform()
+public MicroSugar.Mxui.Android.MxuiActivity.MxuiActivity()
+public MicroSugar.Mxui.Android.MxuiDispatcher.MxuiDispatcher()
+public MicroSugar.Mxui.Android.MxuiDispatcher.MxuiDispatcher(Android.OS.Handler! handler)
+public MicroSugar.Mxui.Android.NativeViewHostHandler.NativeViewHostHandler()
+public MicroSugar.Mxui.Android.PanelHandler.PanelHandler()
+public MicroSugar.Mxui.Android.PickedFileBookmarkProvider.PickedFileBookmarkProvider()
+public MicroSugar.Mxui.Android.PointerMonitorProvider.PointerMonitorProvider()
+public MicroSugar.Mxui.Android.PopupHandler.PopupHandler()
+public MicroSugar.Mxui.Android.Resource.Resource()
+public MicroSugar.Mxui.Android.ScrollViewerHandler.ScrollViewerHandler()
+public MicroSugar.Mxui.Android.SystemLanguageProvider.SystemLanguageProvider()
+public MicroSugar.Mxui.Android.SystemThemeProvider.SystemThemeProvider()
+public MicroSugar.Mxui.Android.SystemUiPreferencesProvider.SystemUiPreferencesProvider()
+public MicroSugar.Mxui.Android.TextBlockHandler.TextBlockHandler()
+public MicroSugar.Mxui.Android.TextBoxHandler.TextBoxHandler()
+public MicroSugar.Mxui.Android.TextMeasurer.TextMeasurer()
+public MicroSugar.Mxui.Android.TrayIconHandler.TrayIconHandler()
+public MicroSugar.Mxui.Android.TrayNotificationPlatform.TrayNotificationPlatform(MicroSugar.Mxui.IMxuiDispatcher? dispatcher)
+public MicroSugar.Mxui.Android.TrayNotificationReceiver.TrayNotificationReceiver()
+public MicroSugar.Mxui.Android.ViewHandlerProvider.ViewHandlerProvider()
+public MicroSugar.Mxui.Android.WindowHandler.WindowHandler()
+public MicroSugar.Mxui.Display? MicroSugar.Mxui.Android.DisplayProvider.FromPoint(double logicalX, double logicalY)
+public MicroSugar.Mxui.HardwareKeyboardPresence MicroSugar.Mxui.Android.KeyboardProvider.HardwareKeyboard { get; }
+public MicroSugar.Mxui.IApplicationStateSource! MicroSugar.Mxui.Android.ApplicationLifeCycle.ApplicationStateSource { get; }
+public MicroSugar.Mxui.Input.SoftKeyboardCapabilities! MicroSugar.Mxui.Android.TextBoxHandler.SoftKeyboardCapabilities { get; }
+public MicroSugar.Mxui.Input.SoftKeyboardResult! MicroSugar.Mxui.Android.TextBoxHandler.SetSoftKeyboardVisible(bool visible)
+public MicroSugar.Mxui.MessageBoxIcon! MicroSugar.Mxui.Android.MessageBoxPlatform.Icon { get; }
+public MicroSugar.Mxui.PointerMonitorMode MicroSugar.Mxui.Android.PointerMonitorProvider.Mode { get; }
+public MicroSugar.Mxui.PointerState? MicroSugar.Mxui.Android.PointerMonitorProvider.Poll()
+public MicroSugar.Mxui.Size! MicroSugar.Mxui.Android.ImageMeasurer.Measure(MicroSugar.Mxui.ImageSource! source)
+public MicroSugar.Mxui.Size! MicroSugar.Mxui.Android.TextMeasurer.Measure(MicroSugar.Mxui.Rendering.TextLayoutRequest! request)
+public MicroSugar.Mxui.SystemTheme? MicroSugar.Mxui.Android.SystemThemeProvider.GetCurrentTheme()
+public System.Collections.Generic.IEnumerable<MicroSugar.Mxui.ApplicationInitialization!>! MicroSugar.Mxui.Android.KeyboardProvider.GetInitializations()
+public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Display!>! MicroSugar.Mxui.Android.DisplayProvider.GetAllDisplays()
+public System.IDisposable? MicroSugar.Mxui.Android.DragDropProvider.BindDragSource(MicroSugar.Mxui.IPlatformView! view, MicroSugar.Mxui.ISystemDragSource! source)
+public System.Threading.Tasks.Task<MicroSugar.Mxui.ClipboardImage?>! MicroSugar.Mxui.Android.AndroidClipboardPlatform.GetImageAsync()
+public System.Threading.Tasks.Task<MicroSugar.Mxui.ClipboardReadResult!>! MicroSugar.Mxui.Android.AndroidClipboardPlatform.ReadAsync(MicroSugar.Mxui.ClipboardRequest! request, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<MicroSugar.Mxui.ClipboardStatus!>! MicroSugar.Mxui.Android.AndroidClipboardPlatform.ClearAsync([System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<MicroSugar.Mxui.ClipboardStatus!>! MicroSugar.Mxui.Android.AndroidClipboardPlatform.WriteAsync(MicroSugar.Mxui.ClipboardOffer! offer, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<MicroSugar.Mxui.DataTransferPackage?>! MicroSugar.Mxui.Android.AndroidClipboardPlatform.GetDataAsync(System.Collections.Generic.IReadOnlyList<string!>! formats, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<MicroSugar.Mxui.FileDialogResult?>! MicroSugar.Mxui.Android.FileDialogHandler.ShowAsync(MicroSugar.Mxui.IVirtualView? owner)
+public System.Threading.Tasks.Task<MicroSugar.Mxui.FileImportBatch?>! MicroSugar.Mxui.Android.AndroidClipboardPlatform.GetFileImportsAsync([System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<MicroSugar.Mxui.MessageBoxResult!?>! MicroSugar.Mxui.Android.MessageBoxHandler.ShowAsync(MicroSugar.Mxui.IVirtualView? owner)
+public System.Threading.Tasks.Task<MicroSugar.Mxui.PickedFile?>! MicroSugar.Mxui.Android.PickedFileBookmarkProvider.RestoreAsync(MicroSugar.Mxui.PickedFileBookmark! bookmark, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.Android.AndroidClipboardPlatform.SetDataAsync(MicroSugar.Mxui.DataTransferPackage! data, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.Android.AndroidClipboardPlatform.SetFilesAsync(MicroSugar.Mxui.FileExportBatch! files, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.Android.AndroidClipboardPlatform.SetImageAsync(MicroSugar.Mxui.ClipboardImage! image)
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.Android.AndroidClipboardPlatform.SetTextAsync(string? text)
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.Android.ApplicationLifeCycle.OnStarting()
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.Android.ApplicationLifeCycle.OnStopped()
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.Android.ApplicationLifeCycle.OnStopping()
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.Android.ApplicationLifeCycle.StartApplication(MicroSugar.Mxui.IVirtualView! mainView, MicroSugar.Mxui.ApplicationShutdownCallbacks! callbacks)
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.Android.PickedFileBookmarkProvider.RevokeAsync(MicroSugar.Mxui.PickedFileBookmark! bookmark, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<string?>! MicroSugar.Mxui.Android.AndroidClipboardPlatform.GetTextAsync()
+public bool MicroSugar.Mxui.Android.AndroidClipboardPlatform.CanPublishFiles { get; }
+public bool MicroSugar.Mxui.Android.AndroidClipboardPlatform.IsChangedNotificationSupported { get; }
+public bool MicroSugar.Mxui.Android.AndroidClipboardPlatform.IsImageSupported { get; }
+public bool MicroSugar.Mxui.Android.AndroidClipboardPlatform.IsSupported { get; }
+public bool MicroSugar.Mxui.Android.AndroidClipboardPlatform.IsTextSupported { get; }
+public bool MicroSugar.Mxui.Android.AndroidClipboardPlatform.SetText(string? text)
+public bool MicroSugar.Mxui.Android.AndroidClipboardPlatform.SupportsCombinedWrite { get; }
+public bool MicroSugar.Mxui.Android.AndroidClipboardPlatform.SupportsLocalObjects { get; }
+public bool MicroSugar.Mxui.Android.AndroidWindow.AutoSafeAreaPadding { get; }
+public bool MicroSugar.Mxui.Android.AndroidWindow.IsActivity { get; }
+public bool MicroSugar.Mxui.Android.AndroidWindow.IsDialog { get; }
+public bool MicroSugar.Mxui.Android.DisplayProvider.IsSupported { get; }
+public bool MicroSugar.Mxui.Android.DragDropProvider.IsDragSourceSupported { get; }
+public bool MicroSugar.Mxui.Android.DragDropProvider.IsSupported { get; }
+public bool MicroSugar.Mxui.Android.FileDialogPlatform.AlignTo(MicroSugar.Mxui.FileDialogMode? mode)
+public bool MicroSugar.Mxui.Android.ImageMeasurer.IsSupported { get; }
+public bool MicroSugar.Mxui.Android.KeyboardProvider.IsKeyDown(MicroSugar.Mxui.Input.Key key)
+public bool MicroSugar.Mxui.Android.KeyboardProvider.IsSupported { get; }
+public bool MicroSugar.Mxui.Android.PointerMonitorProvider.IsPointerDown(MicroSugar.Mxui.Input.MouseButton button)
+public bool MicroSugar.Mxui.Android.PointerMonitorProvider.IsSupported { get; }
+public bool MicroSugar.Mxui.Android.SystemThemeProvider.IsSupported { get; }
+public bool MicroSugar.Mxui.Android.TextBoxHandler.IsComposing { get; }
+public bool MicroSugar.Mxui.Android.TextMeasurer.IsSupported { get; }
+public class MicroSugar.Mxui.Android.AndroidWindow implements System.IDisposable
+public class MicroSugar.Mxui.Android.ApplicationLifeCycle implements MicroSugar.Mxui.IApplicationLifeCycle implements MicroSugar.Mxui.IApplicationStateLifeCycle implements MicroSugar.Mxui.IHostedLifeCycle
+public class MicroSugar.Mxui.Android.ButtonHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.PlatformView<Android.Widget.Button!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IForegroundSetter implements MicroSugar.Mxui.IIntrinsicSizeReporter implements MicroSugar.Mxui.INativeThemeScope implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.PlatformView<Android.Widget.Button!>!>
+public class MicroSugar.Mxui.Android.DragDropProvider implements MicroSugar.Mxui.IDragDropProvider implements MicroSugar.Mxui.ISystemDragSourceProvider
+public class MicroSugar.Mxui.Android.ImageHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.PlatformView<Android.Widget.ImageView!>!> implements MicroSugar.Mxui.INativeImageHandler implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.PlatformView<Android.Widget.ImageView!>!>
+public class MicroSugar.Mxui.Android.ImageMeasurer implements MicroSugar.Mxui.ICapability implements MicroSugar.Mxui.IMeasureCapability<MicroSugar.Mxui.ImageSource!>
+public class MicroSugar.Mxui.Android.MxuiActivity base Android.App.Activity
+public class MicroSugar.Mxui.Android.NativeViewHostHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.PlatformView<Android.Widget.FrameLayout!>!> implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.PlatformView<Android.Widget.FrameLayout!>!>
+public class MicroSugar.Mxui.Android.PanelHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.PlatformView<Android.Widget.FrameLayout!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IBorderSetter implements MicroSugar.Mxui.IClipBoundsSetter implements MicroSugar.Mxui.ICursorSetter implements MicroSugar.Mxui.IPointerLocker implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.PlatformView<Android.Widget.FrameLayout!>!>
+public class MicroSugar.Mxui.Android.PopupHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.PlatformView<Android.Widget.PopupWindow!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.PlatformView<Android.Widget.PopupWindow!>!>
+public class MicroSugar.Mxui.Android.Resource base _Microsoft.Android.Resource.Designer.Resource
+public class MicroSugar.Mxui.Android.ScrollViewerHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.PlatformView<AndroidX.Core.Widget.NestedScrollView!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IClipBoundsSetter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.PlatformView<AndroidX.Core.Widget.NestedScrollView!>!>
+public class MicroSugar.Mxui.Android.TextBlockHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.PlatformView<Android.Widget.TextView!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IForegroundSetter implements MicroSugar.Mxui.INativeThemeScope implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.PlatformView<Android.Widget.TextView!>!>
+public class MicroSugar.Mxui.Android.TextBoxHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.PlatformView<Android.Widget.EditText!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IForegroundSetter implements MicroSugar.Mxui.INativeThemeScope implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.PlatformView<Android.Widget.EditText!>!> implements MicroSugar.Mxui.Input.IKeyboardCompositionSource implements MicroSugar.Mxui.Input.ISoftKeyboardController
+public class MicroSugar.Mxui.Android.TextMeasurer implements MicroSugar.Mxui.ICapability implements MicroSugar.Mxui.IMeasureCapability<MicroSugar.Mxui.Rendering.TextLayoutRequest!>
+public class MicroSugar.Mxui.Android.ViewHandlerProvider base MicroSugar.Mxui.ViewHandlerProviderBase implements MicroSugar.Mxui.IViewHandlerProvider
+public class MicroSugar.Mxui.Android.WindowHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.AndroidWindow!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IClipBoundsSetter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.AndroidWindow!>!>
+public const Android.Content.PM.ConfigChanges? MicroSugar.Mxui.Android.MxuiActivity.DefaultConfigurationChanges = 16260
+public double MicroSugar.Mxui.Android.AndroidWindow.SafeAreaBottom { get; }
+public double MicroSugar.Mxui.Android.AndroidWindow.SafeAreaLeft { get; }
+public double MicroSugar.Mxui.Android.AndroidWindow.SafeAreaRight { get; }
+public double MicroSugar.Mxui.Android.AndroidWindow.SafeAreaTop { get; }
+public event System.EventHandler<(double Left, double Top, double Right, double Bottom)>? MicroSugar.Mxui.Android.AndroidWindow.SafeAreaChanged
+public event System.EventHandler<MicroSugar.Mxui.DisplayChangedEventArgs!>? MicroSugar.Mxui.Android.DisplayProvider.Changed
+public event System.EventHandler<MicroSugar.Mxui.PointerStateChangedEventArgs!>? MicroSugar.Mxui.Android.PointerMonitorProvider.Changed
+public event System.EventHandler<MicroSugar.Mxui.ThemeChangedEventArgs!>? MicroSugar.Mxui.Android.SystemThemeProvider.Changed
+public event System.EventHandler? MicroSugar.Mxui.Android.AndroidClipboardPlatform.Changed
+public event System.EventHandler? MicroSugar.Mxui.Android.KeyboardProvider.HardwareKeyboardChanged
+public float MicroSugar.Mxui.Android.AndroidWindow.Alpha { get; set; }
+public override Android.Database.ICursor? MicroSugar.Mxui.Android.AndroidExportContentProvider.Query(Android.Net.Uri! uri, string![]? projection, string? selection, string![]? selectionArgs, string? sortOrder)
+public override Android.Net.Uri? MicroSugar.Mxui.Android.AndroidExportContentProvider.Insert(Android.Net.Uri! uri, Android.Content.ContentValues? values)
+public override Android.OS.ParcelFileDescriptor? MicroSugar.Mxui.Android.AndroidExportContentProvider.OpenFile(Android.Net.Uri! uri, string! mode)
+public override MicroSugar.Mxui.ExternalOpenCapabilities MicroSugar.Mxui.Android.ExternalOpenProvider.Capabilities { get; }
+public override MicroSugar.Mxui.SystemUiPreferenceCapabilities? MicroSugar.Mxui.Android.SystemUiPreferencesProvider.Capabilities { get; }
+public override bool MicroSugar.Mxui.Android.AndroidExportContentProvider.OnCreate()
+public override bool MicroSugar.Mxui.Android.MxuiActivity.DispatchKeyEvent(Android.Views.KeyEvent? e)
+public override bool MicroSugar.Mxui.Android.MxuiActivity.OnCreateOptionsMenu(Android.Views.IMenu? menu)
+public override bool MicroSugar.Mxui.Android.MxuiActivity.OnOptionsItemSelected(Android.Views.IMenuItem! item)
+public override bool MicroSugar.Mxui.Android.MxuiActivity.OnPrepareOptionsMenu(Android.Views.IMenu? menu)
+public override bool MicroSugar.Mxui.Android.MxuiDispatcher.IsInvokeRequired { get; }
+public override int MicroSugar.Mxui.Android.AndroidExportContentProvider.Delete(Android.Net.Uri! uri, string? selection, string![]? selectionArgs)
+public override int MicroSugar.Mxui.Android.AndroidExportContentProvider.Update(Android.Net.Uri! uri, Android.Content.ContentValues? values, string? selection, string![]? selectionArgs)
+public override string? MicroSugar.Mxui.Android.AndroidExportContentProvider.GetType(Android.Net.Uri! uri)
+public override void MicroSugar.Mxui.Android.MxuiActivity.OnBackPressed()
+public override void MicroSugar.Mxui.Android.MxuiActivity.OnRequestPermissionsResult(int requestCode, string![]? permissions, Android.Content.PM.Permission?[]? grantResults)
+public override void MicroSugar.Mxui.Android.TrayNotificationReceiver.OnReceive(Android.Content.Context? context, Android.Content.Intent? intent)
+public sealed class MicroSugar.Mxui.Android.AdaptiveEnvironmentProvider base MicroSugar.Mxui.AdaptiveEnvironmentProviderBase
+public sealed class MicroSugar.Mxui.Android.AndroidActivityResult implements System.IDisposable
+public sealed class MicroSugar.Mxui.Android.AndroidClipboardPlatform implements MicroSugar.Mxui.IClipboardCapabilitiesProvider implements MicroSugar.Mxui.IClipboardContent implements MicroSugar.Mxui.IClipboardContentLifetime implements MicroSugar.Mxui.IClipboardDataProvider implements MicroSugar.Mxui.IClipboardFileExportProvider implements MicroSugar.Mxui.IClipboardFileImportProvider implements MicroSugar.Mxui.IClipboardProvider implements MicroSugar.Mxui.ITextClipboard implements System.IDisposable
+public sealed class MicroSugar.Mxui.Android.AndroidExportContentProvider base Android.Content.ContentProvider
+public sealed class MicroSugar.Mxui.Android.DisplayProvider implements MicroSugar.Mxui.IDisplayProvider
+public sealed class MicroSugar.Mxui.Android.ExternalOpenProvider base MicroSugar.Mxui.ExternalOpenProviderBase
+public sealed class MicroSugar.Mxui.Android.FileDialogHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.FileDialogPlatform!>!> implements MicroSugar.Mxui.IFileDialogPresenter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.FileDialogPlatform!>!>
+public sealed class MicroSugar.Mxui.Android.FileDialogPlatform implements System.IDisposable
+public sealed class MicroSugar.Mxui.Android.Hosting.ForeignWindowHostStubHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.Hosting.IForeignWindowHost!, MicroSugar.Mxui.PlatformView<Android.Widget.FrameLayout!>!>
+public sealed class MicroSugar.Mxui.Android.KeyboardProvider implements MicroSugar.Mxui.IApplicationInitializationProvider implements MicroSugar.Mxui.IHardwareKeyboardSource implements MicroSugar.Mxui.IKeyboardProvider
+public sealed class MicroSugar.Mxui.Android.MessageBoxHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.MessageBoxPlatform!>!> implements MicroSugar.Mxui.IMessageBoxPresenter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.MessageBoxPlatform!>!>
+public sealed class MicroSugar.Mxui.Android.MessageBoxPlatform implements System.IDisposable
+public sealed class MicroSugar.Mxui.Android.MxuiDispatcher base MicroSugar.Mxui.MxuiDispatcherBase
+public sealed class MicroSugar.Mxui.Android.PickedFileBookmarkProvider implements MicroSugar.Mxui.IPickedFileBookmarkProvider implements MicroSugar.Mxui.IPickedFileBookmarkRevoker
+public sealed class MicroSugar.Mxui.Android.PointerMonitorProvider implements MicroSugar.Mxui.IPointerMonitorProvider
+public sealed class MicroSugar.Mxui.Android.SystemLanguageProvider base MicroSugar.Mxui.Localization.PlatformSystemLanguageSource
+public sealed class MicroSugar.Mxui.Android.SystemThemeProvider implements MicroSugar.Mxui.ISystemThemeProvider
+public sealed class MicroSugar.Mxui.Android.SystemUiPreferencesProvider base MicroSugar.Mxui.SystemUiPreferencesProviderBase
+public sealed class MicroSugar.Mxui.Android.TrayIconHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.ITrayIcon!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.TrayNotificationPlatform!>!> implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITrayIcon!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.TrayNotificationPlatform!>!>
+public sealed class MicroSugar.Mxui.Android.TrayNotificationPlatform implements System.IDisposable
+public sealed class MicroSugar.Mxui.Android.TrayNotificationReceiver base Android.Content.BroadcastReceiver
+public static Android.App.Activity? MicroSugar.Mxui.Android.AndroidContext.CurrentActivity { get; set; }
+public static Android.Graphics.Typeface! MicroSugar.Mxui.Android.AndroidFonts.Create(MicroSugar.Mxui.Typography.FontDescriptor! descriptor)
+public static MicroSugar.Mxui.Android.AndroidWindow? MicroSugar.Mxui.Android.AndroidContext.MainWindow { get; set; }
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.Android.AndroidApplicationRegistration.UseAndroid(this MicroSugar.Mxui.ApplicationBuilder! builder)
+public static MicroSugar.Mxui.ApplicationShutdownCallbacks? MicroSugar.Mxui.Android.AndroidContext.ShutdownCallbacks { get; set; }
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.PlatformView<Android.Widget.FrameLayout!>!>!>! MicroSugar.Mxui.Android.NativeViewHostHandler.NativeViewHostCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.PlatformView<Android.Widget.Button!>!>!>! MicroSugar.Mxui.Android.ButtonHandler.ButtonCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.PlatformView<Android.Widget.ImageView!>!>!>! MicroSugar.Mxui.Android.ImageHandler.ImageCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.PlatformView<Android.Widget.FrameLayout!>!>!>! MicroSugar.Mxui.Android.PanelHandler.PanelCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.PlatformView<Android.Widget.PopupWindow!>!>!>! MicroSugar.Mxui.Android.PopupHandler.PopupCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.PlatformView<AndroidX.Core.Widget.NestedScrollView!>!>!>! MicroSugar.Mxui.Android.ScrollViewerHandler.ScrollViewerCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.PlatformView<Android.Widget.TextView!>!>!>! MicroSugar.Mxui.Android.TextBlockHandler.TextBlockCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.PlatformView<Android.Widget.EditText!>!>!>! MicroSugar.Mxui.Android.TextBoxHandler.TextBoxCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.AndroidWindow!>!>!>! MicroSugar.Mxui.Android.WindowHandler.WindowCommandMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.PlatformView<Android.Widget.FrameLayout!>!>!>! MicroSugar.Mxui.Android.NativeViewHostHandler.NativeViewHostMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.PlatformView<Android.Widget.Button!>!>!>! MicroSugar.Mxui.Android.ButtonHandler.ButtonMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.PlatformView<Android.Widget.ImageView!>!>!>! MicroSugar.Mxui.Android.ImageHandler.ImageMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.PlatformView<Android.Widget.FrameLayout!>!>!>! MicroSugar.Mxui.Android.PanelHandler.PanelMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.PlatformView<Android.Widget.PopupWindow!>!>!>! MicroSugar.Mxui.Android.PopupHandler.PopupMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.PlatformView<AndroidX.Core.Widget.NestedScrollView!>!>!>! MicroSugar.Mxui.Android.ScrollViewerHandler.ScrollViewerMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.PlatformView<Android.Widget.TextView!>!>!>! MicroSugar.Mxui.Android.TextBlockHandler.TextBlockMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.PlatformView<Android.Widget.EditText!>!>!>! MicroSugar.Mxui.Android.TextBoxHandler.TextBoxMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.AndroidWindow!>!>!>! MicroSugar.Mxui.Android.WindowHandler.WindowMapper
+public static MicroSugar.Mxui.Input.SoftKeyboardResult! MicroSugar.Mxui.Android.AndroidSoftKeyboard.Request(Android.Views.View! view, bool visible)
+public static System.Threading.Tasks.Task<MicroSugar.Mxui.Android.AndroidActivityResult!>! MicroSugar.Mxui.Android.AndroidActivityRequests.StartForResultAsync(Android.App.Activity! owner, Android.Content.Intent! intent, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public static System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.Android.AndroidActivityRequests.RequestPermissionsAsync(Android.App.Activity! owner, System.Collections.Generic.IReadOnlyList<string!>! permissions, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public static bool MicroSugar.Mxui.Android.AndroidActivityRequests.OnActivityResult(Android.App.Activity! owner, int requestCode, Android.App.Result! resultCode, Android.Content.Intent? data)
+public static bool MicroSugar.Mxui.Android.AndroidActivityRequests.OnRequestPermissionsResult(Android.App.Activity! owner, int requestCode, string![]? permissions, Android.Content.PM.Permission?[]? grantResults)
+public static bool MicroSugar.Mxui.Android.AndroidDragGestures.TryStartDrag(Android.Views.View! view, MicroSugar.Mxui.Point! position)
+public static bool MicroSugar.Mxui.Android.AndroidKeyNotifications.OnBackRequested()
+public static bool MicroSugar.Mxui.Android.AndroidKeyNotifications.OnDispatchKeyEvent(Android.Views.KeyEvent? e)
+public static bool MicroSugar.Mxui.Android.AndroidTrayNotifications.OnRequestPermissionsResult(int requestCode)
+public static bool MicroSugar.Mxui.Android.FileDialogActivityResults.OnActivityResult(int requestCode, Android.App.Result? resultCode, Android.Content.Intent? data)
+public static class MicroSugar.Mxui.Android.AndroidActivityRequests
+public static class MicroSugar.Mxui.Android.AndroidApplicationRegistration
+public static class MicroSugar.Mxui.Android.AndroidContext
+public static class MicroSugar.Mxui.Android.AndroidDragGestures
+public static class MicroSugar.Mxui.Android.AndroidFonts
+public static class MicroSugar.Mxui.Android.AndroidKeyNotifications
+public static class MicroSugar.Mxui.Android.AndroidSoftKeyboard
+public static class MicroSugar.Mxui.Android.AndroidThemeNotifications
+public static class MicroSugar.Mxui.Android.AndroidTrayNotifications
+public static class MicroSugar.Mxui.Android.Dpi
+public static class MicroSugar.Mxui.Android.FileDialogActivityResults
+public static class MicroSugar.Mxui.Android.MxuiPlatformCommands
+public static class MicroSugar.Mxui.Android.NativeViewLayout
+public static double MicroSugar.Mxui.Android.NativeViewLayout.GetScale(Android.Views.View! view)
+public static float MicroSugar.Mxui.Android.Dpi.Of(Android.Content.Context? context)
+public static float MicroSugar.Mxui.Android.Dpi.Of(Android.Views.View? view)
+public static readonly MicroSugar.Mxui.ICommandMapper! MicroSugar.Mxui.Android.MxuiPlatformCommands.Default
+public static readonly MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.Hosting.IForeignWindowHost!, MicroSugar.Mxui.Android.Hosting.ForeignWindowHostStubHandler!>! MicroSugar.Mxui.Android.Hosting.ForeignWindowHostStubHandler.CommandMapper
+public static readonly MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.FileDialogPlatform!>!>!>! MicroSugar.Mxui.Android.FileDialogHandler.FileDialogCommandMapper
+public static readonly MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.MessageBoxPlatform!>!>!>! MicroSugar.Mxui.Android.MessageBoxHandler.MessageBoxCommandMapper
+public static readonly MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.ITrayIcon!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITrayIcon!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.TrayNotificationPlatform!>!>!>! MicroSugar.Mxui.Android.TrayIconHandler.TrayCommandMapper
+public static readonly MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.Hosting.IForeignWindowHost!, MicroSugar.Mxui.Android.Hosting.ForeignWindowHostStubHandler!>! MicroSugar.Mxui.Android.Hosting.ForeignWindowHostStubHandler.Mapper
+public static readonly MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.FileDialogPlatform!>!>!>! MicroSugar.Mxui.Android.FileDialogHandler.FileDialogMapper
+public static readonly MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.MessageBoxPlatform!>!>!>! MicroSugar.Mxui.Android.MessageBoxHandler.MessageBoxMapper
+public static readonly MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.ITrayIcon!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITrayIcon!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.TrayNotificationPlatform!>!>!>! MicroSugar.Mxui.Android.TrayIconHandler.TrayMapper
+public static void MicroSugar.Mxui.Android.AndroidActivityRequests.OnActivityDestroyed(Android.App.Activity! owner)
+public static void MicroSugar.Mxui.Android.AndroidSoftKeyboard.Reset(Android.Views.View! view)
+public static void MicroSugar.Mxui.Android.AndroidSoftKeyboard.Suppress(Android.Widget.EditText! edit)
+public static void MicroSugar.Mxui.Android.AndroidThemeNotifications.OnConfigurationChanged(Android.Content.Res.Configuration? newConfig)
+public static void MicroSugar.Mxui.Android.AndroidTrayNotifications.OnActivityIntent(Android.Content.Intent? intent)
+public static void MicroSugar.Mxui.Android.MxuiPlatformCommands.ApplyFrame(Android.Views.View! view, MicroSugar.Mxui.Rect! rect)
+public static void MicroSugar.Mxui.Android.MxuiPlatformCommands.RefreshChildFrame(MicroSugar.Mxui.LayoutChildChange! change)
+public static void MicroSugar.Mxui.Android.NativeViewLayout.SetFrame(Android.Views.View! view, MicroSugar.Mxui.Rect! frame)
+public string! MicroSugar.Mxui.Android.MessageBoxPlatform.Message { get; }
+public string! MicroSugar.Mxui.Android.PickedFileBookmarkProvider.ProviderId { get; }
+public string? MicroSugar.Mxui.Android.AndroidClipboardPlatform.GetText()
+public string? MicroSugar.Mxui.Android.AndroidWindow.Title { get; set; }
+public string? MicroSugar.Mxui.Android.MessageBoxPlatform.Title { get; }
+public void MicroSugar.Mxui.Android.AndroidActivityResult.Dispose()
+public void MicroSugar.Mxui.Android.AndroidClipboardPlatform.Dispose()
+public void MicroSugar.Mxui.Android.AndroidClipboardPlatform.StartWatching()
+public void MicroSugar.Mxui.Android.AndroidClipboardPlatform.StopWatching()
+public void MicroSugar.Mxui.Android.AndroidWindow.Activate()
+public void MicroSugar.Mxui.Android.AndroidWindow.Close()
+public void MicroSugar.Mxui.Android.AndroidWindow.Dispose()
+public void MicroSugar.Mxui.Android.AndroidWindow.Hide()
+public void MicroSugar.Mxui.Android.AndroidWindow.SetBackgroundDrawable(Android.Graphics.Drawables.Drawable? drawable)
+public void MicroSugar.Mxui.Android.AndroidWindow.SetContentView(Android.Views.View! view)
+public void MicroSugar.Mxui.Android.AndroidWindow.SetGravity(Android.Views.GravityFlags? gravity)
+public void MicroSugar.Mxui.Android.AndroidWindow.SetPosition(int x, int y)
+public void MicroSugar.Mxui.Android.AndroidWindow.SetSize(int width, int height)
+public void MicroSugar.Mxui.Android.AndroidWindow.Show()
+public void MicroSugar.Mxui.Android.DisplayProvider.StartWatching()
+public void MicroSugar.Mxui.Android.DisplayProvider.StopWatching()
+public void MicroSugar.Mxui.Android.FileDialogPlatform.Dispose()
+public void MicroSugar.Mxui.Android.MessageBoxPlatform.Dispose()
+public void MicroSugar.Mxui.Android.PointerMonitorProvider.StartWatching()
+public void MicroSugar.Mxui.Android.PointerMonitorProvider.StopWatching()
+public void MicroSugar.Mxui.Android.SystemThemeProvider.StartWatching()
+public void MicroSugar.Mxui.Android.SystemThemeProvider.StopWatching()
+public void MicroSugar.Mxui.Android.TextBoxHandler.ResetSoftKeyboardPolicy()
+public void MicroSugar.Mxui.Android.TrayNotificationPlatform.Connect(MicroSugar.Mxui.ITrayIcon! tray)
+public void MicroSugar.Mxui.Android.TrayNotificationPlatform.Dispose()
+public void MicroSugar.Mxui.Android.TrayNotificationPlatform.Refresh()

@@ -1,0 +1,17 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingDivider}" TargetType="{x:Type d:DrawingDivider}">
+    <Setter Property="Margin" Value="0,24" /><Setter Property="FontSize" Value="16" /><Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{DynamicResource antd.text}" /><Setter Property="BorderBrush" Value="{DynamicResource antd.fill}" /><Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingDividerLayout x:Name="PART_Layout" Orientation="{TemplateBinding Orientation}" HasTitle="{TemplateBinding HasTitle}" TitlePlacement="{TemplateBinding TitlePlacement}" TitleMargin="{TemplateBinding TitleMargin}" LineThickness="{TemplateBinding BorderThickness}" ContentGap="16" EdgeRatio="0.05">
+        <a:AntDesignDividerLine x:Name="PART_Before" d:DrawingDividerLayout.Part="Before" Background="{TemplateBinding BorderBrush}" Orientation="{TemplateBinding Orientation}" Variant="{TemplateBinding Variant}" IsHitTestVisible="False" />
+        <a:AntDesignDividerLine x:Name="PART_After" d:DrawingDividerLayout.Part="After" Background="{TemplateBinding BorderBrush}" Orientation="{TemplateBinding Orientation}" Variant="{TemplateBinding Variant}" IsHitTestVisible="False" />
+        <d:DrawingContentPresenter x:Name="PART_ContentPresenter" d:DrawingDividerLayout.Part="Content" IsVisible="{TemplateBinding HasTitle}" Foreground="{TemplateBinding Foreground}" />
+      </d:DrawingDividerLayout>
+    </ControlTemplate></Setter>
+    <Style Selector="^[Size=Small]"><Setter Property="Margin" Value="0,8" /></Style>
+    <Style Selector="^[Size=Medium]"><Setter Property="Margin" Value="0,16" /></Style>
+    <Style Selector="^[IsPlain=True]"><Setter Property="FontSize" Value="{DynamicResource antd.font-size}" /><Setter Property="FontWeight" Value="Normal" /></Style>
+    <Style Selector="^[Orientation=Vertical]"><Setter Property="Margin" Value="8,0" /><Setter Property="Width" Value="1" /><Setter Property="Height" Value="14" /><Setter Property="VerticalAlignment" Value="Center" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

@@ -1,0 +1,17 @@
+﻿<Project>
+	<PropertyGroup>
+		<PublishAot>true</PublishAot>
+		<!--<IsAotCompatible>true</IsAotCompatible>--> <!--指示库是否和本机AOT兼容-->
+		<StripSymbols>false</StripSymbols> <!--是否包含符号文件（调试）-->
+		
+		<!--Aot优化方案-->
+		<OptimizationPreference>Size</OptimizationPreference> <!--针对大小优化-->
+		<OptimizationPreference>Speed</OptimizationPreference> <!--针对速度优化-->
+		
+		<!--开启EventPipe方便调试-->
+		<EventSourceSupport>true</EventSourceSupport>
+
+		<WarningsNotAsErrors Condition="'$(PublishAot)' == 'true'">IL2009;IL2041;IL2026;IL2091;IL2067;IL2104;IL2070;IL3051;IL3053;IL2090;IL3050;IL2075;IL3002;IL3000</WarningsNotAsErrors>
+
+	</PropertyGroup>
+</Project>

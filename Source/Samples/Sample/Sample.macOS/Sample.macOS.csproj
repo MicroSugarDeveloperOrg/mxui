@@ -1,0 +1,59 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0-macos</TargetFramework>
+		<OutputType>Exe</OutputType>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>true</ImplicitUsings>
+		<SupportedOSPlatformVersion>14.0</SupportedOSPlatformVersion>
+
+		<!--
+      本机 Xcode 版本与 .NET SDK 要求不一致时的构建开关（对应 _ValidateXcodeVersion target）。
+
+      .NET for macOS 26.5 要求精确匹配 Xcode 26.6：该校验比较的是 major.minor 且用相等判断，
+      因此 Xcode 26.1 无法满足任何已安装的 SDK pack（26.0 / 26.2 / 26.6 均不匹配）。
+
+      首选方案是让构建用上匹配版本的 Xcode，此时校验保持开启（改动仅限环境变量）：
+        MD_APPLE_SDK_ROOT=/path/to/Xcode_26.6.app dotnet build Sample.macOS.csproj
+
+      若本机只有 26.1，则只能关闭校验。需要恢复严格校验时显式覆盖即可：
+        dotnet build -p:ValidateXcodeVersion=true
+    -->
+		<ValidateXcodeVersion Condition="'$(ValidateXcodeVersion)' == ''">false</ValidateXcodeVersion>
+
+		<!--
+      Enable full trimming in Release mode.
+      To learn more, see: https://learn.microsoft.com/dotnet/core/deploying/trimming/trimming-options#trimming-granularity
+    -->
+		<TrimMode Condition="'$(Configuration)' == 'Release'">full</TrimMode>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\Bridges\Mxui.macOS\Mxui.macOS.csproj" />
+		<ProjectReference Include="..\SampleCore\SampleCore.csproj" />
+	</ItemGroup>
+
+	<!--
+    示例图片。macOS 上"文件在 exe 旁边"这个说法不成立 —— 包会被整体签名，
+    往 Contents/MacOS 里扔文件会破坏签名，所以资源走 BundleResource 进包的资源目录；
+    Link 决定它在包内的相对路径。
+
+    ⚠️ 这里曾经写着一句错的结论：「与 SampleAssets.Image() 拼出来的
+    AppContext.BaseDirectory + assets/ 对齐」。实测不成立（net10.0-macos，SDK 26.5.10318）：
+
+      Sample.macOS.app/Contents/MonoBundle          ← AppContext.BaseDirectory
+      Sample.macOS.app/Contents/Resources/assets/   ← BundleResource 的真实落点
+
+    两者差一级，所以 BaseDirectory + "assets/" 拼出来的是个不存在的路径。
+
+    现在的约定：Link 里的相对路径（"assets/image-demo.png"）**就是** SampleAssets 交付的名字 ——
+    Apple 两平台上"相对名 = 包内资源"（与 Android 的"相对名 = APK assets"同构，
+    契约见 Core 的 ImageSource.Path），解析由桥按 NSBundle.MainBundle.ResourcePath 完成
+    （Mxui.macOS/ImageDecoder.cs）。所以改这里的 Link，等于同时改了 SampleAssets 要用的名字。
+  -->
+	<ItemGroup>
+		<BundleResource Include="..\Assets\image-demo.png" Link="assets\image-demo.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<ImageAsset Include="../../Shared/Branding/MacAssets.xcassets/AppIcon.appiconset/*" Link="Assets.xcassets/AppIcon.appiconset/%(Filename)%(Extension)" />
+	</ItemGroup>
+</Project>

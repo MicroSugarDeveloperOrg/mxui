@@ -1,0 +1,46 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sample="using:MicroSugar.Mxui.RenderSample"
+                    x:Class="MicroSugar.Mxui.RenderSample.RenderSampleItemsPanels">
+  <DrawingStack x:Name="PanelLayout" Spacing="8">
+    <DrawingTextBlock Text="ListBox ItemsPanel: virtual geometry / ordinary measured layout" />
+    <DrawingStack Orientation="Horizontal" Spacing="8">
+      <DrawingButton x:Name="ChangeGap" Content="Toggle virtual gap" Width="156" />
+      <DrawingButton x:Name="SwapPanel" Content="Swap small panel" Width="150" />
+      <DrawingButton x:Name="SelectLast" Content="Select / show last" Width="150" />
+    </DrawingStack>
+    <DrawingStack Orientation="Horizontal" Spacing="12">
+      <DrawingListBox x:Name="VirtualList" Width="300" Height="104" ItemExtent="32">
+        <DrawingListBox.ItemsPanel>
+          <ItemsPanelTemplate><DrawingVirtualizingStackPanel Spacing="4" /></ItemsPanelTemplate>
+        </DrawingListBox.ItemsPanel>
+        <DrawingListBox.ItemTemplate>
+          <DataTemplate DataType="sample:CompatibilityCaption"><DrawingTextBlock Text="{Binding Text}" /></DataTemplate>
+        </DrawingListBox.ItemTemplate>
+      </DrawingListBox>
+      <DrawingListBox x:Name="OrdinaryList" Width="300" Height="104" ItemExtent="90">
+        <!-- Ordinary panels measure real content; ItemExtent=90 must not become the row height. -->
+        <DrawingListBox.ItemsPanel>
+          <ItemsPanelTemplate><DrawingStack Spacing="6" /></ItemsPanelTemplate>
+        </DrawingListBox.ItemsPanel>
+        <DrawingListBox.ItemTemplate>
+          <DataTemplate DataType="sample:CompatibilityCaption"><DrawingTextBlock Text="{Binding Text}" Height="20" /></DataTemplate>
+        </DrawingListBox.ItemTemplate>
+      </DrawingListBox>
+    </DrawingStack>
+    <DrawingTextBlock x:Name="PanelStatus" Text="Left: 2,000 virtual rows. Right: 12 measured rows. Wheel / click / show last." />
+    <DrawingTextBlock Text="Two-part template: PART_ScrollViewer + PART_ItemsPresenter (left virtualized, right with a scrolling header)" />
+    <DrawingStack Orientation="Horizontal" Spacing="12">
+      <DrawingListBox x:Name="TwoPartList" Width="300" Height="104" ItemExtent="32">
+        <DrawingListBox.ItemTemplate>
+          <DataTemplate DataType="sample:CompatibilityCaption"><DrawingTextBlock Text="{Binding Text}" /></DataTemplate>
+        </DrawingListBox.ItemTemplate>
+      </DrawingListBox>
+      <DrawingListBox x:Name="HeaderScrollList" Width="300" Height="104" ItemExtent="32">
+        <DrawingListBox.ItemTemplate>
+          <DataTemplate DataType="sample:CompatibilityCaption"><DrawingTextBlock Text="{Binding Text}" /></DataTemplate>
+        </DrawingListBox.ItemTemplate>
+      </DrawingListBox>
+    </DrawingStack>
+  </DrawingStack>
+</DrawingUserControl>

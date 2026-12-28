@@ -1,0 +1,8 @@
+:root { --base-width: 24px; }
+DrawingButton.base { width: var(--base-width); }
+DrawingPanel.form { --local-caption: "panel"; }
+DrawingButton.variable { content: var(--local-caption); }
+DrawingPanel.form > DrawingButton.base, DrawingPanel.form DrawingButton.deep { content: "nested"; }
+DrawingButton.live { content: resource(caption); }
+DrawingButton.resource-variable { --caption: resource(caption); --tone: #1234; content: var(--caption, resource(backup)); foreground: var(--tone); background: #01020380; width: calc(2 * (12px + 1pt)); }
+DrawingButton.css-template:template { foreground: rgb(1, 2, 3); }

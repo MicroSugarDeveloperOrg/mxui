@@ -1,0 +1,39 @@
+package Mxui.GTK.Render
+assembly lib/netstandard2.0/Mxui.GTK.Render.dll
+MicroSugar.Mxui.GTK.Native.Cairo.Context! MicroSugar.Mxui.GTK.Rendering.IGtkCairoFeature.Context { get; }
+protected override MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.GTK.Rendering.GtkDrawingSnapshotBackend.CaptureCore(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
+public MicroSugar.Mxui.GTK.Rendering.GtkDrawingSnapshotBackend.GtkDrawingSnapshotBackend([long maximumPixelBytes = 268435456])
+public MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.GtkRenderSurfaceHost()
+public MicroSugar.Mxui.IPlatformView! MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.PlatformView { get; }
+public MicroSugar.Mxui.Rendering.DrawingRasterEffectStatistics! MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.EffectStatistics { get; }
+public MicroSugar.Mxui.Rendering.IDrawingSession! MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.BeginDraw()
+public MicroSugar.Mxui.Rendering.IRenderSurface! MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.Surface { get; }
+public MicroSugar.Mxui.Rendering.RenderSurfaceInfo! MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.Info { get; }
+public System.Exception? MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.LastError { get; }
+public System.Exception? MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.SynchronizationError { get; }
+public TFeature? MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.GetFeature<TFeature>() where TFeature : class!, MicroSugar.Mxui.Rendering.IRenderSurfaceFeature!
+public bool MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.IsAvailable { get; }
+public bool MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.IsDisplaySynchronized { get; }
+public bool MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.IsRecovering { get; }
+public bool MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.IsRecoveryReady { get; }
+public bool MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.IsVisible { get; }
+public bool MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.RequestRecovery()
+public event System.EventHandler<MicroSugar.Mxui.Rendering.RenderSurfaceExposeEventArgs!>? MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.Exposed
+public event System.EventHandler? MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.Frame
+public event System.EventHandler? MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.StateChanged
+public interface MicroSugar.Mxui.GTK.Rendering.IGtkCairoFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature
+public override bool MicroSugar.Mxui.GTK.Rendering.GtkDrawingSnapshotBackend.TryGetTextLayoutProvider(double pixelScale, out MicroSugar.Mxui.Rendering.ITextLayoutProvider? provider)
+public sealed class MicroSugar.Mxui.GTK.Rendering.GtkDrawingSnapshotBackend base MicroSugar.Mxui.Rendering.DrawingSnapshotBackend
+public sealed class MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost implements MicroSugar.Mxui.GTK.Rendering.IGtkCairoFeature implements MicroSugar.Mxui.ICursorSetter implements MicroSugar.Mxui.Rendering.IDrawingSurfaceFeature implements MicroSugar.Mxui.Rendering.IRenderSurface implements MicroSugar.Mxui.Rendering.IRenderSurfaceCursorFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceDamageHost implements MicroSugar.Mxui.Rendering.IRenderSurfaceExposeHost implements MicroSugar.Mxui.Rendering.IRenderSurfaceFailureFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFrameClockFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceHost implements MicroSugar.Mxui.Rendering.IRenderSurfacePreRealizeTextLayoutFeature implements MicroSugar.Mxui.Rendering.IRenderSurfacePreShowTextLayoutFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceRasterFrameFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceRecoveryFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceRegionDamageFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceResourceRecoveryFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceSemanticFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceTextLayoutFeature implements MicroSugar.Mxui.Rendering.ITextLayoutProvider implements MicroSugar.Mxui.Typography.IFontCoverageSource implements System.IDisposable
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.GTK.Rendering.GTKRenderBuilderExtensions.UseRender(this MicroSugar.Mxui.ApplicationBuilder! builder)
+public static class MicroSugar.Mxui.GTK.Rendering.GTKRenderBuilderExtensions
+public static class MicroSugar.Mxui.GTK.Rendering.GtkPrintDrawingTarget
+public static void MicroSugar.Mxui.GTK.Rendering.GtkPrintDrawingTarget.Draw(nint cairo, MicroSugar.Mxui.Size! size, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! paint)
+public string! MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.FrameClock { get; }
+public void MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.CancelFrame()
+public void MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.Dispose()
+public void MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.RequestFrame()
+public void MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.SetCursor(MicroSugar.Mxui.Input.CursorShape! shape)
+public void MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.SetDamage(MicroSugar.Mxui.Rect!? logicalBounds)
+public void MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.SetFrame(MicroSugar.Mxui.Rect! rect)
+public void MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.SetSemanticRoot(MicroSugar.Mxui.Rendering.IDrawingContent? content)

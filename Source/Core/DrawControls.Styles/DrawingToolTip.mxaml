@@ -1,0 +1,14 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:s="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingToolTip}" TargetType="{x:Type d:DrawingToolTip}">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <s:AntDesignToolTipPresenter x:Name="PART_ContentPresenter" Background="{TemplateBinding Background}"
+            Foreground="{TemplateBinding Foreground}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}" ClipToBounds="False" />
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="Background" Value="{DynamicResource antd.tooltip-background}" /><Setter Property="Foreground" Value="White" />
+    <Setter Property="CornerRadius" Value="{DynamicResource antd.corner-radius}" /><Setter Property="Padding" Value="{DynamicResource antd.tooltip.padding}" />
+    <Setter Property="FontSize" Value="{DynamicResource antd.font-size}" /><Setter Property="MinHeight" Value="32" /><Setter Property="MinWidth" Value="28" />
+    <Setter Property="MaxWidth" Value="250" /><Setter Property="ClipToBounds" Value="False" />
+  </ControlTheme>
+</ResourceDictionary>

@@ -1,0 +1,220 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net10.0</TargetFramework>
+		<RootNamespace>MicroSugar.Mxui.AotSmoke</RootNamespace>
+		<PublishAot>true</PublishAot>
+		<PublishTrimmed>true</PublishTrimmed>
+		<TrimMode>full</TrimMode>
+		<SelfContained>true</SelfContained>
+		<InvariantGlobalization>false</InvariantGlobalization>
+		<TrimmerSingleWarn>false</TrimmerSingleWarn>
+		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+		<TrimmerTreatWarningsAsErrors>true</TrimmerTreatWarningsAsErrors>
+		<IlcTreatWarningsAsErrors>true</IlcTreatWarningsAsErrors>
+		<NuGetAudit>false</NuGetAudit>
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+	<ItemGroup>
+        <ProjectReference Include="../../Core/Render.Direct2D/Render.Direct2D.csproj" />
+        <ProjectReference Include="../../Core/DrawControls.Styles/DrawControls.Styles.csproj" />
+        <ProjectReference Include="../../Core/Mxui.Markups/Mxui.Markups.csproj" />
+        <ProjectReference Include="../../Core/Mxui.Imaging/Mxui.Imaging.csproj" />
+        <ProjectReference Include="../IndependentTemplates/IndependentTemplates.csproj" />
+    </ItemGroup>
+    <ItemGroup>
+        <MxuiXaml Include="SmokeView.mxaml">
+			<Namespace>MicroSugar.Mxui.CssBindingSmoke</Namespace>
+			<ClassName>SmokeView</ClassName>
+			<OutputFile>$(IntermediateOutputPath)SmokeView.g.cs</OutputFile>
+		</MxuiXaml>
+		<MxuiCss Include="SmokeStyles.mxcss">
+			<Namespace>MicroSugar.Mxui.CssBindingSmoke</Namespace>
+			<ClassName>SmokeStyles</ClassName>
+			<OutputFile>$(IntermediateOutputPath)SmokeStyles.g.cs</OutputFile>
+		</MxuiCss>
+		<ProjectReference Include="../../Core/DrawControls/DrawControls.csproj" />
+		<ProjectReference Include="../../Core/Render.Composition.Gpu/Render.Composition.Gpu.csproj" />
+		<ProjectReference Include="../../Core/Render.Composition.Windows/Render.Composition.Windows.csproj" />
+		<Compile Include="../../Bridges/Mxui.Wasm.Render/WasmCompositionGroupSerializer.cs" Link="Wasm/WasmCompositionGroupSerializer.cs" />
+		<Compile Include="../../Bridges/Mxui.WinUI.Render/WinUICompositionGroupPlan.cs" Link="WinUI/WinUICompositionGroupPlan.cs" />
+		<Compile Include="../../Bridges/Mxui.WinUI.Render/WinUICompositionGroupSession.cs" Link="WinUI/WinUICompositionGroupSession.cs" />
+		<Compile Include="../../Shared/ProjectAppleRenderShared/AppleCompositionGroupPlan.cs" Link="Apple/AppleCompositionGroupPlan.cs" />
+		<Compile Include="../../Shared/ProjectAppleRenderShared/AppleCompositionGroupSession.cs" Link="Apple/AppleCompositionGroupSession.cs" />
+		<Compile Include="../../Shared/ProjectAppleRenderShared/AppleIndependentComposition.cs" Link="Apple/AppleIndependentComposition.cs" />
+		<Compile Include="../Shared/AppleCompositionNativeDoubles.cs" Link="TestSupport/AppleCompositionNativeDoubles.cs" />
+		<Compile Include="../../Bridges/Mxui.Android.Render/AndroidCompositionGroupPlan.cs" Link="Android/AndroidCompositionGroupPlan.cs" />
+		<Compile Include="../../Bridges/Mxui.Android.Render/AndroidCompositionGroupSession.cs" Link="Android/AndroidCompositionGroupSession.cs" />
+		<Compile Include="../../Bridges/Mxui.Android.Render/AndroidCompositionGroupNative.cs" Link="Android/AndroidCompositionGroupNative.cs" />
+		<Compile Include="../Shared/AndroidCompositionNativeDoubles.cs" Link="TestSupport/AndroidCompositionNativeDoubles.cs" />
+		<Compile Include="../../Shared/ProjectRenderShared/DrawingSessionCleanup.cs" Link="Render/DrawingSessionCleanup.cs" />
+		<Compile Include="../Shared/WinUICompositionExpressionEvaluator.cs" Link="TestSupport/WinUICompositionExpressionEvaluator.cs" />
+		<ProjectReference Include="..\..\Samples\Render\RenderSampleCore\RenderSampleCore.csproj" />
+		<MxuiCss Include="GeneratedCssStyleSmoke.mxcss">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedCssStyleSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedCssStyleSmoke</ClassName>
+		</MxuiCss>
+		<MxuiCss Include="GeneratedCssImageSmoke.mxcss">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedCssImageSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedCssImageSmoke</ClassName>
+		</MxuiCss>
+		<MxuiXaml Include="GeneratedXamlImageSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlImageSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlImageSmoke</ClassName>
+		</MxuiXaml>
+		<MxuiCss Include="GeneratedCssBaseStyleSmoke.mxcss">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedCssBaseStyleSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedCssBaseStyleSmoke</ClassName>
+		</MxuiCss>
+		<MxuiXaml Include="GeneratedXamlStyleSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlStyleSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlStyleSmoke</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="GeneratedXamlObjectSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlObjectSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlObjectSmoke</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="GeneratedXamlBaseThemeSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlBaseThemeSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlBaseThemeSmoke</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="GeneratedXamlThemeSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlThemeSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlThemeSmoke</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="GeneratedXamlThemeTemplateSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlThemeTemplateSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlThemeTemplateSmoke</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="GeneratedXamlResourceThemeSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlResourceThemeSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlResourceThemeSmoke</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="GeneratedXamlFactoryResourceTemplateSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlFactoryResourceTemplateSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlFactoryResourceTemplateSmoke</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="GeneratedXamlSourceBindingSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlSourceBindingSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlSourceBindingSmoke</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="GeneratedXamlBindingModesSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlBindingModesSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlBindingModesSmoke</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="GeneratedXamlTemplateBindingModesSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlTemplateBindingModesSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlTemplateBindingModesSmoke</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="GeneratedXamlLiteralMarkupSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlLiteralMarkupSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlLiteralMarkupSmoke</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="GeneratedXamlTemplateLiteralMarkupSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlTemplateLiteralMarkupSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlTemplateLiteralMarkupSmoke</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="GeneratedXamlTemplateSourceBindingSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlTemplateSourceBindingSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlTemplateSourceBindingSmoke</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="GeneratedXamlObjectFailureSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlObjectFailureSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlObjectFailureSmoke</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="GeneratedXamlBorrowedItemsSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlBorrowedItemsSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlBorrowedItemsSmoke</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="GeneratedXamlBorrowedCollectionSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlBorrowedCollectionSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlBorrowedCollectionSmoke</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="GeneratedXamlBorrowedFailureSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlBorrowedFailureSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlBorrowedFailureSmoke</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="GeneratedXamlTemplateSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlTemplateSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlTemplateSmoke</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="GeneratedXamlTemplateBorrowedSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlTemplateBorrowedSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlTemplateBorrowedSmoke</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="GeneratedXamlTemplateBlueprintBorrowedSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlTemplateBlueprintBorrowedSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlTemplateBlueprintBorrowedSmoke</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="GeneratedXamlTemplateBlueprintDynamicSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlTemplateBlueprintDynamicSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlTemplateBlueprintDynamicSmoke</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="GeneratedXamlTemplateBlueprintBindingSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlTemplateBlueprintBindingSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlTemplateBlueprintBindingSmoke</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="GeneratedXamlTemplateBlueprintFailureSmoke.mxaml">
+			<Symbols>$(MSBuildThisFileDirectory)GeneratedCssStyleSmoke.symbols.json</Symbols>
+			<OutputFile>$(IntermediateOutputPath)GeneratedXamlTemplateBlueprintFailureSmoke.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.AotSmoke</Namespace>
+			<ClassName>GeneratedXamlTemplateBlueprintFailureSmoke</ClassName>
+		</MxuiXaml>
+	</ItemGroup>
+	<ItemGroup><MxuiXaml Remove="Includes/**/*.mxaml" /></ItemGroup>
+	<Import Project="../../../Build/Mxui.Drawing.Style.targets" />
+    <PropertyGroup><DefineConstants>$(DefineConstants);SNAPSHOT_SMOKE</DefineConstants></PropertyGroup>
+    <Import Project="../Shared/TestSnapshots.projitems" />
+</Project>

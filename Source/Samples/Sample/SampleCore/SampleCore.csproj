@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\Core\Controls\Controls.csproj" />
+
+
+		<!--
+		  NativeViewHost 示例窗（NativeViewHostWindow）要 new NativeViewHost()，
+		  所以必须引用它的契约程序集（同 WebView 的卫星包模式）。
+		-->
+	</ItemGroup>
+
+	<!--
+	  示例图同时作为**嵌入资源**打进本程序集。
+
+	  为什么：内存态贴图来源（ImageSource.FromBytes）的验收要求"八个平台拿到同一份字节"，
+	  而 Path 形态恰恰做不到这件事 —— Android 要相对名（APK assets）、Wasm 要站点相对 URL、
+	  桌面要绝对路径（见 SampleAssets 的类型注释）。嵌进程序集就绕开了全部平台差异。
+
+	  LogicalName 用 %(Filename)%(Extension)：读的时候只要文件名，
+	  不必关心它在源目录树里的位置（也不必关心程序集根命名空间）。
+	-->
+	<ItemGroup>
+		<EmbeddedResource Include="..\Assets\*.png" LogicalName="%(Filename)%(Extension)" />
+		<EmbeddedResource Include="Assets\mxui-tray.png" LogicalName="mxui-tray.png" />
+	</ItemGroup>
+
+
+</Project>

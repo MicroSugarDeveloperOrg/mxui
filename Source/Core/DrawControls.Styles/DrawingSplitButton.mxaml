@@ -1,0 +1,72 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls"
+    xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:assists="using:MicroSugar.Mxui.DrawControls.Styles.Assists"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.MergedDictionaries><ResourceInclude Source="DrawingButton.mxaml" /></ResourceDictionary.MergedDictionaries>
+  <ControlTheme x:Key="{x:Type d:DrawingSplitButton}" TargetType="{x:Type d:DrawingSplitButton}" BasedOn="{StaticResource {x:Type d:DrawingButton}}">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <!-- Input stays on DrawingButton. This tree supplies appearance only. -->
+        <a:AntDesignSplitButtonLayout ClipToBounds="False">
+        <a:AntDesignInteractionBorder x:Name="PART_Container" IsHitTestVisible="False" ClipToBounds="False"
+                         WaveBrush="{TemplateBinding assists:ControlAssist.PointerOverBorderBrush}"
+                         Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                         BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}"
+                         Padding="{TemplateBinding Padding}">
+          <a:AntDesignInteractionBorder.Transitions>
+            <d:Transitions>
+              <d:BrushTransition Property="Background" Duration="0:0:0.15" Easing="QuadraticEaseOut" />
+              <d:BrushTransition Property="BorderBrush" Duration="0:0:0.15" Easing="QuadraticEaseOut" />
+            </d:Transitions>
+          </a:AntDesignInteractionBorder.Transitions>
+          <a:AntDesignButtonContent x:Name="PART_InlineContent"
+                Size="{TemplateBinding a:ButtonAssist.Size}" Shape="{TemplateBinding a:ButtonAssist.Shape}"
+                IsBlock="{TemplateBinding a:ButtonAssist.IsBlock}" IsIconOnly="{TemplateBinding a:ButtonAssist.IsIconOnly}"
+                IconGap="{TemplateBinding a:ButtonAssist.IconGap}" IsLoading="{TemplateBinding IsLoading}"
+                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center">
+            <a:AntDesignButtonLoading x:Name="PART_Loading" Width="{TemplateBinding FontSize}" Height="{TemplateBinding FontSize}"
+                Foreground="{TemplateBinding Foreground}" IsVisible="{TemplateBinding IsLoading}" IsHitTestVisible="False" />
+            <d:DrawingContentPresenter x:Name="PART_LeftContentPresenter"
+                Content="{TemplateBinding assists:ControlAssist.InnerLeftContent}"
+                Foreground="{TemplateBinding Foreground}" VerticalContentAlignment="Center" >
+              <d:DrawingContentPresenter.Transitions><d:Transitions><d:BrushTransition Property="Foreground" Duration="0:0:0.15" Easing="QuadraticEaseOut" /></d:Transitions></d:DrawingContentPresenter.Transitions>
+            </d:DrawingContentPresenter>
+            <d:DrawingContentPresenter x:Name="PART_ContentPresenter"
+                RecognizesAccessKey="True"
+                Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                Foreground="{TemplateBinding Foreground}"
+                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" >
+              <d:DrawingContentPresenter.Transitions><d:Transitions><d:BrushTransition Property="Foreground" Duration="0:0:0.15" Easing="QuadraticEaseOut" /></d:Transitions></d:DrawingContentPresenter.Transitions>
+            </d:DrawingContentPresenter>
+            <d:DrawingContentPresenter x:Name="PART_RightContentPresenter"
+                Content="{TemplateBinding assists:ControlAssist.InnerRightContent}"
+                Foreground="{TemplateBinding Foreground}" VerticalContentAlignment="Center" >
+              <d:DrawingContentPresenter.Transitions><d:Transitions><d:BrushTransition Property="Foreground" Duration="0:0:0.15" Easing="QuadraticEaseOut" /></d:Transitions></d:DrawingContentPresenter.Transitions>
+            </d:DrawingContentPresenter>
+          </a:AntDesignButtonContent>
+        </a:AntDesignInteractionBorder>
+        <d:DrawingButton x:Name="PART_SecondaryButton" d:DrawingControlText.AutomationNameKey="Menu.Open"
+            a:ButtonAssist.Size="{TemplateBinding a:ButtonAssist.Size}"
+            Height="{TemplateBinding Height}" VerticalAlignment="Stretch" FontSize="{TemplateBinding FontSize}" Padding="0"
+            Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}"
+            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}"
+            FocusIndicatorBrush="{TemplateBinding FocusIndicatorBrush}" HorizontalAlignment="Stretch"
+            assists:ControlAssist.PointerOverBackground="{TemplateBinding assists:ControlAssist.PointerOverBackground}"
+            assists:ControlAssist.PointerOverBorderBrush="{TemplateBinding assists:ControlAssist.PointerOverBorderBrush}"
+            assists:ControlAssist.PointerOverForeground="{TemplateBinding assists:ControlAssist.PointerOverForeground}"
+            assists:ControlAssist.PressedBackground="{TemplateBinding assists:ControlAssist.PressedBackground}"
+            assists:ControlAssist.PressedBorderBrush="{TemplateBinding assists:ControlAssist.PressedBorderBrush}"
+            assists:ControlAssist.PressedForeground="{TemplateBinding assists:ControlAssist.PressedForeground}"
+            assists:ControlAssist.DisabledBackground="{TemplateBinding assists:ControlAssist.DisabledBackground}"
+            assists:ControlAssist.DisabledBorderBrush="{TemplateBinding assists:ControlAssist.DisabledBorderBrush}"
+            assists:ControlAssist.DisabledForeground="{TemplateBinding assists:ControlAssist.DisabledForeground}"            >
+          <d:DrawingButton.Content><a:AntDesignSplitButtonGlyph /></d:DrawingButton.Content>
+        </d:DrawingButton>
+        <!-- Focus feedback changes ink, not template layout. -->
+        <d:DrawingFocusAdorner x:Name="PART_FocusAdorner" Opacity="0" Offset="2" BorderThickness="2"
+            BorderBrush="{TemplateBinding FocusIndicatorBrush}" CornerRadius="{TemplateBinding CornerRadius}" />
+        </a:AntDesignSplitButtonLayout>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+</ResourceDictionary>

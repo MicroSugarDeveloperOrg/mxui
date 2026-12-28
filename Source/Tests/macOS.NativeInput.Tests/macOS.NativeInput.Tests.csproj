@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-macos</TargetFramework>
+    <SupportedOSPlatformVersion>14.0</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <ApplicationId>com.microsugar.mxui.macosnativeinputprobe</ApplicationId>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Core/Controls/Controls.csproj" />
+    <ProjectReference Include="../../Bridges/Mxui.macOS.Render.Metal/Mxui.macOS.Render.Metal.csproj" />
+    <PackageReference Include="MSTest.TestFramework" />
+    <Compile Include="../Shared/AppleTextBoxEditingTests.cs" Link="AppleTextBoxEditingTests.cs" />
+  </ItemGroup>
+</Project>

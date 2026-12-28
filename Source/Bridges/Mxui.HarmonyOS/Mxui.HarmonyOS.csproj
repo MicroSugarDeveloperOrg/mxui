@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>MicroSugar.Mxui.HarmonyOS</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>true</IsPackable>
+    <PackageId>Mxui.HarmonyOS</PackageId>
+    <Description>HarmonyOS 5.0 (API 12+) native platform bridge for MicroSugar Mxui.</Description>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Shared\ProjectGeneralShared\PickedFileStorage.cs" Link="Shared\PickedFileStorage.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="HarmonyOS.ContractTests" />
+    <InternalsVisibleTo Include="HarmonyOS.Render.Tests" />
+    <InternalsVisibleTo Include="Mxui.HarmonyOS.Render" />
+    <InternalsVisibleTo Include="Mxui.HarmonyOS.Render.OpenGLES" />
+    <ProjectReference Include="..\..\Core\Core\Core.csproj" />
+    <ProjectReference Include="..\Mxui.HarmonyOS.Native\Mxui.HarmonyOS.Native.csproj" />
+  </ItemGroup>
+</Project>

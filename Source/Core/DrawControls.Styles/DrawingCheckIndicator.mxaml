@@ -1,0 +1,10 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources"
+                    xmlns:d="using:MicroSugar.Mxui.DrawControls"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingCheckIndicator}" TargetType="{x:Type d:DrawingCheckIndicator}">
+    <Setter Property="Foreground" Value="{DynamicResource antd.text-light}" />
+    <Style Selector="^:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

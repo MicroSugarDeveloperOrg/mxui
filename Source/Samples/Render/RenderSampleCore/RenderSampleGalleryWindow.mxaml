@@ -1,0 +1,26 @@
+﻿<Window xmlns="using:MicroSugar.Mxui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:input="using:MicroSugar.Mxui.Input"
+        x:Class="MicroSugar.Mxui.RenderSample.RenderSampleGalleryWindow"
+        Title="Mxui components" Width="1100" Height="760">
+  <Window.InputBindings>
+    <input:KeyBinding Gesture="Ctrl+Shift+F6" Command="{x:Null}" />
+    <input:KeyBinding Gesture="Ctrl+Shift+F7" Command="{x:Null}" />
+    <input:KeyBinding Gesture="Ctrl+Shift+F8" Command="{x:Null}" />
+  </Window.InputBindings>
+  <Grid x:Name="GalleryShell" RowDefinitions="Auto,*" ColumnDefinitions="180,*" ColumnSpacing="12" Margin="12">
+    <Grid Grid.Row="0" Grid.ColumnSpan="2" RowDefinitions="Auto,44" ColumnDefinitions="*,*,*" RowSpacing="4" ColumnSpacing="8">
+      <Grid Grid.ColumnSpan="3" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+        <TextBlock x:Name="GalleryTitle" Text="Mxui components" />
+        <Button x:Name="GalleryThemeMode" Content="主题：跟随系统" Grid.Column="1" Width="150" />
+      </Grid>
+      <Button x:Name="PreviousPage" Content="上一项" Grid.Row="1" />
+      <Button x:Name="OverviewPage" Content="组件目录" Grid.Row="1" Grid.Column="1" />
+      <Button x:Name="NextPage" Content="下一项" Grid.Row="1" Grid.Column="2" />
+    </Grid>
+    <ScrollViewer x:Name="CategoryScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel x:Name="CategoryNavigation" Spacing="6" />
+    </ScrollViewer>
+    <Grid x:Name="ExampleScroll" Grid.Row="1" Grid.Column="1" />
+  </Grid>
+</Window>

@@ -1,0 +1,345 @@
+<Project>
+	<PropertyGroup>
+		<MxuiHotReloadRefreshSupported>true</MxuiHotReloadRefreshSupported>
+		<MxuiSourceMaps Condition="'$(MxuiSourceMaps)' == '' and '$(Configuration)' == 'Debug'">true</MxuiSourceMaps>
+		<MxuiSourceMaps Condition="'$(MxuiSourceMaps)' == ''">false</MxuiSourceMaps>
+        <DefineConstants Condition="'$(MxuiFactoryDiagnostics)' == 'true'">$(DefineConstants);MXUI_FACTORY_DIAGNOSTICS</DefineConstants>
+		<DefineConstants Condition="'$(MxuiSourceMaps)' == 'true'">$(DefineConstants);MXUI_SOURCE_MAPS</DefineConstants>
+	</PropertyGroup>
+	<PropertyGroup>
+		<MxuiGeneratedCodeLayout Condition="'$(MxuiGeneratedCodeLayout)' == ''">Nested</MxuiGeneratedCodeLayout>
+		<MxuiGeneratedCodeFolder Condition="'$(MxuiGeneratedCodeFolder)' == ''">Generated/Mxui</MxuiGeneratedCodeFolder>
+	</PropertyGroup>
+	<!--
+    Build-time style frontends. The runtime receives only generated C# and DrawControls.
+
+    双布局支持（仓库 / NuGet 包，2026-09 包化准备）：
+    - 仓库模式（默认）：先构建编译器源码工程，再直接调用 DLL 批量编译工程内所有源文件，
+      Inputs 是编译器自身的全部源文件 —— 改编译器源码即触发下游重生成。
+    - 包模式：编译器作为包内 tools/ 下的已编译 DLL 随包发布，命令直接 dotnet <dll>
+      （免掉 dotnet run 的工程解析开销）；Inputs 就是 DLL 本身 —— 仅包升级时触发。
+    模式判定（MxuiStyleCompilerPackaged，显式设置优先，否则按包内 DLL 是否存在自动判）：
+    包模式下本 targets 由 NuGet 从 buildTransitive/ 自动导入，客户端 csproj 零改动。
+  -->
+	<PropertyGroup>
+		<MxuiStyleCompilerPackaged Condition="'$(MxuiStyleCompilerPackaged)' == '' and Exists('$(MSBuildThisFileDirectory)../tools/net10.0/any/Mxui.Drawing.Css.Compiler.dll')">true</MxuiStyleCompilerPackaged>
+		<MxuiStyleCompilerPackaged Condition="'$(MxuiStyleCompilerPackaged)' == '' and Exists('$(MSBuildThisFileDirectory)../tools/net10.0/Mxui.Drawing.Css.Compiler.dll')">true</MxuiStyleCompilerPackaged>
+		<MxuiStyleCompilerPackaged Condition="'$(MxuiStyleCompilerPackaged)' == ''">false</MxuiStyleCompilerPackaged>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(MxuiStyleCompilerPackaged)' == 'true'">
+		<_MxuiUsesPackagedCompiler Condition="'$(DrawingStyleCompilerCommand)' == ''">true</_MxuiUsesPackagedCompiler>
+		<DrawingStyleCompilerCommand Condition="'$(DrawingStyleCompilerCommand)' == '' and Exists('$(MSBuildThisFileDirectory)../tools/net10.0/any/Mxui.Drawing.Css.Compiler.dll')">dotnet &quot;$(MSBuildThisFileDirectory)../tools/net10.0/any/Mxui.Drawing.Css.Compiler.dll&quot;</DrawingStyleCompilerCommand>
+		<DrawingStyleCompilerInputs Condition="'$(DrawingStyleCompilerInputs)' == '' and Exists('$(MSBuildThisFileDirectory)../tools/net10.0/any/Mxui.Drawing.Css.Compiler.dll')">$(MSBuildThisFileDirectory)../tools/net10.0/any/Mxui.Drawing.Css.Compiler.dll</DrawingStyleCompilerInputs>
+		<DrawingStyleCompilerCommand Condition="'$(DrawingStyleCompilerCommand)' == ''">dotnet &quot;$(MSBuildThisFileDirectory)../tools/net10.0/Mxui.Drawing.Css.Compiler.dll&quot;</DrawingStyleCompilerCommand>
+		<DrawingStyleCompilerInputs Condition="'$(DrawingStyleCompilerInputs)' == ''">$(MSBuildThisFileDirectory)../tools/net10.0/Mxui.Drawing.Css.Compiler.dll</DrawingStyleCompilerInputs>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(MxuiStyleCompilerPackaged)' != 'true'">
+		<_MxuiUseDefaultCompilerProject Condition="'$(DrawingStyleCompilerProject)' == ''">true</_MxuiUseDefaultCompilerProject>
+		<DrawingStyleCompilerProject Condition="'$(DrawingStyleCompilerProject)' == ''">$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/Mxui.Drawing.Css.Compiler.csproj</DrawingStyleCompilerProject>
+		<DrawingStyleCompilerCommand Condition="'$(DrawingStyleCompilerCommand)' == '' and '$(DrawingCssCompilerCommand)' != ''">$(DrawingCssCompilerCommand)</DrawingStyleCompilerCommand>
+		<_MxuiBuildRepositoryCompiler Condition="'$(DrawingStyleCompilerCommand)' == ''">true</_MxuiBuildRepositoryCompiler>
+		<DrawingStyleCompilerCommand Condition="'$(DrawingStyleCompilerCommand)' == ''">dotnet run --project &quot;$(DrawingStyleCompilerProject)&quot; --no-launch-profile --</DrawingStyleCompilerCommand>
+		<DrawingStyleCompilerInputs Condition="'$(DrawingStyleCompilerInputs)' == ''">$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingCssCompiler.cs;$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingCssValueCompiler.cs;$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingEffectSymbolScope.cs;$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingAnimationDeclarationCompiler.cs;$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingCompilerDiagnostics.cs;$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingXamlStyleCompiler.cs;$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingXamlThemeCompiler.cs;$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingXamlResourceCompiler.cs;$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingXamlObjectCompiler.cs;$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/MixedXamlCompiler.cs;$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingXamlTemplateCompiler.cs;$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingXamlIncludeExpander.cs;$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingXamlStaticMemberScope.cs;$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingXamlFactoryResource.cs;$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/Program.cs;$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/Mxui.Drawing.Css.Compiler.csproj</DrawingStyleCompilerInputs>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<!-- Custom command overrides retain the historical one-file CLI unless explicitly opted in. -->
+		<MxuiStyleCompilerBatching Condition="'$(MxuiStyleCompilerBatching)' == '' and ('$(_MxuiUsesPackagedCompiler)' == 'true' or '$(_MxuiBuildRepositoryCompiler)' == 'true')">true</MxuiStyleCompilerBatching>
+		<MxuiStyleCompilerBatching Condition="'$(MxuiStyleCompilerBatching)' == ''">false</MxuiStyleCompilerBatching>
+	</PropertyGroup>
+	<UsingTask TaskName="MxuiGetCompilerHostInheritedProperties" TaskFactory="RoslynCodeTaskFactory"
+			   AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll"
+			   Condition="'$(_MxuiUseDefaultCompilerProject)' == 'true' and '$(_MxuiBuildRepositoryCompiler)' == 'true'">
+		<ParameterGroup>
+			<InheritedProperties ParameterType="System.String" Output="true" />
+		</ParameterGroup>
+		<Task>
+			<Using Namespace="System.Linq" />
+			<Code Type="Fragment" Language="cs"><![CDATA[
+				var explicitProperties = new[] { "Configuration", "MxuiStyleCompilerHostBuild" };
+				InheritedProperties = string.Join(";", ((IBuildEngine6)BuildEngine).GetGlobalProperties().Keys
+					.Where(name => !explicitProperties.Contains(name, StringComparer.OrdinalIgnoreCase)));
+			]]></Code>
+		</Task>
+	</UsingTask>
+	<Target Name="PrepareMxuiStyleCompiler" DependsOnTargets="InitializeMxuiCompilerIndexPaths"
+			Condition="'$(_MxuiBuildRepositoryCompiler)' == 'true' and ('@(DrawingStyleSource)' != '' or '@(MxuiResource)' != '' or '@(MxuiCompilerMetadata)' != '' or Exists('$(MxuiResourceIndexOutput)') or Exists('$(MxuiCompilerMetadataIndexOutput)'))">
+		<!-- MSBuild coalesces builds only when all global properties match. The stock compiler
+		     runs on the build host and does not use the consuming project's global properties. -->
+		<MxuiGetCompilerHostInheritedProperties Condition="'$(_MxuiUseDefaultCompilerProject)' == 'true'">
+			<Output TaskParameter="InheritedProperties" PropertyName="_MxuiCompilerHostInheritedProperties" />
+		</MxuiGetCompilerHostInheritedProperties>
+		<MSBuild Projects="$(DrawingStyleCompilerProject)" Targets="PrepareMxuiCompilerHost"
+				 Properties="Configuration=$(Configuration);MxuiStyleCompilerHostBuild=true"
+				 RemoveProperties="$(_MxuiCompilerHostInheritedProperties)"
+				 Condition="'$(_MxuiUseDefaultCompilerProject)' == 'true'">
+			<Output TaskParameter="TargetOutputs" ItemName="_MxuiBuiltCompiler" />
+		</MSBuild>
+		<MSBuild Projects="$(DrawingStyleCompilerProject)" Targets="Build" Properties="Configuration=$(Configuration)"
+				 RemoveProperties="Platform;PlatformTarget;TargetFramework;RuntimeIdentifier;RuntimeIdentifiers;SelfContained;PublishAot;PublishTrimmed;OutputPath;BaseIntermediateOutputPath;IntermediateOutputPath"
+				 Condition="'$(_MxuiUseDefaultCompilerProject)' != 'true'">
+			<Output TaskParameter="TargetOutputs" ItemName="_MxuiBuiltCompiler" />
+		</MSBuild>
+		<Error Condition="'@(_MxuiBuiltCompiler)' == ''" Text="MXUI1099: Cannot locate the built Mxui compiler." />
+		<PropertyGroup>
+			<DrawingStyleCompilerCommand>dotnet &quot;@(_MxuiBuiltCompiler->'%(FullPath)')&quot;</DrawingStyleCompilerCommand>
+		</PropertyGroup>
+	</Target>
+
+	<PropertyGroup Condition="'$(MxuiStyleCompilerPackaged)' != 'true'">
+		<DrawingStyleCompilerInputs>$(DrawingStyleCompilerInputs);$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingSourceEmitter.cs</DrawingStyleCompilerInputs>
+		<DrawingStyleCompilerInputs>$(DrawingStyleCompilerInputs);$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingXamlPageRegistration.cs</DrawingStyleCompilerInputs>
+		<DrawingStyleCompilerInputs Condition="Exists('$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/MxuiTypeDiscovery.cs')">$(DrawingStyleCompilerInputs);$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/MxuiTypeDiscovery.cs</DrawingStyleCompilerInputs>
+		<DrawingStyleCompilerInputs Condition="Exists('$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingClrValueScope.cs')">$(DrawingStyleCompilerInputs);$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingClrValueScope.cs</DrawingStyleCompilerInputs>
+		<DrawingStyleCompilerInputs>$(DrawingStyleCompilerInputs);$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingMarkupCompiler.cs;$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/MxuiMarkupDiscovery.cs</DrawingStyleCompilerInputs>
+		<DrawingStyleCompilerInputs Condition="Exists('$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingXamlValueCompiler.cs')">$(DrawingStyleCompilerInputs);$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingXamlValueCompiler.cs</DrawingStyleCompilerInputs>
+		<DrawingStyleCompilerInputs Condition="Exists('$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingXamlGridCompiler.cs')">$(DrawingStyleCompilerInputs);$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingXamlGridCompiler.cs</DrawingStyleCompilerInputs>
+		<MxuiAutoCollectIndexes Condition="'$(MxuiAutoCollectIndexes)' == ''">true</MxuiAutoCollectIndexes>
+		<DrawingStyleCompilerInputs Condition="Exists('$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/MxuiCompilerMetadata.cs')">$(DrawingStyleCompilerInputs);$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/MxuiCompilerMetadata.cs</DrawingStyleCompilerInputs>
+		<DrawingStyleCompilerInputs Condition="Exists('$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/BuiltInCompilerMetadata.cs')">$(DrawingStyleCompilerInputs);$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/BuiltInCompilerMetadata.cs</DrawingStyleCompilerInputs>
+		<DrawingStyleCompilerInputs Condition="Exists('$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/MxuiResourceAssets.cs')">$(DrawingStyleCompilerInputs);$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/MxuiResourceAssets.cs</DrawingStyleCompilerInputs>
+		<DrawingStyleCompilerInputs Condition="Exists('$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/XamlNamespaceMappings.cs')">$(DrawingStyleCompilerInputs);$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/XamlNamespaceMappings.cs</DrawingStyleCompilerInputs>
+		<DrawingStyleCompilerInputs Condition="Exists('$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/ApplicationXamlCompiler.cs')">$(DrawingStyleCompilerInputs);$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/ApplicationXamlCompiler.cs</DrawingStyleCompilerInputs>
+		<DrawingStyleCompilerInputs Condition="Exists('$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingXamlInlineThemeCompiler.cs')">$(DrawingStyleCompilerInputs);$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/DrawingXamlInlineThemeCompiler.cs</DrawingStyleCompilerInputs>
+	</PropertyGroup>
+
+	<Import Project="Mxui.Drawing.Style.DefaultItems.targets" />
+	<PropertyGroup>
+		<DrawingStyleCompilerInputs>$(DrawingStyleCompilerInputs);$(MSBuildThisFileDirectory)Mxui.Drawing.Style.props;$(MSBuildThisFileDirectory)Mxui.Drawing.Style.DefaultItems.targets;$(MSBuildThisFileDirectory)Tasks/MxuiReadMarkupClasses.cs</DrawingStyleCompilerInputs>
+	</PropertyGroup>
+	<!-- CPS checks these before it calls MSBuild. Use the resolved source list, not
+	     the conservative **/*.mxaml include scan (it also sees removed pages).
+	     Hash membership so deletes and renames invalidate even with old timestamps. -->
+	<ItemGroup Condition="'$(MxuiStyleCompilerPackaged)' == 'true' and '$(DisableFastUpToDateCheck)' != 'true'">
+		<_MxuiCheckFile Include="@(DrawingStyleSource);@(DrawingStyleSource->'%(Symbols)');@(DrawingStyleSource->'%(PageCss)');
+		                         @(MxuiResource);@(MxuiCompilerMetadata);@(MxuiResourceIndex);@(MxuiCompilerMetadataIndex);
+		                         @(MxuiStyleXmlnsAssembly);@(DrawingStyleXmlnsAssembly);@(DrawingStyleIncludeInput)"
+		                Exclude="@(_MxuiInactive);@(_MxuiInactive->'%(FullPath)')" />
+		<_MxuiCheckFile Include="$(MSBuildProjectFullPath);$(MSBuildThisFileFullPath);$(DrawingStyleCompilerInputs)" />
+		<UpToDateCheckInput Include="@(_MxuiCheckFile->Distinct())" Set="MxuiStyles" />
+		<_MxuiCheckList Include="$(MSBuildProjectName)">
+			<Paths>@(_MxuiCheckFile->'%(FullPath)', '|')</Paths>
+		</_MxuiCheckList>
+		<_MxuiCheckList Update="@(_MxuiCheckList)">
+			<Key>$([MSBuild]::StableStringHash('%(Paths)'))</Key>
+		</_MxuiCheckList>
+		<_MxuiCheckStamp Include="@(_MxuiCheckList->'$(IntermediateOutputPath)%(Identity).mxui.%(Key).stamp')" />
+		<UpToDateCheckOutput Include="@(_MxuiCheckStamp)" Set="MxuiStyles" />
+		<FileWrites Include="@(_MxuiCheckStamp)" />
+	</ItemGroup>
+	<!-- No dependency from style generation to this marker. FileWrites also
+	     retires the previous set's marker on incremental clean. -->
+	<Target Name="RecordMxuiStyleBuild" AfterTargets="CoreCompile"
+	        Condition="'@(_MxuiCheckStamp)' != '' and '$(DesignTimeBuild)' != 'true'"
+	        Inputs="@(_MxuiCheckFile)" Outputs="@(_MxuiCheckStamp)">
+		<Touch Files="@(_MxuiCheckStamp)" AlwaysCreate="true" />
+	</Target>
+
+	<ItemGroup>
+		<!-- Include new compiler helpers/partials in incremental generation automatically. -->
+		<_MxuiCompilerSourceInputs Include="$(MSBuildThisFileDirectory)../Source/Tools/Mxui.Drawing.Css.Compiler/*.cs"
+								  Condition="'$(MxuiStyleCompilerPackaged)' != 'true'" />
+		<Compile Include="@(DrawingStyleSource->'%(OutputFile)')"
+				 Link="%(_MxuiGeneratedLink)" DependentUpon="%(_MxuiGeneratedParent)" />
+		<!--
+      Code-behind 配对（包模式专属）：Foo.mxaml 的 Foo.cs 折叠到 Foo.mxaml 下。
+      包模式下本 targets 由 NuGet 在默认 Compile 通配【之后】导入（nuget.g.targets 在
+      Microsoft.Common.targets 末尾），这里能看到自动包含的 .cs；仓库模式的等价逻辑
+      在 Directory.Build.targets —— 求值时机不同,见其注释。仓库模式本块被条件跳过。
+    -->
+		<Compile Update="@(MxuiXaml->'%(RootDir)%(Directory)%(Filename).cs')"
+				 Condition="'$(MxuiStyleCompilerPackaged)' == 'true'">
+			<DependentUpon>%(Filename).mxaml</DependentUpon>
+		</Compile>
+		<!-- Conservative include dependency tracking: any project XAML edit regenerates style factories. -->
+		<DrawingStyleIncludeInput Include="$(MSBuildProjectDirectory)/**/*.mxaml" Exclude="$(_MxuiDefaultExcludes);$(_MxuiFinalExcludes)" />
+		<_MxuiResourceIndexes Include="@(MxuiResourceIndex)" />
+		<_MxuiCompilerMetadataIndexes Include="@(MxuiCompilerMetadataIndex)" />
+	</ItemGroup>
+
+	<Target Name="ValidateDrawingStyleSources" BeforeTargets="GenerateDrawingStyles"
+			Condition="'@(DrawingStyleSource)' != ''">
+		<Error Condition="'%(DrawingStyleSource.Symbols)' != '' and !Exists('%(DrawingStyleSource.Symbols)')" Text="MXUI1099: %(DrawingStyleSource.SourceItemName) '%(DrawingStyleSource.Identity)' Symbols file does not exist." />
+		<Error Condition="'%(DrawingStyleSource.OutputFile)' == ''" Text="MXUI1099: %(DrawingStyleSource.SourceItemName) '%(DrawingStyleSource.Identity)' needs OutputFile metadata." />
+		<Error Condition="'%(DrawingStyleSource.Namespace)' == ''" Text="MXUI1099: %(DrawingStyleSource.SourceItemName) '%(DrawingStyleSource.Identity)' needs Namespace metadata." />
+		<Error Condition="'%(DrawingStyleSource.ClassName)' == ''" Text="MXUI1099: %(DrawingStyleSource.SourceItemName) '%(DrawingStyleSource.Identity)' needs ClassName metadata." />
+		<Error Condition="'%(DrawingStyleSource.PageCss)' != '' and !Exists('%(DrawingStyleSource.PageCss)')" Text="MXUI1099: %(DrawingStyleSource.SourceItemName) '%(DrawingStyleSource.Identity)' PageCss file does not exist." />
+		<RemoveDuplicates Inputs="@(DrawingStyleSource->'%(OutputFile)')">
+			<Output TaskParameter="Filtered" ItemName="_DrawingStyleUniqueOutputs" />
+		</RemoveDuplicates>
+		<Error Condition="'@(_DrawingStyleUniqueOutputs->Count())' != '@(DrawingStyleSource->Count())'"
+			   Text="MXUI1099: Mxui source OutputFile values must be unique." />
+	</Target>
+
+	<Target Name="InitializeMxuiCompilerIndexPaths">
+		<PropertyGroup>
+			<MxuiResourceIndexOutput Condition="'$(MxuiResourceIndexOutput)' == ''">$(IntermediateOutputPath)$(AssemblyName).mxuiassets.json</MxuiResourceIndexOutput>
+			<MxuiCompilerMetadataIndexOutput Condition="'$(MxuiCompilerMetadataIndexOutput)' == ''">$(IntermediateOutputPath)$(AssemblyName).mxuimetadata.json</MxuiCompilerMetadataIndexOutput>
+			<MxuiIndexImportsFile Condition="'$(MxuiIndexImportsFile)' == ''">$(IntermediateOutputPath)$(AssemblyName).mxui-index-imports.txt</MxuiIndexImportsFile>
+		</PropertyGroup>
+		<ItemGroup>
+			<_MxuiResourceIndexes Include="$(MxuiResourceIndexOutput)" Condition="'@(MxuiResource)' != ''" />
+			<_MxuiCompilerMetadataIndexes Include="$(MxuiCompilerMetadataIndexOutput)" Condition="'@(MxuiCompilerMetadata)' != ''" />
+		</ItemGroup>
+	</Target>
+
+	<!-- Run export each build, but only write a changed content index. This detects removals too. -->
+	<Target Name="ExportMxuiResourceIndex" BeforeTargets="CoreCompile" DependsOnTargets="InitializeMxuiCompilerIndexPaths;PrepareMxuiStyleCompiler">
+		<Exec Condition="'@(MxuiResource)' != '' or Exists('$(MxuiResourceIndexOutput)')" Command="$(DrawingStyleCompilerCommand) --asset-index &quot;$(AssemblyName)&quot; &quot;$(MSBuildProjectDirectory)&quot; &quot;$(MxuiResourceIndexOutput)&quot; &quot;@(MxuiResource->'%(FullPath)', ';')&quot;" />
+		<ItemGroup>
+			<FileWrites Include="$(MxuiResourceIndexOutput)" />
+		</ItemGroup>
+	</Target>
+
+	<Target Name="ExportMxuiCompilerMetadataIndex" BeforeTargets="CoreCompile" DependsOnTargets="InitializeMxuiCompilerIndexPaths;PrepareMxuiStyleCompiler">
+		<Exec Condition="'@(MxuiCompilerMetadata)' != '' or Exists('$(MxuiCompilerMetadataIndexOutput)')" Command="$(DrawingStyleCompilerCommand) --metadata-index &quot;$(AssemblyName)&quot; &quot;$(MxuiCompilerMetadataIndexOutput)&quot; &quot;@(MxuiCompilerMetadata->'%(FullPath)', ';')&quot;" />
+		<ItemGroup>
+			<FileWrites Include="$(MxuiCompilerMetadataIndexOutput)" />
+		</ItemGroup>
+	</Target>
+
+	<!-- Plain .proj compiler invocations do not import the .NET SDK reference targets. -->
+	<PropertyGroup Condition="'$(UsingMicrosoftNETSdk)' == 'true'">
+		<_MxuiPrepareProjectReferences>PrepareProjectReferences</_MxuiPrepareProjectReferences>
+		<_MxuiResolveProjectReferences>ResolveProjectReferences</_MxuiResolveProjectReferences>
+		<_MxuiResolveReferences>ResolveReferences</_MxuiResolveReferences>
+		<_MxuiPrepareGeneratorInputs>GenerateGlobalUsings;GenerateMSBuildEditorConfigFile</_MxuiPrepareGeneratorInputs>
+	</PropertyGroup>
+	<!-- Query only: locations are supplied by the producer, never guessed from its TFM/output directory. -->
+	<Target Name="GetMxuiCompilerIndexes" DependsOnTargets="$(_MxuiPrepareProjectReferences);CollectMxuiProjectReferenceIndexes"
+			Returns="@(_MxuiPublishedIndexes)">
+		<ItemGroup>
+			<_MxuiPublishedIndexes Include="@(_MxuiResourceIndexes)">
+				<MxuiIndexKind>Resource</MxuiIndexKind>
+			</_MxuiPublishedIndexes>
+			<_MxuiPublishedIndexes Include="@(_MxuiCompilerMetadataIndexes)">
+				<MxuiIndexKind>Metadata</MxuiIndexKind>
+			</_MxuiPublishedIndexes>
+		</ItemGroup>
+	</Target>
+
+	<Target Name="CollectMxuiProjectReferenceIndexes" DependsOnTargets="$(_MxuiPrepareProjectReferences);InitializeMxuiCompilerIndexPaths">
+		<MSBuild Projects="@(_MSBuildProjectReferenceExistent)" Targets="GetMxuiCompilerIndexes"
+				 Properties="%(_MSBuildProjectReferenceExistent.SetConfiguration);%(_MSBuildProjectReferenceExistent.SetPlatform);%(_MSBuildProjectReferenceExistent.SetTargetFramework)"
+				 RemoveProperties="%(_MSBuildProjectReferenceExistent.GlobalPropertiesToRemove)$(_GlobalPropertiesToRemoveFromProjectReferences)"
+				 BuildInParallel="$(BuildInParallel)" SkipNonexistentTargets="true"
+				 Condition="'$(MxuiAutoCollectIndexes)' == 'true' and '%(_MSBuildProjectReferenceExistent.BuildReference)' == 'true' and '%(_MSBuildProjectReferenceExistent.MxuiImportIndexes)' != 'false' and ('%(_MSBuildProjectReferenceExistent.ReferenceOutputAssembly)' != 'false' or '%(_MSBuildProjectReferenceExistent.MxuiImportIndexes)' == 'true') and '@(_MSBuildProjectReferenceExistent)' != ''">
+			<Output TaskParameter="TargetOutputs" ItemName="_MxuiReferencedIndexes" />
+		</MSBuild>
+		<ItemGroup>
+			<_MxuiResourceIndexes Include="@(_MxuiReferencedIndexes)" Condition="'%(_MxuiReferencedIndexes.MxuiIndexKind)' == 'Resource'" />
+			<_MxuiCompilerMetadataIndexes Include="@(_MxuiReferencedIndexes)" Condition="'%(_MxuiReferencedIndexes.MxuiIndexKind)' == 'Metadata'" />
+		</ItemGroup>
+		<RemoveDuplicates Inputs="@(_MxuiResourceIndexes->'%(FullPath)')">
+			<Output TaskParameter="Filtered" ItemName="_MxuiUniqueResourceIndexes" />
+		</RemoveDuplicates>
+		<RemoveDuplicates Inputs="@(_MxuiCompilerMetadataIndexes->'%(FullPath)')">
+			<Output TaskParameter="Filtered" ItemName="_MxuiUniqueMetadataIndexes" />
+		</RemoveDuplicates>
+		<ItemGroup>
+			<_MxuiResourceIndexes Remove="@(_MxuiResourceIndexes)" />
+			<_MxuiCompilerMetadataIndexes Remove="@(_MxuiCompilerMetadataIndexes)" />
+			<_MxuiResourceIndexes Include="@(_MxuiUniqueResourceIndexes)" />
+			<_MxuiCompilerMetadataIndexes Include="@(_MxuiUniqueMetadataIndexes)" />
+		</ItemGroup>
+		<!-- A removed/transitively changed import must invalidate code even if remaining files are unchanged. -->
+		<MakeDir Directories="$([System.IO.Path]::GetDirectoryName('$(MxuiIndexImportsFile)'))" />
+		<WriteLinesToFile File="$(MxuiIndexImportsFile)" Lines="Version|1;@(_MxuiResourceIndexes->'Resource|%(FullPath)');@(_MxuiCompilerMetadataIndexes->'Metadata|%(FullPath)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
+		<ItemGroup>
+			<FileWrites Include="$(MxuiIndexImportsFile)" />
+		</ItemGroup>
+	</Target>
+
+	<Target Name="PrepareMxuiTypeDiscovery" DependsOnTargets="$(_MxuiResolveReferences);$(_MxuiPrepareGeneratorInputs);InitializeMxuiCompilerIndexPaths">
+		<PropertyGroup>
+			<MxuiTypeDiscoveryFile>$(IntermediateOutputPath)$(MSBuildProjectName).mxui-types.txt</MxuiTypeDiscoveryFile>
+		</PropertyGroup>
+		<ItemGroup>
+			<_MxuiDiscoverySources Include="@(Compile)" Exclude="@(DrawingStyleSource->'%(OutputFile)')" Condition="Exists('%(Compile.FullPath)')" />
+			<_MxuiDiscoveryDefines Include="$(DefineConstants)" />
+		</ItemGroup>
+		<MakeDir Directories="$(IntermediateOutputPath)" Condition="'$(IntermediateOutputPath)' != ''" />
+		<WriteLinesToFile File="$(MxuiTypeDiscoveryFile)" Lines="V|1;@(ReferencePath->'R|%(FullPath)');@(_MxuiDiscoverySources->'S|%(FullPath)');@(MxuiXaml->'X|%(FullPath)');@(MxuiXaml->'F|%(Namespace)|%(ClassName)|%(FullPath)');@(_MxuiDiscoveryDefines->'D|%(Identity)');@(Analyzer->'A|%(FullPath)');@(AdditionalFiles->'T|%(FullPath)');@(EditorConfigFiles->'C|%(FullPath)');L|$(LangVersion);B|$(AssemblyName);N|$(Nullable);O|$(OutputType);U|$(AllowUnsafeBlocks)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+		<ItemGroup>
+			<FileWrites Include="$(MxuiTypeDiscoveryFile)" />
+		</ItemGroup>
+	</Target>
+
+	<!-- Metadata only: the watch worker sets BuildProjectReferences=false. No Build,
+	     compiler bootstrap, restore or application binary writes during debugging. -->
+	<Target Name="PrepareMxuiHotReload" DependsOnTargets="ValidateDrawingStyleSources;CollectMxuiProjectReferenceIndexes;PrepareMxuiTypeDiscovery;WriteMxuiStyleManifest"
+			Condition="'$(Configuration)' == 'Debug' and '$(PublishAot)' != 'true' and '$(RunAOTCompilation)' != 'true'" />
+	<Target Name="WriteMxuiStyleManifest">
+		<PropertyGroup><_MxuiBatchFile>$(IntermediateOutputPath)$(MSBuildProjectName).mxui-batch.txt</_MxuiBatchFile></PropertyGroup>
+		<MakeDir Directories="$(IntermediateOutputPath)" Condition="'$(IntermediateOutputPath)' != ''" />
+		<WriteLinesToFile Condition="'$(MxuiStyleCompilerBatching)' == 'true'" File="$(_MxuiBatchFile)" Overwrite="true" WriteOnlyWhenDifferent="true"
+		  Lines="V|1;@(_MxuiResourceIndexes->'R|%(FullPath)');@(_MxuiCompilerMetadataIndexes->'M|%(FullPath)');T|$(MxuiTypeDiscoveryFile);@(DrawingStyleSource->'S|%(FullPath)|%(Symbols)|%(OutputFile)|%(Namespace)|%(ClassName)|%(PageCss)')" />
+	</Target>
+	<!-- Keep custom command lines compatible. The bundled compiler compares
+	     declarations after generator execution, not implementation timestamps. -->
+	<Target Name="PrepareMxuiStyleSignature" DependsOnTargets="ValidateDrawingStyleSources;PrepareMxuiTypeDiscovery">
+		<PropertyGroup>
+			<_MxuiStyleSignature Condition="'@(_MxuiDiscoverySources)' != '' and '$(MxuiStyleCompilerBatching)' == 'true' and ('$(_MxuiUsesPackagedCompiler)' == 'true' or '$(_MxuiBuildRepositoryCompiler)' == 'true')">$(MxuiTypeDiscoveryFile).signature</_MxuiStyleSignature>
+		</PropertyGroup>
+		<ItemGroup>
+			<_MxuiStyleReferences Include="@(ReferencePathWithRefAssemblies)" />
+			<_MxuiStyleReferences Include="@(ReferencePath)" Condition="'@(ReferencePathWithRefAssemblies)' == ''" />
+			<_MxuiStyleDeclarations Include="@(_MxuiDiscoverySources)" Condition="'$(_MxuiStyleSignature)' == ''" />
+			<_MxuiLegacyOutputs Include="@(DrawingStyleSource->'%(OutputFile)')" Condition="'$(MxuiStyleCompilerBatching)' == 'true' and '$(_MxuiStyleSignature)' == ''" />
+			<_MxuiMissingOutput Include="@(DrawingStyleSource)" Condition="!Exists('%(DrawingStyleSource.OutputFile)')" />
+			<FileWrites Include="$(_MxuiStyleSignature);$(_MxuiStyleSignature).checked" Condition="'$(_MxuiStyleSignature)' != ''" />
+		</ItemGroup>
+		<PropertyGroup>
+			<_MxuiSignatureCheck Condition="Exists('$(_MxuiStyleSignature)')">$(_MxuiStyleSignature).checked</_MxuiSignatureCheck>
+			<_MxuiSignatureCheck Condition="!Exists('$(_MxuiStyleSignature)')">$(_MxuiStyleSignature)</_MxuiSignatureCheck>
+		</PropertyGroup>
+	</Target>
+	<Target Name="ComputeMxuiStyleSignature" DependsOnTargets="PrepareMxuiStyleSignature"
+			Inputs="$(MxuiTypeDiscoveryFile);@(_MxuiDiscoverySources);@(_MxuiStyleReferences);@(Analyzer);@(AdditionalFiles);@(EditorConfigFiles);@(MxuiXaml);$(DrawingStyleCompilerInputs);@(_MxuiCompilerSourceInputs)"
+			Outputs="$(_MxuiSignatureCheck)" Condition="'$(_MxuiStyleSignature)' != ''">
+		<Exec Command="$(DrawingStyleCompilerCommand) --signature &quot;$(MxuiTypeDiscoveryFile)&quot; &quot;$(_MxuiStyleSignature)&quot;" />
+		<Touch Files="$(_MxuiStyleSignature).checked" AlwaysCreate="true" />
+	</Target>
+	<Target Name="GenerateMxuiStyleBatch" DependsOnTargets="$(_MxuiResolveProjectReferences);ExportMxuiResourceIndex;ExportMxuiCompilerMetadataIndex;CollectMxuiProjectReferenceIndexes;PrepareMxuiTypeDiscovery;WriteMxuiStyleManifest;PrepareMxuiStyleSignature;ComputeMxuiStyleSignature" Condition="'$(_MxuiStyleSignature)' != ''"
+			Inputs="$(MSBuildProjectFullPath);$(_MxuiMarkupMetadataStamp);$(MxuiIndexImportsFile);$(MxuiTypeDiscoveryFile);@(_MxuiStyleReferences);$(_MxuiStyleSignature);@(_MxuiStyleDeclarations);@(Analyzer);@(AdditionalFiles);@(EditorConfigFiles);@(DrawingStyleSource);@(DrawingStyleSource->'%(Symbols)');@(DrawingStyleSource->'%(PageCss)');@(DrawingStyleIncludeInput);@(_MxuiResourceIndexes);@(_MxuiCompilerMetadataIndexes);@(MxuiStyleXmlnsAssembly);@(DrawingStyleXmlnsAssembly);$(MSBuildThisFileFullPath);$(DrawingStyleCompilerInputs);@(_MxuiCompilerSourceInputs)"
+			Outputs="$(_MxuiBatchFile).checked;@(_MxuiMissingOutput->'%(OutputFile)')">
+		<Exec Command="$(DrawingStyleCompilerCommand) --batch &quot;$(_MxuiBatchFile)&quot;" />
+		<Touch Files="$(_MxuiBatchFile).checked" AlwaysCreate="true" />
+	</Target>
+	<Target Name="GenerateDrawingStyles" BeforeTargets="CoreCompile" DependsOnTargets="$(_MxuiResolveProjectReferences);ExportMxuiResourceIndex;ExportMxuiCompilerMetadataIndex;CollectMxuiProjectReferenceIndexes;PrepareMxuiTypeDiscovery;WriteMxuiStyleManifest;PrepareMxuiStyleSignature;ComputeMxuiStyleSignature;GenerateMxuiStyleBatch" Condition="'@(DrawingStyleSource)' != ''"
+			Inputs="$(MSBuildProjectFullPath);$(_MxuiMarkupMetadataStamp);$(MxuiIndexImportsFile);$(MxuiTypeDiscoveryFile);@(_MxuiStyleReferences);$(_MxuiStyleSignature);@(_MxuiStyleDeclarations);@(Analyzer);@(AdditionalFiles);@(EditorConfigFiles);@(DrawingStyleSource);@(DrawingStyleSource->'%(Symbols)');@(DrawingStyleSource->'%(PageCss)');@(DrawingStyleIncludeInput);@(_MxuiResourceIndexes);@(_MxuiCompilerMetadataIndexes);@(MxuiStyleXmlnsAssembly);@(DrawingStyleXmlnsAssembly);$(MSBuildThisFileFullPath);$(DrawingStyleCompilerInputs);@(_MxuiCompilerSourceInputs)"
+			Outputs="@(DrawingStyleSource->'%(OutputFile)')">
+		<Exec Condition="'$(MxuiStyleCompilerBatching)' == 'true' and '$(_MxuiStyleSignature)' == ''" Command="$(DrawingStyleCompilerCommand) --batch &quot;$(_MxuiBatchFile)&quot;" />
+		<!-- A custom/legacy batch uses every output timestamp as a build marker. -->
+		<Touch Condition="'$(MxuiStyleCompilerBatching)' == 'true' and '$(_MxuiStyleSignature)' == ''" Files="@(_MxuiLegacyOutputs)" />
+		<Exec Condition="'$(MxuiStyleCompilerBatching)' != 'true'" Command="$(DrawingStyleCompilerCommand) &quot;%(DrawingStyleSource.FullPath)&quot; &quot;%(DrawingStyleSource.Symbols)&quot; &quot;%(DrawingStyleSource.OutputFile)&quot; &quot;%(DrawingStyleSource.Namespace)&quot; &quot;%(DrawingStyleSource.ClassName)&quot; &quot;%(DrawingStyleSource.PageCss)&quot; &quot;@(_MxuiResourceIndexes->'%(FullPath)', ';')&quot; &quot;@(_MxuiCompilerMetadataIndexes->'%(FullPath)', ';')&quot; &quot;$(MxuiTypeDiscoveryFile)&quot;" />
+		<ItemGroup>
+			<FileWrites Include="$(_MxuiBatchFile);$(_MxuiBatchFile).checked;$(_MxuiBatchFile).*.cache" Condition="'$(MxuiStyleCompilerBatching)' == 'true'" />
+		</ItemGroup>
+	</Target>
+	<!-- Only this producer's indexes are packed. NuGet imports the selected TFM's
+	     targets transitively; no source paths or runtime resource parser are needed. -->
+	<PropertyGroup>
+		<TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackMxuiCompilerIndexes</TargetsForTfmSpecificContentInPackage>
+	</PropertyGroup>
+	<Target Name="PackMxuiCompilerIndexes" DependsOnTargets="ExportMxuiResourceIndex;ExportMxuiCompilerMetadataIndex"
+			Condition="'$(MxuiPackCompilerIndexes)' != 'false' and ('@(MxuiResource)' != '' or '@(MxuiCompilerMetadata)' != '')">
+		<PropertyGroup><_MxuiPackageIndexProps>$(IntermediateOutputPath)$(PackageId).mxui-indexes.targets</_MxuiPackageIndexProps></PropertyGroup>
+		<ItemGroup>
+			<_MxuiPackageIndexLine Include="&lt;Project&gt;" />
+			<_MxuiPackageIndexLine Include="&lt;ItemGroup Condition=&quot;'%24(MxuiAutoCollectIndexes)' != 'false'&quot;&gt;" />
+			<_MxuiPackageIndexLine Include="&lt;MxuiResourceIndex Include=&quot;%24(MSBuildThisFileDirectory)$(AssemblyName).mxuiassets.json&quot; /&gt;" Condition="'@(MxuiResource)' != ''" />
+			<_MxuiPackageIndexLine Include="&lt;MxuiCompilerMetadataIndex Include=&quot;%24(MSBuildThisFileDirectory)$(AssemblyName).mxuimetadata.json&quot; /&gt;" Condition="'@(MxuiCompilerMetadata)' != ''" />
+			<_MxuiPackageIndexLine Include="&lt;/ItemGroup&gt;&lt;/Project&gt;" />
+		</ItemGroup>
+		<WriteLinesToFile File="$(_MxuiPackageIndexProps)" Lines="@(_MxuiPackageIndexLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+		<ItemGroup>
+			<TfmSpecificPackageFile Include="$(MxuiResourceIndexOutput)" PackagePath="buildTransitive/$(TargetFramework)/$(AssemblyName).mxuiassets.json" Condition="'@(MxuiResource)' != ''" />
+			<TfmSpecificPackageFile Include="$(MxuiCompilerMetadataIndexOutput)" PackagePath="buildTransitive/$(TargetFramework)/$(AssemblyName).mxuimetadata.json" Condition="'@(MxuiCompilerMetadata)' != ''" />
+			<TfmSpecificPackageFile Include="$(_MxuiPackageIndexProps)" PackagePath="buildTransitive/$(TargetFramework)/$(PackageId).targets" />
+			<FileWrites Include="$(_MxuiPackageIndexProps)" />
+		</ItemGroup>
+	</Target>
+</Project>

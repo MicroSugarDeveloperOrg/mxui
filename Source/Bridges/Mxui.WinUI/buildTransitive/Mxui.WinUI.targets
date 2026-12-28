@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup><MxuiWinUIPublishTargetsImported>true</MxuiWinUIPublishTargetsImported></PropertyGroup>
+  <!-- MRT generates the application PRI in TargetDir; .NET publish does not collect that output. -->
+  <Target Name="MxuiPublishWinUIPri" AfterTargets="ComputeFilesToPublish"
+          Condition="'$(UseWinUI)' == 'true' and '$(AppxPackage)' != 'true' and ('$(OutputType)' == 'WinExe' or '$(OutputType)' == 'Exe') and Exists('$(ProjectPriFullPath)')">
+    <ItemGroup>
+      <ResolvedFileToPublish Include="$(ProjectPriFullPath)" Exclude="@(ResolvedFileToPublish)">
+        <RelativePath>$(ProjectPriFileName)</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
+</Project>

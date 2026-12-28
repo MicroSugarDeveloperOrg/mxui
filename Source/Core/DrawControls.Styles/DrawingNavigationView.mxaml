@@ -1,0 +1,26 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="using:MicroSugar.Mxui.DrawControls">
+  <ResourceDictionary.MergedDictionaries><ResourceInclude Source="DrawingTransitionContentControl.mxaml" /></ResourceDictionary.MergedDictionaries>
+  <!-- Route navigation with the optional standard navigation bar (HasNavigationBar): back button + current page title. -->
+  <ControlTheme x:Key="{x:Type d:DrawingNavigationView}" TargetType="{x:Type d:DrawingNavigationView}" BasedOn="{StaticResource {x:Type d:DrawingTransitionContentControl}}">
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}">
+        <d:DrawingDockPanel>
+          <d:DrawingBorder x:Name="PART_NavigationBar" d:DrawingDockPanel.Dock="Top" Height="48" Padding="8,0" IsVisible="{TemplateBinding HasNavigationBar}">
+            <d:DrawingGrid>
+            <d:DrawingBorder Height="1" VerticalAlignment="Bottom" Margin="-8,0" Background="{DynamicResource antd.border}" />
+            <d:DrawingStack Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+              <d:DrawingButton x:Name="PART_BackButton" Content="←" IsVisible="{TemplateBinding IsBackButtonVisible}"
+                               d:DrawingControlText.AutomationNameKey="Navigation.Back" />
+              <d:DrawingContentPresenter x:Name="PART_HeaderPresenter" Content="{TemplateBinding CurrentHeader}" Foreground="{DynamicResource antd.text}" VerticalAlignment="Center" FontSize="16" FontWeight="SemiBold" />
+            </d:DrawingStack>
+            </d:DrawingGrid>
+          </d:DrawingBorder>
+          <d:DrawingGrid>
+            <d:DrawingTransitionLayer x:Name="PART_OutgoingPresenter" />
+            <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+          </d:DrawingGrid>
+        </d:DrawingDockPanel>
+      </d:DrawingBorder>
+    </ControlTemplate></Setter>
+  </ControlTheme>
+</ResourceDictionary>

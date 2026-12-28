@@ -1,0 +1,22 @@
+{
+  "profiles": {
+    "HWUI GPU 2D Gallery": {
+      "environmentVariables": {
+        "MXUI_RENDER_DRAWING": "hwui"
+      },
+      "commandName": "Project"
+    },
+    "OpenGLES GPU 2D Gallery": {
+      "environmentVariables": {
+        "MXUI_RENDER_DRAWING": "gles"
+      },
+      "commandName": "Project"
+    },
+    "Software Gallery": {
+      "environmentVariables": {
+        "MXUI_RENDER_DRAWING": "software"
+      },
+      "commandName": "Project"
+    }
+  }
+}

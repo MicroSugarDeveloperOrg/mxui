@@ -1,0 +1,26 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingToolBar}" TargetType="{x:Type d:DrawingToolBar}">
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}">
+        <d:DrawingToolBarPresenter x:Name="PART_ItemsPresenter">
+          <d:DrawingButton x:Name="PART_OverflowButton" Content="⋯" d:DrawingControlText.AutomationNameKey="Toolbar.More" IsVisible="{TemplateBinding HasOverflowItems}" Width="{TemplateBinding OverflowButtonExtent}" Height="{TemplateBinding OverflowButtonExtent}" />
+          <d:DrawingToolBarPresenter.OverflowPopup>
+            <d:DrawingFlyout x:Name="PART_OverflowPopup" MinWidth="160" MaxWidth="320" MaxPopupHeight="320">
+              <d:DrawingScrollViewer MaxHeight="320">
+                <d:DrawingScrollViewer.Content>
+                  <d:DrawingToolBarOverflowPresenter x:Name="PART_OverflowPresenter" Spacing="8" />
+                </d:DrawingScrollViewer.Content>
+              </d:DrawingScrollViewer>
+            </d:DrawingFlyout>
+          </d:DrawingToolBarPresenter.OverflowPopup>
+        </d:DrawingToolBarPresenter>
+      </d:DrawingBorder>
+    </ControlTemplate></Setter>
+    <Setter Property="d:DrawingPopup.DockToViewportBottom" Value="{OnWidth Breakpoint=600, Default=False, Below=True}" />
+    <Setter Property="OverflowButtonExtent" Value="{OnWidth Breakpoint=600, Default=32, Below={DynamicResource antd.touch-target.compact}}" />
+    <Setter Property="Background" Value="{DynamicResource antd.surface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource antd.border}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource antd.corner-radius}" />
+  </ControlTheme>
+</ResourceDictionary>

@@ -1,0 +1,11 @@
+DrawingPathShape.curve-shape {
+    data: geometry("M10,55 C30,0 55,0 75,55 S120,110 140,55 Q160,0 180,55 T220,55 A30,20 20 0 1 270,55");
+    stroke: resource(ShapeStroke);
+    stroke-thickness: 5;
+}
+DrawingPathShape.curve-shape:pointerover {
+    stroke-thickness: 8;
+}
+DrawingGrid.geometry-clip-demo {
+    clip: geometry("F0 M0,0 H280 V140 H0 Z M100,20 H180 V120 H100 Z");
+}

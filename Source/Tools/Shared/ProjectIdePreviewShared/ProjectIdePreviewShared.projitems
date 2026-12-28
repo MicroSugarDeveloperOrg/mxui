@@ -1,0 +1,11 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>{26b59a29-3868-4e9f-b1ee-43907715c23c}</SharedGUID>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)PreviewWire.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)DesignDocumentContext.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)DesignerHostPaths.cs" />
+  </ItemGroup>
+</Project>

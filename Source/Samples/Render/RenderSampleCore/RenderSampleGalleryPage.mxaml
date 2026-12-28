@@ -1,0 +1,11 @@
+<DrawingUserControl Background="{DynamicResource antd.surface}" xmlns="http://www.microsugar.com/mxui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    x:Class="MicroSugar.Mxui.RenderSample.RenderSampleGalleryPage">
+  <DrawingStack x:Name="PageLayout" Spacing="12" Margin="12">
+    <DrawingTextBlock x:Name="PageHeading" FontSize="24" Wrapping="Wrap" />
+    <DrawingTextBlock x:Name="PageDescription" Wrapping="Wrap" />
+    <DrawingBorder x:Name="Examples" Padding="12" CornerRadius="6" BorderThickness="1"
+                   BorderBrush="{DynamicResource antd.border}" Background="{DynamicResource antd.surface}" />
+    <DrawingTextBlock x:Name="PageStatus" Text="使用鼠标或触摸操作示例；移动端可上下滚动。" Wrapping="Wrap" />
+  </DrawingStack>
+</DrawingUserControl>

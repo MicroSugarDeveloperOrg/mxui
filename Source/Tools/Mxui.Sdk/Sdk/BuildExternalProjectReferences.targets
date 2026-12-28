@@ -1,0 +1,11 @@
+<Project>
+  <!-- Visual Studio builds solution members itself. Build references outside the
+       solution before collecting their assemblies and generated resource indexes. -->
+  <Target Name="MxuiBuildExternalProjectReferences" BeforeTargets="ResolveProjectReferences" DependsOnTargets="PrepareProjectReferences"
+          Condition="'$(BuildingInsideVisualStudio)' == 'true' and '$(DesignTimeBuild)' != 'true' and '$(BuildingProject)' == 'true'">
+    <MSBuild Projects="@(_MSBuildProjectReferenceExistent)" Targets="Build" BuildInParallel="false"
+             Condition="'%(_MSBuildProjectReferenceExistent.FullConfiguration)' == '' and '%(_MSBuildProjectReferenceExistent.BuildReference)' != 'false'"
+             Properties="%(_MSBuildProjectReferenceExistent.SetConfiguration);%(_MSBuildProjectReferenceExistent.SetPlatform);%(_MSBuildProjectReferenceExistent.SetTargetFramework);BuildingInsideVisualStudio=false;BuildProjectReferences=true"
+             RemoveProperties="%(_MSBuildProjectReferenceExistent.GlobalPropertiesToRemove);$(_GlobalPropertiesToRemoveFromProjectReferences)" />
+  </Target>
+</Project>

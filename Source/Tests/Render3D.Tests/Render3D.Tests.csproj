@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>MicroSugar.Mxui.ContractTests</RootNamespace>
+    <AssemblyName>Core.ContractTests</AssemblyName>
+  </PropertyGroup>
+  <Import Project="$(BuildToolsDirectory)Directory.build.common.test.props" />
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="MSTest.TestAdapter" />
+    <PackageReference Include="MSTest.TestFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Core/Controls/Controls.csproj" />
+    <ProjectReference Include="../../Core/DrawControls.Styles/DrawControls.Styles.csproj" />
+    <ProjectReference Include="../../Core/Render3D/Render3D.csproj" />
+    <Compile Include="../Shared/Core.ContractTests/CoreTestAssembly.cs" Link="Shared/CoreTestAssembly.cs" />
+    <Compile Include="../Shared/Core.ContractTests/MeshPickingExtensionTests.Shared.cs" Link="Shared/MeshPickingExtensionTests.Shared.cs" />
+    <Compile Include="../Shared/Core.ContractTests/NativeRender3DTests.Shared.cs" Link="Shared/NativeRender3DTests.Shared.cs" />
+    <Compile Include="../Shared/Core.ContractTests/TestAppContext.cs" Link="Shared/TestAppContext.cs" />
+    <Compile Include="../Shared/PerformanceThreadScope.cs" Link="Shared/PerformanceThreadScope.cs" />
+    <Compile Include="../Shared/WindowsPerformanceProcess.cs" Link="Shared/WindowsPerformanceProcess.cs" />
+  </ItemGroup>
+  <Import Project="../Shared/TestSnapshots.projitems" />
+</Project>

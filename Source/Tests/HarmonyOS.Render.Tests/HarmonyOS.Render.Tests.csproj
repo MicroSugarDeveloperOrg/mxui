@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>MicroSugar.Mxui.HarmonyOS.Render.Tests</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <Import Project="$(BuildToolsDirectory)Directory.build.common.test.props" />
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Bridges\Mxui.HarmonyOS.Render\Mxui.HarmonyOS.Render.csproj" />
+    <ProjectReference Include="..\..\Bridges\Mxui.HarmonyOS.Render.OpenGLES\Mxui.HarmonyOS.Render.OpenGLES.csproj" />
+    <ProjectReference Include="../../Core/DrawControls/DrawControls.csproj" />
+    <ProjectReference Include="../../Core/Controls/Controls.csproj" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="MSTest.TestAdapter" />
+    <PackageReference Include="MSTest.TestFramework" />
+  </ItemGroup>
+</Project>

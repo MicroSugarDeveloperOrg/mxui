@@ -1,0 +1,38 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:vm="using:MicroSugar.Mxui.GallerySample.ViewModels.Pages"
+ x:Class="MicroSugar.Mxui.GallerySample.NativeHostPage" x:DataType="vm:NativeHostPageViewModel">
+ <DrawingStack Classes="page" Spacing="20">
+  <DrawingTextBlock Text="{Binding Title}" FontSize="28" />
+  <DrawingTextBlock Text="{Binding Description}" Wrapping="Wrap" />
+  <DrawingBorder Classes="demo-section" Padding="20">
+   <DrawingStack Spacing="12">
+    <DrawingTextBlock Text="滚动、裁剪与原生／自绘键盘交接" FontSize="20" />
+    <DrawingStack Orientation="Horizontal" Spacing="12">
+     <DrawingComboBox Width="250" ItemsSource="{Binding Options}" SelectedIndex="{Binding SelectedOption, Mode=TwoWay}" />
+     <DrawingTextBlock Text="{Binding Status}" Wrapping="Wrap" />
+    </DrawingStack>
+    <DrawingScrollViewer Height="320">
+     <DrawingStack Spacing="12">
+      <DrawingTextBlock Text="上方自绘内容：向下滚动，原生表单随内容移动，越过视口边缘时被裁剪。" Wrapping="Wrap" />
+      <DrawingBorder Classes="demo-section" Height="140" Padding="12">
+       <DrawingTextBlock Text="自绘区域 A" />
+      </DrawingBorder>
+      <DrawingButton Content="自绘前置：Tab 进入原生表单" Command="{Binding CountCommand}" Height="34" />
+      <DrawingNativeViewHost Height="170">
+       <StackPanel Spacing="10">
+        <TextBlock Text="原生表单（平台原生控件）" />
+        <TextBox x:Name="NativeInput" Width="320" Height="32" />
+        <Button x:Name="NativeButton" Content="原生按钮：计数 +1" Width="200" Height="34" />
+       </StackPanel>
+      </DrawingNativeViewHost>
+      <DrawingButton Content="自绘后置：Shift+Tab 返回原生表单" Command="{Binding CountCommand}" Height="34" />
+      <DrawingBorder Classes="demo-section" Height="420" Padding="12">
+       <DrawingTextBlock Text="自绘区域 B（下方填充，用于滚动）" />
+      </DrawingBorder>
+     </DrawingStack>
+    </DrawingScrollViewer>
+   </DrawingStack>
+  </DrawingBorder>
+ </DrawingStack>
+</DrawingUserControl>

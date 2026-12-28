@@ -1,0 +1,5 @@
+/* Button 页专用样式；按钮变体（primary / dashed / text / link / error / ghost /
+   large / small / block）全部来自 antd 主题，页面不再重复定义颜色。 */
+DrawingTextBlock.page-status {
+  text-foreground: resource(antd.primary);
+}

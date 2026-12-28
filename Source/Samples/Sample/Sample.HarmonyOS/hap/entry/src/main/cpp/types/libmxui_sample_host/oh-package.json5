@@ -1,0 +1,6 @@
+{
+  "name": "libmxui_sample_host.so",
+  "types": "./generated.d.ts",
+  "version": "1.0.0",
+  "description": "Type declarations for the Mxui HarmonyOS sample host N-API bridge."
+}

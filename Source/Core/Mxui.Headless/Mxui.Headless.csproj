@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <RootNamespace>MicroSugar.Mxui.Headless</RootNamespace>
+    <Description>Virtual-time scene and input host for Mxui tests without a native window.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" />
+    <ProjectReference Include="../DrawControls/DrawControls.csproj" />
+    <ProjectReference Include="../Controls/Controls.csproj" />
+  </ItemGroup>
+</Project>

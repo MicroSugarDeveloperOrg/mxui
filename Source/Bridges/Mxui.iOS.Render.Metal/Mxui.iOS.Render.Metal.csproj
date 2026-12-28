@@ -1,0 +1,20 @@
+<Project>
+	<Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+	<PropertyGroup>
+		<MXApplePlatform>iOS</MXApplePlatform>
+		<TargetFramework>net10.0-ios</TargetFramework>
+		<SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+		<IsTrimmable>true</IsTrimmable>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<RootNamespace>MicroSugar.Mxui.iOS.Rendering.Metal</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../../Core/Render.Shaders/Render.Shaders.csproj" />
+		<ProjectReference Include="../Mxui.iOS.Render/Mxui.iOS.Render.csproj" />
+	</ItemGroup>
+	<Import Project="../../Shared/ProjectAppleMetalRenderShared/ProjectAppleMetalRenderShared.projitems" Label="Shared" />
+	<Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+	<PropertyGroup>
+		<DefineConstants>$(DefineConstants);MXUI_METAL_IOS</DefineConstants>
+	</PropertyGroup>
+</Project>

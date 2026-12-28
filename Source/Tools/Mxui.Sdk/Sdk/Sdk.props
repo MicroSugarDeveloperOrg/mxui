@@ -1,0 +1,91 @@
+<Project TreatAsLocalProperty="Platform">
+  <!-- SDK selection must happen before the application body. IDE Platform,
+       -p:MxuiPlatform and this optional imported file are all early inputs. -->
+  <Import Project="$(MSBuildProjectDirectory)/Mxui.Platform.props" Condition="Exists('$(MSBuildProjectDirectory)/Mxui.Platform.props')" />
+  <PropertyGroup>
+    <UsingMxuiSdk>true</UsingMxuiSdk>
+    <MxuiPlatforms Condition="'$(MxuiPlatforms)' == ''">WinForms;WinUI;GTK3;GTK4;Android;iOS;macOS;Wasm;HarmonyOS;LinuxDrm</MxuiPlatforms>
+    <_MxuiIdeSelectionPattern>^(WinForms|WinUI|GTK3|GTK4|Android|iOS|macOS|Wasm|HarmonyOS|LinuxDrm)(?:-(x64|x86|ARM64))?(?:-(Software|NativeGpu|SkiaSoftware|SkiaGpu|Dom))?$</_MxuiIdeSelectionPattern>
+    <_MxuiIdeSelection Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(Platform)', '$(_MxuiIdeSelectionPattern)'))">true</_MxuiIdeSelection>
+    <MxuiPlatform Condition="'$(_MxuiIdeSelection)' == 'true'">$([System.Text.RegularExpressions.Regex]::Replace('$(Platform)', '$(_MxuiIdeSelectionPattern)', '$1'))</MxuiPlatform>
+    <MxuiArchitecture Condition="'$(_MxuiIdeSelection)' == 'true' and $([System.Text.RegularExpressions.Regex]::IsMatch('$(Platform)', '-(x64|x86|ARM64)(-|$)'))">$([System.Text.RegularExpressions.Regex]::Replace('$(Platform)', '$(_MxuiIdeSelectionPattern)', '$2'))</MxuiArchitecture>
+    <MxuiRenderMode Condition="'$(_MxuiIdeSelection)' == 'true' and $([System.Text.RegularExpressions.Regex]::IsMatch('$(Platform)', '-(Software|NativeGpu|SkiaSoftware|SkiaGpu|Dom)$'))">$([System.Text.RegularExpressions.Regex]::Replace('$(Platform)', '$(_MxuiIdeSelectionPattern)', '$3'))</MxuiRenderMode>
+    <_MxuiDefaultPlatform>GTK3</_MxuiDefaultPlatform>
+    <_MxuiDefaultPlatform Condition="$([MSBuild]::IsOSPlatform('Windows'))">WinForms</_MxuiDefaultPlatform>
+    <_MxuiDefaultPlatform Condition="$([MSBuild]::IsOSPlatform('OSX'))">macOS</_MxuiDefaultPlatform>
+    <!-- An application may not have the platform of this computer. Its first one is then the default. -->
+    <_MxuiPlatformList>$([System.Text.RegularExpressions.Regex]::Replace('$(MxuiPlatforms)', '\s+', ''))</_MxuiPlatformList>
+    <_MxuiDefaultPlatform Condition="!$([System.String]::Copy(';$(_MxuiPlatformList);').Contains(';$(_MxuiDefaultPlatform);'))">$(_MxuiPlatformList.Split(';')[0])</_MxuiDefaultPlatform>
+    <MxuiPlatform Condition="'$(MxuiPlatform)' == ''">$(_MxuiDefaultPlatform)</MxuiPlatform>
+    <_MxuiSelectedPlatform>$(MxuiPlatform)</_MxuiSelectedPlatform>
+    <MxuiRenderMode Condition="'$(MxuiRenderMode)' == ''">Software</MxuiRenderMode>
+    <MxuiSourceRoot Condition="'$(MxuiSourceRoot)' == ''">$(MXUI_SOURCE_ROOT)</MxuiSourceRoot>
+    <_MxuiDirectoryProps Condition="'$(DirectoryBuildPropsPath)' != ''">$(DirectoryBuildPropsPath)</_MxuiDirectoryProps>
+    <_MxuiDirectoryProps Condition="'$(_MxuiDirectoryProps)' == ''">$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildProjectDirectory)'))</_MxuiDirectoryProps>
+  </PropertyGroup>
+  <!-- Import user/repository props once, before fixing early NuGet paths. -->
+  <Import Project="$(_MxuiDirectoryProps)" Condition="'$(ImportDirectoryBuildProps)' != 'false' and Exists('$(_MxuiDirectoryProps)')" />
+  <PropertyGroup>
+    <!-- An OutputPath or BaseOutputPath from Directory.Build.props or the command line is the
+         root below which the SDK separates hosts, configurations and render modes. -->
+    <_MxuiUserOutputRoot Condition="'$(OutputPath)' != ''">$(OutputPath)</_MxuiUserOutputRoot>
+    <_MxuiUserOutputRoot Condition="'$(_MxuiUserOutputRoot)' == '' and '$(BaseOutputPath)' != ''">$(BaseOutputPath)</_MxuiUserOutputRoot>
+    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <_MxuiSelectedRenderMode>$(MxuiRenderMode)</_MxuiSelectedRenderMode>
+    <!-- Hvigor, ohpm and the SDK write these below the HAP project. -->
+    <_MxuiHapOutputs>Platforms/HarmonyOS/hap/mxui/**;Platforms/HarmonyOS/hap/.hvigor/**;Platforms/HarmonyOS/hap/build/**;Platforms/HarmonyOS/hap/oh_modules/**;Platforms/HarmonyOS/hap/entry/build/**;Platforms/HarmonyOS/hap/entry/.cxx/**;Platforms/HarmonyOS/hap/entry/libs/**;Platforms/HarmonyOS/hap/entry/oh_modules/**;Platforms/HarmonyOS/hap/entry/src/main/ets/mxui/**</_MxuiHapOutputs>
+    <DefaultItemExcludes>$(DefaultItemExcludes);**/obj/**;**/bin/**;.vs/**;Binary/**;$(_MxuiHapOutputs)</DefaultItemExcludes>
+    <Configurations>Debug;Release</Configurations>
+    <PlatformTarget Condition="'$(PlatformTarget)' == ''">AnyCPU</PlatformTarget>
+    <Nullable Condition="'$(Nullable)' == ''">enable</Nullable>
+    <ImplicitUsings Condition="'$(ImplicitUsings)' == ''">enable</ImplicitUsings>
+    <OutputType Condition="'$(OutputType)' == '' and ('$(MxuiPlatform)' == 'WinForms' or '$(MxuiPlatform)' == 'WinUI' or (('$(MxuiPlatform)' == 'GTK3' or '$(MxuiPlatform)' == 'GTK4') and $([MSBuild]::IsOSPlatform('Windows'))))">WinExe</OutputType>
+    <!-- The HAP host loads the application as a shared library. -->
+    <OutputType Condition="'$(OutputType)' == '' and '$(MxuiPlatform)' == 'HarmonyOS'">Library</OutputType>
+    <OutputType Condition="'$(OutputType)' == ''">Exe</OutputType>
+    <MxuiVersion Condition="'$(MxuiVersion)' == ''">1.0.0</MxuiVersion>
+    <MxuiCompilerVersion Condition="'$(MxuiCompilerVersion)' == ''">0.1.0-preview</MxuiCompilerVersion>
+  </PropertyGroup>
+  <Import Project="Platforms.props" />
+  <Import Project="WasmCompilation.props" />
+  <!-- VS's Platform dimension selects the Mxui host/mode above. Native SDKs
+       consume Platform as a CPU name, so expose that after selection. -->
+  <PropertyGroup Condition="'$(_MxuiIdeSelection)' == 'true'">
+    <Platform Condition="'$(MxuiPlatform)' == 'WinForms' or '$(MxuiPlatform)' == 'WinUI'">$(PlatformTarget)</Platform>
+    <Platform Condition="'$(MxuiPlatform)' != 'WinForms' and '$(MxuiPlatform)' != 'WinUI'">AnyCPU</Platform>
+  </PropertyGroup>
+  <PropertyGroup>
+    <_MxuiIdeCpuHosts Condition="$([System.String]::Copy(';$(MxuiPlatforms);').Contains(';WinForms;'))">WinForms-x64;WinForms-x86;WinForms-ARM64</_MxuiIdeCpuHosts>
+    <_MxuiIdeCpuHosts Condition="$([System.String]::Copy(';$(MxuiPlatforms);').Contains(';WinUI;'))">$(_MxuiIdeCpuHosts);WinUI-x64;WinUI-x86;WinUI-ARM64</_MxuiIdeCpuHosts>
+    <_MxuiIdeModeHosts>$(MxuiPlatforms);$(_MxuiIdeCpuHosts)</_MxuiIdeModeHosts>
+    <_MxuiIdeModeHosts>$([System.String]::Copy('$(_MxuiIdeModeHosts)').Trim(';'))</_MxuiIdeModeHosts>
+    <Platforms>$(MxuiPlatforms);$(_MxuiIdeCpuHosts);$([System.String]::Copy('$(_MxuiIdeModeHosts)').Replace(';', '-Software;'))-Software;$([System.String]::Copy('$(_MxuiIdeModeHosts)').Replace(';', '-NativeGpu;'))-NativeGpu;$([System.String]::Copy('$(_MxuiIdeModeHosts)').Replace(';', '-SkiaSoftware;'))-SkiaSoftware;$([System.String]::Copy('$(_MxuiIdeModeHosts)').Replace(';', '-SkiaGpu;'))-SkiaGpu;</Platforms>
+    <Platforms>$([System.String]::Copy('$(Platforms)').Replace('HarmonyOS-SkiaSoftware', '').Replace('HarmonyOS-SkiaGpu', '').Replace('LinuxDrm-NativeGpu', '').Replace('LinuxDrm-SkiaSoftware', '').Replace('LinuxDrm-SkiaGpu', '').Replace(';;', ';').Trim(';'))</Platforms>
+    <Platforms Condition="$([System.String]::Copy(';$(MxuiPlatforms);').Contains(';Wasm;'))">$(Platforms);Wasm-Dom</Platforms>
+    <_MxuiArchitectureDirectory Condition="'$(MxuiArchitecture)' != ''">$(MxuiArchitecture)/</_MxuiArchitectureDirectory>
+    <_MxuiVulkanDirectory Condition="'$(MxuiEnableVulkan)' == 'true'">Vulkan/</_MxuiVulkanDirectory>
+    <!-- Preserve the application's early intermediate root. Platform/mode/CPU isolation
+         belongs beneath it, and must be established before NuGet/underlying SDK imports. -->
+    <BaseIntermediateOutputPath Condition="'$(BaseIntermediateOutputPath)' == ''">$(MSBuildProjectDirectory)/obj/</BaseIntermediateOutputPath>
+    <_MxuiIntermediateRoot>$([MSBuild]::EnsureTrailingSlash('$(BaseIntermediateOutputPath)'))</_MxuiIntermediateRoot>
+    <_MxuiIntermediateOutputPath>$(_MxuiIntermediateRoot)$(MxuiPlatform)/$(MxuiRenderMode)/$(_MxuiFrameworkDirectory)$(_MxuiWasmCompilationDirectory)$(_MxuiVulkanDirectory)$(Configuration)/$(_MxuiArchitectureDirectory)</_MxuiIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(_MxuiIntermediateOutputPath)</MSBuildProjectExtensionsPath>
+    <!-- Capture this before an in-build restore creates the file. Imported
+         package targets cannot be added to an already evaluated VS project. -->
+    <_MxuiMissingPackageImports Condition="!Exists('$(MSBuildProjectExtensionsPath)$(MSBuildProjectFile).nuget.g.targets')">true</_MxuiMissingPackageImports>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" Condition="'$(MxuiPlatform)' != 'Wasm'" />
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk.WebAssembly" Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiWasmCompilation)' != 'NativeAotLlvm'" />
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk.StaticWebAssets" Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiWasmCompilation)' == 'NativeAotLlvm'" />
+  <PropertyGroup>
+    <!-- Values that change after this point come from the project body. -->
+    <_MxuiPropsOutputPath>$(OutputPath)</_MxuiPropsOutputPath>
+    <_MxuiPropsBaseOutputPath>$(BaseOutputPath)</_MxuiPropsBaseOutputPath>
+  </PropertyGroup>
+  <Import Project="$(MxuiSourceRoot)/Build/Mxui.Drawing.Style.props" Condition="'$(MxuiSourceRoot)' != '' and '$(_MxuiDefaultItemsImported)' != 'true'" />
+  <!-- Leave explicitly requested application imports to the project body. -->
+  <ItemGroup Condition="'$(MxuiPlatform)' == 'WinForms' and ('$(ImplicitUsings)' == 'true' or '$(ImplicitUsings)' == 'enable')">
+    <Using Remove="System.Drawing;System.Windows.Forms" />
+  </ItemGroup>
+</Project>

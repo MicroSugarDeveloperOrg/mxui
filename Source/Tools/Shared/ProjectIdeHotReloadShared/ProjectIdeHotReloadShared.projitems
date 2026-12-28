@@ -1,0 +1,10 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>0d7d4ae3-1675-42a5-a018-c110ca7852de</SharedGUID>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)HotReloadApplyProtocol.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)HotReloadProjectScope.cs" />
+  </ItemGroup>
+</Project>

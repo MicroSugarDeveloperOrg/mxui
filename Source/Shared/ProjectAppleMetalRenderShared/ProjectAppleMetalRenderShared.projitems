@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>3fe6cb02-714a-4c41-a4df-11ac57b74572</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>ProjectAppleMetalRenderShared</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Native Metal/CoreText bindings come from each consuming Apple TFM. -->
+    <Compile Include="$(MSBuildThisFileDirectory)MetalSubmissionSlots.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MetalScene3DShaders.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MetalTrianglePipeline.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MetalQueueFence.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MetalBackgroundTriangleRenderer.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MetalTriangleDevice.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MetalFramePublication.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)AppleMetalGlyphRasterizer.cs" Condition="'$(MetalHostOnly)' != 'true'" />
+    <Compile Include="$(MSBuildThisFileDirectory)AppleMetalRenderSurfaceHost.Color.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)AppleMetalView.iOS.cs" Condition="'$(MXApplePlatform)' == 'iOS' or '$(TargetPlatformIdentifier)' == 'ios' or '$(PlatformKind)' == 'iOS'" />
+    <Compile Include="$(MSBuildThisFileDirectory)AppleMetalView.macOS.cs" Condition="'$(MXApplePlatform)' == 'macOS' or '$(TargetPlatformIdentifier)' == 'macos' or '$(PlatformKind)' == 'macOS'" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MetalHostOnly)' != 'true'">
+    <Compile Include="$(MSBuildThisFileDirectory)MetalPixelUpload.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../ProjectRenderShared/TextureCache.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MetalDrawingBackend.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)IMetalGpuCompositionFeature.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MetalInteropLifetimes.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MetalFrameObservers.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MetalDrawingBackend.Interop.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MetalDrawingBackend.Triangles.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MetalDrawingFrame.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MetalDrawingSession.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MetalDrawingSession.Effects.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MetalDrawingSession.Projection.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MetalDrawingSession.BlendLayer.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MetalDrawingSession.CachedLayer.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MetalDrawingBackend.BlendLayer.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)AppleMetalRenderSurfaceHost.Composition.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)AppleMetalRenderSurfaceHost.cs" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Gpu2D.metal" LogicalName="MicroSugar.Mxui.Rendering.Metal.Gpu2D.metal" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,122 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:vm="using:MicroSugar.Mxui.GallerySample.ViewModels.Pages"
+ xmlns:theme="using:MicroSugar.Mxui.DrawControls.Styles"
+ x:Class="MicroSugar.Mxui.GallerySample.PopupPage" x:DataType="vm:PopupPageViewModel">
+ <DrawingStack Classes="page" Spacing="20">
+  <DrawingTextBlock Text="{Binding Title}" FontSize="28" />
+  <DrawingTextBlock Text="{Binding Description}" Wrapping="Wrap" />
+  <DrawingBorder Classes="demo-section" Padding="20">
+   <DrawingStack Spacing="12">
+    <DrawingTextBlock Text="编辑器与弹层的外点击交接" FontSize="20" Wrapping="Wrap" />
+    <DrawingGrid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+     <DrawingSwitch IsChecked="{Binding PassDismissClick, Mode=TwoWay}" AutomationName="关闭点击继续编辑" />
+     <DrawingTextBlock DrawingGrid.Column="1" Text="关闭点击继续编辑：关闭时同时将光标交给外部输入框；关闭此项时，第一次外点击仅关闭弹层。" Wrapping="Wrap" />
+    </DrawingGrid>
+    <DrawingWrapPanel ItemSpacing="18" LineSpacing="12">
+     <DrawingButton Content="打开编辑弹层" Width="180">
+      <DrawingButton.Flyout>
+       <DrawingFlyout PresentationMode="Scene" Width="380" MaxPopupHeight="260"
+        IsOpen="{Binding EditorPopupOpen, Mode=TwoWay}" OverlayDismissEventPassThrough="{Binding PassDismissClick}">
+        <DrawingStack Spacing="12">
+         <DrawingTextBlock Text="内部点击继续编辑；外部点击按所选策略关闭。" Wrapping="Wrap" />
+         <DrawingTextBox Text="{Binding PopupEditorText, Mode=TwoWay}" AutomationName="弹层内编辑器" Height="36" />
+         <DrawingButton Content="执行计数命令" Command="{Binding CountCommand}" />
+        </DrawingStack>
+       </DrawingFlyout>
+      </DrawingButton.Flyout>
+     </DrawingButton>
+     <DrawingTextBox Text="{Binding OutsideEditorText, Mode=TwoWay}" AutomationName="弹层外编辑器" Width="400" Height="36" />
+    </DrawingWrapPanel>
+    <DrawingTextBlock Text="{Binding EditorPopupStatus}" Wrapping="Wrap" />
+    <DrawingTextBlock Text="Native：独立绘图表面，复用平台 Popup；可越出场景边界，不参与应用窗口退出计数。" Wrapping="Wrap" />
+    <DrawingButton Content="打开跨窗口弹层" Width="240">
+     <DrawingButton.Flyout>
+      <DrawingFlyout PresentationMode="Native" IsEnableTransparent="{Binding EnableTransparent}" Width="380" MaxPopupHeight="400"
+       IsOpen="{Binding NativeOpen, Mode=TwoWay}" OverlayDismissEventPassThrough="{Binding PassDismissClick}">
+       <DrawingStack Spacing="12">
+        <DrawingTextBlock Text="Native 跨窗口自绘内容" FontSize="20" />
+        <DrawingTextBox Text="{Binding Text, Mode=TwoWay}" AutomationName="独立弹层编辑器" Height="44" />
+        <DrawingButton Content="弹层按钮计数" Command="{Binding CountCommand}" />
+        <DrawingTextBlock Text="{Binding Status}" />
+        <DrawingButton Content="通过 ViewModel 关闭" Command="{Binding CloseCommand}" />
+       </DrawingStack>
+      </DrawingFlyout>
+     </DrawingButton.Flyout>
+    </DrawingButton>
+   </DrawingStack>
+  </DrawingBorder>
+  <DrawingBorder Classes="demo-section" Padding="20">
+   <DrawingStack Spacing="12" PopupPresentationMode="{Binding PopupMode}">
+    <DrawingTextBlock Text="统一承载：选择器、自动完成与多级菜单" FontSize="20" Wrapping="Wrap" />
+    <DrawingGrid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+     <DrawingSwitch IsChecked="{Binding UseNativePopups, Mode=TwoWay}" AutomationName="使用原生 Popup 承载" />
+     <DrawingTextBlock DrawingGrid.Column="1" Text="Native／Scene：通过 ViewModel 切换，同一控件及第三方主题继续复用" Wrapping="Wrap" />
+    </DrawingGrid>
+    <DrawingGrid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+     <DrawingSwitch IsChecked="{Binding EnableTransparent, Mode=TwoWay}" AutomationName="自绘 Popup 逐像素透明" />
+     <DrawingTextBlock DrawingGrid.Column="1" Text="上下文菜单／跨窗口弹层：逐像素透明默认开启；关闭可停用额外透明承载，下次打开生效。" Wrapping="Wrap" />
+    </DrawingGrid>
+    <DrawingWrapPanel ItemSpacing="18" LineSpacing="12">
+     <DrawingStack Spacing="6">
+      <DrawingTextBlock Text="下拉选择（方向键／Enter）" Wrapping="Wrap" />
+      <DrawingComboBox Width="250" ItemsSource="{Binding Options}" SelectedIndex="{Binding SelectedOption, Mode=TwoWay}" />
+     </DrawingStack>
+     <DrawingStack Spacing="6">
+      <DrawingTextBlock Text="自动完成（输入 Al 后继续输入 p）" Wrapping="Wrap" />
+      <DrawingAutoCompleteBox Width="300" ItemsSource="{Binding Options}" Text="{Binding SuggestionText, Mode=TwoWay}" PlaceholderText="输入 Al" />
+     </DrawingStack>
+    </DrawingWrapPanel>
+    <DrawingMenu>
+     <DrawingMenuItem Header="文件">
+      <DrawingMenuItem Header="新建" Command="{Binding MenuCountCommand}" />
+      <DrawingMenuItem Header="导出">
+       <DrawingMenuItem Header="图片格式">
+        <DrawingMenuItem Header="PNG" Command="{Binding ExportCommand}" />
+        <DrawingMenuItem Header="不可用格式" IsEnabled="False" />
+       </DrawingMenuItem>
+       <DrawingMenuItem Header="快速导出" Command="{Binding ExportCommand}" />
+      </DrawingMenuItem>
+     </DrawingMenuItem>
+     <DrawingMenuItem Header="编辑">
+      <DrawingMenuItem Header="执行命令" Command="{Binding MenuCountCommand}" />
+     </DrawingMenuItem>
+    </DrawingMenu>
+    <DrawingTextBlock Text="{Binding LastAction}" />
+    <DrawingWrapPanel ItemSpacing="18" LineSpacing="12">
+     <DrawingButton Content="上下文菜单／Flyout" Width="230">
+      <DrawingButton.Flyout>
+       <DrawingMenuFlyout x:Name="placement_menu" MenuPlacement="BottomRight" IsEnableTransparent="{Binding EnableTransparent}" theme:DropdownAssist.ShowArrow="True" PointAtCenter="True">
+        <DrawingMenuItem Header="导出">
+         <DrawingMenuItem Header="PNG" Command="{Binding ExportCommand}" />
+        </DrawingMenuItem>
+        <DrawingMenuItem Header="计数" Command="{Binding MenuCountCommand}" />
+       </DrawingMenuFlyout>
+      </DrawingButton.Flyout>
+     </DrawingButton>
+     <DrawingComboBox Classes="scene-policy" Width="250" ItemsSource="{Binding Options}" PlaceholderText="Style 强制 Scene" />
+    </DrawingWrapPanel>
+    <DrawingTextBlock Text="{Binding ActualPlacement, ElementName=placement_menu, StringFormat='实际菜单方向：{0}（移动窗口至屏幕边缘可观察翻转）'}" Wrapping="Wrap" />
+    <DrawingTextBlock Text="Right 进入下一级；Left／Escape 返回；Tab 退出菜单；点击其他区域关闭整个菜单族。" Wrapping="Wrap" />
+   </DrawingStack>
+  </DrawingBorder>
+  <DrawingBorder Classes="demo-section" Padding="20">
+   <DrawingStack Spacing="16">
+    <DrawingTextBlock Text="默认 Scene：内容限于当前绘图表面。" Wrapping="Wrap" />
+    <DrawingButton Content="打开场景内弹层" Width="240">
+     <DrawingButton.Flyout>
+      <DrawingFlyout PresentationMode="Scene" Width="300" MaxPopupHeight="320">
+       <DrawingStack Spacing="12">
+        <DrawingTextBlock Text="Scene 本地浮层" />
+        <DrawingButton Content="共享计数命令" Command="{Binding CountCommand}" />
+        <DrawingTextBlock Text="{Binding Status}" />
+       </DrawingStack>
+      </DrawingFlyout>
+     </DrawingButton.Flyout>
+    </DrawingButton>
+    <DrawingTextBlock Text="{Binding Status}" />
+    <DrawingTextBlock Text="尝试：输入、Tab／Escape、点击外部、移动／缩放窗口、切换主题及切换页面后重新打开。" Wrapping="Wrap" />
+   </DrawingStack>
+  </DrawingBorder>
+ </DrawingStack>
+</DrawingUserControl>

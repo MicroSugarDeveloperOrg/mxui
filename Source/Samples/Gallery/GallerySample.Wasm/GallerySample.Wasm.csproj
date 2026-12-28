@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+	<PropertyGroup>
+		<TargetFramework>net10.0-browser</TargetFramework>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<OutputType>WinExe</OutputType>
+		<RootNamespace>MicroSugar.Mxui.GallerySample.Wasm</RootNamespace>
+		<RunAOTCompilation>false</RunAOTCompilation>
+		<WasmStripILAfterAOT>false</WasmStripILAfterAOT>
+		<RunAOTCompilation Condition="'$(Configuration)' == 'Release'">true</RunAOTCompilation>
+		<WasmStripILAfterAOT Condition="'$(Configuration)' == 'Release'">true</WasmStripILAfterAOT>
+		<PublishTrimmed>true</PublishTrimmed>
+		<TrimMode>full</TrimMode>
+		<InvariantGlobalization>true</InvariantGlobalization>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../../../Core/Controls/Controls.csproj" />
+		<ProjectReference Include="..\GallerySampleCore\GallerySampleCore.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.Wasm/Mxui.Wasm.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.Wasm.Render/Mxui.Wasm.Render.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.Wasm.Render.WebGL2/Mxui.Wasm.Render.WebGL2.csproj" />
+	</ItemGroup>
+</Project>

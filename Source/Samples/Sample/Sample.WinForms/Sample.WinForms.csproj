@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<UseWindowsForms>true</UseWindowsForms>
+		<_SuppressWinFormsTrimError>true</_SuppressWinFormsTrimError>
+		<!-- Suppress trimming errors for Windows Forms -->
+
+
+		<InvariantGlobalization>true</InvariantGlobalization>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\Bridges\Mxui.WinForms\Mxui.WinForms.csproj" />
+
+		<ProjectReference Include="..\SampleCore\SampleCore.csproj" />
+
+	</ItemGroup>
+
+	<!-- 示例图片：复制到可执行文件旁的 assets/，与 SampleAssets.Image() 的拼法一致。 -->
+	<ItemGroup>
+		<None Include="..\Assets\image-demo.png" Link="assets\image-demo.png" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+
+
+  <PropertyGroup>
+    <ApplicationIcon>../../Shared/Branding/mxui-app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../Shared/Branding/mxui-app.ico" Link="assets/mxui-app.ico" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

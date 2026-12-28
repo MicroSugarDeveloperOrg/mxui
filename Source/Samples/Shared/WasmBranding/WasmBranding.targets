@@ -1,0 +1,9 @@
+<Project>
+  <ItemGroup>
+    <Content Include="$(MSBuildThisFileDirectory)favicon.svg;$(MSBuildThisFileDirectory)favicon-16.svg;
+                      $(MSBuildThisFileDirectory)mxui-app-192.png;$(MSBuildThisFileDirectory)mxui-app-512.png"
+             Link="wwwroot/%(Filename)%(Extension)"
+             ContentRoot="$(MSBuildThisFileDirectory)"
+             CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

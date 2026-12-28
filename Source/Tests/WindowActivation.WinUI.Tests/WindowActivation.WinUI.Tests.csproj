@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- real-window probe: owner plus no-activate child windows on WinUI Software or NativeGpu.
+       Exit code = failed checks; a native crash surfaces as the process exit code. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>MicroSugar.Mxui.WindowActivationProbe.WinUI</RootNamespace>
+    <UseWinUI>true</UseWinUI><WinUISDKReferences>false</WinUISDKReferences>
+    <EnableMsixTooling>false</EnableMsixTooling><WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <Platforms>x64</Platforms><PlatformTarget>x64</PlatformTarget><RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <IsPackable>false</IsPackable>
+    <ApplicationManifest>../../Samples/Gallery/GallerySample.WinUI/app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <ProjectReference Include="../../Core/Controls/Controls.csproj" />
+    <ProjectReference Include="../../Core/DrawControls/DrawControls.csproj" />
+    <ProjectReference Include="../../Bridges/Mxui.WinUI/Mxui.WinUI.csproj" />
+    <ProjectReference Include="../../Bridges/Mxui.WinUI.Render/Mxui.WinUI.Render.csproj" />
+    <ProjectReference Include="../../Bridges/Mxui.WinUI.Render.Win2D/Mxui.WinUI.Render.Win2D.csproj" />
+    <Manifest Include="$(ApplicationManifest)" />
+  </ItemGroup>
+  <Import Project="../../../Build/Mxui.WinUI.Application.props" />
+</Project>

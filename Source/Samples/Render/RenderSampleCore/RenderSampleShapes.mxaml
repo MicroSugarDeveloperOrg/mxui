@@ -1,0 +1,41 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="MicroSugar.Mxui.RenderSample.RenderSampleShapes">
+  <DrawingUserControl.Resources>
+    <DrawingGeometry x:Key="Ring">F0 M0,0 H100 V100 H0 Z M30,30 H70 V70 H30 Z</DrawingGeometry>
+    <LinearGradientBrush xmlns="using:MicroSugar.Mxui.Media" x:Key="ShapeStroke" StartPoint="0,0" EndPoint="1,0">
+      <GradientStop Offset="0" Color="#1677ff" /><GradientStop Offset="1" Color="#eb2f96" />
+    </LinearGradientBrush>
+  </DrawingUserControl.Resources>
+  <DrawingStack x:Name="ControlLayout" Spacing="12">
+    <DrawingTextBlock Text="Shape / Geometry：六类自绘图形、轮廓命中、渐变描边、虚线和静态 XAML/CSS。点击轮廓有效；镂空区域不会命中。" Wrapping="Wrap" />
+    <DrawingWrapPanel ItemSpacing="16" LineSpacing="16">
+      <DrawingPathShape x:Name="Ring" Data="{StaticResource Ring}" Fill="#1677ff" Stroke="#002c8c" StrokeThickness="3" Width="120" Height="120" Stretch="Uniform" />
+      <DrawingRectangle x:Name="Rectangle" Width="140" Height="90" RadiusX="24" RadiusY="12" Fill="#52c41a" Stroke="#135200" StrokeThickness="4" />
+      <DrawingEllipse x:Name="Ellipse" Width="140" Height="90" Fill="#faad14" Stroke="#ad6800" StrokeThickness="3" />
+      <DrawingLine x:Name="Line" Width="140" Height="90" StartPoint="8,70" EndPoint="130,10" Stroke="#eb2f96" StrokeThickness="6" StrokeLineCap="Round" />
+      <DrawingPolyline x:Name="Polyline" Points="8,75 40,10 75,70 125,15" Width="140" Height="90" Stroke="#722ed1" StrokeThickness="4" StrokeDashArray="8,4" StrokeLineCap="Round" StrokeLineJoin="Miter" StrokeMiterLimit="4" />
+      <DrawingPolygon x:Name="Polygon" Points="0,0 100,0 70,70 20,100" Width="140" Height="90" Stretch="Uniform" Fill="#13c2c2" Stroke="#006d75" StrokeThickness="4" />
+    </DrawingWrapPanel>
+    <DrawingPathShape x:Name="Curves" Classes="curve-shape" Height="120" Width="340" Stretch="Uniform" />
+    <DrawingPathShape x:Name="Combined" Height="120" Width="200" Stretch="Uniform" Fill="#fa541c" Stroke="#ad2102" StrokeThickness="2" />
+    <DrawingTextBlock Text="子树 Geometry Clip：中央镂空同时裁剪矩形与按钮，孔洞不响应输入。" Wrapping="Wrap" />
+    <DrawingGrid x:Name="ClipDemo" Width="280" Height="140" ClipToBounds="False" Classes="geometry-clip-demo">
+      <DrawingRectangle Width="280" Height="140" Fill="#bae7ff" />
+      <DrawingButton x:Name="ClipButton" Content="裁剪区域内的按钮" Width="260" Height="56" />
+    </DrawingGrid>
+    <DrawingButton x:Name="ToggleClip" Content="切换子树 Geometry Clip" />
+    <DrawingTextBlock Text="DrawingBorder：ClipToBounds 是继承的布尔属性。True 裁剪整个子树并约束命中；False 允许溢出。CornerRadius 控制圆角轮廓。" Wrapping="Wrap" />
+    <DrawingCanvas Width="380" Height="200" ClipToBounds="False">
+      <DrawingBorder x:Name="BorderClipDemo" DrawingCanvas.Left="20" DrawingCanvas.Top="12" Width="220" Height="110" CornerRadius="24" ClipToBounds="True" BorderBrush="#1677ff" BorderThickness="2">
+        <DrawingCanvas ClipToBounds="False">
+          <DrawingGrid Width="300" Height="150" Background="#bae7ff">
+            <DrawingButton x:Name="BorderOverflowButton" Content="超过边框的按钮：测试裁剪与点击" Width="270" Height="44" Margin="10,25,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
+          </DrawingGrid>
+        </DrawingCanvas>
+      </DrawingBorder>
+    </DrawingCanvas>
+    <DrawingToggleButton x:Name="ToggleBorderClip" Content="Border ClipToBounds = True" IsChecked="True" />
+    <DrawingToggleButton x:Name="ToggleBorderCorners" Content="Border 圆角 = 24" IsChecked="True" />
+    <DrawingButton x:Name="ChangeGeometry" Content="切换几何 / 拉伸" />
+    <DrawingTextBlock x:Name="Status" Text="在图形上移动和点击；圆孔与外接矩形角落不应触发。" Wrapping="Wrap" />
+  </DrawingStack>
+</DrawingUserControl>

@@ -1,0 +1,20 @@
+﻿{
+  "profiles": {
+    "RenderSample.GTK4": {
+      "commandName": "Project"
+    },
+    "GPU 2D": {
+      "commandName": "Project",
+      "commandLineArgs": "--gpu2d"
+    },
+    "WSL GPU 2D": {
+      "commandName": "WSL2",
+      "distributionName": "",
+      "commandLineArgs": "--gpu2d"
+    },
+    "WSL": {
+      "commandName": "WSL2",
+      "distributionName": ""
+    }
+  }
+}

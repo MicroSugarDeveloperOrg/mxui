@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<RootNamespace>MicroSugar.Mxui.Rendering.Direct2D</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<Compile Include="../../Shared/ProjectRenderShared/WindowsTextLocale.cs" Link="Shared/WindowsTextLocale.cs" />
+    <AssemblyAttribute Include="System.Runtime.Versioning.SupportedOSPlatformAttribute"><_Parameter1>windows10.0</_Parameter1></AssemblyAttribute>
+		<PackageReference Include="TerraFX.Interop.Windows" />
+		<ProjectReference Include="../Render.Direct3D11/Render.Direct3D11.csproj" />
+		<InternalsVisibleTo Include="Graphics.Direct2D.Tests" />
+	</ItemGroup>
+	<Import Project="../../Shared/ProjectRenderShared/ProjectRenderShared.projitems" Label="Shared" />
+  <ItemGroup>
+    <InternalsVisibleTo Include="Mxui.WinForms.Render.Direct2D" />
+  </ItemGroup>
+</Project>

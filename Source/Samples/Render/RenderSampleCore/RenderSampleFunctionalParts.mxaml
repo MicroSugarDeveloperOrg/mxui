@@ -1,0 +1,41 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="using:MicroSugar.Mxui.RenderSample" xmlns:d="using:MicroSugar.Mxui.DrawControls" x:Class="MicroSugar.Mxui.RenderSample.RenderSampleFunctionalParts">
+  <DrawingUserControl.Resources>
+    <ResourceDictionary>
+      <ControlTemplate x:Key="ForeignList" TargetType="DrawingListBox"><s:RenderSampleListPresenter x:Name="PART_ItemsPresenter" /></ControlTemplate>
+      <ControlTemplate x:Key="ForeignMenu" TargetType="DrawingMenu"><s:RenderSampleMenuPresenter x:Name="PART_ItemsPresenter" Spacing="8" /></ControlTemplate>
+      <ControlTemplate x:Key="ForeignContextMenu" TargetType="DrawingContextMenu"><s:RenderSampleMenuPresenter x:Name="PART_ItemsPresenter" Spacing="4" /></ControlTemplate>
+      <ControlTemplate x:Key="ForeignTabs" TargetType="DrawingTabControl">
+        <DrawingStack Spacing="8"><s:RenderSampleTabPresenter x:Name="PART_TabStrip" /><DrawingContentPresenter Content="{TemplateBinding SelectedContent}" ContentTemplate="{TemplateBinding SelectedContentTemplate}" /></DrawingStack>
+      </ControlTemplate>
+      <ControlTemplate x:Key="ForeignCalendar" TargetType="DrawingCalendar"><s:RenderSampleCalendarPresenter x:Name="PART_Days" /></ControlTemplate>
+      <ControlTemplate x:Key="ForeignTree" TargetType="DrawingTreeView"><s:RenderSampleTreePresenter x:Name="PART_ItemsPresenter" Theme="{DynamicResource {x:Type d:DrawingListBox}}" /></ControlTemplate>
+      <ControlTemplate x:Key="ForeignPagination" TargetType="DrawingPagination"><s:RenderSamplePaginationPresenter x:Name="PART_Pages" /></ControlTemplate>
+      <ControlTemplate x:Key="ForeignTable" TargetType="DrawingDataGrid"><s:RenderSampleDataGridPresenter x:Name="PART_DataGridPresenter" /></ControlTemplate>
+      <ControlTemplate x:Key="ForeignText" TargetType="DrawingTextBox"><s:RenderSampleTextPresenter x:Name="PART_TextPresenter" Background="{TemplateBinding Background}" /></ControlTemplate>
+    </ResourceDictionary>
+  </DrawingUserControl.Resources>
+  <DrawingStack x:Name="ControlLayout" Spacing="12">
+    <DrawingTextBlock Text="第三方功能 Presenter：八种独立实现，不继承内置 Presenter。模板会话由控件自动维护，所有平台共用此页。" Wrapping="Wrap" />
+    <DrawingTextBlock Text="ListBox：10000 行，复用公开行生成辅助类；上下键选择，滚轮/滚动条和语义实现窗口仍有效。" Wrapping="Wrap" />
+    <DrawingListBox x:Name="List" Height="160" Template="{StaticResource ForeignList}" />
+    <DrawingTextBlock Text="TreeView：独立树呈现器；展开/收起、多选、滚动、拖放及语义操作仍由树拥有者负责。" Wrapping="Wrap" />
+    <DrawingTreeView x:Name="Tree" Height="160" SelectionMode="Multiple" IsReorderEnabled="True" Template="{StaticResource ForeignTree}" />
+    <DrawingTextBlock Text="Pagination：共享有界页码计划，独立紧凑页码条；DataGrid：独立双轴标量视口，选择后按 F2 编辑，Enter 提交、Escape 取消，Ctrl＋滚轮横向滚动。" Wrapping="Wrap" />
+    <DrawingPagination x:Name="Paging" TotalItems="10000" Template="{StaticResource ForeignPagination}" />
+    <DrawingDataGrid x:Name="Table" Height="180" Template="{StaticResource ForeignTable}" />
+    <DrawingMenu x:Name="Menu" Template="{StaticResource ForeignMenu}"><DrawingMenuItem Header="独立菜单" /><DrawingMenuItem Header="再次点击" /></DrawingMenu>
+    <DrawingButton x:Name="OpenMenu" Content="打开独立 ContextMenu（借用节点不会由 Presenter 释放）">
+      <DrawingButton.ContextMenu>
+        <DrawingContextMenu x:Name="ContextActions" Template="{StaticResource ForeignContextMenu}">
+          <DrawingMenuItem x:Name="ContextAction" Header="Context action" />
+        </DrawingContextMenu>
+      </DrawingButton.ContextMenu>
+    </DrawingButton>
+    <DrawingTabControl x:Name="Tabs" Template="{StaticResource ForeignTabs}" />
+    <DrawingTextBlock Text="Calendar：独立的当月前七天选择布局。此简化示例不展示年份/十年面板；默认 Calendar 仍提供完整面板。" Wrapping="Wrap" />
+    <DrawingCalendar x:Name="Calendar" Template="{StaticResource ForeignCalendar}" />
+    <DrawingTextBlock Text="TextBox：独立绘制部件增加蓝色底线；输入、IME、删除/选择/历史/光标及语义仍由 TextBox 负责。" Wrapping="Wrap" />
+    <DrawingTextBox x:Name="Editor" Text="独立绘制 Presenter" Height="44" Template="{StaticResource ForeignText}" />
+    <DrawingTextBlock x:Name="Status" Text="等待选择或点击" />
+  </DrawingStack>
+</DrawingUserControl>

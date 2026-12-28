@@ -1,0 +1,237 @@
+package Mxui.GTK.Native
+assembly lib/net10.0/Mxui.GTK.Native.dll
+MicroSugar.Mxui.GTK.Native.Gtk.MessageType.Error = 3
+MicroSugar.Mxui.GTK.Native.Gtk.MessageType.Info = 0
+MicroSugar.Mxui.GTK.Native.Gtk.MessageType.Other = 4
+MicroSugar.Mxui.GTK.Native.Gtk.MessageType.Question = 2
+MicroSugar.Mxui.GTK.Native.Gtk.MessageType.Warning = 1
+MicroSugar.Mxui.GTK.Native.NativeOwnership.Borrowed = 0
+MicroSugar.Mxui.GTK.Native.NativeOwnership.Transfer = 1
+protected MicroSugar.Mxui.GTK.Native.Gtk.Widget.~Widget()
+public (double Red, double Green, double Blue, double Alpha) MicroSugar.Mxui.GTK.Native.WebKit.WebView.GetBackground()
+public MicroSugar.Mxui.GTK.Native.GLib.MainLoop.MainLoop()
+public MicroSugar.Mxui.GTK.Native.Gdk.EventScroll.EventScroll(nint handle)
+public MicroSugar.Mxui.GTK.Native.Gtk.Box.Box(bool vertical, int spacing)
+public MicroSugar.Mxui.GTK.Native.Gtk.Button.Button()
+public MicroSugar.Mxui.GTK.Native.Gtk.Calendar.Calendar()
+public MicroSugar.Mxui.GTK.Native.Gtk.DrawingArea.DrawingArea()
+public MicroSugar.Mxui.GTK.Native.Gtk.Entry.Entry()
+public MicroSugar.Mxui.GTK.Native.Gtk.Fixed.Fixed()
+public MicroSugar.Mxui.GTK.Native.Gtk.Image.Image()
+public MicroSugar.Mxui.GTK.Native.Gtk.Label.Label()
+public MicroSugar.Mxui.GTK.Native.Gtk.MessageType.MessageType()
+public MicroSugar.Mxui.GTK.Native.Gtk.Popover.Popover()
+public MicroSugar.Mxui.GTK.Native.Gtk.ScrolledWindow.ScrolledWindow()
+public MicroSugar.Mxui.GTK.Native.Gtk.Widget? MicroSugar.Mxui.GTK.Native.Gtk.Widget.Parent { get; }
+public MicroSugar.Mxui.GTK.Native.Gtk.WidgetImage? MicroSugar.Mxui.GTK.Native.Gtk.Widget.Capture()
+public MicroSugar.Mxui.GTK.Native.Gtk.Window.Window()
+public MicroSugar.Mxui.GTK.Native.Gtk.Window? MicroSugar.Mxui.GTK.Native.Gtk.Window.GetTransientFor()
+public MicroSugar.Mxui.GTK.Native.NativeOwnership.NativeOwnership()
+public MicroSugar.Mxui.GTK.Native.WebKit.WebView.WebView()
+public System.IDisposable! MicroSugar.Mxui.GTK.Native.Gtk.Widget.SubscribeUnmap(System.Action! callback, System.Action<System.Exception!>! error)
+public System.IDisposable! MicroSugar.Mxui.GTK.Native.Gtk.Widget.SubscribeUnrealize(System.Action! callback, System.Action<System.Exception!>! error)
+public System.IDisposable! MicroSugar.Mxui.GTK.Native.WebKit.WebView.Subscribe(System.Action<int>! loadChanged, System.Func<int, string?, nint, bool>! loadFailed, System.Func<nint, int, bool>! decidePolicy, System.Action! propertyChanged, System.Action<System.Exception!>! error)
+public System.Threading.Tasks.Task<byte[]?>! MicroSugar.Mxui.GTK.Native.WebKit.WebView.SnapshotAsync()
+public System.Threading.Tasks.Task<string?>! MicroSugar.Mxui.GTK.Native.WebKit.WebView.EvaluateScriptAsync(string! script)
+public bool MicroSugar.Mxui.GTK.Native.GLib.MainLoop.IsRunning { get; }
+public bool MicroSugar.Mxui.GTK.Native.Gtk.Widget.HasWindow { get; set; }
+public bool MicroSugar.Mxui.GTK.Native.Gtk.Widget.HorizontalExpand { get; set; }
+public bool MicroSugar.Mxui.GTK.Native.Gtk.Widget.IsMapped { get; }
+public bool MicroSugar.Mxui.GTK.Native.Gtk.Widget.IsRealized { get; }
+public bool MicroSugar.Mxui.GTK.Native.Gtk.Widget.IsVisible { get; }
+public bool MicroSugar.Mxui.GTK.Native.Gtk.Widget.TryTranslateCoordinates(MicroSugar.Mxui.GTK.Native.Gtk.Widget! target, int x, int y, out int targetX, out int targetY)
+public bool MicroSugar.Mxui.GTK.Native.Gtk.Widget.VerticalExpand { get; set; }
+public bool MicroSugar.Mxui.GTK.Native.Gtk.Window.Modal { get; set; }
+public bool MicroSugar.Mxui.GTK.Native.WebKit.WebView.CanGoBack()
+public bool MicroSugar.Mxui.GTK.Native.WebKit.WebView.CanGoForward()
+public bool MicroSugar.Mxui.GTK.Native.WebKit.WebView.IsLoading { get; }
+public byte[]! MicroSugar.Mxui.GTK.Native.Gtk.WidgetImage.CopyRgba32Pixels()
+public class MicroSugar.Mxui.GTK.Native.Gtk.Container base MicroSugar.Mxui.GTK.Native.Gtk.Widget
+public class MicroSugar.Mxui.GTK.Native.Gtk.Widget implements System.IDisposable
+public double MicroSugar.Mxui.GTK.Native.WebKit.WebView.EstimatedLoadProgress { get; }
+public enum MicroSugar.Mxui.GTK.Native.Gtk.MessageType : int
+public enum MicroSugar.Mxui.GTK.Native.NativeOwnership : int
+public int MicroSugar.Mxui.GTK.Native.Gtk.Widget.AllocatedHeight { get; }
+public int MicroSugar.Mxui.GTK.Native.Gtk.Widget.AllocatedWidth { get; }
+public int MicroSugar.Mxui.GTK.Native.Gtk.Widget.ScaleFactor { get; }
+public int MicroSugar.Mxui.GTK.Native.Gtk.WidgetImage.PixelHeight { get; }
+public int MicroSugar.Mxui.GTK.Native.Gtk.WidgetImage.PixelWidth { get; }
+public nint MicroSugar.Mxui.GTK.Native.Cairo.Context.Handle { get; }
+public nint MicroSugar.Mxui.GTK.Native.Gtk.FileChooserNative.Handle { get; }
+public nint MicroSugar.Mxui.GTK.Native.Gtk.Widget.Handle { get; }
+public sealed class MicroSugar.Mxui.GTK.Native.Cairo.Context
+public sealed class MicroSugar.Mxui.GTK.Native.GLib.MainLoop implements System.IDisposable
+public sealed class MicroSugar.Mxui.GTK.Native.Gdk.EventScroll
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.Box base MicroSugar.Mxui.GTK.Native.Gtk.Container
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.Button base MicroSugar.Mxui.GTK.Native.Gtk.Widget
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.Calendar base MicroSugar.Mxui.GTK.Native.Gtk.Widget
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.DrawingArea base MicroSugar.Mxui.GTK.Native.Gtk.Widget
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.Entry base MicroSugar.Mxui.GTK.Native.Gtk.Widget
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.FileChooserNative implements System.IDisposable
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.Fixed base MicroSugar.Mxui.GTK.Native.Gtk.Widget
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.Image base MicroSugar.Mxui.GTK.Native.Gtk.Widget
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.Label base MicroSugar.Mxui.GTK.Native.Gtk.Widget
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.Popover base MicroSugar.Mxui.GTK.Native.Gtk.Widget
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.ScrolledWindow base MicroSugar.Mxui.GTK.Native.Gtk.Widget
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.WidgetImage
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.Window base MicroSugar.Mxui.GTK.Native.Gtk.Container
+public sealed class MicroSugar.Mxui.GTK.Native.WebKit.WebView base MicroSugar.Mxui.GTK.Native.Gtk.Widget
+public static MicroSugar.Mxui.GTK.Native.Gtk.Widget! MicroSugar.Mxui.GTK.Native.Gtk.Widget.FromHandle(nint handle, MicroSugar.Mxui.GTK.Native.NativeOwnership ownership)
+public static MicroSugar.Mxui.GTK.Native.WebKit.WebView! MicroSugar.Mxui.GTK.Native.WebKit.WebView.FromHandle(nint handle, MicroSugar.Mxui.GTK.Native.NativeOwnership ownership)
+public static class MicroSugar.Mxui.GTK.Native.Gtk.GtkApplication
+public static string? MicroSugar.Mxui.GTK.Native.WebKit.WebView.GetNavigationUri(nint decision)
+public static uint MicroSugar.Mxui.GTK.Native.WebKit.WebView.NetworkErrorDomain { get; }
+public static void MicroSugar.Mxui.GTK.Native.Gtk.GtkApplication.Initialize()
+public static void MicroSugar.Mxui.GTK.Native.WebKit.WebView.IgnorePolicyDecision(nint decision)
+public string! MicroSugar.Mxui.GTK.Native.Gtk.Button.Label { get; set; }
+public string! MicroSugar.Mxui.GTK.Native.Gtk.Entry.PlaceholderText { get; set; }
+public string! MicroSugar.Mxui.GTK.Native.Gtk.Entry.Text { get; set; }
+public string! MicroSugar.Mxui.GTK.Native.Gtk.Label.Text { get; set; }
+public string! MicroSugar.Mxui.GTK.Native.Gtk.Window.Title { get; set; }
+public string? MicroSugar.Mxui.GTK.Native.WebKit.WebView.Title { get; }
+public string? MicroSugar.Mxui.GTK.Native.WebKit.WebView.Uri { get; }
+public void MicroSugar.Mxui.GTK.Native.GLib.MainLoop.Dispose()
+public void MicroSugar.Mxui.GTK.Native.GLib.MainLoop.Quit()
+public void MicroSugar.Mxui.GTK.Native.GLib.MainLoop.Run()
+public void MicroSugar.Mxui.GTK.Native.Gtk.Box.PackStart(MicroSugar.Mxui.GTK.Native.Gtk.Widget! child, bool expand, bool fill, int spacing)
+public void MicroSugar.Mxui.GTK.Native.Gtk.Box.PackStart(MicroSugar.Mxui.GTK.Native.Gtk.Widget! child, bool expand, bool fill, uint padding)
+public void MicroSugar.Mxui.GTK.Native.Gtk.Box.Remove(MicroSugar.Mxui.GTK.Native.Gtk.Widget! child)
+public void MicroSugar.Mxui.GTK.Native.Gtk.Button.Click()
+public void MicroSugar.Mxui.GTK.Native.Gtk.Container.Add(MicroSugar.Mxui.GTK.Native.Gtk.Widget! child)
+public void MicroSugar.Mxui.GTK.Native.Gtk.Container.Remove(MicroSugar.Mxui.GTK.Native.Gtk.Widget! child)
+public void MicroSugar.Mxui.GTK.Native.Gtk.DrawingArea.QueueDraw()
+public void MicroSugar.Mxui.GTK.Native.Gtk.FileChooserNative.Dispose()
+public void MicroSugar.Mxui.GTK.Native.Gtk.Widget.Dispose()
+public void MicroSugar.Mxui.GTK.Native.Gtk.Widget.SetHeightRequest(int height)
+public void MicroSugar.Mxui.GTK.Native.Gtk.Widget.SetSizeRequest(int width, int height)
+public void MicroSugar.Mxui.GTK.Native.Gtk.Widget.SetWidthRequest(int width)
+public void MicroSugar.Mxui.GTK.Native.Gtk.Widget.Show()
+public void MicroSugar.Mxui.GTK.Native.Gtk.Widget.ShowAll()
+public void MicroSugar.Mxui.GTK.Native.Gtk.Window.Add(MicroSugar.Mxui.GTK.Native.Gtk.Widget! child)
+public void MicroSugar.Mxui.GTK.Native.Gtk.Window.SetDefaultSize(int width, int height)
+public void MicroSugar.Mxui.GTK.Native.Gtk.Window.SetTransientFor(MicroSugar.Mxui.GTK.Native.Gtk.Window? parent)
+public void MicroSugar.Mxui.GTK.Native.WebKit.WebView.GoBack()
+public void MicroSugar.Mxui.GTK.Native.WebKit.WebView.GoForward()
+public void MicroSugar.Mxui.GTK.Native.WebKit.WebView.LoadHtml(string! html, [string? baseUri = null])
+public void MicroSugar.Mxui.GTK.Native.WebKit.WebView.LoadUri(string! uri)
+public void MicroSugar.Mxui.GTK.Native.WebKit.WebView.Reload()
+public void MicroSugar.Mxui.GTK.Native.WebKit.WebView.SetBackground(double red, double green, double blue, double alpha)
+public void MicroSugar.Mxui.GTK.Native.WebKit.WebView.StopLoading()
+assembly lib/netstandard2.0/Mxui.GTK.Native.dll
+MicroSugar.Mxui.GTK.Native.Gtk.MessageType.Error = 3
+MicroSugar.Mxui.GTK.Native.Gtk.MessageType.Info = 0
+MicroSugar.Mxui.GTK.Native.Gtk.MessageType.Other = 4
+MicroSugar.Mxui.GTK.Native.Gtk.MessageType.Question = 2
+MicroSugar.Mxui.GTK.Native.Gtk.MessageType.Warning = 1
+MicroSugar.Mxui.GTK.Native.NativeOwnership.Borrowed = 0
+MicroSugar.Mxui.GTK.Native.NativeOwnership.Transfer = 1
+protected MicroSugar.Mxui.GTK.Native.Gtk.Widget.~Widget()
+public (double Red, double Green, double Blue, double Alpha) MicroSugar.Mxui.GTK.Native.WebKit.WebView.GetBackground()
+public MicroSugar.Mxui.GTK.Native.GLib.MainLoop.MainLoop()
+public MicroSugar.Mxui.GTK.Native.Gdk.EventScroll.EventScroll(nint handle)
+public MicroSugar.Mxui.GTK.Native.Gtk.Box.Box(bool vertical, int spacing)
+public MicroSugar.Mxui.GTK.Native.Gtk.Button.Button()
+public MicroSugar.Mxui.GTK.Native.Gtk.Calendar.Calendar()
+public MicroSugar.Mxui.GTK.Native.Gtk.DrawingArea.DrawingArea()
+public MicroSugar.Mxui.GTK.Native.Gtk.Entry.Entry()
+public MicroSugar.Mxui.GTK.Native.Gtk.Fixed.Fixed()
+public MicroSugar.Mxui.GTK.Native.Gtk.Image.Image()
+public MicroSugar.Mxui.GTK.Native.Gtk.Label.Label()
+public MicroSugar.Mxui.GTK.Native.Gtk.MessageType.MessageType()
+public MicroSugar.Mxui.GTK.Native.Gtk.Popover.Popover()
+public MicroSugar.Mxui.GTK.Native.Gtk.ScrolledWindow.ScrolledWindow()
+public MicroSugar.Mxui.GTK.Native.Gtk.Widget? MicroSugar.Mxui.GTK.Native.Gtk.Widget.Parent { get; }
+public MicroSugar.Mxui.GTK.Native.Gtk.WidgetImage? MicroSugar.Mxui.GTK.Native.Gtk.Widget.Capture()
+public MicroSugar.Mxui.GTK.Native.Gtk.Window.Window()
+public MicroSugar.Mxui.GTK.Native.Gtk.Window? MicroSugar.Mxui.GTK.Native.Gtk.Window.GetTransientFor()
+public MicroSugar.Mxui.GTK.Native.NativeOwnership.NativeOwnership()
+public MicroSugar.Mxui.GTK.Native.WebKit.WebView.WebView()
+public System.IDisposable! MicroSugar.Mxui.GTK.Native.Gtk.Widget.SubscribeUnmap(System.Action! callback, System.Action<System.Exception!>! error)
+public System.IDisposable! MicroSugar.Mxui.GTK.Native.Gtk.Widget.SubscribeUnrealize(System.Action! callback, System.Action<System.Exception!>! error)
+public System.IDisposable! MicroSugar.Mxui.GTK.Native.WebKit.WebView.Subscribe(System.Action<int>! loadChanged, System.Func<int, string?, nint, bool>! loadFailed, System.Func<nint, int, bool>! decidePolicy, System.Action! propertyChanged, System.Action<System.Exception!>! error)
+public System.Threading.Tasks.Task<byte[]?>! MicroSugar.Mxui.GTK.Native.WebKit.WebView.SnapshotAsync()
+public System.Threading.Tasks.Task<string?>! MicroSugar.Mxui.GTK.Native.WebKit.WebView.EvaluateScriptAsync(string! script)
+public bool MicroSugar.Mxui.GTK.Native.GLib.MainLoop.IsRunning { get; }
+public bool MicroSugar.Mxui.GTK.Native.Gtk.Widget.HasWindow { get; set; }
+public bool MicroSugar.Mxui.GTK.Native.Gtk.Widget.HorizontalExpand { get; set; }
+public bool MicroSugar.Mxui.GTK.Native.Gtk.Widget.IsMapped { get; }
+public bool MicroSugar.Mxui.GTK.Native.Gtk.Widget.IsRealized { get; }
+public bool MicroSugar.Mxui.GTK.Native.Gtk.Widget.IsVisible { get; }
+public bool MicroSugar.Mxui.GTK.Native.Gtk.Widget.TryTranslateCoordinates(MicroSugar.Mxui.GTK.Native.Gtk.Widget! target, int x, int y, out int targetX, out int targetY)
+public bool MicroSugar.Mxui.GTK.Native.Gtk.Widget.VerticalExpand { get; set; }
+public bool MicroSugar.Mxui.GTK.Native.Gtk.Window.Modal { get; set; }
+public bool MicroSugar.Mxui.GTK.Native.WebKit.WebView.CanGoBack()
+public bool MicroSugar.Mxui.GTK.Native.WebKit.WebView.CanGoForward()
+public bool MicroSugar.Mxui.GTK.Native.WebKit.WebView.IsLoading { get; }
+public byte[]! MicroSugar.Mxui.GTK.Native.Gtk.WidgetImage.CopyRgba32Pixels()
+public class MicroSugar.Mxui.GTK.Native.Gtk.Container base MicroSugar.Mxui.GTK.Native.Gtk.Widget
+public class MicroSugar.Mxui.GTK.Native.Gtk.Widget implements System.IDisposable
+public double MicroSugar.Mxui.GTK.Native.WebKit.WebView.EstimatedLoadProgress { get; }
+public enum MicroSugar.Mxui.GTK.Native.Gtk.MessageType : int
+public enum MicroSugar.Mxui.GTK.Native.NativeOwnership : int
+public int MicroSugar.Mxui.GTK.Native.Gtk.Widget.AllocatedHeight { get; }
+public int MicroSugar.Mxui.GTK.Native.Gtk.Widget.AllocatedWidth { get; }
+public int MicroSugar.Mxui.GTK.Native.Gtk.Widget.ScaleFactor { get; }
+public int MicroSugar.Mxui.GTK.Native.Gtk.WidgetImage.PixelHeight { get; }
+public int MicroSugar.Mxui.GTK.Native.Gtk.WidgetImage.PixelWidth { get; }
+public nint MicroSugar.Mxui.GTK.Native.Cairo.Context.Handle { get; }
+public nint MicroSugar.Mxui.GTK.Native.Gtk.FileChooserNative.Handle { get; }
+public nint MicroSugar.Mxui.GTK.Native.Gtk.Widget.Handle { get; }
+public sealed class MicroSugar.Mxui.GTK.Native.Cairo.Context
+public sealed class MicroSugar.Mxui.GTK.Native.GLib.MainLoop implements System.IDisposable
+public sealed class MicroSugar.Mxui.GTK.Native.Gdk.EventScroll
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.Box base MicroSugar.Mxui.GTK.Native.Gtk.Container
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.Button base MicroSugar.Mxui.GTK.Native.Gtk.Widget
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.Calendar base MicroSugar.Mxui.GTK.Native.Gtk.Widget
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.DrawingArea base MicroSugar.Mxui.GTK.Native.Gtk.Widget
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.Entry base MicroSugar.Mxui.GTK.Native.Gtk.Widget
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.FileChooserNative implements System.IDisposable
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.Fixed base MicroSugar.Mxui.GTK.Native.Gtk.Widget
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.Image base MicroSugar.Mxui.GTK.Native.Gtk.Widget
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.Label base MicroSugar.Mxui.GTK.Native.Gtk.Widget
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.Popover base MicroSugar.Mxui.GTK.Native.Gtk.Widget
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.ScrolledWindow base MicroSugar.Mxui.GTK.Native.Gtk.Widget
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.WidgetImage
+public sealed class MicroSugar.Mxui.GTK.Native.Gtk.Window base MicroSugar.Mxui.GTK.Native.Gtk.Container
+public sealed class MicroSugar.Mxui.GTK.Native.WebKit.WebView base MicroSugar.Mxui.GTK.Native.Gtk.Widget
+public static MicroSugar.Mxui.GTK.Native.Gtk.Widget! MicroSugar.Mxui.GTK.Native.Gtk.Widget.FromHandle(nint handle, MicroSugar.Mxui.GTK.Native.NativeOwnership ownership)
+public static MicroSugar.Mxui.GTK.Native.WebKit.WebView! MicroSugar.Mxui.GTK.Native.WebKit.WebView.FromHandle(nint handle, MicroSugar.Mxui.GTK.Native.NativeOwnership ownership)
+public static class MicroSugar.Mxui.GTK.Native.Gtk.GtkApplication
+public static string? MicroSugar.Mxui.GTK.Native.WebKit.WebView.GetNavigationUri(nint decision)
+public static uint MicroSugar.Mxui.GTK.Native.WebKit.WebView.NetworkErrorDomain { get; }
+public static void MicroSugar.Mxui.GTK.Native.Gtk.GtkApplication.Initialize()
+public static void MicroSugar.Mxui.GTK.Native.WebKit.WebView.IgnorePolicyDecision(nint decision)
+public string! MicroSugar.Mxui.GTK.Native.Gtk.Button.Label { get; set; }
+public string! MicroSugar.Mxui.GTK.Native.Gtk.Entry.PlaceholderText { get; set; }
+public string! MicroSugar.Mxui.GTK.Native.Gtk.Entry.Text { get; set; }
+public string! MicroSugar.Mxui.GTK.Native.Gtk.Label.Text { get; set; }
+public string! MicroSugar.Mxui.GTK.Native.Gtk.Window.Title { get; set; }
+public string? MicroSugar.Mxui.GTK.Native.WebKit.WebView.Title { get; }
+public string? MicroSugar.Mxui.GTK.Native.WebKit.WebView.Uri { get; }
+public void MicroSugar.Mxui.GTK.Native.GLib.MainLoop.Dispose()
+public void MicroSugar.Mxui.GTK.Native.GLib.MainLoop.Quit()
+public void MicroSugar.Mxui.GTK.Native.GLib.MainLoop.Run()
+public void MicroSugar.Mxui.GTK.Native.Gtk.Box.PackStart(MicroSugar.Mxui.GTK.Native.Gtk.Widget! child, bool expand, bool fill, int spacing)
+public void MicroSugar.Mxui.GTK.Native.Gtk.Box.PackStart(MicroSugar.Mxui.GTK.Native.Gtk.Widget! child, bool expand, bool fill, uint padding)
+public void MicroSugar.Mxui.GTK.Native.Gtk.Box.Remove(MicroSugar.Mxui.GTK.Native.Gtk.Widget! child)
+public void MicroSugar.Mxui.GTK.Native.Gtk.Button.Click()
+public void MicroSugar.Mxui.GTK.Native.Gtk.Container.Add(MicroSugar.Mxui.GTK.Native.Gtk.Widget! child)
+public void MicroSugar.Mxui.GTK.Native.Gtk.Container.Remove(MicroSugar.Mxui.GTK.Native.Gtk.Widget! child)
+public void MicroSugar.Mxui.GTK.Native.Gtk.DrawingArea.QueueDraw()
+public void MicroSugar.Mxui.GTK.Native.Gtk.FileChooserNative.Dispose()
+public void MicroSugar.Mxui.GTK.Native.Gtk.Widget.Dispose()
+public void MicroSugar.Mxui.GTK.Native.Gtk.Widget.SetHeightRequest(int height)
+public void MicroSugar.Mxui.GTK.Native.Gtk.Widget.SetSizeRequest(int width, int height)
+public void MicroSugar.Mxui.GTK.Native.Gtk.Widget.SetWidthRequest(int width)
+public void MicroSugar.Mxui.GTK.Native.Gtk.Widget.Show()
+public void MicroSugar.Mxui.GTK.Native.Gtk.Widget.ShowAll()
+public void MicroSugar.Mxui.GTK.Native.Gtk.Window.Add(MicroSugar.Mxui.GTK.Native.Gtk.Widget! child)
+public void MicroSugar.Mxui.GTK.Native.Gtk.Window.SetDefaultSize(int width, int height)
+public void MicroSugar.Mxui.GTK.Native.Gtk.Window.SetTransientFor(MicroSugar.Mxui.GTK.Native.Gtk.Window? parent)
+public void MicroSugar.Mxui.GTK.Native.WebKit.WebView.GoBack()
+public void MicroSugar.Mxui.GTK.Native.WebKit.WebView.GoForward()
+public void MicroSugar.Mxui.GTK.Native.WebKit.WebView.LoadHtml(string! html, [string? baseUri = null])
+public void MicroSugar.Mxui.GTK.Native.WebKit.WebView.LoadUri(string! uri)
+public void MicroSugar.Mxui.GTK.Native.WebKit.WebView.Reload()
+public void MicroSugar.Mxui.GTK.Native.WebKit.WebView.SetBackground(double red, double green, double blue, double alpha)
+public void MicroSugar.Mxui.GTK.Native.WebKit.WebView.StopLoading()

@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+	<Import Project="$(BuildToolsDirectory)Directory.build.common.test.props" />
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NET.Test.Sdk" />
+		<PackageReference Include="MSTest.TestAdapter" />
+		<PackageReference Include="MSTest.TestFramework" />
+		<!-- 被测类型要用的 Core 类型（IMessageBox / MessageBoxButtons / MessageBoxResult）。 -->
+		<ProjectReference Include="../../Core/Core/Core.csproj" />
+	</ItemGroup>
+
+	<!--
+    ★ 刻意**不**引用 Mxui.Android，而是把两个纯逻辑文件"源码链接"进来。
+
+    为什么不能引用工程（与 iOS / macOS 两家理由**相同**）：
+    本桥的目标框架是 net10.0-android，本工程是 net10.0 —— 前者比后者窄，
+    MSBuild 直接报 **TFM 不兼容**，`ProjectReference` 是**做不到**，不是"不划算"。
+    （Wasm 那边是"引用得到、但会传染 CA1416"，三者的措辞别互相照抄。）
+
+    ⚠️ Android 有一处与那两家**不同**，值得写下来，免得下一个人以为可以少走一步：
+    本机（Windows）**能编译** Mxui.Android（走 Scripts/build-android.sh；"恒报 XA5300"
+    是 PATHEXT 的误报）。但"能编译"不等于"测试工程能引用它" ——
+    真要 ProjectReference，本工程就得改成 net10.0-android，而那样一来它
+    **只能在设备/模拟器上跑**，在开发机上一条都执行不了。
+    ⇒ 源码链接仍是这里唯一能**真的把断言跑起来**的路。
+
+    为什么源码链接是对的（而不是"绕过限制"）：这两个文件刻意只碰 BCL 与 Core 的类型、
+    **一个 Android 类型都不碰**（MessageBoxButtonAssignment 里那三个按钮 id 之所以写字面量
+    而不引用 DialogInterface 的常量，就是为了保住这条性质）—— 这正是"能在没有
+    Android 运行时的机器上验"这条性质本身。把它们编译进本工程，等于把那条性质
+    **变成一个可执行的事实**：哪天有人往这两个文件里加了一个 Activity 参数，这里立刻编译不过。
+
+    代价（如实记下）：本工程测的是**同一份源码**，不是 Mxui.Android 程序集里那一份；
+    也就是说它证明"这段逻辑对"，但不证明"MessageBoxHandler 真的在用它"。
+    后者与 GTK3 / GTK4 / Wasm / iOS / macOS 五桥的处境相同
+    （那五桥的单元测试也不覆盖 Handler 接线），由人工验收兜底。
+
+    ★ 另外：本工程里有两条**读 Mono.Android.dll 参考程序集元数据**的断言
+    （钉住三个按钮 id 与 AlertDialogIcon 的值）。本机装了 Microsoft.Android.Ref 包，
+    所以那两条在开发机上是**真的在跑**；CI 的 Linux job 装不到，会判 Inconclusive
+    （VSTest 报成 skipped ⇒ 门禁不视为失败，`Skipped: 0` 才是"真跑了"的证据）。
+
+    与 GTK.Render.Tests 引 ../Shared/DrawingContextAssertions.cs 是同一个手法。
+  -->
+	<ItemGroup>
+		<Compile Include="../../Bridges/Mxui.Android/MessageBoxButtonAssignment.cs" Link="Bridge/MessageBoxButtonAssignment.cs" />
+		<Compile Include="../../Bridges/Mxui.Android/AndroidSafDirectoryBookmarks.cs" Link="Bridge/AndroidSafDirectoryBookmarks.cs" />
+        <Compile Include="../../Bridges/Mxui.Android/SafBookmarkFile.cs" Link="Bridge/SafBookmarkFile.cs" />
+        <Compile Include="../../Bridges/Mxui.Android/AndroidPointerButtonState.cs" Link="Bridge/AndroidPointerButtonState.cs" />
+		<Compile Include="../../Shared/ProjectGeneralShared/SystemBarIcons.cs" Link="Shared/SystemBarIcons.cs" />
+		<!-- Provider / Activity source uses explicit native API doubles, unlike the two
+             BCL-only MessageBox sources described above. JNI/device behavior is separate. -->
+		<Compile Include="../../Bridges/Mxui.Android/SystemThemeProvider.cs" Link="Bridge/SystemThemeProvider.cs" />
+		<Compile Include="../../Bridges/Mxui.Android/AndroidActivityRequests.cs" Link="Bridge/AndroidActivityRequests.cs" />
+        <Compile Include="../../Bridges/Mxui.Android/MxuiActivity.cs" Link="Bridge/MxuiActivity.cs" />
+		<Compile Include="../../Bridges/Mxui.Android/MxuiActivity.Back.cs" Link="Bridge/MxuiActivity.Back.cs" />
+		<Compile Include="../../Bridges/Mxui.Android/AndroidKeyNotifications.cs" Link="Bridge/AndroidKeyNotifications.cs" />
+		<Compile Include="../../Bridges/Mxui.Android/AndroidContext.cs" Link="Bridge/AndroidContext.cs" />
+		<Compile Include="../../Bridges/Mxui.Android.Render.OpenGLES/AndroidEglContext.cs" Link="Bridge/AndroidEglContext.cs" />
+	</ItemGroup>
+</Project>

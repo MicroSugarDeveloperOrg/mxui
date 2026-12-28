@@ -1,0 +1,23 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Standard SplitView. DrawingSplitViewPanel does the layout from the split view's state; this theme only draws. -->
+  <ControlTheme x:Key="{x:Type d:DrawingSplitView}" TargetType="{x:Type d:DrawingSplitView}">
+    <Setter Property="PaneBackground" Value="{DynamicResource antd.surface-elevated}" />
+    <Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <d:DrawingSplitViewPanel ClipToBounds="True">
+          <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"
+                                     HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                     VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+          <d:DrawingRectangle x:Name="PART_LightDismissLayer" d:DrawingSplitViewPanel.Role="DismissLayer" Fill="Transparent" />
+          <d:DrawingBorder x:Name="PART_PaneRoot" d:DrawingSplitViewPanel.Role="Pane" Background="{TemplateBinding PaneBackground}" ClipToBounds="True">
+            <d:DrawingContentPresenter x:Name="PART_PanePresenter" Content="{TemplateBinding Pane}" ContentTemplate="{TemplateBinding PaneTemplate}" />
+          </d:DrawingBorder>
+        </d:DrawingSplitViewPanel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:closed:overlay /template/ d|DrawingBorder#PART_PaneRoot"><Setter Property="IsHitTestVisible" Value="False" /></Style>
+    <Style Selector="^:closed:inline /template/ d|DrawingBorder#PART_PaneRoot"><Setter Property="IsHitTestVisible" Value="False" /></Style>
+    <Style Selector="^:lightdismiss /template/ d|DrawingRectangle#PART_LightDismissLayer"><Setter Property="Fill" Value="#73000000" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

@@ -1,0 +1,17 @@
+<DrawingStack xmlns="urn:mxui:drawing" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:local="using:MicroSugar.Mxui.CssBindingSmoke" x:DataType="local:SmokeState">
+  <DrawingTextBox x:Name="Editor" Text="{Binding Items[0].Caption, FallbackValue='empty'}"/>
+  <DrawingTextBlock x:Name="Echo" Text="{Binding Map['primary'].Caption}"/>
+  <DrawingButton x:Name="Ready" IsEnabled="{Binding !Busy}" Theme="{x:Null}"/>
+  <DrawingContentControl x:Name="Identity" Content="{Binding}" Theme="{x:Null}"/>
+  <DrawingBorder x:Name="Paint" Classes="paint" Foreground="Red" Width="300" Height="80"/>
+  <DrawingBorder x:Name="NativeBackground" Width="100" Height="80" BorderThickness="8" Padding="10,12,14,16"
+      RenderTransform="translateX(1em)" FontSize="20">
+      <DrawingBorder.Background><DrawingLayoutBrush Paint="#80ff0000">
+        <DrawingLayoutBrush.Options><DrawingBrushOptions Clip="ContentBox" Origin="PaddingBox"
+          Repeat="NoRepeat" Position="Right Bottom" Size="20 10"/></DrawingLayoutBrush.Options>
+      </DrawingLayoutBrush></DrawingBorder.Background>
+    </DrawingBorder>
+  <DrawingButton x:Name="Length" Content="{Binding Rows.Length}" />
+  <DrawingButton x:Name="FirstCaption" Content="{Binding Rows[0].Caption}" />
+</DrawingStack>

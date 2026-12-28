@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>true</IsPackable>
+    <PackageId>Mxui.HarmonyOS.Render.OpenGLES</PackageId>
+    <Description>HarmonyOS 5.0 (API 12+) OpenGL ES 3.0 GPU 2D backend reusing Mxui Render.OpenGLES.</Description>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="HarmonyOS.Render.Tests" />
+    <ProjectReference Include="..\..\Core\Render.OpenGLES\Render.OpenGLES.csproj" />
+    <ProjectReference Include="..\Mxui.HarmonyOS.Render\Mxui.HarmonyOS.Render.csproj" />
+  </ItemGroup>
+</Project>

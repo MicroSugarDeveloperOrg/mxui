@@ -1,0 +1,4 @@
+DrawingButton {
+    background: #d9edff;
+    button-foreground: #17365d;
+}

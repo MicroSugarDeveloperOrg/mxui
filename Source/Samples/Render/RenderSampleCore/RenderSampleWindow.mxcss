@@ -1,0 +1,27 @@
+/* Optional CSS extension, scoped to the new markup layout example only. */
+:root {
+  --sample-meter-mode: sample-meter-mode(detailed);
+  --layout-layer: integer(2);
+  --layout-alignment: text-layout-alignment(center);
+  --layout-padding: thickness(0);
+  --layout-optional-brush: null;
+}
+
+DrawingSampleMeter {
+  --sample-appearance: resource(MeterAppearance);
+  sample-label: sample-label("Typed factory", true);
+  sample-appearance: var(--sample-appearance, sample-text-appearance(null, font-family(system), normal, normal));
+  sample-mode: var(--sample-meter-mode, sample-meter-mode(compact));
+}
+
+/* CSS whitespace shorthand is top/right/bottom/left; same values as the XAML default. */
+DrawingButton.value-object-demo {
+  --metric-padding: thickness(5px 15px);
+  button-padding: var(--metric-padding);
+}
+
+DrawingGrid > DrawingStack > DrawingTextBlock {
+  z-index: var(--layout-layer, 0);
+  text-alignment: var(--layout-alignment, start);
+  background: var(--layout-optional-brush, null);
+}

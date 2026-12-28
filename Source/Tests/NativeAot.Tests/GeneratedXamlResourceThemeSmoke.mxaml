@@ -1,0 +1,6 @@
+<DrawingPanel xmlns="urn:mxui:drawing" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <DrawingPanel.Resources>
+    <FactoryResource x:Key="{x:Type DrawingContentControl}" Factory="ContentTheme" />
+  </DrawingPanel.Resources>
+  <DrawingContentControl />
+</DrawingPanel>

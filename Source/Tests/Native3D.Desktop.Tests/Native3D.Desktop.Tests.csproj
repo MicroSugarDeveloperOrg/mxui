@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<UseWindowsForms>true</UseWindowsForms>
+		<IsPackable>false</IsPackable>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<GlSupportOnly>true</GlSupportOnly>
+	</PropertyGroup>
+	<Import Project="$(BuildToolsDirectory)Directory.build.common.test.props" />
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NET.Test.Sdk" />
+		<PackageReference Include="MSTest.TestAdapter" />
+		<PackageReference Include="MSTest.TestFramework" />
+		<ProjectReference Include="../../Core/Render.OpenGL/Render.OpenGL.csproj" />
+		<Compile Include="../Shared/ProjectGlRenderTestShared/WglTestContext.cs" Link="GpuTestSupport/WglTestContext.cs" />
+		<ProjectReference Include="../../Bridges/Mxui.WinForms.Render3D/Mxui.WinForms.Render3D.csproj" />
+	</ItemGroup>
+	<Import Project="../../Shared/ProjectOpenGlRenderShared/ProjectOpenGlRenderShared.projitems" Label="Shared" />
+  <ItemGroup>
+    <ProjectReference Include="../../Core/DrawControls/DrawControls.csproj" />
+    <ProjectReference Include="../../Bridges/Mxui.WinForms.Render.Direct2D/Mxui.WinForms.Render.Direct2D.csproj" />
+    <ProjectReference Include="../../Core/Render3D/Render3D.csproj" />
+  </ItemGroup>
+	<ItemGroup>
+		<Compile Include="../Shared/TestD3D11Native.cs" Link="TestD3D11Native.cs" />
+	</ItemGroup>
+</Project>

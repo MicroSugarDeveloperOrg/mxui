@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <MxuiHarmonyOSTargetsImported>true</MxuiHarmonyOSTargetsImported>
+  </PropertyGroup>
+  <Target Name="MxuiPreserveHarmonyOSNativeAotBindings" AfterTargets="ResolveAssemblyReferences"
+          Condition="'$(PublishAot)' == 'true' and '@(ReferencePath->WithMetadataValue('Filename', 'Mxui.HarmonyOS'))' != ''">
+    <ItemGroup>
+      <TrimmerRootAssembly Include="Mxui.HarmonyOS" />
+      <TrimmerRootAssembly Include="Mxui.HarmonyOS.Native"
+                           Condition="'@(ReferencePath->WithMetadataValue('Filename', 'Mxui.HarmonyOS.Native'))' != ''" />
+      <TrimmerRootAssembly Include="Mxui.HarmonyOS.Render"
+                           Condition="'@(ReferencePath->WithMetadataValue('Filename', 'Mxui.HarmonyOS.Render'))' != ''" />
+      <TrimmerRootAssembly Include="Mxui.HarmonyOS.Render.OpenGLES"
+                           Condition="'@(ReferencePath->WithMetadataValue('Filename', 'Mxui.HarmonyOS.Render.OpenGLES'))' != ''" />
+    </ItemGroup>
+  </Target>
+</Project>

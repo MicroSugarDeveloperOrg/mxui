@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<!--
+	  Development-time converter prototype: Avalonia control themes (.axaml) to Mxui style sheets (.mxaml).
+	  Reads markup as XML and the Mxui inventory/mapping data from its Data folder; it never loads or
+	  executes the converted library. Tool-only code, not referenced by any framework project.
+	-->
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net10.0</TargetFramework>
+		<RootNamespace>MicroSugar.Mxui.AvaloniaConverter</RootNamespace>
+		<OutputPath>$(RepositoryDirectory)Binary/tools/$(MSBuildProjectName)/$(Configuration)/$(NETCoreSdkVersion)/</OutputPath>
+		<IsPackable>false</IsPackable>
+		<SourceLinkEnabled>false</SourceLinkEnabled>
+		<GenerateDocumentationFile>false</GenerateDocumentationFile>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+</Project>

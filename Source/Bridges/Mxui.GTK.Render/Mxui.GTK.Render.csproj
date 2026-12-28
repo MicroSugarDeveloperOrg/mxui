@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<GtkCairoHostOnly>true</GtkCairoHostOnly>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<RootNamespace>MicroSugar.Mxui.GTK.Rendering</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../Mxui.GTK.Native/Mxui.GTK.Native.csproj" />
+		<ProjectReference Include="../../Core/Render/Render.csproj" />
+        <ProjectReference Include="../../Core/Render.Composition.Windows/Render.Composition.Windows.csproj" />
+        <ProjectReference Include="../../Core/Render.Composition.Gpu/Render.Composition.Gpu.csproj" />
+		<ProjectReference Include="../Mxui.GTK/Mxui.GTK.csproj" />
+	</ItemGroup>
+	<Import Project="..\..\Shared\ProjectRenderShared\ProjectRenderShared.projitems" Label="Shared" />
+	<Import Project="../../Shared/ProjectGTKRenderShared/ProjectGTKRenderShared.projitems" Label="Shared" />
+</Project>

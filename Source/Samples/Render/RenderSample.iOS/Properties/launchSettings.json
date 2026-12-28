@@ -1,0 +1,6 @@
+{
+  "profiles": {
+    "Software 2D": { "commandName": "Project" },
+    "Metal GPU 2D": { "commandName": "Project", "commandLineArgs": "--gpu2d" }
+  }
+}

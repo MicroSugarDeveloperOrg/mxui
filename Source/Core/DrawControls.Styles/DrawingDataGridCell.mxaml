@@ -1,0 +1,18 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.MergedDictionaries><ResourceInclude Source="DrawingContentControl.mxaml" /></ResourceDictionary.MergedDictionaries>
+  <ControlTheme x:Key="{x:Type d:DrawingDataGridCell}" TargetType="{x:Type d:DrawingDataGridCell}" BasedOn="{StaticResource {x:Type d:DrawingContentControl}}">
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingDataGridCellPresenter x:Name="PART_ContentPresenter" Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}"
+        BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BorderAffectsLayout="False" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}"
+        Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+    </ControlTemplate></Setter>
+    <Setter Property="Background" Value="Transparent" /><Setter Property="CornerRadius" Value="0" /><Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Foreground" Value="{Binding OwnerGrid.Foreground, RelativeSource=Self, TargetNullValue={DynamicResource antd.text}}" />
+    <Setter Property="Padding" Value="8,0" />
+    <!-- Grid lines are separate. The current and error outlines are drawn over the cell. -->
+    <Style Selector="^:current"><Setter Property="BorderBrush" Value="{DynamicResource antd.focus}" /><Setter Property="BorderThickness" Value="1" /></Style>
+    <Style Selector="^:selected"><Setter Property="Background" Value="{DynamicResource antd.selection}" /></Style>
+    <Style Selector="^:editing"><Setter Property="Padding" Value="0" /><Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="VerticalContentAlignment" Value="Stretch" /></Style>
+    <Style Selector="^:error"><Setter Property="BorderBrush" Value="{DynamicResource antd.error}" /><Setter Property="BorderThickness" Value="1" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

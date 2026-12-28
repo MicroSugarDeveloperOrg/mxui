@@ -1,0 +1,17 @@
+<Project>
+	<Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<RootNamespace>MicroSugar.Mxui.GTK4.Rendering.OpenGL</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../../Core/Render.OpenGL/Render.OpenGL.csproj" />
+		<ProjectReference Include="../../Core/Render.OpenGLES/Render.OpenGLES.csproj" />
+		<ProjectReference Include="../Mxui.GTK4.Render/Mxui.GTK4.Render.csproj" />
+	</ItemGroup>
+	<Import Project="../../Shared/ProjectGTKRenderShared/ProjectGTKRenderShared.projitems" Label="Shared" />
+	<Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+	<PropertyGroup>
+		<DefineConstants>$(DefineConstants);MXUI_GTK4_GL</DefineConstants>
+	</PropertyGroup>
+</Project>

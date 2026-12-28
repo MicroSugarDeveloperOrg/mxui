@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<OutputType>Exe</OutputType>
+		<AssemblyName>mxui-hotreload</AssemblyName>
+		<PackAsTool>true</PackAsTool>
+		<ToolCommandName>mxui-hotreload</ToolCommandName>
+		<Description>Build-time mxaml/mxcss regeneration feeding .NET Hot Reload.</Description>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../Mxui.Drawing.Css.Compiler/Mxui.Drawing.Css.Compiler.csproj" />
+	</ItemGroup>
+	<Import Project="../Shared/ProjectIdeHotReloadShared/ProjectIdeHotReloadShared.projitems" Label="Shared" />
+</Project>

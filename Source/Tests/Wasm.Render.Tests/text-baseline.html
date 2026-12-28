@@ -1,0 +1,95 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Wasm retained glyph baseline and ink regression</title>
+<style>body{font:14px system-ui;margin:20px}section{margin:16px 0}img{background:#161616;max-width:46%;margin-right:8px}pre{white-space:pre-wrap}h2{font-size:17px}</style>
+<h1>Wasm retained glyph baseline and ink regression</h1>
+<p>Each pair shows the native Canvas reference and the renderer, using the published alphabetic baseline. This pixel/atlas contract checks all four ink bounds, layout clipping, sampling gutters and tiled seams. It is separate from full Gallery performance acceptance.</p>
+<pre id="result">Running</pre>
+<script type="module">
+const result = document.querySelector('#result');
+const rows = [];
+function bounds(data, width, height, flipped=false) {
+    let left=width, top=height, right=-1, bottom=-1;
+    for(let y=0;y<height;y++) for(let x=0;x<width;x++) {
+        if(data[((flipped?height-1-y:y)*width+x)*4+3]<64) continue;
+        left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
+    }
+    return right<0?null:{left,top,right,bottom};
+}
+function check(value, message) { if(!value)throw Error(message); }
+for(const [backend,path] of [['Canvas2D','/Mxui.Wasm.Render/drawing.js'],['WebGL2','/Mxui.Wasm.Render.WebGL2/gpu2d.js'],['Skia','/Mxui.Wasm.Render.Skia/skia-gpu.js']]) {
+    const row={backend,cases:[]}; rows.push(row);
+    let api,canvas;
+    try {
+        api=await import(path); if(backend==='Skia')await api.initialize();
+        canvas=document.createElement('canvas');canvas.width=512;canvas.height=256;
+        const reference=document.createElement('canvas');reference.width=512;reference.height=256;
+        document.body.append(canvas); const ctx=reference.getContext('2d');
+        let lastActual,lastReference;
+        function runCase({scale=1,lineHeight=22,text,size=14,italic=false,alignment=0,direction=1,width=200,stroke=false,wide=false}) {
+            canvas.width=reference.width=wide?3072:512;canvas.height=reference.height=256;
+            const session=api.begin(canvas,scale,scale,canvas.width/scale,256/scale,[]);
+            const layout=api.createTextLayout(session,text,'Arial',size,false,italic,width,Infinity,0,alignment,0,direction,0,lineHeight,'en');
+            const halo=stroke?2:0;
+            try {
+                if(stroke)api.strokeTextLayout(session,layout,12,12,'#ffffffff',2,0,0,4,0,[]);
+                else api.drawTextLayout(session,layout,12,12,'#ffffffff');
+                ctx.clearRect(0,0,reference.width,256);ctx.save();
+                ctx.scale(scale,scale);ctx.beginPath();ctx.rect(12-halo,12-halo,layout.width+halo*2,layout.height+halo*2);ctx.clip();
+                ctx.scale(1/layout.fontScale,1/layout.fontScale);
+                ctx.font=layout.rasterFont;ctx.lang=layout.language;ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillStyle=ctx.strokeStyle='white';
+                ctx.lineWidth=2*layout.fontScale;ctx.lineCap='butt';ctx.lineJoin='round';ctx.miterLimit=4;
+                for(const line of layout.lines) {
+                    ctx.direction=line.direction;ctx.fontKerning=line.kerning;
+                    const args=[line.nativeText??line.text,(12+line.left)*layout.fontScale,(12+line.baseline)*layout.fontScale];
+                    if(stroke)ctx.strokeText(...args);else ctx.fillText(...args);
+                }
+                ctx.restore();
+            } finally {api.disposeTextLayout(layout);api.end(session);}
+            const gl=backend==='Canvas2D'?null:canvas.getContext('webgl2');let pixels;
+            if(gl){pixels=new Uint8Array(canvas.width*256*4);gl.readPixels(0,0,canvas.width,256,gl.RGBA,gl.UNSIGNED_BYTE,pixels);check(gl.getError()===0,'GL error');}
+            else pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,256).data;
+            const ref=ctx.getImageData(0,0,reference.width,256).data;
+            const actual=bounds(pixels,canvas.width,256,!!gl),expected=bounds(ref,reference.width,256);
+            const entry={scale,lineHeight,text,size,italic,alignment,direction,width,stroke,wide,actual,expected};row.cases.push(entry);
+            check(actual&&expected,'Missing glyph ink');
+            for(const edge of ['left','top','right','bottom'])check(Math.abs(actual[edge]-expected[edge])<=1,`${backend} ${JSON.stringify(entry)}: ${edge} mismatch`);
+            if(wide) {
+                // Detect dropped or doubled columns at slice boundaries, including
+                // partially covered glyphs; use integrated alpha to tolerate AA.
+                let checked=0;
+                for(let x=1;x<canvas.width-1;x++) {
+                    let a=0,b=0;
+                    for(let y=0;y<256;y++) {a+=pixels[((gl?255-y:y)*canvas.width+x)*4+3];b+=ref[(y*canvas.width+x)*4+3];}
+                    if(b>1500){check(a>b*.35&&a<b*1.8,`${backend} tiled alpha column ${x}: ${a}/${b}`);checked++;}
+                }
+                check(checked>100,'Long-line seam test has insufficient ink');entry.inkColumns=checked;
+            }
+            if(!wide){lastActual=canvas.toDataURL();lastReference=reference.toDataURL();}
+        }
+        for(const scale of [1,2]) {
+            const uploads=api.getDiagnostics().textUploads;const seenText=new Set();
+            for(const lineHeight of [14,22,96])for(const text of ['Mg 123','中文Ag😀']) {
+                runCase({scale,lineHeight,text});seenText.add(text);
+                if(backend!=='Canvas2D')check(api.getDiagnostics().textUploads===uploads+seenText.size,'Changing leading rebuilt a glyph mask');
+            }
+        }
+        for(const scale of [1,2])for(const size of [14,32])for(const alignment of [0,1,2])for(const stroke of [false,true]) {
+            runCase({scale,size,alignment,stroke,text:'fij Ág',italic:true,lineHeight:48});
+            runCase({scale,size,alignment,stroke,text:'שלום😀',direction:2,lineHeight:48});
+        }
+        for(const scale of [1,2])for(const stroke of [false,true])
+            runCase({scale,stroke,text:'m'.repeat(180),size:28,width:1400,lineHeight:64,wide:true});
+        const section=document.createElement('section');const heading=document.createElement('h2');heading.textContent=backend+' · reference / actual';section.append(heading);
+        for(const src of [lastReference,lastActual]){const img=new Image();img.src=src;section.append(img);}document.body.append(section);
+        row.status='passed';
+    } catch(error) {row.status='failed';row.error=String(error.stack||error);}
+    finally {
+        if(canvas){api?.disposeCanvas?.(canvas);canvas.remove();}
+        if(api){const d=api.getDiagnostics();row.resources={sessions:d.activeSessions,layouts:d.activeTextLayouts,textures:d.activeTextures,textureBytes:d.textureBytes};
+            if(d.activeSessions!==0||d.activeTextLayouts!==0||(d.activeTextures??0)!==0){row.status='failed';row.error='Live text/session/texture resource after disposal';}}
+        result.textContent=JSON.stringify({status:rows.every(r=>r.status==='passed')?'passed':'failed',rows},null,2);
+    }
+}
+document.body.dataset.testComplete='true';
+</script>

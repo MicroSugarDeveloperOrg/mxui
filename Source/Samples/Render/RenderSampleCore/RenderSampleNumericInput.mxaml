@@ -1,0 +1,23 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sample="using:MicroSugar.Mxui.RenderSample" x:Class="MicroSugar.Mxui.RenderSample.RenderSampleNumericInput">
+  <DrawingUserControl.Resources>
+    <ResourceDictionary>
+      <ControlTemplate x:Key="IndependentNumberEditor" TargetType="DrawingNumericUpDown">
+        <DrawingBorder Padding="8" BorderThickness="1" BorderBrush="#1677FF" CornerRadius="6">
+          <sample:RenderSampleTextEditor x:Name="PART_TextBox" IsReadOnly="{TemplateBinding IsReadOnly}" Foreground="{TemplateBinding Foreground}" />
+        </DrawingBorder>
+      </ControlTemplate>
+    </ResourceDictionary>
+  </DrawingUserControl.Resources>
+  <DrawingStack x:Name="ControlLayout" Spacing="12">
+    <DrawingTextBlock Text="NumericUpDown：精确 decimal，Enter / 失焦提交，Up / Down 步进；空值和无效输入独立处理" Wrapping="Wrap" />
+    <DrawingNumericUpDown x:Name="Amount" Minimum="-100" Maximum="100" Increment="0.25" Value="12.50" FormatString="F2" CultureName="en-US" />
+    <DrawingNumericUpDown Value="42" IsReadOnly="True" />
+    <DrawingNumericUpDown Value="42" IsEnabled="False" />
+    <DrawingTextBlock Text="第三方功能编辑器：不继承或包装 DrawingTextBox；Enter 提交、Up/Down 步进，删除、选择和 IME 由编辑器处理。" Wrapping="Wrap" />
+    <DrawingNumericUpDown Value="7.50" Increment="0.25" FormatString="F2" Template="{StaticResource IndependentNumberEditor}" />
+    <DrawingButton x:Name="ClearNumber" Content="清空为 null" />
+    <DrawingButton x:Name="InvalidInput" Content="填入无效数字并验证" />
+    <DrawingButton x:Name="Commit" Content="提交" />
+    <DrawingTextBlock x:Name="Status" />
+  </DrawingStack>
+</DrawingUserControl>

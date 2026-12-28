@@ -1,0 +1,2 @@
+DrawingBorder.widget-drag { cursor: cursor-shape(Hand); corner-radius: 6; }
+DrawingBorder.widget-drag:pointerover { background: resource(antd.fill-secondary); }

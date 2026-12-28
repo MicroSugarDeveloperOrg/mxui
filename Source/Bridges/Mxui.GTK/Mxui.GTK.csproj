@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<RootNamespace>MicroSugar.Mxui.GTK</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+        <InternalsVisibleTo Include="Mxui.GTK.Render3D" />
+		<ProjectReference Include="../Mxui.GTK.Native/Mxui.GTK.Native.csproj" />
+		<None Update="buildTransitive/Mxui.GTK.targets" Pack="true" PackagePath="buildTransitive/Mxui.GTK.targets" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Core\Core\Core.csproj" />
+		<ProjectReference Include="..\Mxui.Dbus.StatusNotifier\Mxui.Dbus.StatusNotifier.csproj" />
+        <!-- SystemThemeProvider routes Windows to the framework Windows shared provider,
+             Linux to Portal. The portal dependency is only invoked on Linux. -->
+		<ProjectReference Include="..\Mxui.Dbus.SystemTheme\Mxui.Dbus.SystemTheme.csproj" />
+	</ItemGroup>
+
+	<Import Project="..\..\Shared\ProjectGeneralShared\ProjectGeneralShared.projitems" Label="Shared" />
+  <Import
+ Project="../../Shared/ProjectWindowsUiPreferencesShared/ProjectWindowsUiPreferencesShared.projitems" Label="Shared" />
+  <Import Project="../../Shared/ProjectGTKPlatformServicesShared/ProjectGTKPlatformServicesShared.projitems" Label
+
+
+
+="Shared" />
+
+
+	<Import Project="..\..\Shared\ProjectGTKTypograhyShared\ProjectGTKTypograhyShared.projitems" Label="Shared" />
+
+</Project>

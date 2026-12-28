@@ -1,0 +1,44 @@
+<Project>
+	<!-- C# binding probe only: no native application build, MSL compilation or rendering. -->
+	<Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+		<PlatformKind Condition="'$(PlatformKind)' == ''">iOS</PlatformKind>
+		<AssemblyName>Mxui.$(PlatformKind).Render.Metal</AssemblyName>
+		<OutputType>Exe</OutputType>
+		<NoWarn>$(NoWarn);CS8981</NoWarn>
+	</PropertyGroup>
+	<ItemGroup>
+<ProjectReference Include="../../Core/Render.Shaders/Render.Shaders.csproj" />
+		<ProjectReference Include="../../Core/Render/Render.csproj" />
+		<ProjectReference Include="AppleSoftwareBridgeProbe.csproj" />
+		<Using Include="System.Runtime.InteropServices.NFloat" Alias="nfloat" />
+		<Using Include="Foundation" />
+		<Using Include="UIKit" Condition="'$(PlatformKind)' == 'iOS'" />
+		<ProjectReference Include="../../Samples/Render/RenderSampleCore/RenderSampleCore.csproj" />
+		<Reference Include="Microsoft.$(PlatformKind)">
+			<HintPath>$(PlatformReferenceDirectory)/Microsoft.$(PlatformKind).dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Mxui.$(PlatformKind)">
+			<HintPath>$(BridgeAssemblyPath)</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Compile Include="../../Bridges/Mxui.$(PlatformKind).Render.Metal/*.cs" />
+		<AssemblyAttribute Include="System.Runtime.Versioning.SupportedOSPlatformAttribute">
+			<_Parameter1 Condition="'$(PlatformKind)' == 'iOS'">ios15.0</_Parameter1>
+			<_Parameter1 Condition="'$(PlatformKind)' == 'macOS'">macos14.0</_Parameter1>
+		</AssemblyAttribute>
+	</ItemGroup>
+	<Import Project="../../Samples/Shared/ProjectAppleRenderSampleShared/ProjectAppleRenderSampleShared.projitems" Label="Shared" />
+	<Import Project="../../Shared/ProjectAppleMetalRenderShared/ProjectAppleMetalRenderShared.projitems" Label="Shared" />
+	<PropertyGroup>
+		<IntermediateOutputPath>$(BaseIntermediateOutputPath)$(PlatformKind)/$(Configuration)/</IntermediateOutputPath>
+	</PropertyGroup>
+	<Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+	<PropertyGroup Condition="'$(PlatformKind)' == 'iOS'">
+		<DefineConstants>$(DefineConstants);IOS;MXUI_METAL_IOS</DefineConstants>
+	</PropertyGroup>
+</Project>

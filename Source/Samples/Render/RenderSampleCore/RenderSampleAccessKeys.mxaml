@@ -1,0 +1,33 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    x:Class="MicroSugar.Mxui.RenderSample.RenderSampleAccessKeys">
+  <DrawingUserControl.Resources>
+    <ControlTheme x:Key="LiteralButton" TargetType="DrawingButton">
+      <Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+      <Setter Property="Background" Value="{DynamicResource antd.surface}" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <DrawingContentPresenter Name="PART_ContentPresenter" RecognizesAccessKey="False"
+              Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+              Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" />
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </DrawingUserControl.Resources>
+  <DrawingStack x:Name="AccessKeyLayout" Spacing="6">
+    <DrawingTextBlock Text="Focus this surface, hold Alt: S saves, C toggles; D cycles duplicate targets." />
+    <DrawingStack Orientation="Horizontal" Spacing="8">
+      <DrawingButton x:Name="SaveButton" Content="_Save" Width="110" Classes="primary" />
+      <DrawingCheckBox x:Name="CheckButton" Content="_Check" Width="120" />
+      <DrawingButton x:Name="DuplicateOne" Content="_Duplicate 1" Width="140" />
+      <DrawingButton x:Name="DuplicateTwo" Content="_Duplicate 2" Width="140" />
+    </DrawingStack>
+    <DrawingStack Orientation="Horizontal" Spacing="8">
+      <DrawingButton x:Name="RenameButton" Content="_Rename" Width="140" />
+      <DrawingButton Content="_Blocked" Width="120" IsEnabled="False" />
+      <DrawingButton Content="_Literal" Width="120" Theme="{StaticResource LiteralButton}" />
+      <DrawingAccessText Text="File__name (_N)" Width="170" Classes="mnemonic-preview" />
+    </DrawingStack>
+    <DrawingTextBlock x:Name="AccessKeyStatus" Text="Click Rename to change its mnemonic from R to U; __ is a literal underscore." />
+  </DrawingStack>
+</DrawingUserControl>

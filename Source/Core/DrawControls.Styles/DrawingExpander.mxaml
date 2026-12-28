@@ -1,0 +1,82 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="ExpanderHeaderTheme" TargetType="{x:Type d:DrawingToggleButton}">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <d:DrawingBorder Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+          <!-- Header is borrowed from the Expander. Do not assign it to the
+               nested ToggleButton.Content, which would create a second owner. -->
+          <d:DrawingContentPresenter x:Name="PART_HeaderContentPresenter"
+              Content="{Binding Header, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type d:DrawingExpander}}}"
+              ContentTemplate="{Binding HeaderTemplate, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type d:DrawingExpander}}}"
+              Foreground="{TemplateBinding Foreground}" VerticalContentAlignment="Center"
+              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" />
+        </d:DrawingBorder>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingExpander}" TargetType="{x:Type d:DrawingExpander}">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <!-- Measure the body naturally without making decorative overlays reserve
+             the full finite constraint; arrange all three over the actual slot. -->
+        <d:DrawingHeaderContentLayout>
+        <!-- The surface keeps the border inset and rounded child clip. Paint the outline
+             after child backgrounds so opaque body content cannot erase its corner arcs. -->
+        <d:DrawingBorder Background="{TemplateBinding Background}"
+            BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" ClipToBounds="True">
+          <d:DrawingDisclosurePanel ExpandDirection="{TemplateBinding ExpandDirection}">
+            <d:DrawingBorder x:Name="PART_Header" Background="{DynamicResource antd.fill-tertiary}" Padding="16,12">
+              <d:DrawingDockPanel>
+                <a:AntDesignCollapseIcon x:Name="PART_ExpandIcon" Width="12" Height="22" Margin="0,0,12,0" d:DrawingDockPanel.Dock="Left" VerticalAlignment="Center" IsVisible="{TemplateBinding ShowExpandIcon}" StrokeBrush="{TemplateBinding Foreground}">
+                  <a:AntDesignCollapseIcon.Transitions><d:Transitions><d:DoubleTransition Property="Angle" Duration="0:0:0.2" Easing="QuadraticEaseInOut" /></d:Transitions></a:AntDesignCollapseIcon.Transitions>
+                </a:AntDesignCollapseIcon>
+                <d:DrawingContentPresenter x:Name="PART_HeaderLabel" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" Foreground="{TemplateBinding Foreground}" VerticalContentAlignment="Center" />
+              </d:DrawingDockPanel>
+            </d:DrawingBorder>
+            <a:AntDesignExpanderBody x:Name="PART_Body" IsExpanded="{TemplateBinding IsExpanded}"
+                ExpandDirection="{TemplateBinding ExpandDirection}" TransitionEffect="{TemplateBinding TransitionEffect}"
+                TransitionDuration="{TemplateBinding TransitionDuration}" ClipToBounds="True" VerticalAlignment="Top">
+              <d:DrawingHeaderContentLayout>
+                <d:DrawingContentPresenter x:Name="PART_ContentPresenter"
+                    Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                    Padding="{TemplateBinding Padding}" Foreground="{TemplateBinding Foreground}" Background="{TemplateBinding Background}"
+                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                <d:DrawingBorder x:Name="PART_Separator" d:DrawingHeaderContentLayout.Part="Decoration" Height="1" VerticalAlignment="Top" Background="{TemplateBinding BorderBrush}" />
+              </d:DrawingHeaderContentLayout>
+            </a:AntDesignExpanderBody>
+          </d:DrawingDisclosurePanel>
+        </d:DrawingBorder>
+        <d:DrawingBorder x:Name="PART_Outline" d:DrawingHeaderContentLayout.Part="Decoration" BorderBrush="{TemplateBinding BorderBrush}"
+            BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}"
+            IsHitTestVisible="False" ClipToBounds="False" />
+        <d:DrawingFocusAdorner x:Name="PART_FocusAdorner" d:DrawingHeaderContentLayout.Part="Decoration" Opacity="0" IsInset="True" Offset="1" BorderThickness="1" BorderBrush="{DynamicResource antd.focus}" CornerRadius="{TemplateBinding CornerRadius}" />
+        </d:DrawingHeaderContentLayout>
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="Background" Value="{DynamicResource antd.surface}" /><Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource antd.border}" /><Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" /><Setter Property="Padding" Value="16" /><Setter Property="FontSize" Value="{DynamicResource antd.font-size}" />
+    <Setter Property="TransitionEffect" Value="Slide" />
+    <Style Selector="^:expanded /template/ a|AntDesignCollapseIcon#PART_ExpandIcon"><Setter Property="Angle" Value="90" /></Style>
+    <Style Selector="^[ExpandDirection=Up] /template/ d|DrawingBorder#PART_Separator"><Setter Property="VerticalAlignment" Value="Bottom" /></Style>
+    <Style Selector="^[ExpandDirection=Left] /template/ d|DrawingBorder#PART_Separator"><Setter Property="Width" Value="1" /><Setter Property="Height" Value="Auto" /><Setter Property="HorizontalAlignment" Value="Right" /><Setter Property="VerticalAlignment" Value="Stretch" /></Style>
+    <Style Selector="^[ExpandDirection=Right] /template/ d|DrawingBorder#PART_Separator"><Setter Property="Width" Value="1" /><Setter Property="Height" Value="Auto" /><Setter Property="HorizontalAlignment" Value="Left" /><Setter Property="VerticalAlignment" Value="Stretch" /></Style>
+    <Style Selector="^[ExpandDirection=Up] /template/ a|AntDesignExpanderBody#PART_Body"><Setter Property="VerticalAlignment" Value="Bottom" /></Style>
+    <Style Selector="^[ExpandDirection=Left] /template/ a|AntDesignExpanderBody#PART_Body"><Setter Property="VerticalAlignment" Value="Stretch" /><Setter Property="HorizontalAlignment" Value="Right" /></Style>
+    <Style Selector="^[ExpandDirection=Right] /template/ a|AntDesignExpanderBody#PART_Body"><Setter Property="VerticalAlignment" Value="Stretch" /><Setter Property="HorizontalAlignment" Value="Left" /></Style>
+    <Style Selector="^[IconPlacement=End] /template/ a|AntDesignCollapseIcon#PART_ExpandIcon"><Setter Property="d:DrawingDockPanel.Dock" Value="Right" /><Setter Property="Margin" Value="12,0,0,0" /></Style>
+    <Style Selector="^[CollapseAssist.Size=Small]"><Setter Property="Padding" Value="12" /></Style>
+    <Style Selector="^[CollapseAssist.Size=Small] /template/ d|DrawingBorder#PART_Header"><Setter Property="Padding" Value="8,8,12,8" /></Style>
+    <Style Selector="^[CollapseAssist.Size=Large]"><Setter Property="Padding" Value="24" /><Setter Property="FontSize" Value="16" /></Style>
+    <Style Selector="^[CollapseAssist.Size=Large] /template/ d|DrawingBorder#PART_Header"><Setter Property="Padding" Value="16,16,24,16" /></Style>
+    <Style Selector="^[CollapseAssist.Variant=Borderless]"><Setter Property="BorderThickness" Value="0" /><Setter Property="Background" Value="Transparent" /><Setter Property="Padding" Value="16,4,16,16" /></Style>
+    <Style Selector="^[CollapseAssist.Variant=Borderless] /template/ d|DrawingBorder#PART_Separator"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^[CollapseAssist.Variant=Ghost]"><Setter Property="BorderThickness" Value="0" /><Setter Property="Background" Value="Transparent" /></Style>
+    <Style Selector="^[CollapseAssist.Variant=Ghost] /template/ d|DrawingBorder#PART_Header"><Setter Property="Background" Value="Transparent" /></Style>
+    <Style Selector="^[CollapseAssist.Variant=Ghost] /template/ d|DrawingBorder#PART_Separator"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^[Trigger=Disabled] /template/ d|DrawingContentPresenter#PART_HeaderLabel"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /></Style>
+    <Style Selector="^[Trigger=Disabled] /template/ a|AntDesignCollapseIcon#PART_ExpandIcon"><Setter Property="StrokeBrush" Value="{DynamicResource antd.text-disabled}" /></Style>
+    <Style Selector="^:focus-visible /template/ d|DrawingFocusAdorner#PART_FocusAdorner"><Setter Property="Opacity" Value="1" /></Style>
+    <Style Selector="^:disabled"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

@@ -1,0 +1,48 @@
+package Mxui.Render.Shaders
+assembly lib/netstandard2.0/Mxui.Render.Shaders.dll
+MicroSugar.Mxui.Rendering.Shaders.ShaderStage.Fragment = 1
+MicroSugar.Mxui.Rendering.Shaders.ShaderStage.Vertex = 0
+public MicroSugar.Mxui.Rendering.Shaders.ShaderStage.ShaderStage()
+public const int MicroSugar.Mxui.Rendering.Shaders.BasicMeshShaders.UniformBytes = 176
+public const int MicroSugar.Mxui.Rendering.Shaders.BasicMeshShaders.VertexStride = 48
+public const int MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DPhase7DrawConstantBytes = 192
+public const int MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DPhase7FrameConstantBytes = 560
+public const int MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.DrawConstantBytes = 176
+public const int MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.FrameConstantBytes = 480
+public const int MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.InstanceStride = 80
+public const int MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.VulkanLineDrawUniformBytes = 176
+public const int MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.VulkanLineFrameUniformBytes = 480
+public const int MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.VulkanMeshDrawUniformBytes = 192
+public const int MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.VulkanMeshFrameUniformBytes = 560
+public const int MicroSugar.Mxui.Rendering.Shaders.VertexColorShaders.AbiVersion = 1
+public const int MicroSugar.Mxui.Rendering.Shaders.VertexColorShaders.ColorOffset = 12
+public const int MicroSugar.Mxui.Rendering.Shaders.VertexColorShaders.PositionOffset = 0
+public const int MicroSugar.Mxui.Rendering.Shaders.VertexColorShaders.TransformBinding = 0
+public const int MicroSugar.Mxui.Rendering.Shaders.VertexColorShaders.TransformBytes = 64
+public const int MicroSugar.Mxui.Rendering.Shaders.VertexColorShaders.VertexStride = 28
+public const string! MicroSugar.Mxui.Rendering.Shaders.VertexColorShaders.ProgramId = "Mxui.VertexColor"
+public enum MicroSugar.Mxui.Rendering.Shaders.ShaderStage : int
+public static System.IO.Stream! MicroSugar.Mxui.Rendering.Shaders.VertexColorShaders.OpenDirect3D11Bytecode(MicroSugar.Mxui.Rendering.Shaders.ShaderStage stage)
+public static byte[]! MicroSugar.Mxui.Rendering.Shaders.BasicMeshShaders.Direct3DFragment { get; }
+public static byte[]! MicroSugar.Mxui.Rendering.Shaders.BasicMeshShaders.Direct3DVertex { get; }
+public static byte[]! MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DLinePointFragment { get; }
+public static byte[]! MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DLinePointVertex { get; }
+public static byte[]! MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DMeshFragment { get; }
+public static byte[]! MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DMeshInstancedVertex { get; }
+public static byte[]! MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DMeshVertex { get; }
+public static byte[]! MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DPhase7LinePointFragment { get; }
+public static byte[]! MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DPhase7LinePointVertex { get; }
+public static byte[]! MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DPhase7MeshFragment { get; }
+public static byte[]! MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DPhase7MeshInstancedVertex { get; }
+public static byte[]! MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DPhase7MeshVertex { get; }
+public static byte[]! MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DPhase7ShadowFragment { get; }
+public static byte[]! MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.VulkanLinePointFragment { get; }
+public static byte[]! MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.VulkanLinePointVertex { get; }
+public static byte[]! MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.VulkanMeshFragment { get; }
+public static byte[]! MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.VulkanMeshVertex { get; }
+public static class MicroSugar.Mxui.Rendering.Shaders.BasicMeshShaders
+public static class MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders
+public static class MicroSugar.Mxui.Rendering.Shaders.VertexColorShaders
+public static string! MicroSugar.Mxui.Rendering.Shaders.BasicMeshShaders.Fragment([bool es = false])
+public static string! MicroSugar.Mxui.Rendering.Shaders.BasicMeshShaders.Metal { get; }
+public static string! MicroSugar.Mxui.Rendering.Shaders.BasicMeshShaders.Vertex([bool es = false])

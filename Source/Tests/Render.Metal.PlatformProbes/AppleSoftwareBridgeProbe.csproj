@@ -1,0 +1,40 @@
+﻿<Project>
+	<!-- Compile the current CPU/input bridge as a separate assembly, preserving
+       the actual InternalsVisibleTo boundary for the GPU bridge probe. -->
+	<Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+		<PlatformKind Condition="'$(PlatformKind)' == ''">iOS</PlatformKind>
+		<AssemblyName>Mxui.$(PlatformKind).Render</AssemblyName>
+		<NoWarn>$(NoWarn);CS8981</NoWarn>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../../Core/Render/Render.csproj" />
+		<Using Include="System.Runtime.InteropServices.NFloat" Alias="nfloat" />
+		<Reference Include="Microsoft.$(PlatformKind)">
+			<HintPath>$(PlatformReferenceDirectory)/Microsoft.$(PlatformKind).dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Mxui.$(PlatformKind)">
+			<HintPath>$(BridgeAssemblyPath)</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Compile Include="../../Bridges/Mxui.$(PlatformKind).Render/*.cs" />
+		<Compile Include="../../Bridges/Mxui.$(PlatformKind).Render/Properties/AssemblyInfo.cs" />
+		<AssemblyAttribute Include="System.Runtime.Versioning.SupportedOSPlatformAttribute">
+			<_Parameter1 Condition="'$(PlatformKind)' == 'iOS'">ios15.0</_Parameter1>
+			<_Parameter1 Condition="'$(PlatformKind)' == 'macOS'">macos14.0</_Parameter1>
+		</AssemblyAttribute>
+	</ItemGroup>
+	<Import Project="../../Shared/ProjectRenderShared/ProjectRenderShared.projitems" Label="Shared" />
+	<Import Project="../../Shared/ProjectAppleRenderShared/ProjectAppleRenderShared.projitems" Label="Shared" />
+	<PropertyGroup>
+		<IntermediateOutputPath>$(BaseIntermediateOutputPath)$(PlatformKind)/$(Configuration)/</IntermediateOutputPath>
+	</PropertyGroup>
+	<Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+	<PropertyGroup Condition="'$(PlatformKind)' == 'iOS'">
+		<DefineConstants>$(DefineConstants);IOS</DefineConstants>
+	</PropertyGroup>
+</Project>

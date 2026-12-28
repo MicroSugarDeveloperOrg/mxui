@@ -1,0 +1,5 @@
+package Mxui.Headless.MSTest
+assembly lib/net10.0/Mxui.Headless.MSTest.dll
+public MicroSugar.Mxui.Headless.HeadlessTestMethodAttribute.HeadlessTestMethodAttribute([string! callerFilePath = ""], [int callerLineNumber = 0])
+public override System.Threading.Tasks.Task<Microsoft.VisualStudio.TestTools.UnitTesting.TestResult![]!>! MicroSugar.Mxui.Headless.HeadlessTestMethodAttribute.ExecuteAsync(Microsoft.VisualStudio.TestTools.UnitTesting.ITestMethod! testMethod)
+public sealed class MicroSugar.Mxui.Headless.HeadlessTestMethodAttribute base Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute

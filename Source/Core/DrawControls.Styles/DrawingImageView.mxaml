@@ -1,0 +1,19 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTemplate x:Key="AntDesignImageCover" TargetType="{x:Type d:DrawingButton}"><d:DrawingBorder Background="#66000000"><d:DrawingContentPresenter x:Name="PART_ContentPresenter" Foreground="White" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" /></d:DrawingBorder></ControlTemplate>
+  <ControlTheme x:Key="{x:Type d:DrawingImageView}" TargetType="{x:Type d:DrawingImageView}">
+    <Setter Property="IsFaultTolerant" Value="True" /><Setter Property="IsPreviewEnabled" Value="True" />
+    <Setter Property="Template"><ControlTemplate>
+      <a:AntDesignImageLayer>
+        <a:AntDesignSpinIndicator IsHitTestVisible="False" IsActive="True" Foreground="{DynamicResource antd.primary}" />
+        <d:DrawingImagePlaceholderPresenter x:Name="PART_PlaceholderPresenter" />
+        <d:DrawingBorder Background="{DynamicResource antd.fill-tertiary}" IsHitTestVisible="False"><a:AntDesignImageErrorGlyph Width="36" Height="36" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource antd.text-disabled}" /></d:DrawingBorder>
+        <d:DrawingButton x:Name="PART_PreviewButton" Theme="{x:Null}" Template="{StaticResource AntDesignImageCover}" Focusable="False" Cursor="Hand" Command="{Binding OpenPreviewCommand, RelativeSource={RelativeSource TemplatedParent}}" d:DrawingControlText.ContentKey="Image.Preview" d:DrawingControlText.AutomationNameKey="Image.Preview">
+          <d:DrawingButton.Transitions><d:Transitions><d:DoubleTransition Property="Opacity" Duration="0:0:0.2" /></d:Transitions></d:DrawingButton.Transitions>
+        </d:DrawingButton>
+        <a:AntDesignImageProgressVisual x:Name="PART_Progress" IsHitTestVisible="False" ZIndex="-1" IsActive="True" Percent="{TemplateBinding LoadingProgress}" CornerRadius="{TemplateBinding CornerRadius}" Background="{DynamicResource antd.fill-tertiary}" Foreground="{DynamicResource antd.primary}" />
+      </a:AntDesignImageLayer>
+    </ControlTemplate></Setter>
+    <Style Selector="^[IsPreviewEnabled=True]"><Setter Property="Focusable" Value="True" /><Setter Property="Cursor" Value="Hand" /></Style>
+    <Style Selector="^[IsDecorative=True]"><Setter Property="IsPreviewEnabled" Value="False" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

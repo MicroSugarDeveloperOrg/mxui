@@ -1,0 +1,196 @@
+{
+  "types": {
+    "DrawingButton": "global::MicroSugar.Mxui.DrawControls.DrawingButton",
+    "DrawingPanel": "global::MicroSugar.Mxui.DrawControls.DrawingPanel",
+    "DrawingContentControl": "global::MicroSugar.Mxui.DrawControls.DrawingContentControl",
+    "DrawingImageView": "global::MicroSugar.Mxui.DrawControls.DrawingImageView"
+  },
+  "effects": {
+    "aot-tint": {
+      "type": "global::MicroSugar.Mxui.AotSmoke.AotTintEffect",
+      "arguments": ["Double", "Color"]
+    },
+    "aot-tint-factory": {
+      "type": "global::MicroSugar.Mxui.AotSmoke.AotTintEffect",
+      "factory": "global::MicroSugar.Mxui.AotSmoke.AotEffectFactories.CreateTint",
+      "arguments": ["Double", "Color"]
+    }
+  },
+  "properties": {
+    "content": {
+      "field": "global::MicroSugar.Mxui.DrawControls.DrawingButton.ContentProperty",
+      "kind": "String",
+      "nullable": true
+    },
+    "width": {
+      "field": "global::MicroSugar.Mxui.DrawControls.DrawingElement.WidthProperty",
+      "kind": "Double"
+    },
+    "opacity": {
+      "field": "global::MicroSugar.Mxui.DrawControls.DrawingElement.OpacityProperty",
+      "kind": "Opacity"
+    },
+    "effects": {
+      "field": "global::MicroSugar.Mxui.DrawControls.DrawingElement.EffectsProperty",
+      "kind": "Effects"
+    },
+    "foreground": {
+      "field": "global::MicroSugar.Mxui.DrawControls.DrawingButton.ForegroundProperty",
+      "kind": "Brush"
+    },
+    "render-transform": {
+      "field": "global::MicroSugar.Mxui.DrawControls.DrawingElement.RenderTransformProperty",
+      "kind": "Transform"
+    },
+    "background": {
+      "field": "global::MicroSugar.Mxui.DrawControls.DrawingElement.BackgroundProperty",
+      "kind": "Brush"
+    },
+    "source": {
+      "field": "global::MicroSugar.Mxui.DrawControls.DrawingImageView.SourceProperty",
+      "kind": "ImageSource"
+    }
+  },
+  "objects": {
+    "DrawingScene": {
+      "type": "global::MicroSugar.Mxui.DrawControls.DrawingScene",
+      "content": "Children",
+      "properties": [],
+      "objectProperties": {
+        "ImageSourceLoader": { "member": "ImageSourceLoader" }
+      }
+    },
+    "DrawingImageView": {
+      "type": "global::MicroSugar.Mxui.DrawControls.DrawingImageView",
+      "content": "None",
+      "properties": ["source"]
+    },
+    "DrawingPanel": {
+      "type": "global::MicroSugar.Mxui.DrawControls.DrawingPanel",
+      "content": "Children",
+      "properties": ["width"]
+    },
+    "DrawingContentControl": {
+      "type": "global::MicroSugar.Mxui.DrawControls.DrawingContentControl",
+      "content": "Content",
+      "contentProperty": "global::MicroSugar.Mxui.DrawControls.DrawingContentControl.ContentProperty",
+      "contentNullable": true,
+      "properties": ["width"],
+      "collections": {
+        "Decorations": { "member": "Children", "kind": "Object" }
+      }
+    },
+    "DrawingContentPresenter": {
+      "type": "global::MicroSugar.Mxui.DrawControls.DrawingContentPresenter",
+      "content": "None",
+      "properties": []
+    },
+    "DrawingScrollViewer": {
+      "type": "global::MicroSugar.Mxui.DrawControls.DrawingScrollViewer",
+      "content": "None",
+      "properties": [],
+      "objectProperties": {
+        "Items": { "member": "Items", "nullable": true }
+      }
+    },
+    "DrawingVirtualizingItemsControl": {
+      "type": "global::MicroSugar.Mxui.DrawControls.DrawingVirtualizingItemsControl",
+      "content": "None",
+      "properties": []
+    },
+    "SmokeFailingPanel": {
+      "type": "global::MicroSugar.Mxui.AotSmoke.SmokeFailingPanel",
+      "content": "None",
+      "properties": [],
+      "objectProperties": {
+        "Item": { "member": "Item" }
+      }
+    },
+    "SmokeTrackedPanel": {
+      "type": "global::MicroSugar.Mxui.AotSmoke.SmokeTrackedPanel",
+      "content": "None",
+      "properties": []
+    },
+    "DrawingButton": {
+      "type": "global::MicroSugar.Mxui.DrawControls.DrawingButton",
+      "content": "None",
+      "properties": ["width", "content", "background", "foreground"],
+      "collections": {
+        "StyleClasses": { "member": "StyleClasses", "kind": "String" }
+      }
+    }
+  },
+  "borrowedObjects": {
+    "imageLoader": { "type": "global::MicroSugar.Mxui.Rendering.IDrawingImageSourceLoader" },
+    "blueprintDecoration": { "type": "global::MicroSugar.Mxui.DrawControls.DrawingButton" },
+    "externalItems": { "type": "global::MicroSugar.Mxui.DrawControls.DrawingVirtualizingItemsControl" },
+    "externalDecoration": { "type": "global::MicroSugar.Mxui.DrawControls.DrawingButton" },
+    "externalNestedDecoration": { "type": "global::MicroSugar.Mxui.DrawControls.DrawingButton" },
+    "externalContent": { "type": "global::MicroSugar.Mxui.DrawControls.DrawingButton" },
+    "externalNestedContent": { "type": "global::MicroSugar.Mxui.DrawControls.DrawingButton" }
+  },
+  "attachedProperties": {
+    "Smoke.Tag": {
+      "field": "global::MicroSugar.Mxui.AotSmoke.SmokeAttachedProperties.TagProperty",
+      "kind": "Double",
+      "targets": ["DrawingButton"]
+    }
+  },
+  "bindingSources": {
+    "Content.Width": {
+      "kind": "Double",
+      "segments": [
+        { "type": "global::MicroSugar.Mxui.DrawControls.DrawingContentControl", "property": "Content" },
+        { "type": "global::MicroSugar.Mxui.DrawControls.DrawingButton", "property": "Width" }
+      ]
+    },
+    "Caption": {
+      "type": "global::MicroSugar.Mxui.AotSmoke.SmokeBindingSource",
+      "property": "Caption",
+      "kind": "String"
+    },
+    "Profile.Caption": {
+      "kind": "String",
+      "segments": [
+        { "type": "global::MicroSugar.Mxui.AotSmoke.SmokeBindingSource", "property": "Profile" },
+        { "type": "global::MicroSugar.Mxui.AotSmoke.SmokeBindingProfile", "property": "Caption" }
+      ]
+    }
+  },
+  "staticMembers": {
+    "Values.Caption": { "type": "global::MicroSugar.Mxui.AotSmoke.SmokeStaticValues", "member": "Caption", "kind": "String" },
+    "Values.Width": { "type": "global::MicroSugar.Mxui.AotSmoke.SmokeStaticValues", "member": "Width", "kind": "Double" },
+    "Values.Offset": { "type": "global::MicroSugar.Mxui.AotSmoke.SmokeStaticValues", "member": "Offset", "kind": "Double" }
+  },
+  "resourceFactories": {
+    "ContentTheme": {
+      "type": "global::MicroSugar.Mxui.DrawControls.DrawingControlTheme",
+      "factory": "global::MicroSugar.Mxui.AotSmoke.GeneratedXamlThemeSmoke.Create"
+    }
+  },
+  "bindingConverters": {
+    "RoundTrip": {
+      "type": "global::MicroSugar.Mxui.AotSmoke.SmokeBindingConverters",
+      "method": "Prefix",
+      "convertBack": "Unprefix",
+      "from": "String",
+      "to": "String",
+      "parameterKind": "String"
+    },
+    "TextLength": {
+      "type": "global::MicroSugar.Mxui.AotSmoke.SmokeBindingConverters",
+      "method": "Length",
+      "from": "String",
+      "to": "Double",
+      "parameterKind": "Double"
+    },
+    "AppendNullable": {
+      "type": "global::MicroSugar.Mxui.AotSmoke.SmokeBindingConverters",
+      "method": "AppendNullable",
+      "from": "String",
+      "to": "String",
+      "parameterKind": "String",
+      "parameterNullable": true
+    }
+  }
+}

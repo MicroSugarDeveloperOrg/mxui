@@ -1,0 +1,15 @@
+<ControlTemplate xmlns="urn:mxui:drawing-template" xmlns:d="urn:mxui:drawing"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 TargetType="DrawingContentControl">
+  <d:DrawingPanel>
+    <d:DrawingPanel.Resources>
+      <d:SmokeTrackedPanel x:Key="leaf" x:Shared="False" />
+      <d:SmokeFailingPanel x:Key="outer" x:Shared="False">
+        <d:SmokeFailingPanel.Item>{StaticResource leaf}</d:SmokeFailingPanel.Item>
+      </d:SmokeFailingPanel>
+    </d:DrawingPanel.Resources>
+    <d:DrawingContentControl>
+      <d:DrawingContentControl.Content>{StaticResource outer}</d:DrawingContentControl.Content>
+    </d:DrawingContentControl>
+  </d:DrawingPanel>
+</ControlTemplate>

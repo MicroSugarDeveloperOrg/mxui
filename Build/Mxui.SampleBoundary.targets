@@ -1,0 +1,42 @@
+<Project>
+  <PropertyGroup>
+    <_MxuiSampleRoot>$([System.String]::Copy('$(RepositoryDirectory)').Replace('\','/'))Source/Samples/</_MxuiSampleRoot>
+    <_MxuiIsSample Condition="$([System.String]::Copy('$(MSBuildProjectDirectory)').Replace('\','/').StartsWith('$(_MxuiSampleRoot)'))">true</_MxuiIsSample>
+    <_MxuiBoundaryProject>$(RepositoryDirectory)Source/Tools/Mxui.SampleBoundary.Check/Mxui.SampleBoundary.Check.csproj</_MxuiBoundaryProject>
+  </PropertyGroup>
+  <!-- Also present in design-time builds: Visual Studio takes the build order from there, and must build the checker
+       before the first sample. -->
+  <ItemGroup Condition="'$(_MxuiIsSample)' == 'true'">
+    <_MxuiBoundarySources Include="$(RepositoryDirectory)Source/Tools/Mxui.SampleBoundary.Check/*.cs;$(MSBuildThisFileFullPath)" />
+    <!-- ResolveProjectReferences returns the checker output for the configuration actually assigned to the reference. -->
+    <ProjectReference Include="$(_MxuiBoundaryProject)" ReferenceOutputAssembly="false" OutputItemType="_MxuiBoundaryTool" PrivateAssets="all" Private="false" Condition="'$(MxuiSampleBoundaryCommand)' == ''"
+      GlobalPropertiesToRemove="RuntimeIdentifier;RuntimeIdentifiers;SelfContained;PublishAot;OutputPath;OutDir;BaseOutputPath;BaseIntermediateOutputPath;IntermediateOutputPath;MSBuildProjectExtensionsPath"
+      SetTargetFramework="TargetFramework=net10.0" />
+  </ItemGroup>
+  <Target Name="MxuiCheckSampleBoundaries" BeforeTargets="CoreCompile" DependsOnTargets="ResolveReferences"
+          Condition="'$(_MxuiIsSample)' == 'true' and '$(DesignTimeBuild)' != 'true'"
+          Inputs="@(Compile);@(ReferencePath);$(_MxuiBoundaryProject);@(_MxuiBoundarySources);@(_MxuiBoundaryTool)"
+          Outputs="$(IntermediateOutputPath)sample-boundary.checked">
+    <Error Condition="'$(MxuiSampleBoundaryCommand)' == '' and '@(_MxuiBoundaryTool)' == ''"
+           Text="The sample boundary checker output was not resolved from $(_MxuiBoundaryProject)." />
+    <PropertyGroup>
+      <_MxuiBoundaryCommand Condition="'$(MxuiSampleBoundaryCommand)' != ''">$(MxuiSampleBoundaryCommand)</_MxuiBoundaryCommand>
+      <_MxuiBoundaryCommand Condition="'$(MxuiSampleBoundaryCommand)' == ''">dotnet &quot;@(_MxuiBoundaryTool)&quot;</_MxuiBoundaryCommand>
+      <_MxuiBoundaryContext>$(IntermediateOutputPath)sample-boundary.context</_MxuiBoundaryContext>
+      <_MxuiBoundaryDefines>$([System.String]::Copy('$(DefineConstants)').Replace(';',','))</_MxuiBoundaryDefines>
+    </PropertyGroup>
+    <ItemGroup>
+      <!-- Compiler-owned outputs can live under Samples/obj in a single project.
+           Keep them in the semantic compilation, but audit handwritten sources. -->
+      <_MxuiBoundaryGenerated Include="@(DrawingStyleSource->'%(OutputFile)')" />
+      <_MxuiBoundaryInput Include="P|$(_MxuiSampleRoot)" />
+      <_MxuiBoundaryInput Include="@(_MxuiBoundaryGenerated->'G|%(FullPath)')" />
+      <_MxuiBoundaryInput Include="D|$(_MxuiBoundaryDefines)" />
+      <_MxuiBoundaryInput Include="@(Compile->'S|%(FullPath)')" />
+      <_MxuiBoundaryInput Include="@(ReferencePath->'R|%(FullPath)')" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(_MxuiBoundaryContext)" Lines="@(_MxuiBoundaryInput)" Overwrite="true" Encoding="UTF-8" />
+    <Exec Command="$(_MxuiBoundaryCommand) --context &quot;$(_MxuiBoundaryContext)&quot;" />
+    <Touch Files="$(IntermediateOutputPath)sample-boundary.checked" AlwaysCreate="true" />
+  </Target>
+</Project>

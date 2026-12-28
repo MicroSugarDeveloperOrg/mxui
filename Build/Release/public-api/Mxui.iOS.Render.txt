@@ -1,0 +1,49 @@
+package Mxui.iOS.Render
+assembly lib/net10.0-ios26.0/Mxui.iOS.Render.dll
+CoreAnimation.CALayer! MicroSugar.Mxui.iOS.Rendering.IIOSLayerFeature.ContainerLayer { get; }
+protected override MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.iOS.Rendering.AppleDrawingSnapshotBackend.CaptureCore(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
+public MicroSugar.Mxui.IPlatformView! MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.PlatformView { get; }
+public MicroSugar.Mxui.Input.SoftKeyboardCapabilities! MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.SoftKeyboardCapabilities { get; }
+public MicroSugar.Mxui.Input.SoftKeyboardResult! MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.SetSoftKeyboardVisible(bool visible)
+public MicroSugar.Mxui.Rendering.DrawingRasterEffectStatistics! MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.EffectStatistics { get; }
+public MicroSugar.Mxui.Rendering.IDrawingSession! MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.BeginDraw()
+public MicroSugar.Mxui.Rendering.IRenderSurface! MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.Surface { get; }
+public MicroSugar.Mxui.Rendering.RenderSurfaceInfo! MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.Info { get; }
+public MicroSugar.Mxui.iOS.Rendering.AppleDrawingSnapshotBackend.AppleDrawingSnapshotBackend([long maximumPixelBytes = 268435456])
+public MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.IOSRenderSurfaceHost()
+public MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.IOSRenderSurfaceHost(bool enableDrawing)
+public System.Exception? MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.SynchronizationError { get; }
+public System.IDisposable! MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.BindInput(MicroSugar.Mxui.IView! view, MicroSugar.Mxui.IPointerTarget! target)
+public System.IDisposable! MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.BindTextInput(System.Action<MicroSugar.Mxui.Input.TextInputEventArgs!>! committed, System.Action<MicroSugar.Mxui.Input.TextCompositionEventArgs!>! composing)
+public System.IDisposable! MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.BindTextInputAction(System.Func<bool>! action)
+public TFeature? MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.GetFeature<TFeature>() where TFeature : class!, MicroSugar.Mxui.Rendering.IRenderSurfaceFeature!
+public bool MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.IsAvailable { get; }
+public bool MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.IsComposing { get; }
+public bool MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.IsDisplaySynchronized { get; }
+public bool MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.IsVisible { get; }
+public bool MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.RequestFocus()
+public event System.EventHandler? MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.Frame
+public event System.EventHandler? MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.StateChanged
+public interface MicroSugar.Mxui.iOS.Rendering.IIOSLayerFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature
+public override bool MicroSugar.Mxui.iOS.Rendering.AppleDrawingSnapshotBackend.TryGetTextLayoutProvider(double pixelScale, out MicroSugar.Mxui.Rendering.ITextLayoutProvider? provider)
+public sealed class MicroSugar.Mxui.iOS.Rendering.AppleDrawingSnapshotBackend base MicroSugar.Mxui.Rendering.DrawingSnapshotBackend
+public sealed class MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost implements MicroSugar.Mxui.Input.IKeyboardCompositionSource implements MicroSugar.Mxui.Input.ISoftKeyboardController implements MicroSugar.Mxui.Rendering.IDetachedLayoutSource implements MicroSugar.Mxui.Rendering.IDrawingSurfaceFeature implements MicroSugar.Mxui.Rendering.IRenderSurface implements MicroSugar.Mxui.Rendering.IRenderSurfaceDamageHost implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFrameClockFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceHost implements MicroSugar.Mxui.Rendering.IRenderSurfaceInputFeature implements MicroSugar.Mxui.Rendering.IRenderSurfacePreShowTextLayoutFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceRasterFrameFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceSemanticFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceTextInputContentFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceTextInputFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceTextInputKeyboardFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceTextInputMethodFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceTextLayoutFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceTransientPreShowTextLayoutFeature implements MicroSugar.Mxui.Typography.IFontCoverageSource implements MicroSugar.Mxui.iOS.Rendering.IIOSLayerFeature implements System.IDisposable
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.iOS.Rendering.IOSRenderBuilderExtensions.UseRender(this MicroSugar.Mxui.ApplicationBuilder! builder)
+public static MicroSugar.Mxui.Rendering.IAsyncDrawingImageSourceLoader! MicroSugar.Mxui.iOS.Rendering.IOSDrawingAssetLoader.Create(MicroSugar.Mxui.Rendering.IDrawingImageSourceLoader! decoder)
+public static class MicroSugar.Mxui.iOS.Rendering.IOSDrawingAssetLoader
+public static class MicroSugar.Mxui.iOS.Rendering.IOSRenderBuilderExtensions
+public string! MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.FrameClock { get; }
+public void MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.CancelFrame()
+public void MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.Dispose()
+public void MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.FlushSemanticUpdates()
+public void MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.RefreshState()
+public void MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.ReleasePointer()
+public void MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.RequestFrame()
+public void MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.ResetSoftKeyboardPolicy()
+public void MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.SetCaretBounds(MicroSugar.Mxui.Rect!? bounds)
+public void MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.SetFrame(MicroSugar.Mxui.Rect! rect)
+public void MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.SetInputEnabled(bool enabled, bool focusable)
+public void MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.SetInputMethodEnabled(bool enabled)
+public void MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.SetSemanticRoot(MicroSugar.Mxui.Rendering.IDrawingContent? content)
+public void MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.SetTextInputContentType(MicroSugar.Mxui.Input.TextInputContentType! contentType)
+public void MicroSugar.Mxui.iOS.Rendering.IOSRenderSurfaceHost.SetTextInputKeyboardOptions(MicroSugar.Mxui.Input.TextInputReturnKey! key, bool automatic)

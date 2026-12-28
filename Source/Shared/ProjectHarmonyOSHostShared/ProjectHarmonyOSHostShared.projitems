@@ -1,0 +1,25 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>da7bea86-457e-4395-ad4f-1fc991958df6</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>ProjectHarmonyOSHostShared</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)HarmonyOSEntryPoint.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)HostExtensionBridge.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)HostArkWebBackend.cs" Condition="'$(MxuiHarmonyOSWebView)' == 'true'" />
+    <None Include="$(MSBuildThisFileDirectory)Native\mxui_host.cpp" />
+    <None Include="$(MSBuildThisFileDirectory)ArkTS\MxuiAbility.ets" />
+    <None Include="$(MSBuildThisFileDirectory)ArkTS\MxuiHost.ets" />
+    <None Include="$(MSBuildThisFileDirectory)ArkTS\MxuiClipboard.ets" />
+    <None Include="$(MSBuildThisFileDirectory)ArkTS\MxuiColorMode.ets" />
+    <None Include="$(MSBuildThisFileDirectory)ArkTS\MxuiFold.ets" />
+    <None Include="$(MSBuildThisFileDirectory)ArkTS\MxuiPaste.ets" />
+    <None Include="$(MSBuildThisFileDirectory)ArkTS\MxuiServices.ets" />
+    <None Include="$(MSBuildThisFileDirectory)ArkTS\MxuiWeb.ets" />
+    <None Include="$(MSBuildThisFileDirectory)ArkTS\MxuiWindow.ets" />
+    <None Include="$(MSBuildThisFileDirectory)ArkTS\index.d.ts" />
+  </ItemGroup>
+</Project>

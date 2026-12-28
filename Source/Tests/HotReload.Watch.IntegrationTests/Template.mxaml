@@ -1,0 +1,3 @@
+<ControlTemplate xmlns="urn:mxui:drawing-template" xmlns:d="urn:mxui:drawing" TargetType="DrawingTemplatedControl">
+  <d:DrawingTextBlock Text="TEMPLATE_BEFORE" />
+</ControlTemplate>

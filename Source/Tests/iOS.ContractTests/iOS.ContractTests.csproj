@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+	<Import Project="$(BuildToolsDirectory)Directory.build.common.test.props" />
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NET.Test.Sdk" />
+		<PackageReference Include="MSTest.TestAdapter" />
+		<PackageReference Include="MSTest.TestFramework" />
+		<!-- 被测类型要用的 Core 类型（IMessageBox / MessageBoxButtons / MessageBoxResult）。 -->
+		<ProjectReference Include="../../Core/Core/Core.csproj" />
+	</ItemGroup>
+
+	<!--
+    ★ 刻意**不**引用 Mxui.iOS，而是把两个纯逻辑文件"源码链接"进来。
+
+    为什么不能引用工程（与 Wasm.ContractTests 的理由**不同**，别照抄那一份）：
+    那边是"引用得到、但会传染 CA1416"；这边是**根本引用不了** ——
+    Mxui.iOS 的目标框架是 net10.0-ios，而本工程是 net10.0，
+    前者比后者窄，MSBuild 直接报 TFM 不兼容；就算绕过，iOS 程序集也要 Apple 运行时才加载得起来，
+    本机（Windows）没有。
+    ⇒ 源码链接在本桥不是"更优选择"，而是**唯一能在开发机上真的跑起来的路**。
+
+    为什么源码链接是对的（而不是"绕过限制"）：这两个文件刻意只碰 BCL 与 Core 的类型、
+    **一个 UIKit 类型都不碰** —— 这正是"能在没有 Apple 运行时的机器上验"这条性质本身。
+    把它们编译进本工程，等于把那条性质<b>变成一个可执行的事实</b>：
+    哪天有人往这两个文件里加了一个 UIAlertController 参数，这里立刻编译不过。
+
+    代价（如实记下）：本工程测的是**同一份源码**，不是 Mxui.iOS 程序集里那一份；
+    也就是说它证明"这段逻辑对"，但不证明"Handler 真的在用它"。
+    后者与 GTK3 / GTK4 / Wasm 三桥的处境相同（那三桥的单元测试也不覆盖 Handler 接线），
+    由人工验收兜底。
+
+    与 GTK.Render.Tests 引 ../Shared/DrawingContextAssertions.cs 是同一个手法。
+  -->
+	<ItemGroup>
+		<Compile Include="../../Bridges/Mxui.iOS/MessageBoxActionPlan.cs" Link="Bridge/MessageBoxActionPlan.cs" />
+		<Compile Include="../../Bridges/Mxui.iOS/MxuiWindowSceneDelegate.cs" Link="Bridge/MxuiWindowSceneDelegate.cs" />
+		<!-- Exact lifecycle sources with explicit UIKit doubles, separate from BCL-only tests. -->
+		<Compile Include="../../Bridges/Mxui.iOS/MxuiApplicationDelegate.cs" Link="Bridge/MxuiApplicationDelegate.cs" />
+		<Compile Include="../../Bridges/Mxui.iOS/IOSContext.cs" Link="Bridge/IOSContext.cs" />
+	</ItemGroup>
+    <ItemGroup>
+        <Compile Include="../../Shared/ProjectApplePlatformServicesShared/AppleWheel.cs" Link="AppleWheel.cs" />
+    </ItemGroup>
+</Project>

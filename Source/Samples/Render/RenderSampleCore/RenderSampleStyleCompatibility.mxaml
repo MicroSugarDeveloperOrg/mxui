@@ -1,0 +1,78 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:MicroSugar.Mxui.Data"
+                    xmlns:sample="using:MicroSugar.Mxui.RenderSample"
+                    x:Class="MicroSugar.Mxui.RenderSample.RenderSampleStyleCompatibility"
+                    x:DataType="sample:CompatibilityCaption">
+  <DrawingUserControl.Resources>
+    <ResourceDictionary>
+      <sample:CompatibilityCaptionConverter x:Key="{x:Type sample:CompatibilityCaptionConverter}" />
+      <data:InverseBooleanConverter x:Key="CompatibilityInverse" />
+      <x:String x:Key="{x:Type x:String}">Caption: </x:String>
+      <ControlTemplate x:Key="CompatibilityToggleTemplate" TargetType="DrawingToggleButton">
+        <DrawingStack Orientation="Horizontal" Spacing="8" IsHitTestVisible="False">
+          <DrawingStack.Resources>
+            <x:String x:Key="ClonePrefix">Captured: </x:String>
+            <DrawingTextBlock x:Key="CloneCaption" x:Shared="False"
+                              Text="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource {x:Type sample:CompatibilityCaptionConverter}}, ConverterParameter={StaticResource ClonePrefix}}" />
+          </DrawingStack.Resources>
+          <DrawingCheckIndicator Name="PART_InverseChecked" Width="18" Height="18" Foreground="#1677ff"
+                                IsChecked="{TemplateBinding IsChecked, Mode=TwoWay, Converter={StaticResource CompatibilityInverse}}" />
+          <DrawingContentPresenter Content="{TemplateBinding Content}" VerticalContentAlignment="Center" />
+          <DrawingContentPresenter>
+            <DrawingContentPresenter.Resources>
+              <x:String x:Key="ClonePrefix">Must not shadow the declaration: </x:String>
+            </DrawingContentPresenter.Resources>
+            <DrawingContentPresenter.Content>{StaticResource CloneCaption}</DrawingContentPresenter.Content>
+          </DrawingContentPresenter>
+        </DrawingStack>
+      </ControlTemplate>
+    </ResourceDictionary>
+  </DrawingUserControl.Resources>
+  <DrawingGrid x:Name="CompatibilityPanel" RowDefinitions="24,32,40,24,24,24,32,Auto,Auto" RowSpacing="8">
+    <DrawingTextBlock Text="Style templates / logical positions / declaration order" />
+    <DrawingStack DrawingGrid.Row="1" Orientation="Horizontal" Spacing="8">
+      <DrawingButton x:Name="AddSibling" Content="Insert first" Width="120" />
+      <DrawingButton x:Name="RemoveSibling" Content="Remove first" Width="120" />
+      <DrawingButton x:Name="ToggleExcluded" Content="Toggle excluded" Width="140" />
+    </DrawingStack>
+    <DrawingStack x:Name="CompatibilitySiblings" DrawingGrid.Row="2" Orientation="Horizontal" Spacing="8">
+      <DrawingButton Content="Odd position" Classes="compat-slot" Width="150" />
+      <DrawingButton x:Name="CompatibilityNamed" Content="Later style wins" Classes="compat-slot later" Width="150" />
+      <DrawingButton x:Name="ExcludableSlot" Content="Toggle :not" Classes="compat-slot excluded" Width="150" />
+    </DrawingStack>
+    <DrawingTextBlock x:Name="CompatibilityStatus" DrawingGrid.Row="3" />
+    <sample:CompatibilityCaptionButton x:Name="CompatibilityCaptionButton" DrawingGrid.Row="4" />
+    <DrawingTextBlock DrawingGrid.Row="5"
+                      Text="{Binding StyleId, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DrawingGrid}, AncestorLevel=1, Tree=Visual}}" />
+    <DrawingStack DrawingGrid.Row="6" Orientation="Horizontal" Spacing="8">
+      <DrawingToggleButton x:Name="CompatibilityToggle" Content="Inverse marker" Width="300"
+                           Template="{StaticResource CompatibilityToggleTemplate}" />
+      <DrawingButton x:Name="WriteTemplatePart" Content="Write template part" Width="160" />
+      <DrawingTextBlock Text="{Binding IsChecked, ElementName=CompatibilityToggle, Converter={StaticResource {x:Type sample:CompatibilityCaptionConverter}}, ConverterParameter='Checked: '}" />
+    </DrawingStack>
+    <DrawingStack x:Name="BindingShortcuts" DrawingGrid.Row="7" Spacing="8" StyleId="逻辑父级 · Binding shortcuts">
+      <DrawingTextBlock Text="{Binding $parent.DataContext.Text, StringFormat='逻辑父级: {0}'}" />
+      <DrawingTextBlock Text="{Binding $self.StyleId}" StyleId="$self / #name / $parent[类型;层级] / C# [!Property]" />
+      <DrawingTextBox x:Name="BindingEditor" Placeholder="编辑文字：XAML 与 C# 两种写法同步更新" />
+      <DrawingTextBlock Text="{Binding #BindingEditor.Text, StringFormat='XAML #name: {0}'}" />
+      <DrawingTextBlock Text="{Binding $parent[DrawingUserControl].DataContext.Text, StringFormat='祖先 DataContext: {0}'}" />
+    </DrawingStack>
+    <DrawingStack DrawingGrid.Row="8" Spacing="8">
+      <DrawingTextBlock Text="CSS Color：命名色 / RGB / HSL / HWB / Lab / OKLCH / Display P3" />
+      <DrawingWrapPanel>
+        <DrawingBorder Classes="css-color-swatch css-color-hsl"><DrawingTextBlock Text="HSL" Foreground="White"/></DrawingBorder>
+        <DrawingBorder Classes="css-color-swatch css-color-hwb"><DrawingTextBlock Text="HWB" Foreground="Black"/></DrawingBorder>
+        <DrawingBorder Classes="css-color-swatch css-color-lab"><DrawingTextBlock Text="Lab D50" Foreground="Black"/></DrawingBorder>
+        <DrawingBorder Classes="css-color-swatch css-color-ok"><DrawingTextBlock Text="OKLCH" Foreground="Black"/></DrawingBorder>
+        <DrawingBorder Classes="css-color-swatch css-color-p3"><DrawingTextBlock Text="Display P3 → sRGB" Foreground="Black"/></DrawingBorder>
+        <DrawingBorder Classes="css-color-swatch css-color-alpha"><DrawingTextBlock Text="RGB / 50% alpha" Foreground="White"/></DrawingBorder>
+      </DrawingWrapPanel>
+      <DrawingTextBox x:Name="CssColorEditor" AutomationName="CSS 颜色输入" Placeholder="输入 CSS 颜色，例如 oklch(65% .15 270)"/>
+      <DrawingTextBlock x:Name="CssColorStatus"/>
+      <DrawingBorder x:Name="CssLiveColor" Classes="css-color-swatch css-color-live" Width="300" Height="52" Margin="12">
+        <DrawingTextBlock Text="currentColor 跟随前景色；输入错误保留颜色" Foreground="White"/>
+      </DrawingBorder>
+    </DrawingStack>
+  </DrawingGrid>
+</DrawingUserControl>

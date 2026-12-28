@@ -1,0 +1,36 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTemplate x:Key="AntDesignNumberEditor" TargetType="{x:Type d:DrawingTextBox}"><d:DrawingTextBoxPresenter ClipToBounds="False" /></ControlTemplate>
+  <ControlTemplate x:Key="AntDesignNumberUp" TargetType="{x:Type d:DrawingRepeatButton}"><d:DrawingBorder Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False"><a:AntDesignInputGlyph Kind="Increase" Width="8" Height="8" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" /></d:DrawingBorder></ControlTemplate>
+  <ControlTemplate x:Key="AntDesignNumberDown" TargetType="{x:Type d:DrawingRepeatButton}"><d:DrawingBorder Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False"><a:AntDesignInputGlyph Kind="Decrease" Width="8" Height="8" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" /></d:DrawingBorder></ControlTemplate>
+  <ControlTheme x:Key="{x:Type d:DrawingNumericUpDown}" TargetType="{x:Type d:DrawingNumericUpDown}">
+    <Setter Property="Cursor" Value="IBeam" />
+    <Style Selector="^:disabled"><Setter Property="Cursor" Value="No" /></Style>
+    <Setter Property="Template"><ControlTemplate>
+      <a:AntDesignInputNumberLayout x:Name="PART_NumberLayout" ClipToBounds="False" Size="{TemplateBinding a:InputNumberAssist.Size}" Variant="{TemplateBinding a:InputNumberAssist.Variant}" Status="{TemplateBinding a:InputNumberAssist.Status}" ShowControls="{TemplateBinding a:InputNumberAssist.ShowControls}" AlwaysShowControls="{TemplateBinding a:InputNumberAssist.AlwaysShowControls}">
+        <a:AntDesignInteractionBorder x:Name="PART_NumberChrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" WaveEnabled="False" HaloEnabled="False" ClipToBounds="False" IsHitTestVisible="False">
+          <a:AntDesignInteractionBorder.Transitions><d:Transitions><d:BrushTransition Property="Background" Duration="0:0:0.15" /><d:BrushTransition Property="BorderBrush" Duration="0:0:0.15" /></d:Transitions></a:AntDesignInteractionBorder.Transitions>
+        </a:AntDesignInteractionBorder>
+        <d:DrawingTextBox x:Name="PART_TextBox" Theme="{x:Null}" Template="{StaticResource AntDesignNumberEditor}" Height="Auto" Padding="{TemplateBinding Padding}" BorderThickness="1" BorderBrush="Transparent" Background="Transparent" CornerRadius="0" ClipToBounds="False" IsReadOnly="{TemplateBinding IsReadOnly}" Placeholder="{TemplateBinding Placeholder}" Foreground="{TemplateBinding Foreground}" CaretBrush="{DynamicResource antd.caret}" SelectionBrush="{DynamicResource antd.selection}" />
+        <d:DrawingContentPresenter x:Name="PART_Prefix" Content="{TemplateBinding a:InputNumberAssist.Prefix}" Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" />
+        <d:DrawingContentPresenter x:Name="PART_Suffix" Content="{TemplateBinding a:InputNumberAssist.Suffix}" Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" />
+        <d:DrawingRepeatButton x:Name="PART_IncreaseButton" Theme="{x:Null}" Template="{StaticResource AntDesignNumberUp}" Focusable="False" IsEnabled="{TemplateBinding CanIncrease}" Padding="0" BorderThickness="0" Height="Auto" MinWidth="0" CornerRadius="0" Cursor="Hand" AutomationName="增加数值">
+          <d:DrawingRepeatButton.Transitions><d:Transitions><d:BrushTransition Property="Foreground" Duration="0:0:0.2" /><d:BrushTransition Property="Background" Duration="0:0:0.2" /></d:Transitions></d:DrawingRepeatButton.Transitions>
+        </d:DrawingRepeatButton>
+        <d:DrawingRepeatButton x:Name="PART_DecreaseButton" Theme="{x:Null}" Template="{StaticResource AntDesignNumberDown}" Focusable="False" IsEnabled="{TemplateBinding CanDecrease}" Padding="0" BorderThickness="0" Height="Auto" MinWidth="0" CornerRadius="0" Cursor="Hand" AutomationName="减少数值">
+          <d:DrawingRepeatButton.Transitions><d:Transitions><d:BrushTransition Property="Foreground" Duration="0:0:0.2" /><d:BrushTransition Property="Background" Duration="0:0:0.2" /></d:Transitions></d:DrawingRepeatButton.Transitions>
+        </d:DrawingRepeatButton>
+      </a:AntDesignInputNumberLayout>
+    </ControlTemplate></Setter>
+    <Setter Property="MinHeight" Value="{OnPlatform Default=0, Android={DynamicResource antd.touch-target.android}, IOS={DynamicResource antd.touch-target.ios}}" />
+    <Setter Property="Height" Value="{OnInteraction Default={DynamicResource antd.input-number.height}, Touch={DynamicResource antd.touch-target.coarse}}" /><Setter Property="MinWidth" Value="90" /><Setter Property="FontSize" Value="{DynamicResource antd.input-number.font-size}" /><Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="Padding" Value="{DynamicResource antd.input-number.padding}" />
+    <Setter Property="Background" Value="{DynamicResource antd.surface}" /><Setter Property="Foreground" Value="{DynamicResource antd.text}" /><Setter Property="BorderBrush" Value="{DynamicResource antd.border}" /><Setter Property="BorderThickness" Value="1" /><Setter Property="CornerRadius" Value="{DynamicResource antd.input-number.radius}" />
+    <Style Selector="^.small"><Setter Property="a:InputNumberAssist.Size" Value="Small" /></Style>
+    <Style Selector="^.large"><Setter Property="a:InputNumberAssist.Size" Value="Large" /></Style>
+    <Style Selector="^.filled"><Setter Property="a:InputNumberAssist.Variant" Value="Filled" /></Style>
+    <Style Selector="^.borderless"><Setter Property="a:InputNumberAssist.Variant" Value="Borderless" /></Style>
+    <Style Selector="^.underlined"><Setter Property="a:InputNumberAssist.Variant" Value="Underlined" /></Style>
+    <Style Selector="^.error"><Setter Property="a:InputNumberAssist.Status" Value="Error" /></Style>
+    <Style Selector="^.warning"><Setter Property="a:InputNumberAssist.Status" Value="Warning" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

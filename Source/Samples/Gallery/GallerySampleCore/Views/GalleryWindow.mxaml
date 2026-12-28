@@ -1,0 +1,11 @@
+<Window xmlns="http://www.microsugar.com/mxui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MicroSugar.Mxui.GallerySample.GalleryWindow"
+        Title="Mxui Gallery" Width="1280" Height="840">
+  <!--
+    窗口本身只是宿主：里面铺一个自绘场景（GalleryShell）。
+    这里保留一个原生 Grid 作为挂载点，是因为 DrawingContentView 只能通过构造函数
+    接管场景，无法在 mxaml 中声明；除此之外界面全部由自绘控件完成。
+  -->
+  <Grid x:Name="WindowRoot" />
+</Window>

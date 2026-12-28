@@ -1,0 +1,61 @@
+<Project>
+  <PropertyGroup Condition="'$(MxuiPlatform)' == 'Wasm'">
+    <MxuiWasmEnableDebugging Condition="'$(MxuiWasmEnableDebugging)' == '' and '$(Configuration)' == 'Debug' and '$(PublishAot)' != 'true' and '$(RunAOTCompilation)' != 'true'">true</MxuiWasmEnableDebugging>
+    <MxuiWasmEnableDebugging Condition="'$(Configuration)' != 'Debug' or '$(PublishAot)' == 'true' or '$(RunAOTCompilation)' == 'true'">false</MxuiWasmEnableDebugging>
+    <!-- Ordinary build boot assets default to a debug runtime even in Release.
+         Forward the framework setting so interpreter optimizations can run. -->
+    <WasmDebugLevel Condition="'$(WasmDebugLevel)' == '' and '$(MxuiWasmEnableDebugging)' == 'false'">0</WasmDebugLevel>
+  </PropertyGroup>
+  <!-- Use VS's native Web/Mono browser debugger, not a second debugger protocol.
+       These capabilities also route Apply Code Changes to the browser runtime. -->
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk.Web.ProjectSystem" Condition="'$(MxuiWasmEnableDebugging)' == 'true' and '$(MxuiPlatform)' == 'Wasm'" />
+  <ItemGroup Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiWasmEnableDebugging)' == 'true' and '$(_MxuiSelectedTargetFramework)' == 'net11.0' and '$(MxuiWasmDebugToolsVersion)' == ''">
+    <_MxuiWasmAspNetPack Include="@(KnownFrameworkReference->WithMetadataValue('Identity', 'Microsoft.AspNetCore.App')->WithMetadataValue('TargetFramework', '$(_MxuiSelectedTargetFramework)'))" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiWasmEnableDebugging)' == 'true'">
+    <DebuggerSupport>true</DebuggerSupport>
+    <MetadataUpdaterSupport>true</MetadataUpdaterSupport>
+    <WasmEnableHotReload>true</WasmEnableHotReload>
+    <MxuiWasmDebugToolsVersion Condition="'$(MxuiWasmDebugToolsVersion)' == '' and '$(_MxuiSelectedTargetFramework)' == 'net10.0'">10.0.13</MxuiWasmDebugToolsVersion>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiWasmEnableDebugging)' == 'true'">
+    <WasmEnvironmentVariable Include="DOTNET_MODIFIABLE_ASSEMBLIES" Value="debug" />
+    <ProjectCapability Include="WebAssembly" Exclude="@(ProjectCapability)" />
+    <!-- VS locates its supported browser debug transport through this package.
+         No Blazor libraries, targets or runtime assets enter the application. -->
+    <_MxuiWasmDebugToolsVersion Include="$(MxuiWasmDebugToolsVersion)" />
+    <_MxuiWasmDebugToolsVersion Include="@(_MxuiWasmAspNetPack->Metadata('LatestRuntimeFrameworkVersion'))" Condition="'$(MxuiWasmDebugToolsVersion)' == ''" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" PrivateAssets="all" IncludeAssets="none"
+                      Version="@(_MxuiWasmDebugToolsVersion)" Condition="'$(ManagePackageVersionsCentrally)' != 'true'" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" PrivateAssets="all" IncludeAssets="none"
+                      VersionOverride="@(_MxuiWasmDebugToolsVersion)" Condition="'$(ManagePackageVersionsCentrally)' == 'true'" />
+  </ItemGroup>
+  <!-- Only VS builds need its browser-refresh compatibility endpoint. dotnet
+       watch keeps its own SDK initializer and scripts remain unchanged. -->
+  <PropertyGroup Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiWasmEnableDebugging)' == 'true' and '$(BuildingInsideVisualStudio)' == 'true' and '$(Configuration)' == 'Debug' and '$(PublishAot)' != 'true' and '$(RunAOTCompilation)' != 'true'">
+    <_MxuiWasmHotReloadInitializer>$(MSBuildThisFileDirectory)WasmHotReload.lib.module.js</_MxuiWasmHotReloadInitializer>
+    <!-- .NET 11 SDKs also add a dotnet-watch initializer to ordinary Debug
+         builds. VS uses its own transport; no watch settings endpoint exists.
+         Keep the runtime agent enabled and suppress only that extra client. -->
+    <_DotNetWatchBrowserToolsEnabled Condition="'$(DOTNET_WATCH)' != '1'">false</_DotNetWatchBrowserToolsEnabled>
+  </PropertyGroup>
+  <Target Name="MxuiResolveWasmDebugInitializer" BeforeTargets="ResolveCoreStaticWebAssets"
+          DependsOnTargets="ResolveStaticWebAssetsConfiguration"
+          Condition="'$(_MxuiWasmHotReloadInitializer)' != '' and '$(DesignTimeBuild)' != 'true'">
+    <ItemGroup>
+      <_MxuiWasmHotReloadAsset Include="$(_MxuiWasmHotReloadInitializer)" RelativePath="_framework/Mxui.Wasm.HotReload.lib.module.js" />
+      <_MxuiWasmHotReloadAsset Update="@(_MxuiWasmHotReloadAsset)" OriginalItemSpec="%(Identity)" />
+    </ItemGroup>
+    <DefineStaticWebAssets CandidateAssets="@(_MxuiWasmHotReloadAsset)"
+                          SourceId="$(PackageId)" SourceType="Computed" ContentRoot="$(MSBuildThisFileDirectory)"
+                          BasePath="$(StaticWebAssetBasePath)" AssetKind="Build" CopyToPublishDirectory="Never"
+                          AssetTraitName="JSModule" AssetTraitValue="JSLibraryModule"
+                          PropertyOverrides="AssetTraitName;AssetTraitValue">
+      <Output TaskParameter="Assets" ItemName="StaticWebAsset" />
+      <Output TaskParameter="Assets" ItemName="_MxuiWasmHotReloadStaticAsset" />
+    </DefineStaticWebAssets>
+    <DefineStaticWebAssetEndpoints CandidateAssets="@(_MxuiWasmHotReloadStaticAsset)" ContentTypeMappings="@(StaticWebAssetContentTypeMapping)">
+      <Output TaskParameter="Endpoints" ItemName="StaticWebAssetEndpoint" />
+    </DefineStaticWebAssetEndpoints>
+  </Target>
+</Project>

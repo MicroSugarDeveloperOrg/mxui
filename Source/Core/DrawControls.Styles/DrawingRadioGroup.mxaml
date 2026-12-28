@@ -1,0 +1,62 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingRadioGroup}" TargetType="{x:Type d:DrawingRadioGroup}">
+    <Setter Property="ItemTemplate" Value="{x:Static a:AntDesignSegmentedText.Item}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource antd.corner-radius}" /><Setter Property="FontSize" Value="{DynamicResource antd.font-size}" />
+    <Setter Property="HorizontalAlignment" Value="Left" /><Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="Template"><ControlTemplate>
+      <a:AntDesignRadioGroupPresenter x:Name="PART_ItemsPresenter" ClipToBounds="False" />
+    </ControlTemplate></Setter>
+    <Style Selector="^[IsBlock=True]"><Setter Property="HorizontalAlignment" Value="Stretch" /></Style>
+    <Style Selector="^[Size=Small]"><Setter Property="CornerRadius" Value="4" /></Style>
+    <Style Selector="^[Size=Large]"><Setter Property="CornerRadius" Value="8" /></Style>
+    <Style Selector="^[OptionType=Button] /template/ a|AntDesignRadioGroupPresenter#PART_ItemsPresenter"><Setter Property="Spacing" Value="-1" /></Style>
+    <Style Selector="^:focus-visible /template/ d|DrawingRadioGroupItem:selected /template/ d|DrawingFocusAdorner#PART_FocusAdorner"><Setter Property="Opacity" Value="1" /></Style>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingRadioGroupItem}" TargetType="{x:Type d:DrawingRadioGroupItem}">
+    <Setter Property="Foreground" Value="{DynamicResource antd.text}" /><Setter Property="Background" Value="{DynamicResource antd.surface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource antd.border}" /><Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Height" Value="{DynamicResource antd.control-height}" /><Setter Property="FontSize" Value="{DynamicResource antd.font-size}" /><Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" /><Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="ClipToBounds" Value="False" /><Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingGrid ColumnDefinitions="24,*" IsHitTestVisible="False" ClipToBounds="False">
+        <a:AntDesignRadioIndicator x:Name="PART_Indicator" Width="16" Height="16" VerticalAlignment="Center" HorizontalAlignment="Left"
+            IsRound="True" CornerRadius="8" ClipToBounds="False" IsChecked="{TemplateBinding IsSelected}"
+            Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Foreground="{DynamicResource antd.text-light}" />
+        <d:DrawingContentPresenter x:Name="PART_ContentPresenter" DrawingGrid.Column="1" Foreground="{TemplateBinding Foreground}"
+            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="Center" />
+        <d:DrawingFocusAdorner x:Name="PART_FocusAdorner" Opacity="0" IsInset="True" Width="16" Height="16" HorizontalAlignment="Left" VerticalAlignment="Center" BorderThickness="1" BorderBrush="{DynamicResource antd.focus}" CornerRadius="8" />
+      </d:DrawingGrid>
+    </ControlTemplate></Setter>
+    <Style Selector="^:pointerover"><Setter Property="BorderBrush" Value="{DynamicResource antd.primary-hover}" /></Style>
+    <Style Selector="^:selected"><Setter Property="BorderBrush" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^[OptionType=Button]">
+      <Setter Property="Padding" Value="15,0" /><Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="Template"><ControlTemplate>
+        <d:DrawingGrid IsHitTestVisible="False" ClipToBounds="False">
+          <a:AntDesignInteractionBorder x:Name="PART_Chrome" WaveEnabled="False" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+              BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+            <a:AntDesignInteractionBorder.Transitions><d:Transitions>
+              <d:BrushTransition Property="Background" Duration="0:0:0.2" Easing="QuadraticEaseOut" />
+              <d:BrushTransition Property="BorderBrush" Duration="0:0:0.2" Easing="QuadraticEaseOut" />
+            </d:Transitions></a:AntDesignInteractionBorder.Transitions>
+            <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Foreground="{TemplateBinding Foreground}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+              <d:DrawingContentPresenter.Transitions><d:Transitions><d:BrushTransition Property="Foreground" Duration="0:0:0.2" Easing="QuadraticEaseOut" /></d:Transitions></d:DrawingContentPresenter.Transitions>
+            </d:DrawingContentPresenter>
+          </a:AntDesignInteractionBorder>
+          <d:DrawingFocusAdorner x:Name="PART_FocusAdorner" Opacity="0" Offset="2" BorderThickness="2" BorderBrush="{DynamicResource antd.focus}" CornerRadius="{TemplateBinding CornerRadius}" />
+        </d:DrawingGrid>
+      </ControlTemplate></Setter>
+    </Style>
+    <Style Selector="^[OptionType=Button]:pointerover"><Setter Property="Foreground" Value="{DynamicResource antd.primary-hover}" /><Setter Property="ZIndex" Value="2" /></Style>
+    <Style Selector="^[OptionType=Button]:selected"><Setter Property="Foreground" Value="{DynamicResource antd.primary}" /><Setter Property="ZIndex" Value="1" /></Style>
+    <Style Selector="^[OptionType=Button][ButtonStyle=Solid]:selected"><Setter Property="Background" Value="{DynamicResource antd.primary}" /><Setter Property="Foreground" Value="{DynamicResource antd.text-light}" /></Style>
+    <Style Selector="^[OptionType=Button]:selected:pointerover"><Setter Property="BorderBrush" Value="{DynamicResource antd.primary-hover}" /><Setter Property="Foreground" Value="{DynamicResource antd.primary-hover}" /><Setter Property="ZIndex" Value="2" /></Style>
+    <Style Selector="^[OptionType=Button][ButtonStyle=Solid]:selected:pointerover"><Setter Property="Background" Value="{DynamicResource antd.primary-hover}" /><Setter Property="Foreground" Value="{DynamicResource antd.text-light}" /></Style>
+    <Style Selector="^[OptionType=Button][Size=Small]"><Setter Property="Height" Value="24" /><Setter Property="Padding" Value="7,0" /></Style>
+    <Style Selector="^[OptionType=Button][Size=Large]"><Setter Property="Height" Value="40" /><Setter Property="FontSize" Value="16" /></Style>
+    <Style Selector="^:disabled"><Setter Property="Background" Value="{DynamicResource antd.surface-disabled}" /><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /><Setter Property="BorderBrush" Value="{DynamicResource antd.border}" /><Setter Property="Cursor" Value="No" /><Setter Property="ZIndex" Value="0" /></Style>
+    <Style Selector="^:disabled /template/ a|AntDesignRadioIndicator#PART_Indicator"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /></Style>
+    <Style Selector="^[OptionType=Button]:selected:disabled"><Setter Property="Background" Value="{DynamicResource antd.fill}" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

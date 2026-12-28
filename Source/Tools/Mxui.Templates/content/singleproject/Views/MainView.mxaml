@@ -1,0 +1,12 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:vm="using:MxuiSingleProject.ViewModels"
+ x:Class="MxuiSingleProject.Views.MainView" x:DataType="vm:MainViewModel">
+  <DrawingStack Spacing="16" Margin="24">
+    <DrawingTextBlock Text="Mxui single project" FontSize="28" />
+    <DrawingTextBlock Text="{Binding Platform}" />
+    <DrawingTextBlock Text="{Binding CountText}" />
+    <DrawingButton Content="Increment" Command="{Binding IncrementCommand}" />
+    <DrawingTextBox Text="One project, platform-specific entry points, shared drawing controls." />
+  </DrawingStack>
+</DrawingUserControl>

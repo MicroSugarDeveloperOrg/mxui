@@ -1,0 +1,120 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+<!--#if (UseWinForms) -->
+    <Platform Name="WinForms" />
+<!--#endif -->
+<!--#if (UseWinUI) -->
+    <Platform Name="WinUI" />
+<!--#endif -->
+<!--#if (UseGTK3) -->
+    <Platform Name="GTK3" />
+<!--#endif -->
+<!--#if (UseGTK4) -->
+    <Platform Name="GTK4" />
+<!--#endif -->
+<!--#if (UseAndroid) -->
+    <Platform Name="Android" />
+<!--#endif -->
+<!--#if (UseiOS) -->
+    <Platform Name="iOS" />
+<!--#endif -->
+<!--#if (UsemacOS) -->
+    <Platform Name="macOS" />
+<!--#endif -->
+<!--#if (UseWasm) -->
+    <Platform Name="Wasm" />
+<!--#endif -->
+<!--#if (UseLinuxDrm) -->
+    <Platform Name="LinuxDrm" />
+<!--#endif -->
+<!--#if (UseHarmonyOS) -->
+    <Platform Name="HarmonyOS" />
+<!--#endif -->
+  </Configurations>
+  <Project Path="MxuiPathNameToken.Shared/MxuiPathNameToken.Shared.csproj">
+    <Platform Project="Any CPU" />
+  </Project>
+<!--#if (UseWinForms) -->
+  <Project Path="MxuiPathNameToken.WinForms/MxuiPathNameToken.WinForms.csproj">
+    <Platform Project="Any CPU" />
+    <Build Project="false" />
+    <Build Solution="*|Any CPU" />
+    <Build Solution="*|WinForms" />
+  </Project>
+<!--#endif -->
+<!--#if (UseWinUI) -->
+  <Project Path="MxuiPathNameToken.WinUI/MxuiPathNameToken.WinUI.csproj">
+    <Platform Project="Any CPU" />
+    <Build Project="false" />
+    <Build Solution="*|Any CPU" />
+    <Build Solution="*|WinUI" />
+  </Project>
+<!--#endif -->
+<!--#if (UseGTK3) -->
+  <Project Path="MxuiPathNameToken.GTK/MxuiPathNameToken.GTK.csproj">
+    <Platform Project="Any CPU" />
+    <Build Project="false" />
+    <Build Solution="*|Any CPU" />
+    <Build Solution="*|GTK3" />
+  </Project>
+<!--#endif -->
+<!--#if (UseGTK4) -->
+  <Project Path="MxuiPathNameToken.GTK4/MxuiPathNameToken.GTK4.csproj">
+    <Platform Project="Any CPU" />
+    <Build Project="false" />
+    <Build Solution="*|Any CPU" />
+    <Build Solution="*|GTK4" />
+  </Project>
+<!--#endif -->
+<!--#if (UseAndroid) -->
+  <Project Path="MxuiPathNameToken.Android/MxuiPathNameToken.Android.csproj">
+    <Platform Project="Any CPU" />
+    <Build Project="false" />
+    <Build Solution="*|Any CPU" />
+    <Build Solution="*|Android" />
+    <Deploy Solution="*|Any CPU" />
+    <Deploy Solution="*|Android" />
+  </Project>
+<!--#endif -->
+<!--#if (UseiOS) -->
+  <Project Path="MxuiPathNameToken.iOS/MxuiPathNameToken.iOS.csproj">
+    <Platform Project="Any CPU" />
+    <Build Project="false" />
+    <Build Solution="*|Any CPU" />
+    <Build Solution="*|iOS" />
+  </Project>
+<!--#endif -->
+<!--#if (UsemacOS) -->
+  <Project Path="MxuiPathNameToken.macOS/MxuiPathNameToken.macOS.csproj">
+    <Platform Project="Any CPU" />
+    <Build Project="false" />
+    <Build Solution="*|Any CPU" />
+    <Build Solution="*|macOS" />
+  </Project>
+<!--#endif -->
+<!--#if (UseWasm) -->
+  <Project Path="MxuiPathNameToken.Wasm/MxuiPathNameToken.Wasm.csproj">
+    <Platform Project="Any CPU" />
+    <Build Project="false" />
+    <Build Solution="*|Any CPU" />
+    <Build Solution="*|Wasm" />
+  </Project>
+<!--#endif -->
+<!--#if (UseLinuxDrm) -->
+  <Project Path="MxuiPathNameToken.LinuxDrm/MxuiPathNameToken.LinuxDrm.csproj">
+    <Platform Project="Any CPU" />
+    <Build Project="false" />
+    <Build Solution="*|Any CPU" />
+    <Build Solution="*|LinuxDrm" />
+  </Project>
+<!--#endif -->
+<!--#if (UseHarmonyOS) -->
+  <Project Path="MxuiPathNameToken.HarmonyOS/MxuiPathNameToken.HarmonyOS.csproj">
+    <Platform Project="Any CPU" />
+    <Build Project="false" />
+    <Build Solution="*|Any CPU" />
+    <Build Solution="*|HarmonyOS" />
+  </Project>
+<!--#endif -->
+</Solution>

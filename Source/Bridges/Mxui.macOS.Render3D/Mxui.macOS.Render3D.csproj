@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0-macos</TargetFramework>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<RootNamespace>MicroSugar.Mxui.macOS.Rendering.ThreeD</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../../Core/Render.Shaders/Render.Shaders.csproj" />
+		<ProjectReference Include="../../Core/Render3D/Render3D.csproj" />
+		<ProjectReference Include="../Mxui.macOS/Mxui.macOS.csproj" />
+		<Compile Include="../../Shared/ProjectRenderShared/DrawingSessionCleanup.cs" Link="DrawingSessionCleanup.cs" />
+	</ItemGroup>
+	<Import Project="../../Shared/ProjectAppleRender3DShared/ProjectAppleRender3DShared.projitems" Label="Shared" />
+</Project>

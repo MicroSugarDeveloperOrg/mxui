@@ -1,0 +1,12 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:MicroSugar.Mxui.RenderSample.Views.Windows"
+    xmlns:vm="using:MicroSugar.Mxui.RenderSample.ViewModels" x:DataType="vm:TitleBarViewModel"
+    x:Class="MicroSugar.Mxui.RenderSample.Views.Windows.TitleBarSampleHeader">
+  <DrawingGrid ColumnDefinitions="*,160,Auto,Auto" ColumnSpacing="10" Margin="12,2,0,2">
+    <DrawingBorder x:Name="DragRegion" DrawingWindow.ChromeRole="Drag" Background="{DynamicResource antd.fill-tertiary}" CornerRadius="4" Padding="8,0">
+      <DrawingTextBlock Text="{Binding Caption}" VerticalAlignment="Center" Trimming="CharacterEllipsis" MaxLines="1" />
+    </DrawingBorder>
+    <DrawingTextBox x:Name="TitleEditor" DrawingWindow.ChromeRole="Client" DrawingGrid.Column="1" Text="{Binding SearchText, Mode=TwoWay}" Placeholder="标题栏搜索" VerticalAlignment="Center" Height="28" />
+    <DrawingButton DrawingGrid.Column="2" Content="执行" Command="{Binding HeaderCommand}" VerticalAlignment="Center" Height="28" />
+    <local:TitleBarCaptionButtons x:Name="CaptionButtons" DrawingGrid.Column="3" Theme="{DynamicResource {x:Type DrawingWindowCaptionButtons}}" Alternate="{Binding CustomCaptionStyle}" />
+  </DrawingGrid>
+</DrawingUserControl>

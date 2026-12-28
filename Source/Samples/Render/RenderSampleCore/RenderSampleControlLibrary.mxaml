@@ -1,0 +1,101 @@
+<d:DrawingUserControl xmlns:d="using:MicroSugar.Mxui.DrawControls"
+    xmlns:r="urn:mxui:drawing" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sample="using:MicroSugar.Mxui.RenderSample"
+    xmlns:assists="using:MicroSugar.Mxui.DrawControls.Styles.Assists"
+    xmlns:m="using:MicroSugar.Mxui.Markups"
+    x:Class="MicroSugar.Mxui.RenderSample.RenderSampleControlLibrary" x:DataType="sample:RenderSampleChoiceModel">
+  <d:DrawingUserControl.Resources>
+    <r:ResourceDictionary>
+      <x:String x:Key="markup.prefix">Markup / </x:String>
+      <r:Brush x:Key="markup.accent">#1677ff</r:Brush>
+      <r:FactoryResource x:Key="{x:Type d:DrawingButton}" Factory="AntDesignButtonTheme" />
+      <r:FactoryResource x:Key="choice-content" Factory="RenderSampleChoiceTemplate" />
+    </r:ResourceDictionary>
+  </d:DrawingUserControl.Resources>
+  <d:DrawingGrid x:Name="LibraryPanel" RowDefinitions="24,44,44,44,88,120,44,136" ColumnDefinitions="210,*" ColumnSpacing="16" RowSpacing="8">
+    <d:DrawingTextBlock Text="{sample:Caption 'Lookless controls / alignment / scoped theme', Prefix={m:Resource markup.prefix}}"
+        Foreground="{m:Resource markup.accent, IsDynamic=True}" Height="24" DrawingGrid.ColumnSpan="2" />
+    <d:DrawingToggleButton x:Name="Toggle" Content="Toggle button" IsChecked="{Binding Enabled}" DrawingGrid.Row="1" Width="190" />
+    <d:DrawingCheckBox x:Name="ThreeState" Content="Three-state check box" IsThreeState="True" IsChecked="{x:Null}" DrawingGrid.Row="1" DrawingGrid.Column="1" />
+    <d:DrawingStack DrawingGrid.Row="2" Orientation="Horizontal" Spacing="16" DrawingGrid.ColumnSpan="2">
+      <d:DrawingRadioButton Content="Option A" GroupName="sample-options" IsChecked="True" Width="150" />
+      <d:DrawingRadioButton Content="Option B" GroupName="sample-options" Width="150" />
+      <d:DrawingCheckBox x:Name="LocalDark" Content="Local dark theme" Width="190" />
+    </d:DrawingStack>
+    <d:DrawingButton Content="{Binding Choice}" ContentTemplate="{StaticResource choice-content}" AutomationName="Data-template content" DrawingGrid.Row="3" Width="190" />
+    <d:DrawingButton Content="Content at right / bottom" HorizontalContentAlignment="Right" VerticalContentAlignment="Bottom"
+        Padding="12,4,18,8" Height="40" DrawingGrid.Row="3" DrawingGrid.Column="1" />
+    <d:DrawingButton DrawingGrid.Row="4" Width="190" Height="72" HorizontalAlignment="Center" VerticalAlignment="Center">
+      <d:DrawingGrid ColumnDefinitions="24,*" Height="24">
+        <d:DrawingBorder Background="#ffffff" CornerRadius="4" Width="16" Height="16" VerticalAlignment="Center" />
+        <d:DrawingTextBlock Text="Icon + content" Foreground="White" DrawingGrid.Column="1" VerticalAlignment="Center" />
+      </d:DrawingGrid>
+    </d:DrawingButton>
+    <d:DrawingTextBox Text="Centered editor / 中文" Padding="12,6" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+        Height="72" DrawingGrid.Row="4" DrawingGrid.Column="1" />
+    <d:DrawingListBox x:Name="Choices" ItemsSource="{Binding Choices}" SelectedIndex="{Binding SelectedChoiceIndex}"
+        SelectionMode="Multiple,Toggle" Height="112" ItemExtent="32" DrawingGrid.Row="5" />
+    <d:DrawingStack DrawingGrid.Row="5" DrawingGrid.Column="1" Spacing="4">
+      <d:DrawingTextBlock Text="Click / Ctrl / Shift / arrows / Ctrl+A" />
+      <d:DrawingTextBlock x:Name="SelectionSummary" Text="No selection" />
+      <d:DrawingStack Orientation="Horizontal" Spacing="8">
+        <d:DrawingButton x:Name="AddChoice" Content="Add item" Width="100" />
+        <d:DrawingButton x:Name="RemoveChoices" Content="Remove selected" Width="150" />
+      </d:DrawingStack>
+    </d:DrawingStack>
+    <d:DrawingStack DrawingGrid.Row="6" DrawingGrid.ColumnSpan="2">
+      <d:DrawingStack.Resources>
+        <r:ResourceDictionary>
+          <r:ControlTheme x:Key="{x:Type d:DrawingButton}" TargetType="{x:Type d:DrawingButton}">
+            <r:Setter Property="Background" Value="{DynamicResource antd.surface}" />
+            <r:Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+            <r:Setter Property="Padding" Value="12,6" />
+            <r:Setter Property="HorizontalContentAlignment" Value="Center" />
+            <r:Setter Property="Template">
+              <r:ControlTemplate>
+                <d:DrawingBorder Name="PART_Chrome" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                  <d:DrawingGrid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                    <d:DrawingContentPresenter Content="‹" Foreground="{TemplateBinding Foreground}" />
+                    <d:DrawingContentPresenter Name="PART_Caption" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                        Foreground="{TemplateBinding Foreground}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" DrawingGrid.Column="1" />
+                    <d:DrawingContentPresenter Content="›" Foreground="{TemplateBinding Foreground}" DrawingGrid.Column="2" />
+                  </d:DrawingGrid>
+                </d:DrawingBorder>
+              </r:ControlTemplate>
+            </r:Setter>
+            <r:Style Selector="^.primary">
+              <r:Setter Property="sample:RenderSampleButtonAssists.HoverBrush" Value="{Binding Accent, Source={x:Static sample:RenderSamplePalette.Current}}" />
+              <r:Style Selector="^:pointerover">
+                <r:Style Selector="^ /template/ DrawingBorder#PART_Chrome">
+                  <r:Setter Property="Background" Value="{TemplateBinding sample:RenderSampleButtonAssists.HoverBrush}" />
+                </r:Style>
+              </r:Style>
+            </r:Style>
+          </r:ControlTheme>
+        </r:ResourceDictionary>
+      </d:DrawingStack.Resources>
+      <d:DrawingButton x:Name="TemplateDemo" Content="Static XAML / three slots / hover part style" Classes="primary" Height="40" />
+    </d:DrawingStack>
+    <d:DrawingStack DrawingGrid.Row="7" DrawingGrid.ColumnSpan="2" Spacing="8">
+      <d:DrawingStack Orientation="Horizontal" Spacing="8">
+        <d:DrawingButton Content="Default" Width="140" />
+        <d:DrawingButton Content="Primary" Classes="primary" Width="140" />
+        <d:DrawingButton Content="Text" Classes="text" Width="140" />
+        <d:DrawingButton Content="Link" Classes="link" Width="140" />
+      </d:DrawingStack>
+      <d:DrawingStack Orientation="Horizontal" Spacing="8">
+        <d:DrawingButton Content="Error" Classes="error" Width="140" />
+        <d:DrawingButton Content="Warning" Classes="warning" Width="140" />
+        <d:DrawingButton Content="Success" Classes="success" Width="140" />
+        <d:DrawingButton Content="Disabled" Classes="primary" IsEnabled="False" Width="140" />
+      </d:DrawingStack>
+      <d:DrawingStack Orientation="Horizontal" Spacing="8">
+        <d:DrawingButton Content="Primary error" Classes="primary error" Width="140" />
+        <d:DrawingButton Content="Primary warning" Classes="primary warning" Width="140" />
+        <d:DrawingButton Content="Primary success" Classes="primary success" Width="140" />
+        <d:DrawingButton Content="Three slots" Classes="primary right-angle" Width="140"
+            assists:ControlAssist.InnerLeftContent="‹" assists:ControlAssist.InnerRightContent="›" />
+      </d:DrawingStack>
+    </d:DrawingStack>
+  </d:DrawingGrid>
+</d:DrawingUserControl>

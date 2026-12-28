@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<OutputType>WinExe</OutputType>
+		<RootNamespace>MicroSugar.Mxui.HotReloadSample</RootNamespace>
+		<UseWindowsForms>true</UseWindowsForms>
+		<PlatformTarget>x64</PlatformTarget>
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../HotReloadSample.Shared/HotReloadSample.Shared.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.WinForms/Mxui.WinForms.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.WinForms.Render/Mxui.WinForms.Render.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.WinForms.Render.Direct2D/Mxui.WinForms.Render.Direct2D.csproj" />
+		<ProjectReference Include="../../../Core/Mxui.HotReload/Mxui.HotReload.csproj" Condition="'$(Configuration)' == 'Debug' and '$(PublishAot)' != 'true' and '$(RunAOTCompilation)' != 'true'" />
+	</ItemGroup>
+	<Import Project="../../../../Build/Mxui.Drawing.Style.targets" />
+	<Import Project="../../../../Build/Mxui.HotReload.targets" />
+</Project>

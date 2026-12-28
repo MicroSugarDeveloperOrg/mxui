@@ -1,0 +1,11 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingSoundWave}" TargetType="{x:Type d:DrawingSoundWave}">
+    <Setter Property="MinHeight" Value="100"/><Setter Property="MinWidth" Value="160"/>
+    <Setter Property="Foreground" Value="{DynamicResource antd.primary}"/><Setter Property="AccentBrush" Value="{DynamicResource antd.primary-hover}"/>
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}" ClipToBounds="True">
+        <a:AntDesignSoundWaveVisual x:Name="PART_Wave" IsHitTestVisible="False" IsActive="{TemplateBinding IsPlaying}" Mode="{TemplateBinding Mode}" Amplitude="{TemplateBinding Amplitude}" Speed="{TemplateBinding Speed}" Detail="{TemplateBinding Detail}" LineCount="{TemplateBinding LineCount}" LineWidth="{TemplateBinding LineWidth}" HasGlow="{TemplateBinding HasGlow}" Foreground="{TemplateBinding Foreground}" AccentBrush="{TemplateBinding AccentBrush}"/>
+      </d:DrawingBorder>
+    </ControlTemplate></Setter>
+  </ControlTheme>
+</ResourceDictionary>

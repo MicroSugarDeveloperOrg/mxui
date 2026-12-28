@@ -1,0 +1,25 @@
+<ControlTemplate xmlns="urn:mxui:drawing-template" xmlns:d="urn:mxui:drawing"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" TargetType="DrawingContentControl">
+  <d:DrawingPanel>
+    <d:DrawingPanel.Resources>
+      <d:DrawingButton x:Key="stored" content="{x:Null}" />
+      <d:DrawingButton x:Key="clone" x:Shared="False" content="{}{Binding Caption}" />
+      <d:DrawingButton x:Key="boundClone" x:Shared="False"
+                       content="{Binding TargetNullValue={}{x:Null}, Path=Caption, FallbackValue={x:Null}, Mode=OneWay, StringFormat='[{0}]'}" />
+      <x:Double x:Key="staticWidth">{x:Static Values.Width}</x:Double>
+      <d:DrawingButton x:Key="staticClone" x:Shared="False" content="{x:Static Values.Caption}" width="{StaticResource staticWidth}" />
+    </d:DrawingPanel.Resources>
+    <d:DrawingButton x:Name="escaped" content="{}{Binding Caption}" />
+    <d:DrawingButton x:Name="nullPart" content="{x:Null}" />
+    <d:DrawingButton x:Name="bound" content="{Binding Path=Caption, FallbackValue={x:Null}, TargetNullValue={}{x:Null}, Mode=OneWay, StringFormat='[{0}]'}" />
+    <d:DrawingContentControl x:Name="nullHost"><d:DrawingContentControl.Content>{x:Null}</d:DrawingContentControl.Content></d:DrawingContentControl>
+    <d:DrawingScrollViewer x:Name="nullScroll"><d:DrawingScrollViewer.Items>{x:Null}</d:DrawingScrollViewer.Items></d:DrawingScrollViewer>
+    <d:DrawingContentControl x:Name="cloneHost"><d:DrawingContentControl.Content>{StaticResource clone}</d:DrawingContentControl.Content></d:DrawingContentControl>
+    <d:DrawingContentControl x:Name="boundCloneHost"><d:DrawingContentControl.Content>{StaticResource boundClone}</d:DrawingContentControl.Content></d:DrawingContentControl>
+    <d:DrawingContentControl x:Name="resourceHost"><d:DrawingContentControl.Content>{StaticResource stored}</d:DrawingContentControl.Content></d:DrawingContentControl>
+    <d:DrawingButton x:Name="staticPart" content="{x:Static Values.Caption}" width="{x:Static Values.Width}" />
+    <d:DrawingButton x:Name="staticBound" width="{Binding Caption, Converter=TextLength, ConverterParameter={x:Static Values.Offset}, FallbackValue={x:Static Values.Width}, TargetNullValue={x:Static Values.Width}}" />
+    <d:DrawingButton x:Name="nullableParameter" content="{Binding Caption, Converter=AppendNullable, ConverterParameter={x:Null}, StringFormat='Value:{0}'}" />
+    <d:DrawingContentControl x:Name="staticCloneHost"><d:DrawingContentControl.Content>{StaticResource staticClone}</d:DrawingContentControl.Content></d:DrawingContentControl>
+  </d:DrawingPanel>
+</ControlTemplate>

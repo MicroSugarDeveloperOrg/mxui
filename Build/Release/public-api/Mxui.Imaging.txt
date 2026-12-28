@@ -1,0 +1,109 @@
+package Mxui.Imaging
+assembly lib/netstandard2.0/Mxui.Imaging.dll
+MicroSugar.Mxui.Imaging.ImageLoadStage.Completed = 2
+MicroSugar.Mxui.Imaging.ImageLoadStage.Decoding = 1
+MicroSugar.Mxui.Imaging.ImageLoadStage.Reading = 0
+MicroSugar.Mxui.Imaging.ImageSequence! MicroSugar.Mxui.Imaging.IImageSequenceDecoder.Decode(byte[]! encoded, MicroSugar.Mxui.Imaging.ImageRequest! request, MicroSugar.Mxui.Imaging.ImageDecodeLimits! limits, System.Threading.CancellationToken cancellationToken)
+System.Threading.Tasks.Task! MicroSugar.Mxui.Imaging.IEncodedImageCache.RemoveAsync(string! key, System.Threading.CancellationToken cancellationToken)
+System.Threading.Tasks.Task! MicroSugar.Mxui.Imaging.IEncodedImageCache.StoreAsync(string! key, MicroSugar.Mxui.Imaging.EncodedImageCacheEntry! entry, System.Threading.CancellationToken cancellationToken)
+System.Threading.Tasks.Task<MicroSugar.Mxui.Imaging.EncodedImageCacheEntry?>! MicroSugar.Mxui.Imaging.IEncodedImageCache.ReadAsync(string! key, System.Threading.CancellationToken cancellationToken)
+System.Threading.Tasks.Task<MicroSugar.Mxui.Imaging.ImageSequence!>! MicroSugar.Mxui.Imaging.IAsyncImageSequenceDecoder.DecodeAsync(byte[]! encoded, MicroSugar.Mxui.Imaging.ImageRequest! request, MicroSugar.Mxui.Imaging.ImageDecodeLimits! limits, System.Threading.CancellationToken cancellationToken)
+System.Threading.Tasks.Task<System.IO.Stream!>! MicroSugar.Mxui.Imaging.IImageAssetReader.OpenAsync(string! asset, System.Threading.CancellationToken cancellationToken)
+public MicroSugar.Mxui.ImageSource! MicroSugar.Mxui.Imaging.ImageRequest.Source { get; }
+public MicroSugar.Mxui.Imaging.DelegateImageAssetReader.DelegateImageAssetReader(System.Func<string!, System.Threading.CancellationToken, System.Threading.Tasks.Task<System.IO.Stream!>!>! open)
+public MicroSugar.Mxui.Imaging.EmbeddedImageAssetReader.EmbeddedImageAssetReader(System.Reflection.Assembly! assembly, string! prefix)
+public MicroSugar.Mxui.Imaging.EncodedImageCacheEntry.EncodedImageCacheEntry(byte[]! bytes, System.DateTimeOffset expires, [string? entityTag = null], [System.DateTimeOffset? lastModified = null], [System.TimeSpan? freshnessLifetime = null], [bool mustRevalidate = false])
+public MicroSugar.Mxui.Imaging.FileEncodedImageCache.FileEncodedImageCache(string! directory, [long maximumBytes = 268435456], [int maximumEntryBytes = 33554432])
+public MicroSugar.Mxui.Imaging.IEncodedImageCache? MicroSugar.Mxui.Imaging.ImagePipelineOptions.EncodedCache { get; set; }
+public MicroSugar.Mxui.Imaging.IImageAssetReader? MicroSugar.Mxui.Imaging.ImagePipelineOptions.Assets { get; set; }
+public MicroSugar.Mxui.Imaging.IImageSequenceDecoder? MicroSugar.Mxui.Imaging.ImagePipelineOptions.Decoder { get; set; }
+public MicroSugar.Mxui.Imaging.ImageDecodeLimits! MicroSugar.Mxui.Imaging.ImagePipelineOptions.DecodeLimits { get; set; }
+public MicroSugar.Mxui.Imaging.ImageDecodeLimits.ImageDecodeLimits([long maximumSourcePixels = 16777216], [long maximumFrameBytes = 134217728], [int maximumFrames = 512])
+public MicroSugar.Mxui.Imaging.ImageFrame.ImageFrame(MicroSugar.Mxui.Rendering.DrawingImage! pixels, System.TimeSpan duration)
+public MicroSugar.Mxui.Imaging.ImageLoadProgress.ImageLoadProgress(MicroSugar.Mxui.Imaging.ImageLoadStage stage, long bytesRead, [long? totalBytes = null], [bool fromCache = false])
+public MicroSugar.Mxui.Imaging.ImageLoadStage MicroSugar.Mxui.Imaging.ImageLoadProgress.Stage { get; }
+public MicroSugar.Mxui.Imaging.ImageLoadStage.ImageLoadStage()
+public MicroSugar.Mxui.Imaging.ImageLoadingConfiguration.ImageLoadingConfiguration()
+public MicroSugar.Mxui.Imaging.ImagePipeline.ImagePipeline([MicroSugar.Mxui.Imaging.ImagePipelineOptions? options = null])
+public MicroSugar.Mxui.Imaging.ImagePipelineOptions! MicroSugar.Mxui.Imaging.ImageLoadingConfiguration.Options { get; }
+public MicroSugar.Mxui.Imaging.ImagePipelineOptions.ImagePipelineOptions()
+public MicroSugar.Mxui.Imaging.ImageRequest.ImageRequest(MicroSugar.Mxui.ImageSource! source, [int maximumWidth = 0], [int maximumHeight = 0], [bool animate = true], [string! partition = ""], [string! revision = ""], [System.Collections.Generic.IReadOnlyDictionary<string!, string!>? headers = null], [bool useCache = true])
+public MicroSugar.Mxui.Imaging.ImageSequence.ImageSequence(System.Collections.Generic.IEnumerable<MicroSugar.Mxui.Imaging.ImageFrame!>! frames, [int playCount = 1])
+public MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Imaging.ImageFrame.Pixels { get; }
+public MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Imaging.ImagePipeline.Load(MicroSugar.Mxui.ImageSource! source)
+public MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Imaging.ImagePipeline.Load(MicroSugar.Mxui.ImageSource! source, int maxPixelWidth, int maxPixelHeight)
+public System.Action<MicroSugar.Mxui.ApplicationExtensionContext!>! MicroSugar.Mxui.Imaging.ImageLoadingConfiguration.Compile()
+public System.Collections.Generic.IReadOnlyDictionary<string!, string!>! MicroSugar.Mxui.Imaging.ImageRequest.Headers { get; }
+public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Imaging.ImageFrame!>! MicroSugar.Mxui.Imaging.ImageSequence.Frames { get; }
+public System.DateTimeOffset MicroSugar.Mxui.Imaging.EncodedImageCacheEntry.Expires { get; }
+public System.DateTimeOffset? MicroSugar.Mxui.Imaging.EncodedImageCacheEntry.LastModified { get; }
+public System.Net.Http.HttpClient? MicroSugar.Mxui.Imaging.ImagePipelineOptions.HttpClient { get; set; }
+public System.Threading.Tasks.Task! MicroSugar.Mxui.Imaging.FileEncodedImageCache.RemoveAsync(string! key, System.Threading.CancellationToken cancellationToken)
+public System.Threading.Tasks.Task! MicroSugar.Mxui.Imaging.FileEncodedImageCache.StoreAsync(string! key, MicroSugar.Mxui.Imaging.EncodedImageCacheEntry! entry, System.Threading.CancellationToken cancellationToken)
+public System.Threading.Tasks.Task<MicroSugar.Mxui.Imaging.EncodedImageCacheEntry?>! MicroSugar.Mxui.Imaging.FileEncodedImageCache.ReadAsync(string! key, System.Threading.CancellationToken cancellationToken)
+public System.Threading.Tasks.Task<MicroSugar.Mxui.Imaging.ImageSequence!>! MicroSugar.Mxui.Imaging.ImagePipeline.LoadAsync(MicroSugar.Mxui.Imaging.ImageRequest! request, System.IProgress<MicroSugar.Mxui.Imaging.ImageLoadProgress!>? progress, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<MicroSugar.Mxui.Imaging.ImageSequence!>! MicroSugar.Mxui.Imaging.ImagePipeline.LoadAsync(MicroSugar.Mxui.Imaging.ImageRequest! request, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<MicroSugar.Mxui.Rendering.DrawingImage!>! MicroSugar.Mxui.Imaging.ImagePipeline.LoadAsync(MicroSugar.Mxui.ImageSource! source, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<MicroSugar.Mxui.Rendering.DrawingImage!>! MicroSugar.Mxui.Imaging.ImagePipeline.LoadAsync(MicroSugar.Mxui.ImageSource! source, int maxPixelWidth, int maxPixelHeight, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<System.IO.Stream!>! MicroSugar.Mxui.Imaging.DelegateImageAssetReader.OpenAsync(string! asset, System.Threading.CancellationToken cancellationToken)
+public System.Threading.Tasks.Task<System.IO.Stream!>! MicroSugar.Mxui.Imaging.EmbeddedImageAssetReader.OpenAsync(string! asset, System.Threading.CancellationToken cancellationToken)
+public System.TimeSpan MicroSugar.Mxui.Imaging.EncodedImageCacheEntry.FreshnessLifetime { get; }
+public System.TimeSpan MicroSugar.Mxui.Imaging.ImageFrame.Duration { get; }
+public System.TimeSpan MicroSugar.Mxui.Imaging.ImagePipelineOptions.CacheLifetime { get; set; }
+public System.TimeSpan MicroSugar.Mxui.Imaging.ImagePipelineOptions.Timeout { get; set; }
+public System.TimeSpan MicroSugar.Mxui.Imaging.ImageSequence.Duration { get; }
+public bool MicroSugar.Mxui.Imaging.EncodedImageCacheEntry.MustRevalidate { get; }
+public bool MicroSugar.Mxui.Imaging.ImageLoadProgress.FromCache { get; }
+public bool MicroSugar.Mxui.Imaging.ImageRequest.Animate { get; }
+public bool MicroSugar.Mxui.Imaging.ImageRequest.Equals(MicroSugar.Mxui.Imaging.ImageRequest? other)
+public bool MicroSugar.Mxui.Imaging.ImageRequest.UseCache { get; }
+public byte[]! MicroSugar.Mxui.Imaging.EncodedImageCacheEntry.CopyBytes()
+public enum MicroSugar.Mxui.Imaging.ImageLoadStage : int
+public event System.EventHandler<System.Exception!>? MicroSugar.Mxui.Imaging.ImagePipeline.EncodedCacheFailed
+public int MicroSugar.Mxui.Imaging.EncodedImageCacheEntry.Length { get; }
+public int MicroSugar.Mxui.Imaging.ImageDecodeLimits.MaximumFrames { get; }
+public int MicroSugar.Mxui.Imaging.ImagePipeline.CachedCount { get; }
+public int MicroSugar.Mxui.Imaging.ImagePipelineOptions.MaximumConcurrentLoads { get; set; }
+public int MicroSugar.Mxui.Imaging.ImagePipelineOptions.RetryCount { get; set; }
+public int MicroSugar.Mxui.Imaging.ImageRequest.MaximumHeight { get; }
+public int MicroSugar.Mxui.Imaging.ImageRequest.MaximumWidth { get; }
+public int MicroSugar.Mxui.Imaging.ImageSequence.FrameAt(System.TimeSpan elapsed, bool repeat, out bool completed)
+public int MicroSugar.Mxui.Imaging.ImageSequence.PlayCount { get; }
+public interface MicroSugar.Mxui.Imaging.IAsyncImageSequenceDecoder implements MicroSugar.Mxui.Imaging.IImageSequenceDecoder
+public interface MicroSugar.Mxui.Imaging.IEncodedImageCache
+public interface MicroSugar.Mxui.Imaging.IImageAssetReader
+public interface MicroSugar.Mxui.Imaging.IImageSequenceDecoder
+public long MicroSugar.Mxui.Imaging.ImageDecodeLimits.MaximumFrameBytes { get; }
+public long MicroSugar.Mxui.Imaging.ImageDecodeLimits.MaximumSourcePixels { get; }
+public long MicroSugar.Mxui.Imaging.ImageLoadProgress.BytesRead { get; }
+public long MicroSugar.Mxui.Imaging.ImagePipeline.CachedBytes { get; }
+public long MicroSugar.Mxui.Imaging.ImagePipelineOptions.MaximumCacheBytes { get; set; }
+public long MicroSugar.Mxui.Imaging.ImagePipelineOptions.MaximumEncodedBytes { get; set; }
+public long MicroSugar.Mxui.Imaging.ImageSequence.ByteSize { get; }
+public long? MicroSugar.Mxui.Imaging.ImageLoadProgress.TotalBytes { get; }
+public override bool MicroSugar.Mxui.Imaging.ImageRequest.Equals(object? obj)
+public override int MicroSugar.Mxui.Imaging.ImageRequest.GetHashCode()
+public sealed class MicroSugar.Mxui.Imaging.DelegateImageAssetReader implements MicroSugar.Mxui.Imaging.IImageAssetReader
+public sealed class MicroSugar.Mxui.Imaging.EmbeddedImageAssetReader implements MicroSugar.Mxui.Imaging.IImageAssetReader
+public sealed class MicroSugar.Mxui.Imaging.EncodedImageCacheEntry
+public sealed class MicroSugar.Mxui.Imaging.FileEncodedImageCache implements MicroSugar.Mxui.Imaging.IEncodedImageCache
+public sealed class MicroSugar.Mxui.Imaging.ImageDecodeLimits
+public sealed class MicroSugar.Mxui.Imaging.ImageFrame
+public sealed class MicroSugar.Mxui.Imaging.ImageLoadProgress
+public sealed class MicroSugar.Mxui.Imaging.ImageLoadingConfiguration implements MicroSugar.Mxui.IApplicationBuilderExtension
+public sealed class MicroSugar.Mxui.Imaging.ImagePipeline implements MicroSugar.Mxui.Rendering.IAsyncDrawingImageSourceLoader implements MicroSugar.Mxui.Rendering.IAsyncOnlyDrawingImageSourceLoader implements MicroSugar.Mxui.Rendering.IDrawingImageSourceLoader implements MicroSugar.Mxui.Rendering.ISizedDrawingImageSourceLoader implements System.IDisposable
+public sealed class MicroSugar.Mxui.Imaging.ImagePipelineOptions
+public sealed class MicroSugar.Mxui.Imaging.ImageRequest implements System.IEquatable<MicroSugar.Mxui.Imaging.ImageRequest!>
+public sealed class MicroSugar.Mxui.Imaging.ImageSequence
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.Imaging.ImageLoading.UseImageLoading(this MicroSugar.Mxui.ApplicationBuilder! builder, [System.Action<MicroSugar.Mxui.Imaging.ImageLoadingConfiguration!>? configure = null])
+public static MicroSugar.Mxui.Imaging.ImagePipeline! MicroSugar.Mxui.Imaging.ImageLoading.For(MicroSugar.Mxui.IMxuiApplication! app)
+public static bool MicroSugar.Mxui.Imaging.ImageLoading.TryGet(MicroSugar.Mxui.IMxuiApplication! app, out MicroSugar.Mxui.Imaging.ImagePipeline? pipeline)
+public static class MicroSugar.Mxui.Imaging.ImageCacheIdentity
+public static class MicroSugar.Mxui.Imaging.ImageLoading
+public static string! MicroSugar.Mxui.Imaging.ImageCacheIdentity.ForEncoded(MicroSugar.Mxui.Imaging.ImageRequest! request)
+public string! MicroSugar.Mxui.Imaging.ImageRequest.Partition { get; }
+public string! MicroSugar.Mxui.Imaging.ImageRequest.Revision { get; }
+public string? MicroSugar.Mxui.Imaging.EncodedImageCacheEntry.EntityTag { get; }
+public void MicroSugar.Mxui.Imaging.ImageDecodeLimits.Validate(int width, int height, int frames)
+public void MicroSugar.Mxui.Imaging.ImagePipeline.Clear()
+public void MicroSugar.Mxui.Imaging.ImagePipeline.Dispose()

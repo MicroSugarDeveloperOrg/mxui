@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>MicroSugar.Mxui.HarmonyOS.Native.Tests</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <Import Project="$(BuildToolsDirectory)Directory.build.common.test.props" />
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Bridges\Mxui.HarmonyOS.Native\Mxui.HarmonyOS.Native.csproj" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="MSTest.TestAdapter" />
+    <PackageReference Include="MSTest.TestFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\Scripts\harmonyos\native\ohos_openssl_symbols.h" Link="ohos_openssl_symbols.h" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\..\Build\HarmonyOS\openssl\Version.props" Link="openssl\Version.props" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\..\Build\HarmonyOS\openssl\**\*.a" LinkBase="openssl" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<RootNamespace>MicroSugar.Mxui.DrawControls.Styles</RootNamespace>
+		<MxuiResourceIndexOutput>$(OutputPath)$(TargetFramework)/assets/DrawControls.Styles.mxuiassets.json</MxuiResourceIndexOutput>
+		<MxuiCompilerMetadataIndexOutput>$(OutputPath)$(TargetFramework)/assets/DrawControls.Styles.mxuimetadata.json</MxuiCompilerMetadataIndexOutput>
+	</PropertyGroup>
+	<ItemGroup>
+		<InternalsVisibleTo Include="Core.ContractTests" />
+		<None Update="ThirdPartyNotices/AntDesignColors.txt" Pack="true" PackagePath="ThirdPartyNotices/" />
+		<ProjectReference Include="../Core/Core.csproj" />
+		<ProjectReference Include="../DrawControls/DrawControls.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<MxuiResource Include="Drawing*.mxaml;AntDesignResources.mxaml;Assets/**/*.mxaml;Assets/**/*.mxcss" />
+		<MxuiCompilerMetadata Include="AntDesignAppearance.symbols.json" />
+		<MxuiXaml Include="Drawing*.mxaml">
+			<OutputFile>$(IntermediateOutputPath)%(Filename).g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.DrawControls.Styles</Namespace>
+			<ClassName>%(Filename)Resources</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="AntDesignResources.mxaml">
+			<OutputFile>$(IntermediateOutputPath)%(Filename).g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.DrawControls.Styles</Namespace>
+			<ClassName>%(Filename)</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="Assets/AntDesignPalette.mxaml">
+			<OutputFile>$(IntermediateOutputPath)AntDesignPaletteResources.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.DrawControls.Styles</Namespace>
+			<ClassName>AntDesignPaletteResources</ClassName>
+		</MxuiXaml>
+	</ItemGroup>
+	<Import Project="../../../Build/Mxui.Drawing.Style.targets" />
+</Project>

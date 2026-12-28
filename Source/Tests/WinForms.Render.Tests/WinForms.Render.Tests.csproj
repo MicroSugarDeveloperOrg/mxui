@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<UseWindowsForms>true</UseWindowsForms>
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+	<Import Project="$(BuildToolsDirectory)Directory.build.common.test.props" />
+	<ItemGroup>
+		<Compile Include="../Shared/ThemeParts.cs" Link="Shared/ThemeParts.cs" />
+		<Compile Include="../../Bridges/Mxui.WinForms/WindowShapeRegion.cs" Link="Platform/WindowShapeRegion.cs" />
+		<Compile Include="../Shared/DrawingPickerTestTemplates.cs" Link="TestSupport/DrawingPickerTestTemplates.cs" />
+		<FrameworkReference Include="Microsoft.WindowsDesktop.App.WPF" />
+		<ProjectReference Include="../../Core/DrawControls/DrawControls.csproj" />
+		<ProjectReference Include="../../Core/Mxui.HotReload/Mxui.HotReload.csproj" />
+		<ProjectReference Include="../../Samples/Render/RenderSampleCore/RenderSampleCore.csproj" />
+		<ProjectReference Include="../../Core/DrawControls.Styles/DrawControls.Styles.csproj" />
+		<ProjectReference Include="../../Core/Render.Direct3D11/Render.Direct3D11.csproj" />
+		<PackageReference Include="Microsoft.NET.Test.Sdk" />
+		<PackageReference Include="MSTest.TestAdapter" />
+		<PackageReference Include="MSTest.TestFramework" />
+		<ProjectReference Include="../../Bridges/Mxui.WinForms.Render/Mxui.WinForms.Render.csproj" />
+		<ProjectReference Include="../../Bridges/Mxui.WinForms.Render.Direct2D/Mxui.WinForms.Render.Direct2D.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+    <Compile Include="../Shared/ColorFilterPixelContract.cs;../Shared/PixelEffectPixelContract.cs;../Shared/TextLineEndContract.cs" LinkBase="Shared" />
+		<Compile Include="../Shared/DrawingContextAssertions.cs" Link="DrawingContextAssertions.cs" />
+	</ItemGroup>
+	<ItemGroup>
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\..\Samples\Gallery\GallerySampleCore\GallerySampleCore.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+	</ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/PerformanceThreadScope.cs" Link="TestSupport/PerformanceThreadScope.cs" />
+    <Compile Include="../Shared/WindowsPerformanceProcess.cs" Link="TestSupport/WindowsPerformanceProcess.cs" />
+  </ItemGroup>
+	<ItemGroup>
+		<Compile Include="../Shared/MountedTextSnapshot.cs" Link="MountedTextSnapshot.cs" />
+	</ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/EffectTransformProbe.cs" Link="TestSupport/EffectTransformProbe.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/WinForms.Render.Tests/AntDesignInputTests.Shared.cs" Link="Shared/AntDesignInputTests.Shared.cs" />
+    <Compile Include="../Shared/WinForms.Render.Tests/AntDesignSelectTests.Shared.cs" Link="Shared/AntDesignSelectTests.Shared.cs" />
+    <Compile Include="../Shared/WinForms.Render.Tests/AntDesignSwitchWaveTests.Shared.cs" Link="Shared/AntDesignSwitchWaveTests.Shared.cs" />
+    <Compile Include="../Shared/WinForms.Render.Tests/DrawingGalleryPerformanceTests.Shared.cs" Link="Shared/DrawingGalleryPerformanceTests.Shared.cs" />
+    <Compile Include="../Shared/WinForms.Render.Tests/DrawingImageInputRegionTests.Shared.cs" Link="Shared/DrawingImageInputRegionTests.Shared.cs" />
+    <Compile Include="../Shared/WinForms.Render.Tests/FontAssetRenderingTests.Shared.cs" Link="Shared/FontAssetRenderingTests.Shared.cs" />
+    <Compile Include="../Shared/WinForms.Render.Tests/GdiRetainedEffectTests.Shared.cs" Link="Shared/GdiRetainedEffectTests.Shared.cs" />
+    <Compile Include="../Shared/WinForms.Render.Tests/SecondEngine.cs" Link="Shared/SecondEngine.cs" />
+    <Compile Include="../Shared/WinForms.Render.Tests/SoftwareTextReuseTests.Shared.cs" Link="Shared/SoftwareTextReuseTests.Shared.cs" />
+    <Compile Include="../Shared/WinForms.Render.Tests/VisualBaselineTests.Shared.cs" Link="Shared/VisualBaselineTests.Shared.cs" />
+    <Compile Include="../Shared/WinForms.Render.Tests/WinFormsRenderTestAssembly.cs" Link="Shared/WinFormsRenderTestAssembly.cs" />
+    <Compile Include="../Shared/WinForms.Render.Tests/WorkbenchMarkdownTests.Shared.cs" Link="Shared/WorkbenchMarkdownTests.Shared.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/WinForms.Render.Tests/GalleryProfile.Shared.cs" Link="Shared/GalleryProfile.Shared.cs" />
+    <Compile Include="../Shared/WinForms.Render.Tests/DrawingGalleryPerformanceTests.Completion.cs" Link="Shared/DrawingGalleryPerformanceTests.Completion.cs" />
+  </ItemGroup>
+</Project>

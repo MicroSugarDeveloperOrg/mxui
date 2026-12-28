@@ -1,0 +1,5 @@
+/* Optional page customization, compiled into the same static style IR as XAML. */
+DrawingComboBox.emphasis {
+  border-brush: #1677ff;
+  corner-radius: 8;
+}

@@ -1,0 +1,11 @@
+<Project>
+  <Import Project="../../Directory.Build.props" />
+  <!-- Project/directory names and namespaces remain stable. Published framework
+       identities are qualified so a consumer's unrelated Core.dll can coexist. -->
+  <PropertyGroup>
+    <MxuiFrameworkAssemblyName Condition="$([System.String]::Copy('$(MSBuildProjectName)').StartsWith('Mxui.'))">$(MSBuildProjectName)</MxuiFrameworkAssemblyName>
+    <MxuiFrameworkAssemblyName Condition="'$(MxuiFrameworkAssemblyName)' == ''">Mxui.$(MSBuildProjectName)</MxuiFrameworkAssemblyName>
+    <AssemblyName Condition="'$(AssemblyName)' == ''">$(MxuiFrameworkAssemblyName)</AssemblyName>
+    <PackageId Condition="'$(PackageId)' == ''">$(AssemblyName)</PackageId>
+  </PropertyGroup>
+</Project>

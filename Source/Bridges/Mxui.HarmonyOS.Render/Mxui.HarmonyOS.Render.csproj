@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>MicroSugar.Mxui.HarmonyOS.Rendering</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>true</IsPackable>
+    <PackageId>Mxui.HarmonyOS.Render</PackageId>
+    <Description>HarmonyOS 5.0 (API 12+) XComponent surface host, OH_NativeVSync frame clock, and OH_Drawing foundation for MicroSugar Mxui.</Description>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="HarmonyOS.Render.Tests" />
+    <InternalsVisibleTo Include="Mxui.HarmonyOS.Render.OpenGLES" />
+    <ProjectReference Include="..\..\Core\Render\Render.csproj" />
+    <ProjectReference Include="..\..\Core\Render.Composition.Gpu\Render.Composition.Gpu.csproj" />
+    <ProjectReference Include="..\Mxui.HarmonyOS\Mxui.HarmonyOS.csproj" />
+    <ProjectReference Include="..\Mxui.HarmonyOS.Native\Mxui.HarmonyOS.Native.csproj" />
+  </ItemGroup>
+  <Import Project="..\..\Shared\ProjectRenderShared\ProjectRenderShared.projitems" Label="Shared" />
+</Project>

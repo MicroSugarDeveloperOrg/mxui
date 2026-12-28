@@ -1,0 +1,4 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup><HasSharedItems>true</HasSharedItems><SharedGUID>acdc385b-b499-4031-a4f3-65b97dde8d0d</SharedGUID></PropertyGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)CssMotionSyntax.cs" /><Compile Include="$(MSBuildThisFileDirectory)MotionTransformSyntax.cs" /></ItemGroup>
+</Project>

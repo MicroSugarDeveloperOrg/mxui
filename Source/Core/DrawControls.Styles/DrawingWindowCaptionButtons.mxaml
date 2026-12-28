@@ -1,0 +1,40 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles">
+  <ControlTheme x:Key="WindowCaptionButton" TargetType="{x:Type d:DrawingButton}">
+    <Setter Property="Width" Value="46" /><Setter Property="MinHeight" Value="32" />
+    <Setter Property="Padding" Value="0" /><Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingGrid>
+        <d:DrawingBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False">
+          <d:DrawingContentPresenter Content="{TemplateBinding Content}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Foreground="{TemplateBinding Foreground}" />
+        </d:DrawingBorder>
+        <d:DrawingFocusAdorner IsHitTestVisible="False" Opacity="0" x:Name="PART_FocusAdorner" />
+      </d:DrawingGrid>
+    </ControlTemplate></Setter>
+    <Style Selector="^:pointerover"><Setter Property="Background" Value="{DynamicResource antd.fill-secondary}" /></Style>
+    <Style Selector="^:pressed"><Setter Property="Background" Value="{DynamicResource antd.fill-tertiary}" /></Style>
+    <Style Selector="^.close:pointerover"><Setter Property="Background" Value="{DynamicResource antd.error}" /><Setter Property="Foreground" Value="White" /></Style>
+    <Style Selector="^.close:pressed"><Setter Property="Background" Value="{DynamicResource antd.error-active}" /></Style>
+    <Style Selector="^:disabled"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /></Style>
+    <Style Selector="^:focus-visible /template/ d|DrawingFocusAdorner#PART_FocusAdorner"><Setter Property="Opacity" Value="1" /></Style>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingWindowCaptionButtons}" TargetType="{x:Type d:DrawingWindowCaptionButtons}">
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingStack Orientation="Horizontal" IsVisible="{TemplateBinding IsAvailable}">
+        <d:DrawingButton x:Name="PART_MinimizeButton" Theme="{StaticResource WindowCaptionButton}" IsVisible="{TemplateBinding IsMinimizeVisible}"
+            Command="{Binding MinimizeCommand, RelativeSource={RelativeSource TemplatedParent}}" AutomationName="{TemplateBinding MinimizeText}" d:DrawingWindow.CaptionButton="Minimize">
+          <a:AntDesignWindowCaptionGlyph Role="Minimize" Width="12" Height="12" IsHitTestVisible="False" StrokeBrush="{Binding Foreground, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type d:DrawingButton}}}" />
+        </d:DrawingButton>
+        <d:DrawingButton x:Name="PART_MaximizeButton" Theme="{StaticResource WindowCaptionButton}" IsVisible="{TemplateBinding IsMaximizeVisible}"
+            Command="{Binding MaximizeRestoreCommand, RelativeSource={RelativeSource TemplatedParent}}" AutomationName="{TemplateBinding MaximizeAutomationName}" d:DrawingWindow.CaptionButton="Maximize">
+          <a:AntDesignWindowCaptionGlyph Role="Maximize" IsRestore="{TemplateBinding IsMaximized}" Width="12" Height="12" IsHitTestVisible="False" StrokeBrush="{Binding Foreground, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type d:DrawingButton}}}" />
+        </d:DrawingButton>
+        <d:DrawingButton x:Name="PART_CloseButton" Classes="close" Theme="{StaticResource WindowCaptionButton}" IsVisible="{TemplateBinding IsCloseVisible}"
+            Command="{Binding CloseCommand, RelativeSource={RelativeSource TemplatedParent}}" AutomationName="{TemplateBinding CloseText}" d:DrawingWindow.CaptionButton="Close">
+          <a:AntDesignWindowCaptionGlyph Role="Close" Width="12" Height="12" IsHitTestVisible="False" StrokeBrush="{Binding Foreground, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type d:DrawingButton}}}" />
+        </d:DrawingButton>
+      </d:DrawingStack>
+    </ControlTemplate></Setter>
+    <Style Selector="^:inactive /template/ d|DrawingButton"><Setter Property="Foreground" Value="{DynamicResource antd.text-secondary}" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

@@ -1,0 +1,21 @@
+﻿<Project>
+	<PropertyGroup>
+		<MxuiPlatform>Wasm</MxuiPlatform>
+		<MxuiSourceRoot>$(MSBuildThisFileDirectory)../../../../</MxuiSourceRoot>
+		<MxuiEnableDefaultReferences>false</MxuiEnableDefaultReferences>
+		<EnableDefaultMxuiItems>false</EnableDefaultMxuiItems>
+		<EnableDefaultMxuiStyleItems>false</EnableDefaultMxuiStyleItems>
+		<MxuiRenderMode>Software</MxuiRenderMode>
+		<MxuiOutputRoot>$(MSBuildThisFileDirectory)../../../../Binary/test/NativeAotLlvm/Interop.Tests/</MxuiOutputRoot>
+		<RootNamespace>MicroSugar.Mxui.Tests.NativeAotLlvm</RootNamespace>
+		<SourceLinkEnabled>false</SourceLinkEnabled>
+    <!-- This interop harness has no Drawing first-frame event to dismiss a splash. -->
+    <MxuiEnableWasmLoadingScreen>false</MxuiEnableWasmLoadingScreen>
+	</PropertyGroup>
+	<Import Project="../../../Tools/Mxui.Sdk/Sdk/Sdk.props" />
+	<ItemGroup>
+    <ProjectReference Include="../InteropLibrary/InteropLibrary.csproj" />
+		<Content Update="wwwroot/**/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+	</ItemGroup>
+	<Import Project="../../../Tools/Mxui.Sdk/Sdk/Sdk.targets" />
+</Project>

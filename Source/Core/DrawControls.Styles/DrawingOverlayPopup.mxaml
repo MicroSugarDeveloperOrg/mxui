@@ -1,0 +1,29 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingOverlayPopup}" TargetType="{x:Type d:DrawingOverlayPopup}">
+    <Setter Property="TitleTemplate" Value="{x:Static a:AntDesignNotificationText.Title}" />
+    <Setter Property="ContentTemplate" Value="{x:Static a:AntDesignNotificationText.Body}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <a:AntDesignOverlayBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <d:DrawingGrid RowDefinitions="Auto,*">
+            <d:DrawingGrid ColumnDefinitions="*,Auto" Margin="0,0,0,16">
+              <d:DrawingContentPresenter Content="{TemplateBinding Title}" ContentTemplate="{TemplateBinding TitleTemplate}" Foreground="{TemplateBinding Foreground}" FontSize="{DynamicResource antd.overlay.title-font-size}" VerticalContentAlignment="Center" />
+              <d:DrawingButton x:Name="PART_CloseButton" DrawingGrid.Column="1" Content="×" FontSize="18" d:DrawingControlText.AutomationNameKey="Common.Close" Width="32" Height="32" Padding="0" BorderThickness="0" Foreground="{TemplateBinding Foreground}" Classes="text" IsVisible="{TemplateBinding IsCloseButtonVisible}" />
+            </d:DrawingGrid>
+            <d:DrawingScrollViewer DrawingGrid.Row="1" HorizontalScrollBarVisibility="Disabled">
+              <d:DrawingScrollViewer.Content>
+                <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Foreground="{TemplateBinding Foreground}" />
+              </d:DrawingScrollViewer.Content>
+            </d:DrawingScrollViewer>
+          </d:DrawingGrid>
+        </a:AntDesignOverlayBorder>
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="Background" Value="{DynamicResource antd.surface-elevated}" />
+    <Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource antd.border}" />
+    <Setter Property="BorderThickness" Value="0" /><Setter Property="CornerRadius" Value="{DynamicResource antd.overlay.radius}" />
+    <Setter Property="Padding" Value="{DynamicResource antd.overlay.padding}" /><Setter Property="MaskBrush" Value="#73000000" />
+  </ControlTheme>
+</ResourceDictionary>

@@ -1,0 +1,50 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTemplate x:Key="AntDesignColorTrigger" TargetType="{x:Type d:DrawingButton}">
+    <d:DrawingContentPresenter Content="{TemplateBinding Content}" Padding="4" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" />
+  </ControlTemplate>
+  <ControlTheme x:Key="{x:Type d:DrawingColorPicker}" TargetType="{x:Type d:DrawingColorPicker}">
+    <Setter Property="Template"><ControlTemplate>
+      <a:AntDesignColorPickerLayout ClipToBounds="False">
+        <a:AntDesignInteractionBorder x:Name="PART_ColorChrome" IsHitTestVisible="False" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+            Height="{TemplateBinding Height}" VerticalAlignment="Center"
+            BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" HaloBrush="{DynamicResource antd.primary}" HaloEnabled="True" WaveEnabled="False">
+          <a:AntDesignInteractionBorder.Transitions><d:Transitions>
+            <d:BrushTransition Property="BorderBrush" Duration="0:0:0.15" Easing="QuadraticEaseOut" />
+            <d:BrushTransition Property="Background" Duration="0:0:0.15" Easing="QuadraticEaseOut" />
+          </d:Transitions></a:AntDesignInteractionBorder.Transitions>
+        </a:AntDesignInteractionBorder>
+        <d:DrawingButton x:Name="PART_DropDownButton" d:DrawingControlText.AutomationNameKey="Color.Select" IsEnabled="{TemplateBinding CanOpenDropDown}"
+            Height="{TemplateBinding Height}" MinHeight="{TemplateBinding MinHeight}" VerticalAlignment="Center"
+            HorizontalAlignment="Stretch" Padding="4" BorderThickness="0" Background="Transparent" Foreground="{TemplateBinding Foreground}" Template="{StaticResource AntDesignColorTrigger}">
+          <d:DrawingButton.Content>
+            <d:DrawingGrid ColumnDefinitions="Auto">
+              <d:DrawingStack x:Name="PART_DefaultContent" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <a:AntDesignColorSwatch x:Name="PART_ColorSwatch" Fill="{TemplateBinding PreviewBrush}" IsCleared="{TemplateBinding IsCleared}" />
+                <d:DrawingContentPresenter x:Name="PART_Description" Content="{TemplateBinding Text}" Foreground="{TemplateBinding Foreground}" VerticalContentAlignment="Center" />
+              </d:DrawingStack>
+              <d:DrawingContentPresenter x:Name="PART_CustomContent" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                  Foreground="{TemplateBinding Foreground}" VerticalContentAlignment="Center" />
+            </d:DrawingGrid>
+          </d:DrawingButton.Content>
+        </d:DrawingButton>
+        <d:DrawingFocusAdorner x:Name="PART_FocusAdorner" Height="{TemplateBinding Height}" VerticalAlignment="Center"
+            Opacity="0" Offset="2" BorderThickness="2" BorderBrush="{DynamicResource antd.focus}" CornerRadius="{TemplateBinding CornerRadius}" />
+      </a:AntDesignColorPickerLayout>
+    </ControlTemplate></Setter>
+    <Setter Property="Height" Value="{DynamicResource antd.control-height}" /><Setter Property="MinWidth" Value="32" /><Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="MinHeight" Value="{OnPlatform Default=0, Android={DynamicResource antd.touch-target.android}, IOS={DynamicResource antd.touch-target.ios}}" />
+    <Setter Property="Background" Value="{DynamicResource antd.surface}" /><Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="FontSize" Value="{DynamicResource antd.font-size}" /><Setter Property="BorderBrush" Value="{DynamicResource antd.border}" /><Setter Property="BorderThickness" Value="1" /><Setter Property="CornerRadius" Value="{DynamicResource antd.corner-radius}" />
+    <Setter Property="Cursor" Value="Hand" /><Setter Property="DropDownGap" Value="8" /><Setter Property="ClipToBounds" Value="False" />
+    <Style Selector="^:pointerover"><Setter Property="BorderBrush" Value="{DynamicResource antd.primary-hover}" /></Style>
+    <Style Selector="^:focus-within"><Setter Property="BorderBrush" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^:dropdown-open"><Setter Property="BorderBrush" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^:focus-visible /template/ d|DrawingFocusAdorner#PART_FocusAdorner"><Setter Property="Opacity" Value="1" /></Style>
+    <Style Selector="^ /template/ d|DrawingContentPresenter#PART_CustomContent"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^:has-content /template/ d|DrawingStack#PART_DefaultContent"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^:has-content /template/ d|DrawingContentPresenter#PART_CustomContent"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:error"><Setter Property="BorderBrush" Value="{DynamicResource antd.error}" /></Style>
+    <Style Selector="^:disabled"><Setter Property="Background" Value="{DynamicResource antd.surface-disabled}" /><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /><Setter Property="Cursor" Value="No" /></Style>
+    <Style Selector="^:disabled /template/ a|AntDesignColorSwatch"><Setter Property="Opacity" Value="0.5" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

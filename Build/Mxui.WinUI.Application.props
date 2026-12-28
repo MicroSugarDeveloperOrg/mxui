@@ -1,0 +1,25 @@
+<Project>
+  <!-- Import after the application's property groups, before SDK targets infer native assets. -->
+  <PropertyGroup Condition="'$(UseWinUI)' == 'true' and ('$(OutputType)' == 'WinExe' or '$(OutputType)' == 'Exe')">
+    <PlatformTarget Condition="'$(PlatformTarget)' == '' and ('$(Platform)' == 'x64' or '$(Platform)' == 'x86' or '$(Platform)' == 'ARM64')">$(Platform)</PlatformTarget>
+    <PlatformTarget Condition="'$(PlatformTarget)' == '' and '$(RuntimeIdentifier)' == 'win-arm64'">ARM64</PlatformTarget>
+    <PlatformTarget Condition="'$(PlatformTarget)' == '' and '$(RuntimeIdentifier)' == 'win-x86'">x86</PlatformTarget>
+    <PlatformTarget Condition="'$(PlatformTarget)' == '' and '$(RuntimeIdentifier)' == 'win-x64'">x64</PlatformTarget>
+    <PlatformTarget Condition="'$(PlatformTarget)' == '' and '$([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture)' == 'Arm64'">ARM64</PlatformTarget>
+    <PlatformTarget Condition="'$(PlatformTarget)' == ''">x64</PlatformTarget>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-$([System.String]::Copy('$(PlatformTarget)').ToLowerInvariant())</RuntimeIdentifier>
+    <AppendRuntimeIdentifierToOutputPath>true</AppendRuntimeIdentifierToOutputPath>
+    <!-- Publish precompiled code. Without it the first window JITs its framework code on the UI thread:
+         about 13,000 methods and 1.25 s before the full Gallery's first frame. NativeAOT already compiles
+         ahead of time, and an explicit PublishReadyToRun setting wins. Build output is unaffected. -->
+    <PublishReadyToRun Condition="'$(PublishReadyToRun)' == '' and '$(PublishAot)' != 'true'">true</PublishReadyToRun>
+  </PropertyGroup>
+  <Target Name="MxuiValidateWinUIArchitecture" BeforeTargets="PrepareForBuild"
+          Condition="'$(UseWinUI)' == 'true' and ('$(OutputType)' == 'WinExe' or '$(OutputType)' == 'Exe')">
+    <PropertyGroup><_MxuiWinUIExpectedRid>win-$([System.String]::Copy('$(PlatformTarget)').ToLowerInvariant())</_MxuiWinUIExpectedRid></PropertyGroup>
+    <Error Condition="'$(PlatformTarget)' != 'x64' and '$(PlatformTarget)' != 'x86' and '$(PlatformTarget)' != 'ARM64' and '$(PlatformTarget)' != 'arm64'"
+           Text="Mxui WinUI applications require PlatformTarget x64, x86 or ARM64 and a matching win-* RuntimeIdentifier; AnyCPU cannot select native Windows App Runtime binaries safely." />
+    <Error Condition="'$(RuntimeIdentifier)' != '$(_MxuiWinUIExpectedRid)'"
+           Text="Mxui WinUI architecture mismatch: PlatformTarget=$(PlatformTarget), RuntimeIdentifier=$(RuntimeIdentifier). Select matching process and native runtime architectures." />
+  </Target>
+</Project>

@@ -1,0 +1,65 @@
+package Mxui.WinForms.Render
+assembly lib/net10.0-windows7.0/Mxui.WinForms.Render.dll
+MicroSugar.Mxui.WinForms.DrawControls.DrawingScenePlacement.Overlay = 1
+MicroSugar.Mxui.WinForms.DrawControls.DrawingScenePlacement.Region = 0
+MicroSugar.Mxui.WinForms.IWinFormsWindowAlphaHost? MicroSugar.Mxui.WinForms.Rendering.IWinFormsGpuWindowAlphaFeature.AlphaHost { get; set; }
+System.Drawing.Graphics! MicroSugar.Mxui.WinForms.Rendering.IWinFormsPaintFeature.Graphics { get; }
+bool MicroSugar.Mxui.WinForms.Rendering.IWinFormsGpuFrameFeature.IsAvailable { get; }
+bool MicroSugar.Mxui.WinForms.Rendering.IWinFormsGpuFrameFeature.RequiresOwnDc { get; }
+event System.EventHandler? MicroSugar.Mxui.WinForms.Rendering.IWinFormsGpuFrameFeature.StateChanged
+protected override MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.WinForms.Rendering.WinFormsDrawingSnapshotBackend.CaptureCore(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
+public MicroSugar.Mxui.IPlatformView! MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.PlatformView { get; }
+public MicroSugar.Mxui.Rendering.DrawingRasterEffectStatistics! MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.EffectStatistics { get; }
+public MicroSugar.Mxui.Rendering.IDrawingSession! MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.BeginDraw()
+public MicroSugar.Mxui.Rendering.IRenderSurface! MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.Surface { get; }
+public MicroSugar.Mxui.Rendering.IRenderSurfaceRenderer! MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.DecorateRenderer(MicroSugar.Mxui.Rendering.IRenderSurfaceRenderer! renderer)
+public MicroSugar.Mxui.Rendering.RenderSurfaceInfo! MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.Info { get; }
+public MicroSugar.Mxui.WinForms.DrawControls.DrawingScenePlacement.DrawingScenePlacement()
+public MicroSugar.Mxui.WinForms.DrawControls.WinFormsDrawingSceneMount.WinFormsDrawingSceneMount(System.Windows.Forms.Control! container, MicroSugar.Mxui.Rendering.IDrawingContent! scene, MicroSugar.Mxui.Rect! bounds, MicroSugar.Mxui.WinForms.DrawControls.DrawingScenePlacement placement, System.Func<MicroSugar.Mxui.Rendering.IRenderSurfaceRenderer!, MicroSugar.Mxui.Rendering.IRenderSurfaceRenderer!>? rendererDecorator)
+public MicroSugar.Mxui.WinForms.DrawControls.WinFormsDrawingSceneMount.WinFormsDrawingSceneMount(System.Windows.Forms.Control! container, MicroSugar.Mxui.Rendering.IDrawingContent! scene, MicroSugar.Mxui.Rect! bounds, [MicroSugar.Mxui.WinForms.DrawControls.DrawingScenePlacement placement = MicroSugar.Mxui.WinForms.DrawControls.DrawingScenePlacement.Region])
+public MicroSugar.Mxui.WinForms.Rendering.WinFormsDrawingSnapshotBackend.WinFormsDrawingSnapshotBackend([long maximumPixelBytes = 268435456])
+public MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.WinFormsRenderSurfaceHost()
+public MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.WinFormsRenderSurfaceHost(MicroSugar.Mxui.Rendering.IRenderSurfaceGpuDrawingFeature? gpuDrawing, [bool ownsGpuDrawing = true])
+public System.Drawing.Graphics! MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.Graphics { get; }
+public System.Exception? MicroSugar.Mxui.WinForms.DrawControls.WinFormsDrawingSceneMount.LastRenderError { get; }
+public System.Exception? MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.LastError { get; }
+public System.Exception? MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.SynchronizationError { get; }
+public TFeature? MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.GetFeature<TFeature>() where TFeature : class!, MicroSugar.Mxui.Rendering.IRenderSurfaceFeature!
+public bool MicroSugar.Mxui.WinForms.DrawControls.WinFormsDrawingSceneMount.PreFilterMessage(ref System.Windows.Forms.Message! message)
+public bool MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.IsAvailable { get; }
+public bool MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.IsDisplaySynchronized { get; }
+public bool MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.IsRecovering { get; }
+public bool MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.IsRecoveryReady { get; }
+public bool MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.IsVisible { get; }
+public bool MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.RequestRecovery()
+public enum MicroSugar.Mxui.WinForms.DrawControls.DrawingScenePlacement : int
+public event System.EventHandler<MicroSugar.Mxui.Rendering.RenderSurfaceExposeEventArgs!>? MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.Exposed
+public event System.EventHandler? MicroSugar.Mxui.WinForms.DrawControls.WinFormsDrawingSceneMount.RenderFailed
+public event System.EventHandler? MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.Frame
+public event System.EventHandler? MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.StateChanged
+public interface MicroSugar.Mxui.WinForms.Rendering.IWinFormsGpuFrameFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceGpuDrawingFeature
+public interface MicroSugar.Mxui.WinForms.Rendering.IWinFormsGpuWindowAlphaFeature
+public interface MicroSugar.Mxui.WinForms.Rendering.IWinFormsPaintFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature
+public override bool MicroSugar.Mxui.WinForms.Rendering.WinFormsDrawingSnapshotBackend.TryGetTextLayoutProvider(double pixelScale, out MicroSugar.Mxui.Rendering.ITextLayoutProvider? provider)
+public sealed class MicroSugar.Mxui.WinForms.DrawControls.WinFormsDrawingSceneMount implements System.IDisposable implements System.Windows.Forms.IMessageFilter
+public sealed class MicroSugar.Mxui.WinForms.Rendering.WinFormsDrawingSnapshotBackend base MicroSugar.Mxui.Rendering.DrawingSnapshotBackend
+public sealed class MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost implements MicroSugar.Mxui.ICursorSetter implements MicroSugar.Mxui.Rendering.IDrawingSurfaceFeature implements MicroSugar.Mxui.Rendering.IRenderSurface implements MicroSugar.Mxui.Rendering.IRenderSurfaceCursorFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceDamageHost implements MicroSugar.Mxui.Rendering.IRenderSurfaceDefaultRendererFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceExposeHost implements MicroSugar.Mxui.Rendering.IRenderSurfaceFailureFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFrameClockFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceHost implements MicroSugar.Mxui.Rendering.IRenderSurfacePreShowTextLayoutFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceRasterFrameFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceRecoveryFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceRegionDamageFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceResourceRecoveryFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceSemanticFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceSparseTraversalFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceTextLayoutFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceTransientPreShowTextLayoutFeature implements MicroSugar.Mxui.Rendering.ITextLayoutProvider implements MicroSugar.Mxui.Typography.IFontCoverageSource implements MicroSugar.Mxui.WinForms.Rendering.IWinFormsPaintFeature implements System.IDisposable
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderBuilderExtensions.UseRender(this MicroSugar.Mxui.ApplicationBuilder! builder)
+public static MicroSugar.Mxui.Rendering.IDrawingGlyphRasterizer! MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.CreateGlyphRasterizer()
+public static class MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderBuilderExtensions
+public string! MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.FrameClock { get; }
+public void MicroSugar.Mxui.WinForms.DrawControls.WinFormsDrawingSceneMount.Dispose()
+public void MicroSugar.Mxui.WinForms.DrawControls.WinFormsDrawingSceneMount.RetryRendering()
+public void MicroSugar.Mxui.WinForms.DrawControls.WinFormsDrawingSceneMount.SetBounds(MicroSugar.Mxui.Rect! bounds)
+public void MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.CancelFrame()
+public void MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.Dispose()
+public void MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.RequestFrame()
+public void MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.SetCursor(MicroSugar.Mxui.Input.CursorShape! shape)
+public void MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.SetDamage(MicroSugar.Mxui.Rect!? logicalBounds)
+public void MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.SetFrame(MicroSugar.Mxui.Rect! rect)
+public void MicroSugar.Mxui.WinForms.Rendering.WinFormsRenderSurfaceHost.SetSemanticRoot(MicroSugar.Mxui.Rendering.IDrawingContent? content)
+void MicroSugar.Mxui.WinForms.Rendering.IWinFormsGpuFrameFeature.AttachWindow(nint window)
+void MicroSugar.Mxui.WinForms.Rendering.IWinFormsGpuFrameFeature.BeginFrame(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
+void MicroSugar.Mxui.WinForms.Rendering.IWinFormsGpuFrameFeature.CompleteFrame(bool publish)
+void MicroSugar.Mxui.WinForms.Rendering.IWinFormsGpuFrameFeature.DetachWindow()
+void MicroSugar.Mxui.WinForms.Rendering.IWinFormsGpuWindowAlphaFeature.UpdateCompositionLayout(System.Windows.Forms.Control! surface)

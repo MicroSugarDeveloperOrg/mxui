@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--  Licensed to the .NET Foundation under one or more agreements. -->
+<!-- The .NET Foundation licenses this file to you under the MIT license. -->
+<html>
+
+<head>
+    <title>Sammple.Wasm</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" sizes="16x16" href="./favicon-16.svg">
+    <link rel="icon" type="image/svg+xml" sizes="32x32" href="./favicon.svg">
+    <link rel="manifest" href="./site.webmanifest">
+    <script type='module' src="./main.js"></script>
+</head>
+
+<body>
+<!--
+  错误浮层：**按需创建**，不预先摆在 body 里。
+
+  为什么必须这样：Wasm 桥的窗口原生元素就是 document.body，而窗口换内容走的是
+  clearChildren(body) + appendChild —— 启动那一刻 body 上的**一切**都会被摘掉
+  （实测：启动期 body 3 个子节点全被移除，其中就包括一个写死的 #error-display）。
+  浮层若只是"body 里的一个 div"，被摘之后再没人挂回来，getElementById 恒返回 null，
+  于是错误处理器自己抛在 null 上 —— **运行期 JS 错误变成静默消失**。
+  改成本函数在每次报错时确保节点存在并挂回 body，浮层就与"body 会被清空"解耦了，
+  不需要框架为它让路。
+
+  ⚠️ 已知残留：窗口再次换内容时浮层会被再摘一次，正在显示的报错文本随之消失；
+  下一次错误会重新建出来。
+-->
+<script>
+function mxuiErrorDisplay() {
+    var div = document.getElementById('error-display');
+    if (div) return div;
+    div = document.createElement('div');
+    div.id = 'error-display';
+    div.setAttribute('style', 'display:block;position:fixed;top:0;left:0;right:0;bottom:0;' +
+        'padding:20px;background:white;color:red;font-family:monospace;font-size:14px;' +
+        'white-space:pre-wrap;z-index:99999;overflow:auto;');
+    document.body.appendChild(div);
+    return div;
+}
+window.addEventListener('error', function(e) {
+    var div = mxuiErrorDisplay();
+    div.textContent = (e.error && e.error.stack) ? e.error.stack : (e.message || String(e));
+});
+window.addEventListener('unhandledrejection', function(e) {
+    var div = mxuiErrorDisplay();
+    var msg = e.reason;
+    if (msg && typeof msg === 'object') {
+        msg = msg.stack || msg.message || JSON.stringify(msg);
+    }
+    div.textContent = 'Unhandled rejection: ' + msg;
+});
+</script>
+    
+</body>
+
+</html>

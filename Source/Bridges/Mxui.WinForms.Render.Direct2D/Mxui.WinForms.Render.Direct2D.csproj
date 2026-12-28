@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<UseWindowsForms>true</UseWindowsForms>
+		<RootNamespace>MicroSugar.Mxui.WinForms.Rendering</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../Mxui.WinForms.Render/Mxui.WinForms.Render.csproj" />
+		<ProjectReference Include="../../Core/Render.Direct2D/Render.Direct2D.csproj" />
+	</ItemGroup>
+</Project>

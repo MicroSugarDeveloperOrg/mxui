@@ -1,0 +1,19 @@
+<StyleSheet xmlns="urn:mxui:drawing-style">
+  <Style Selector="DrawingButton.xaml">
+    <Setter Property="width" Value="31" />
+    <Setter Property="opacity" Value="0.6" />
+    <Setter Property="effects" Value="opacity(0.5) clip(0, 0, 20, 20) drop-shadow(1px, 2px, 3px, #0008) aot-tint-factory(0.4, #00ff00)" />
+    <Setter Property="content" Value="XAML" />
+  </Style>
+  <Style Selector="DrawingButton.xaml-null"><Setter Property="content" Value="{x:Null}" /></Style>
+  <Style Selector="DrawingButton.xaml-escaped"><Setter Property="content" Value="{}{Binding Caption}" /></Style>
+  <Style Selector="DrawingButton.xaml-static"><Setter Property="content" Value="{x:Static Values.Caption}" /></Style>
+  <Style Selector="DrawingButton.xaml-resource"><Setter Property="content" Value="{DynamicResource caption}" /></Style>
+  <Style Selector="DrawingButton.xaml-color"><Setter Property="foreground" Value="#4123" /><Setter Property="background" Value="#80010203" /></Style>
+  <Style Selector="DrawingButton.keyframe-xaml">
+    <Animation Property="opacity" Duration="100ms">
+      <Keyframe Position="0%" Value="1" />
+      <Keyframe Position="100%" Value="0" />
+    </Animation>
+  </Style>
+</StyleSheet>

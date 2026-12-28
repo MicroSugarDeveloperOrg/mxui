@@ -1,0 +1,12 @@
+<Project>
+  <!-- Compatibility import for projects that already use the CSS-only item name. -->
+  <ItemGroup>
+    <DrawingStyleSource Include="@(DrawingCss)">
+      <Symbols>%(DrawingCss.Symbols)</Symbols>
+      <OutputFile>%(DrawingCss.OutputFile)</OutputFile>
+      <Namespace>%(DrawingCss.Namespace)</Namespace>
+      <ClassName>%(DrawingCss.ClassName)</ClassName>
+    </DrawingStyleSource>
+  </ItemGroup>
+  <Import Project="Mxui.Drawing.Style.targets" />
+</Project>

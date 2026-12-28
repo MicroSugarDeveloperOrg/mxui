@@ -1,0 +1,14 @@
+{
+  "profiles": {
+    "Sample.WinUI (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Sample.WinUI (Unpackaged)": {
+      "commandName": "Project"
+    },
+    "WSL": {
+      "commandName": "WSL2",
+      "distributionName": ""
+    }
+  }
+}

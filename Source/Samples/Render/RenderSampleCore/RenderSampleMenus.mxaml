@@ -1,0 +1,60 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sample="using:MicroSugar.Mxui.RenderSample" x:Class="MicroSugar.Mxui.RenderSample.RenderSampleMenus" x:DataType="sample:RenderSampleMenuModel">
+  <DrawingStack x:Name="MenuExamples" Spacing="12">
+    <DrawingTextBlock Text="Menu / ContextMenu：点击或触摸展开；F10 进入或退出菜单，方向键跳过禁用项，Home / End 到两端，Enter 执行，Esc 逐层返回，Tab / Shift+Tab 离开整个菜单。" Wrapping="Wrap" />
+    <DrawingMenu x:Name="MainMenu">
+      <DrawingMenuItem Header="_File">
+        <DrawingMenuItem Header="_New" Icon="+" Command="{Binding NewCommand}" HotKey="Ctrl+N" InputGesture="Ctrl+N" />
+        <DrawingMenuItem Header="Disabled command" IsEnabled="False" />
+        <DrawingSeparator />
+        <DrawingMenuItem Header="Export">
+          <DrawingMenuItem x:Name="ExportText" Header="_Text" />
+          <DrawingMenuItem Header="_Image" IsEnabled="False" />
+        </DrawingMenuItem>
+      </DrawingMenuItem>
+      <DrawingMenuItem Header="_View">
+        <DrawingMenuItem Header="_Wrap text" ToggleType="CheckBox" IsChecked="{Binding WrapText}" />
+        <DrawingSeparator />
+        <DrawingMenuItem x:Name="LightChoice" Header="_Light" ToggleType="Radio" GroupName="palette" IsChecked="True" />
+        <DrawingMenuItem x:Name="DarkChoice" Header="_Dark" ToggleType="Radio" GroupName="palette" />
+      </DrawingMenuItem>
+      <DrawingMenuItem x:Name="InlineMenuItem" AutomationName="带输入的菜单项" StaysOpenOnClick="True" />
+      <DrawingMenuItem x:Name="DynamicMenu" Header="_More">
+        <DrawingMenuItem Header="Initial item" />
+      </DrawingMenuItem>
+    </DrawingMenu>
+    <DrawingTextBlock Text="下面的层级菜单由集合和 TreeDataTemplate 生成；集合移动复用节点，标题与命令采用静态绑定。" Wrapping="Wrap" />
+    <DrawingMenu x:Name="DataMenu" ItemsSource="{Binding Nodes}">
+      <DrawingMenu.ItemTemplate>
+        <TreeDataTemplate DataType="sample:RenderSampleMenuNode" ItemsSource="{Binding Children}">
+          <DrawingMenuItem Header="{Binding Caption}" Command="{Binding Command}" />
+        </TreeDataTemplate>
+      </DrawingMenu.ItemTemplate>
+    </DrawingMenu>
+    <DrawingButton x:Name="ChangeDataMenu" Content="更新集合菜单：标题 / 子项 / 顺序" Height="44" />
+    <DrawingBorder x:Name="ContextAnchor" Height="140" Background="#181677ff" BorderBrush="#1677ff" BorderThickness="1" Padding="16">
+      <DrawingBorder.ContextMenu>
+        <DrawingContextMenu x:Name="ContextActions">
+          <DrawingMenuItem Header="_New" Command="{Binding NewCommand}" />
+          <DrawingMenuItem Header="_Wrap text" ToggleType="CheckBox" IsChecked="{Binding WrapText}" />
+          <DrawingSeparator />
+          <DrawingMenuItem Header="Nested actions">
+            <DrawingMenuItem x:Name="ContextAction" Header="_Run action" />
+          </DrawingMenuItem>
+        </DrawingContextMenu>
+      </DrawingBorder.ContextMenu>
+      <DrawingTextBlock Text="此区域：桌面右键 / 移动端长按；下面的按钮也可显式打开。同一 scene 内定位、裁切，不跨过 native WebView。" Wrapping="Wrap" IsHitTestVisible="False" />
+    </DrawingBorder>
+    <DrawingButton x:Name="OpenContext" Content="打开上下文菜单（移动端入口）" Height="44" />
+    <DrawingButton Content="Button.Flyout 菜单入口" Height="44">
+      <DrawingButton.Flyout><DrawingMenuFlyout><DrawingMenuItem Header="New" Command="{Binding NewCommand}" /></DrawingMenuFlyout></DrawingButton.Flyout>
+    </DrawingButton>
+    <DrawingButton x:Name="ChangeMenuItems" Content="动态新增 / 移除菜单项" Height="44" />
+    <DrawingButton x:Name="ChangeCommand" Content="切换 New 命令的 CanExecute" Height="44" />
+    <DrawingButton x:Name="ShortcutButton" Content="普通 Button 共享快捷键：Ctrl+Alt+N" Command="{Binding NewCommand}" HotKey="Ctrl+Alt+N" Height="44" />
+    <DrawingButton x:Name="OpenLongMenu" Content="打开长菜单：滚轮 / 方向键 / 触摸拖动" Height="44" />
+    <DrawingLabel x:Name="SearchLabel" Target="{Binding ElementName=SearchInput}" Content="_Search（Alt+S 聚焦输入框，不触发按钮）" />
+    <DrawingTextBox x:Name="SearchInput" Height="44" Placeholder="Label.Target 助记符焦点目标" />
+    <DrawingTextBlock x:Name="MenuStatus" Text="{Binding Status}" Wrapping="Wrap" />
+  </DrawingStack>
+</DrawingUserControl>

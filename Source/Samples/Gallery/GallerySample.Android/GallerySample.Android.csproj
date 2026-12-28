@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0-android</TargetFramework>
+		<_KeepLaunchProfiles>true</_KeepLaunchProfiles>
+		<SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+		<OutputType>Exe</OutputType>
+		<ApplicationId>com.microsugar.mxui.gallery</ApplicationId>
+		<ApplicationVersion>1</ApplicationVersion>
+		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+		<EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+		<AndroidFastDeployment>false</AndroidFastDeployment>
+		<AndroidDebugType>none</AndroidDebugType>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="../../../Bridges/Mxui.Android/Mxui.Android.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.Android.Render/Mxui.Android.Render.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.Android.Render.OpenGLES/Mxui.Android.Render.OpenGLES.csproj" />
+		<ProjectReference Include="..\GallerySampleCore\GallerySampleCore.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectCapability Include="LaunchProfiles" />
+	</ItemGroup>
+</Project>

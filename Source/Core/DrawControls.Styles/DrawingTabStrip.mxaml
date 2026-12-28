@@ -1,0 +1,44 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Standard TabStrip: Ant line tabs (text headers, primary ink bar under the selected one). -->
+  <ControlTheme x:Key="{x:Type d:DrawingTabStrip}" TargetType="{x:Type d:DrawingTabStrip}">
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate><d:DrawingStack Orientation="Horizontal" Spacing="32" /></ItemsPanelTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <d:DrawingGrid>
+          <d:DrawingBorder Background="{TemplateBinding Background}">
+            <d:DrawingListBoxPresenter x:Name="PART_ItemsPresenter" />
+          </d:DrawingBorder>
+          <d:DrawingBorder x:Name="PART_Divider" Height="1" VerticalAlignment="Bottom" Background="{TemplateBinding BorderBrush}" />
+          <d:DrawingFocusAdorner x:Name="PART_FocusAdorner" Opacity="0" IsInset="True" Offset="1" BorderThickness="1" BorderBrush="{DynamicResource antd.focus}" />
+        </d:DrawingGrid>
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource antd.border}" />
+    <Style Selector="^:focus-visible /template/ d|DrawingFocusAdorner#PART_FocusAdorner"><Setter Property="Opacity" Value="1" /></Style>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingTabStripItem}" TargetType="{x:Type d:DrawingTabStripItem}">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <d:DrawingGrid>
+          <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"
+              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+          <d:DrawingBorder x:Name="PART_InkBar" Height="2" VerticalAlignment="Bottom" Background="{DynamicResource antd.primary}" IsVisible="False" />
+        </d:DrawingGrid>
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="FontSize" Value="{DynamicResource antd.font-size}" />
+    <Setter Property="Padding" Value="0,12" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Style Selector="^:pointerover"><Setter Property="Foreground" Value="{DynamicResource antd.primary-hover}" /></Style>
+    <Style Selector="^:pressed"><Setter Property="Foreground" Value="{DynamicResource antd.primary-active}" /></Style>
+    <Style Selector="^:selected"><Setter Property="Foreground" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^:selected /template/ d|DrawingBorder#PART_InkBar"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:disabled"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

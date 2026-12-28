@@ -1,0 +1,45 @@
+﻿<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:s="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="AntDesignTabCloseButtonTheme" TargetType="{x:Type d:DrawingButton}">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource antd.text-secondary}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <d:DrawingBorder Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+          <d:DrawingContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+              FontSize="16" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+        </d:DrawingBorder>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover"><Setter Property="Background" Value="{DynamicResource antd.fill-tertiary}" /></Style>
+    <Style Selector="^:pressed"><Setter Property="Background" Value="{DynamicResource antd.fill-secondary}" /></Style>
+    <Style Selector="^:disabled"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /></Style>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingTabHeader}" TargetType="{x:Type d:DrawingTabHeader}">
+    <Setter Property="Cursor" Value="Hand" />
+    <Style Selector="^:disabled"><Setter Property="Cursor" Value="No" /></Style>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <s:AntDesignTabHeaderLayout>
+          <d:DrawingDockPanel>
+            <d:DrawingButton x:Name="PART_CloseButton" Theme="{StaticResource AntDesignTabCloseButtonTheme}" d:DrawingDockPanel.Dock="Right" Width="{OnWidth Breakpoint=600, Default=28, Below={DynamicResource antd.touch-target.compact}}" Height="{OnWidth Breakpoint=600, Default=28, Below={DynamicResource antd.touch-target.compact}}" Content="×" IsTabStop="False" d:DrawingControlText.AutomationNameKey="Tab.Close" IsVisible="{TemplateBinding IsCloseButtonVisible}" />
+            <d:DrawingContentPresenter x:Name="PART_IconPresenter" d:DrawingDockPanel.Dock="Left" Content="{TemplateBinding Icon}" ContentTemplate="{TemplateBinding IconTemplate}"
+              IsVisible="{TemplateBinding HasIcon}" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}" />
+            <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}"
+              BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}"
+              Padding="{TemplateBinding Padding}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+          </d:DrawingDockPanel>
+          <s:AntDesignMenuSelectionIndicator Background="{TemplateBinding Foreground}" MotionDuration="{DynamicResource antd.tabs.motion-duration}" />
+          <d:DrawingFocusAdorner x:Name="PART_FocusAdorner" Opacity="0" IsInset="True" Offset="1" BorderThickness="1" BorderBrush="{DynamicResource antd.focus}" CornerRadius="{TemplateBinding CornerRadius}" />
+        </s:AntDesignTabHeaderLayout>
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="MinHeight" Value="{OnWidth Breakpoint=600, Default={DynamicResource antd.tabs.header-height}, Below={DynamicResource antd.touch-target.compact}}" /><Setter Property="Padding" Value="{DynamicResource antd.tabs.header-padding}" /><Setter Property="CornerRadius" Value="0" />
+    <Style Selector="^:pointerover"><Setter Property="Foreground" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^:checked"><Setter Property="Foreground" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^:focus-visible /template/ d|DrawingFocusAdorner#PART_FocusAdorner"><Setter Property="Opacity" Value="1" /></Style>
+    <Style Selector="^:disabled"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

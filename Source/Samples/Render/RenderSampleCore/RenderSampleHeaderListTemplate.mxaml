@@ -1,0 +1,13 @@
+<!-- Two-part shape with a header that scrolls together with the rows (rows are not virtualized here). -->
+<ControlTemplate xmlns="urn:mxui:drawing-template" xmlns:d="urn:mxui:drawing"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 TargetType="DrawingListBox">
+  <d:DrawingBorder BorderThickness="1" BorderBrush="#8C8C8C" CornerRadius="6" ClipToBounds="True">
+    <d:DrawingScrollViewer x:Name="PART_ScrollViewer">
+      <d:DrawingStack>
+        <d:DrawingTextBlock Text="Header scrolls with rows" Height="24" />
+        <d:DrawingItemsPresenter x:Name="PART_ItemsPresenter" />
+      </d:DrawingStack>
+    </d:DrawingScrollViewer>
+  </d:DrawingBorder>
+</ControlTemplate>

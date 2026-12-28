@@ -1,0 +1,20 @@
+<ControlTemplate xmlns="urn:mxui:drawing-template" xmlns:d="urn:mxui:drawing"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" TargetType="DrawingContentControl">
+  <d:DrawingPanel width="20">
+    <d:DrawingPanel.Resources>
+      <d:DrawingPanel x:Key="pair" x:Shared="False" width="7">
+        <d:DrawingButton x:Name="pairTarget" width="{Binding Content.Width, ElementName=pairSource, FallbackValue=5}" />
+        <d:DrawingContentControl x:Name="pairSource"><d:DrawingButton width="12" /></d:DrawingContentControl>
+        <d:DrawingButton x:Name="pairAncestor" width="{Binding RelativeSource=Ancestor, Path=width, AncestorType=DrawingPanel}" />
+        <d:DrawingButton x:Name="pairParent" width="{Binding width, RelativeSource=TemplatedParent}" />
+      </d:DrawingPanel>
+    </d:DrawingPanel.Resources>
+    <d:DrawingButton x:Name="pathTarget" width="{Binding Content.Width, ElementName=pathSource, FallbackValue=5}" />
+    <d:DrawingContentControl x:Name="pathSource"><d:DrawingButton width="12" /></d:DrawingContentControl>
+    <d:DrawingButton x:Name="ancestorTarget" width="{Binding width, RelativeSource=Ancestor, AncestorType=DrawingPanel}" />
+    <d:DrawingButton x:Name="selfTarget" content="Hi" width="{Binding content, RelativeSource=Self, Converter=TextLength, ConverterParameter=2}" />
+    <d:DrawingButton x:Name="parentTarget" width="{Binding width, RelativeSource=TemplatedParent}" />
+    <d:DrawingContentControl x:Name="firstPairHost"><d:DrawingContentControl.Content>{StaticResource pair}</d:DrawingContentControl.Content></d:DrawingContentControl>
+    <d:DrawingContentControl x:Name="secondPairHost"><d:DrawingContentControl.Content>{StaticResource pair}</d:DrawingContentControl.Content></d:DrawingContentControl>
+  </d:DrawingPanel>
+</ControlTemplate>

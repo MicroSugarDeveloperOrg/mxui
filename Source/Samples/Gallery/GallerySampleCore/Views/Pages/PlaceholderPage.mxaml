@@ -1,0 +1,22 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="using:MicroSugar.Mxui.GallerySample.ViewModels.Pages"
+                    x:Class="MicroSugar.Mxui.GallerySample.PlaceholderPage"
+                    x:DataType="vm:PlaceholderPageViewModel">
+  <DrawingStack Classes="page" Spacing="32">
+    <DrawingStack Spacing="12">
+      <DrawingTextBlock Classes="page-title" Text="{Binding Title}" FontSize="30" FontWeight="Bold" />
+      <DrawingTextBlock Classes="page-description" Text="{Binding Description}" FontSize="14"
+                        Wrapping="Wrap" MaxWidth="820" />
+    </DrawingStack>
+
+    <DrawingBorder Classes="placeholder-panel" BorderThickness="1" CornerRadius="8" Padding="24" MaxWidth="820"
+                   HorizontalAlignment="Left">
+      <DrawingStack Spacing="10">
+        <DrawingTextBlock Classes="placeholder-title" Text="页面建设中" FontSize="16" FontWeight="Bold" />
+        <DrawingTextBlock Classes="placeholder-text" Text="{Binding StatusText}" FontSize="13" Wrapping="Wrap" />
+        <DrawingTextBlock Classes="placeholder-text" Text="{Binding VariantsText}" FontSize="13" Wrapping="Wrap" />
+      </DrawingStack>
+    </DrawingBorder>
+  </DrawingStack>
+</DrawingUserControl>

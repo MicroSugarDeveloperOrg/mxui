@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<RootNamespace>MicroSugar.Mxui.DrawControls</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../Core/Core.csproj" />
+		<ProjectReference Include="../Render/Render.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<!-- Build-time DataGrid columns for [DrawingDataGridColumns] models; packaged as an analyzer for consumers. -->
+		<ProjectReference Include="../../Tools/Mxui.DataGrid.Generator/Mxui.DataGrid.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Update="Controls/ThinkingOrbs/ThinkingOrbs.LICENSE.txt" Pack="true" PackagePath="licenses/ThinkingOrbs.LICENSE.txt" />
+	</ItemGroup>
+	<Target Name="PackDataGridGenerator" BeforeTargets="_GetPackageFiles" DependsOnTargets="ResolveProjectReferences">
+		<ItemGroup><None Include="$(RepositoryDirectory)Binary/tools/Mxui.DataGrid.Generator/$(Configuration)/netstandard2.0/Mxui.DataGrid.Generator.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" /></ItemGroup>
+	</Target>
+</Project>

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <TargetFramework>net10.0-browser</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/ScopedThemeChecks.cs" Link="Shared/ScopedThemeChecks.cs" />
+    <Compile Include="../Shared/FirstMeasureContract.cs" Link="FirstMeasureContract.cs" />
+    <Compile Include="../Shared/ViewLifetimeChecks.cs" Link="ViewLifetimeChecks.cs" />
+    <ProjectReference Include="../../Core/Controls/Controls.csproj" />
+    <ProjectReference Include="../../Core/DrawControls/DrawControls.csproj" />
+    <ProjectReference Include="../../Bridges/Mxui.Wasm.Render/Mxui.Wasm.Render.csproj" />
+    <ProjectReference Include="../../Bridges/Mxui.Wasm.Render.WebGL2/Mxui.Wasm.Render.WebGL2.csproj" />
+    <ProjectReference Include="../../Bridges/Mxui.Wasm.Render.Skia/Mxui.Wasm.Render.Skia.csproj" />
+    <ProjectReference Include="../../Bridges/Mxui.Wasm.Render.Dom/Mxui.Wasm.Render.Dom.csproj" />
+    <PackageReference Include="MSTest.TestFramework" />
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+    <Compile Include="../Shared/PixelEffectPixelContract.cs" Link="PixelEffectPixelContract.cs" />
+    <Compile Include="../Shared/TextLineEndContract.cs" Link="TextLineEndContract.cs" />
+    <Compile Include="../Shared/TextLayoutAccessContract.cs" Link="TextLayoutAccessContract.cs" />
+    <ProjectReference Include="../../Bridges/Mxui.Wasm/Mxui.Wasm.csproj" />
+    <Compile Include="../Shared/NativeEditing/NativeEditingChecks.cs" Link="NativeEditingChecks.cs" />
+  </ItemGroup>
+</Project>

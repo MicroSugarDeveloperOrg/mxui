@@ -1,0 +1,18 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingDataGridRowHeader}" TargetType="{x:Type d:DrawingDataGridRowHeader}">
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingGrid Background="{TemplateBinding Background}">
+        <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+        <d:DrawingBorder Width="1" HorizontalAlignment="Right" IsHitTestVisible="False" Background="{TemplateBinding BorderBrush}" />
+        <d:DrawingBorder Height="1" VerticalAlignment="Bottom" IsHitTestVisible="False" Background="{TemplateBinding SeparatorBrush}" IsVisible="{TemplateBinding AreSeparatorsVisible}" />
+      </d:DrawingGrid>
+    </ControlTemplate></Setter>
+    <Setter Property="Background" Value="{DynamicResource antd.surface-disabled}" /><Setter Property="Foreground" Value="{DynamicResource antd.text-secondary}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource antd.border}" /><Setter Property="SeparatorBrush" Value="{DynamicResource antd.border}" /><Setter Property="AreSeparatorsVisible" Value="True" /><Setter Property="Padding" Value="4,0" /><Setter Property="Cursor" Value="Hand" />
+    <Style Selector="^:hover"><Setter Property="Background" Value="{DynamicResource antd.fill-tertiary}" /></Style>
+    <Style Selector="^:selected"><Setter Property="Background" Value="{DynamicResource antd.selection}" /><Setter Property="Foreground" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^:current"><Setter Property="Foreground" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^:invalid"><Setter Property="Foreground" Value="{DynamicResource antd.error}" /></Style>
+    <Style Selector="^:corner"><Setter Property="Cursor" Value="Arrow" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

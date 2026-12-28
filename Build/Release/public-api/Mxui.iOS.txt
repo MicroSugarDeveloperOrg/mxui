@@ -1,0 +1,259 @@
+package Mxui.iOS
+assembly lib/net10.0-ios26.0/Mxui.iOS.dll
+protected MicroSugar.Mxui.PlatformPreferences.AppleSystemLanguageSource.AppleSystemLanguageSource(Foundation.NSString! activeNotification)
+protected MicroSugar.Mxui.iOS.MxuiWindowSceneDelegate.MxuiWindowSceneDelegate()
+protected MicroSugar.Mxui.iOS.MxuiWindowSceneDelegate.MxuiWindowSceneDelegate(ObjCRuntime.NativeHandle? handle)
+protected abstract System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.iOS.MxuiWindowSceneDelegate.StartApplicationAsync()
+protected override MicroSugar.Mxui.AdaptiveEnvironmentSnapshot! MicroSugar.Mxui.iOS.AdaptiveEnvironmentProvider.ReadCurrent()
+protected override MicroSugar.Mxui.IViewFocusAdapter? MicroSugar.Mxui.iOS.ViewHandlerProvider.FocusAdapter { get; }
+protected override MicroSugar.Mxui.IViewHandler? MicroSugar.Mxui.iOS.ViewHandlerProvider.OnCreateViewHandler(System.Type! type)
+protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.iOS.FileDialogPlatform!>! MicroSugar.Mxui.iOS.FileDialogHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.iOS.MessageBoxPlatform!>! MicroSugar.Mxui.iOS.MessageBoxHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.iOS.TrayNotificationPlatform!>! MicroSugar.Mxui.iOS.TrayIconHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<UIKit.UIButton!>! MicroSugar.Mxui.iOS.ButtonHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<UIKit.UIImageView!>! MicroSugar.Mxui.iOS.ImageHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<UIKit.UILabel!>! MicroSugar.Mxui.iOS.TextBlockHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<UIKit.UIScrollView!>! MicroSugar.Mxui.iOS.ScrollViewerHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<UIKit.UITextField!>! MicroSugar.Mxui.iOS.TextBoxHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<UIKit.UIView!>! MicroSugar.Mxui.iOS.Hosting.ForeignWindowHostStubHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<UIKit.UIView!>! MicroSugar.Mxui.iOS.NativeViewHostHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<UIKit.UIView!>! MicroSugar.Mxui.iOS.PanelHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<UIKit.UIViewController!>! MicroSugar.Mxui.iOS.PopupHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<UIKit.UIWindow!>! MicroSugar.Mxui.iOS.WindowHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.SystemUiPreferencesSnapshot! MicroSugar.Mxui.iOS.SystemUiPreferencesProvider.ReadCurrent()
+protected override System.Threading.Tasks.Task<MicroSugar.Mxui.ExternalOpenResult!>! MicroSugar.Mxui.iOS.ExternalOpenProvider.OpenCoreAsync(MicroSugar.Mxui.ExternalOpenRequest! request, System.Threading.CancellationToken cancellationToken)
+protected override string? MicroSugar.Mxui.PlatformPreferences.AppleSystemLanguageSource.ReadLanguage()
+protected override void MicroSugar.Mxui.PlatformPreferences.AppleSystemLanguageSource.StartCore()
+protected override void MicroSugar.Mxui.PlatformPreferences.AppleSystemLanguageSource.StopCore()
+protected override void MicroSugar.Mxui.iOS.AdaptiveEnvironmentProvider.StartCore(long version)
+protected override void MicroSugar.Mxui.iOS.AdaptiveEnvironmentProvider.StopCore()
+protected override void MicroSugar.Mxui.iOS.ButtonHandler.ConnectHandler(MicroSugar.Mxui.IButton! virtualView, MicroSugar.Mxui.PlatformView<UIKit.UIButton!>! platformView)
+protected override void MicroSugar.Mxui.iOS.ButtonHandler.DisconnectHandler(MicroSugar.Mxui.IButton! virtualView, MicroSugar.Mxui.PlatformView<UIKit.UIButton!>! platformView)
+protected override void MicroSugar.Mxui.iOS.FileDialogHandler.ConnectHandler(MicroSugar.Mxui.IFileDialog! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.iOS.FileDialogPlatform!>! platformView)
+protected override void MicroSugar.Mxui.iOS.FileDialogHandler.DisconnectHandler(MicroSugar.Mxui.IFileDialog! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.iOS.FileDialogPlatform!>! platformView)
+protected override void MicroSugar.Mxui.iOS.Hosting.ForeignWindowHostStubHandler.ConnectHandler(MicroSugar.Mxui.Hosting.IForeignWindowHost! virtualView, MicroSugar.Mxui.PlatformView<UIKit.UIView!>! platformView)
+protected override void MicroSugar.Mxui.iOS.Hosting.ForeignWindowHostStubHandler.DisconnectHandler(MicroSugar.Mxui.Hosting.IForeignWindowHost! virtualView, MicroSugar.Mxui.PlatformView<UIKit.UIView!>! platformView)
+protected override void MicroSugar.Mxui.iOS.ImageHandler.ConnectHandler(MicroSugar.Mxui.IImage! virtualView, MicroSugar.Mxui.PlatformView<UIKit.UIImageView!>! platformView)
+protected override void MicroSugar.Mxui.iOS.ImageHandler.DisconnectHandler(MicroSugar.Mxui.IImage! virtualView, MicroSugar.Mxui.PlatformView<UIKit.UIImageView!>! platformView)
+protected override void MicroSugar.Mxui.iOS.MessageBoxHandler.ConnectHandler(MicroSugar.Mxui.IMessageBox! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.iOS.MessageBoxPlatform!>! platformView)
+protected override void MicroSugar.Mxui.iOS.MessageBoxHandler.DisconnectHandler(MicroSugar.Mxui.IMessageBox! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.iOS.MessageBoxPlatform!>! platformView)
+protected override void MicroSugar.Mxui.iOS.MxuiApplicationDelegate.Dispose(bool disposing)
+protected override void MicroSugar.Mxui.iOS.MxuiDispatcher.Post(System.Action! action)
+protected override void MicroSugar.Mxui.iOS.NativeViewHostHandler.ConnectHandler(MicroSugar.Mxui.Hosting.INativeViewHost! virtualView, MicroSugar.Mxui.PlatformView<UIKit.UIView!>! platformView)
+protected override void MicroSugar.Mxui.iOS.NativeViewHostHandler.DisconnectHandler(MicroSugar.Mxui.Hosting.INativeViewHost! virtualView, MicroSugar.Mxui.PlatformView<UIKit.UIView!>! platformView)
+protected override void MicroSugar.Mxui.iOS.PanelHandler.ConnectHandler(MicroSugar.Mxui.IPanel! virtualView, MicroSugar.Mxui.PlatformView<UIKit.UIView!>! platformView)
+protected override void MicroSugar.Mxui.iOS.PanelHandler.DisconnectHandler(MicroSugar.Mxui.IPanel! virtualView, MicroSugar.Mxui.PlatformView<UIKit.UIView!>! platformView)
+protected override void MicroSugar.Mxui.iOS.PopupHandler.ConnectHandler(MicroSugar.Mxui.IPopup! virtualView, MicroSugar.Mxui.PlatformView<UIKit.UIViewController!>! platformView)
+protected override void MicroSugar.Mxui.iOS.PopupHandler.DisconnectHandler(MicroSugar.Mxui.IPopup! virtualView, MicroSugar.Mxui.PlatformView<UIKit.UIViewController!>! platformView)
+protected override void MicroSugar.Mxui.iOS.ScrollViewerHandler.ConnectHandler(MicroSugar.Mxui.IScrollViewer! virtualView, MicroSugar.Mxui.PlatformView<UIKit.UIScrollView!>! platformView)
+protected override void MicroSugar.Mxui.iOS.ScrollViewerHandler.DisconnectHandler(MicroSugar.Mxui.IScrollViewer! virtualView, MicroSugar.Mxui.PlatformView<UIKit.UIScrollView!>! platformView)
+protected override void MicroSugar.Mxui.iOS.SystemUiPreferencesProvider.StartCore(long version)
+protected override void MicroSugar.Mxui.iOS.SystemUiPreferencesProvider.StopCore()
+protected override void MicroSugar.Mxui.iOS.TextBlockHandler.ConnectHandler(MicroSugar.Mxui.ITextBlock! virtualView, MicroSugar.Mxui.PlatformView<UIKit.UILabel!>! platformView)
+protected override void MicroSugar.Mxui.iOS.TextBlockHandler.DisconnectHandler(MicroSugar.Mxui.ITextBlock! virtualView, MicroSugar.Mxui.PlatformView<UIKit.UILabel!>! platformView)
+protected override void MicroSugar.Mxui.iOS.TextBoxHandler.ConnectHandler(MicroSugar.Mxui.ITextBox! virtualView, MicroSugar.Mxui.PlatformView<UIKit.UITextField!>! platformView)
+protected override void MicroSugar.Mxui.iOS.TextBoxHandler.DisconnectHandler(MicroSugar.Mxui.ITextBox! virtualView, MicroSugar.Mxui.PlatformView<UIKit.UITextField!>! platformView)
+protected override void MicroSugar.Mxui.iOS.TrayIconHandler.ConnectHandler(MicroSugar.Mxui.ITrayIcon! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.iOS.TrayNotificationPlatform!>! platformView)
+protected override void MicroSugar.Mxui.iOS.TrayIconHandler.DisconnectHandler(MicroSugar.Mxui.ITrayIcon! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.iOS.TrayNotificationPlatform!>! platformView)
+protected override void MicroSugar.Mxui.iOS.WindowHandler.ConnectHandler(MicroSugar.Mxui.IWindow! virtualView, MicroSugar.Mxui.PlatformView<UIKit.UIWindow!>! platformView)
+protected override void MicroSugar.Mxui.iOS.WindowHandler.DisconnectHandler(MicroSugar.Mxui.IWindow! virtualView, MicroSugar.Mxui.PlatformView<UIKit.UIWindow!>! platformView)
+public Foundation.NSUrl? MicroSugar.Mxui.iOS.FileDialogPlatform.DirectoryUrl { get; set; }
+public MicroSugar.Mxui.ClipboardImage? MicroSugar.Mxui.iOS.IOSClipboardPlatform.GetImage()
+public MicroSugar.Mxui.Display? MicroSugar.Mxui.iOS.DisplayProvider.FromPoint(double logicalX, double logicalY)
+public MicroSugar.Mxui.HardwareKeyboardPresence MicroSugar.Mxui.iOS.KeyboardProvider.HardwareKeyboard { get; }
+public MicroSugar.Mxui.IApplicationStateSource! MicroSugar.Mxui.iOS.ApplicationLifeCycle.ApplicationStateSource { get; }
+public MicroSugar.Mxui.Input.SoftKeyboardCapabilities! MicroSugar.Mxui.iOS.TextBoxHandler.SoftKeyboardCapabilities { get; }
+public MicroSugar.Mxui.Input.SoftKeyboardResult! MicroSugar.Mxui.iOS.TextBoxHandler.SetSoftKeyboardVisible(bool visible)
+public MicroSugar.Mxui.PointerMonitorMode MicroSugar.Mxui.iOS.PointerMonitorProvider.Mode { get; }
+public MicroSugar.Mxui.PointerState? MicroSugar.Mxui.iOS.PointerMonitorProvider.Poll()
+public MicroSugar.Mxui.Size! MicroSugar.Mxui.iOS.ImageMeasurer.Measure(MicroSugar.Mxui.ImageSource! source)
+public MicroSugar.Mxui.Size! MicroSugar.Mxui.iOS.TextMeasurer.Measure(MicroSugar.Mxui.Rendering.TextLayoutRequest! request)
+public MicroSugar.Mxui.SystemTheme?? MicroSugar.Mxui.iOS.SystemThemeProvider.GetCurrentTheme()
+public MicroSugar.Mxui.iOS.AdaptiveEnvironmentProvider.AdaptiveEnvironmentProvider(MicroSugar.Mxui.IMxuiApplication! application)
+public MicroSugar.Mxui.iOS.ApplicationLifeCycle.ApplicationLifeCycle()
+public MicroSugar.Mxui.iOS.ButtonHandler.ButtonHandler()
+public MicroSugar.Mxui.iOS.DisplayProvider.DisplayProvider()
+public MicroSugar.Mxui.iOS.DragDropProvider.DragDropProvider()
+public MicroSugar.Mxui.iOS.DragDropProvider.DragDropProvider(System.Collections.Generic.IEnumerable<string!>! formats)
+public MicroSugar.Mxui.iOS.ExternalOpenProvider.ExternalOpenProvider()
+public MicroSugar.Mxui.iOS.FileDialogHandler.FileDialogHandler()
+public MicroSugar.Mxui.iOS.FileDialogPlatform.FileDialogPlatform()
+public MicroSugar.Mxui.iOS.Hosting.ForeignWindowHostStubHandler.ForeignWindowHostStubHandler()
+public MicroSugar.Mxui.iOS.IOSClipboardPlatform.IOSClipboardPlatform()
+public MicroSugar.Mxui.iOS.ImageHandler.ImageHandler()
+public MicroSugar.Mxui.iOS.ImageMeasurer.ImageMeasurer()
+public MicroSugar.Mxui.iOS.KeyboardProvider.KeyboardProvider()
+public MicroSugar.Mxui.iOS.MessageBoxHandler.MessageBoxHandler()
+public MicroSugar.Mxui.iOS.MessageBoxPlatform.MessageBoxPlatform()
+public MicroSugar.Mxui.iOS.MxuiApplicationDelegate.MxuiApplicationDelegate()
+public MicroSugar.Mxui.iOS.MxuiDispatcher.MxuiDispatcher()
+public MicroSugar.Mxui.iOS.NativeViewHostHandler.NativeViewHostHandler()
+public MicroSugar.Mxui.iOS.PanelHandler.PanelHandler()
+public MicroSugar.Mxui.iOS.PickedFileBookmarkProvider.PickedFileBookmarkProvider()
+public MicroSugar.Mxui.iOS.PointerMonitorProvider.PointerMonitorProvider()
+public MicroSugar.Mxui.iOS.PopupHandler.PopupHandler()
+public MicroSugar.Mxui.iOS.ScrollViewerHandler.ScrollViewerHandler()
+public MicroSugar.Mxui.iOS.SystemLanguageProvider.SystemLanguageProvider()
+public MicroSugar.Mxui.iOS.SystemThemeProvider.SystemThemeProvider()
+public MicroSugar.Mxui.iOS.SystemUiPreferencesProvider.SystemUiPreferencesProvider()
+public MicroSugar.Mxui.iOS.TextBlockHandler.TextBlockHandler()
+public MicroSugar.Mxui.iOS.TextBoxHandler.TextBoxHandler()
+public MicroSugar.Mxui.iOS.TextMeasurer.TextMeasurer()
+public MicroSugar.Mxui.iOS.TrayIconHandler.TrayIconHandler()
+public MicroSugar.Mxui.iOS.TrayNotificationPlatform.TrayNotificationPlatform(MicroSugar.Mxui.IMxuiDispatcher? dispatcher)
+public MicroSugar.Mxui.iOS.ViewHandlerProvider.ViewHandlerProvider()
+public MicroSugar.Mxui.iOS.WindowHandler.WindowHandler()
+public System.Collections.Generic.IEnumerable<MicroSugar.Mxui.ApplicationInitialization!>! MicroSugar.Mxui.iOS.KeyboardProvider.GetInitializations()
+public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Display!>! MicroSugar.Mxui.iOS.DisplayProvider.GetAllDisplays()
+public System.Collections.Generic.IReadOnlyList<string!>! MicroSugar.Mxui.iOS.DragDropProvider.DataFormats { get; }
+public System.IDisposable? MicroSugar.Mxui.iOS.DragDropProvider.BindDragSource(MicroSugar.Mxui.IPlatformView! view, MicroSugar.Mxui.ISystemDragSource! source)
+public System.Threading.Tasks.Task<MicroSugar.Mxui.ClipboardImage?>! MicroSugar.Mxui.iOS.IOSClipboardPlatform.GetImageAsync()
+public System.Threading.Tasks.Task<MicroSugar.Mxui.DataTransferPackage?>! MicroSugar.Mxui.iOS.IOSClipboardPlatform.GetDataAsync(System.Collections.Generic.IReadOnlyList<string!>! formats, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<MicroSugar.Mxui.FileDialogResult?>! MicroSugar.Mxui.iOS.FileDialogHandler.ShowAsync(MicroSugar.Mxui.IVirtualView? owner)
+public System.Threading.Tasks.Task<MicroSugar.Mxui.FileImportBatch?>! MicroSugar.Mxui.iOS.IOSClipboardPlatform.GetFileImportsAsync([System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<MicroSugar.Mxui.MessageBoxResult!?>! MicroSugar.Mxui.iOS.MessageBoxHandler.ShowAsync(MicroSugar.Mxui.IVirtualView? owner)
+public System.Threading.Tasks.Task<MicroSugar.Mxui.PickedFile?>! MicroSugar.Mxui.iOS.PickedFileBookmarkProvider.RestoreAsync(MicroSugar.Mxui.PickedFileBookmark! bookmark, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.iOS.ApplicationLifeCycle.OnStarting()
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.iOS.ApplicationLifeCycle.OnStopped()
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.iOS.ApplicationLifeCycle.OnStopping()
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.iOS.ApplicationLifeCycle.StartApplication(MicroSugar.Mxui.IVirtualView! mainView, MicroSugar.Mxui.ApplicationShutdownCallbacks! callbacks)
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.iOS.IOSClipboardPlatform.SetDataAsync(MicroSugar.Mxui.DataTransferPackage! data, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.iOS.IOSClipboardPlatform.SetFilesAsync(MicroSugar.Mxui.FileExportBatch! files, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.iOS.IOSClipboardPlatform.SetImageAsync(MicroSugar.Mxui.ClipboardImage! image)
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.iOS.IOSClipboardPlatform.SetTextAsync(string? text)
+public System.Threading.Tasks.Task<string?>! MicroSugar.Mxui.iOS.IOSClipboardPlatform.GetTextAsync()
+public UIKit.UIDocumentPickerViewController? MicroSugar.Mxui.iOS.FileDialogPlatform.CreatePicker(MicroSugar.Mxui.FileDialogMode? mode)
+public UniformTypeIdentifiers.UTType![]! MicroSugar.Mxui.iOS.FileDialogPlatform.ContentTypes { get; set; }
+public abstract class MicroSugar.Mxui.PlatformPreferences.AppleSystemLanguageSource base MicroSugar.Mxui.Localization.PlatformSystemLanguageSource
+public abstract class MicroSugar.Mxui.iOS.MxuiWindowSceneDelegate base UIKit.UIWindowSceneDelegate
+public bool MicroSugar.Mxui.iOS.DisplayProvider.IsSupported { get; }
+public bool MicroSugar.Mxui.iOS.DragDropProvider.IsDragSourceSupported { get; }
+public bool MicroSugar.Mxui.iOS.DragDropProvider.IsSupported { get; }
+public bool MicroSugar.Mxui.iOS.FileDialogPlatform.AllowsMultiple { get; set; }
+public bool MicroSugar.Mxui.iOS.FileDialogPlatform.IsUsable { get; }
+public bool MicroSugar.Mxui.iOS.IOSClipboardPlatform.CanPublishFiles { get; }
+public bool MicroSugar.Mxui.iOS.IOSClipboardPlatform.IsChangedNotificationSupported { get; }
+public bool MicroSugar.Mxui.iOS.IOSClipboardPlatform.IsImageSupported { get; }
+public bool MicroSugar.Mxui.iOS.IOSClipboardPlatform.IsSupported { get; }
+public bool MicroSugar.Mxui.iOS.IOSClipboardPlatform.IsTextSupported { get; }
+public bool MicroSugar.Mxui.iOS.IOSClipboardPlatform.SetImage(MicroSugar.Mxui.ClipboardImage! image)
+public bool MicroSugar.Mxui.iOS.IOSClipboardPlatform.SetText(string? text)
+public bool MicroSugar.Mxui.iOS.ImageMeasurer.IsSupported { get; }
+public bool MicroSugar.Mxui.iOS.KeyboardProvider.IsKeyDown(MicroSugar.Mxui.Input.Key key)
+public bool MicroSugar.Mxui.iOS.KeyboardProvider.IsSupported { get; }
+public bool MicroSugar.Mxui.iOS.PointerMonitorProvider.IsPointerDown(MicroSugar.Mxui.Input.MouseButton button)
+public bool MicroSugar.Mxui.iOS.PointerMonitorProvider.IsSupported { get; }
+public bool MicroSugar.Mxui.iOS.SystemThemeProvider.IsSupported { get; }
+public bool MicroSugar.Mxui.iOS.TextBoxHandler.IsComposing { get; }
+public bool MicroSugar.Mxui.iOS.TextMeasurer.IsSupported { get; }
+public class MicroSugar.Mxui.iOS.ApplicationLifeCycle implements MicroSugar.Mxui.IApplicationLifeCycle implements MicroSugar.Mxui.IApplicationStateLifeCycle implements MicroSugar.Mxui.IHostedLifeCycle
+public class MicroSugar.Mxui.iOS.ButtonHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.PlatformView<UIKit.UIButton!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IForegroundSetter implements MicroSugar.Mxui.IIntrinsicSizeReporter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.PlatformView<UIKit.UIButton!>!>
+public class MicroSugar.Mxui.iOS.ImageHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.PlatformView<UIKit.UIImageView!>!> implements MicroSugar.Mxui.INativeImageHandler implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.PlatformView<UIKit.UIImageView!>!>
+public class MicroSugar.Mxui.iOS.ImageMeasurer implements MicroSugar.Mxui.ICapability implements MicroSugar.Mxui.IMeasureCapability<MicroSugar.Mxui.ImageSource!>
+public class MicroSugar.Mxui.iOS.MxuiApplicationDelegate base UIKit.UIApplicationDelegate
+public class MicroSugar.Mxui.iOS.NativeViewHostHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.PlatformView<UIKit.UIView!>!> implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.PlatformView<UIKit.UIView!>!>
+public class MicroSugar.Mxui.iOS.PanelHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.PlatformView<UIKit.UIView!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IBorderSetter implements MicroSugar.Mxui.IClipBoundsSetter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.PlatformView<UIKit.UIView!>!>
+public class MicroSugar.Mxui.iOS.PopupHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.PlatformView<UIKit.UIViewController!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.PlatformView<UIKit.UIViewController!>!>
+public class MicroSugar.Mxui.iOS.ScrollViewerHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.PlatformView<UIKit.UIScrollView!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IClipBoundsSetter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.PlatformView<UIKit.UIScrollView!>!>
+public class MicroSugar.Mxui.iOS.TextBlockHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.PlatformView<UIKit.UILabel!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IForegroundSetter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.PlatformView<UIKit.UILabel!>!>
+public class MicroSugar.Mxui.iOS.TextBoxHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.PlatformView<UIKit.UITextField!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IForegroundSetter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.PlatformView<UIKit.UITextField!>!> implements MicroSugar.Mxui.Input.IKeyboardCompositionSource implements MicroSugar.Mxui.Input.ISoftKeyboardController
+public class MicroSugar.Mxui.iOS.TextMeasurer implements MicroSugar.Mxui.ICapability implements MicroSugar.Mxui.IMeasureCapability<MicroSugar.Mxui.Rendering.TextLayoutRequest!>
+public class MicroSugar.Mxui.iOS.ViewHandlerProvider base MicroSugar.Mxui.ViewHandlerProviderBase implements MicroSugar.Mxui.IViewHandlerProvider
+public class MicroSugar.Mxui.iOS.WindowHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.PlatformView<UIKit.UIWindow!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IClipBoundsSetter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.PlatformView<UIKit.UIWindow!>!>
+public event System.EventHandler<MicroSugar.Mxui.DisplayChangedEventArgs!>? MicroSugar.Mxui.iOS.DisplayProvider.Changed
+public event System.EventHandler<MicroSugar.Mxui.PointerStateChangedEventArgs!>? MicroSugar.Mxui.iOS.PointerMonitorProvider.Changed
+public event System.EventHandler<MicroSugar.Mxui.ThemeChangedEventArgs!>? MicroSugar.Mxui.iOS.SystemThemeProvider.Changed
+public event System.EventHandler? MicroSugar.Mxui.iOS.IOSClipboardPlatform.Changed
+public event System.EventHandler? MicroSugar.Mxui.iOS.KeyboardProvider.HardwareKeyboardChanged
+public override MicroSugar.Mxui.ExternalOpenCapabilities MicroSugar.Mxui.iOS.ExternalOpenProvider.Capabilities { get; }
+public override MicroSugar.Mxui.SystemUiPreferenceCapabilities! MicroSugar.Mxui.iOS.SystemUiPreferencesProvider.Capabilities { get; }
+public override UIKit.UIWindow? MicroSugar.Mxui.iOS.MxuiApplicationDelegate.Window { get; set; }
+public override UIKit.UIWindow? MicroSugar.Mxui.iOS.MxuiWindowSceneDelegate.Window { get; set; }
+public override bool MicroSugar.Mxui.iOS.MxuiDispatcher.IsInvokeRequired { get; }
+public override void MicroSugar.Mxui.iOS.MxuiApplicationDelegate.WillTerminate(UIKit.UIApplication! application)
+public override void MicroSugar.Mxui.iOS.MxuiWindowSceneDelegate.DidDisconnect(UIKit.UIScene! scene)
+public override void MicroSugar.Mxui.iOS.MxuiWindowSceneDelegate.WillConnect(UIKit.UIScene! scene, UIKit.UISceneSession! session, UIKit.UISceneConnectionOptions! connectionOptions)
+public sealed class MicroSugar.Mxui.iOS.AdaptiveEnvironmentProvider base MicroSugar.Mxui.AdaptiveEnvironmentProviderBase
+public sealed class MicroSugar.Mxui.iOS.DisplayProvider implements MicroSugar.Mxui.IDisplayProvider
+public sealed class MicroSugar.Mxui.iOS.DragDropProvider implements MicroSugar.Mxui.IDragDropDataFormats implements MicroSugar.Mxui.IDragDropProvider implements MicroSugar.Mxui.ISystemDragSourceProvider
+public sealed class MicroSugar.Mxui.iOS.ExternalOpenProvider base MicroSugar.Mxui.ExternalOpenProviderBase
+public sealed class MicroSugar.Mxui.iOS.FileDialogHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.iOS.FileDialogPlatform!>!> implements MicroSugar.Mxui.IFileDialogPresenter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.iOS.FileDialogPlatform!>!>
+public sealed class MicroSugar.Mxui.iOS.FileDialogPlatform implements System.IDisposable
+public sealed class MicroSugar.Mxui.iOS.Hosting.ForeignWindowHostStubHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.Hosting.IForeignWindowHost!, MicroSugar.Mxui.PlatformView<UIKit.UIView!>!>
+public sealed class MicroSugar.Mxui.iOS.IOSClipboardPlatform implements MicroSugar.Mxui.IClipboardContent implements MicroSugar.Mxui.IClipboardContentLifetime implements MicroSugar.Mxui.IClipboardDataProvider implements MicroSugar.Mxui.IClipboardFileExportProvider implements MicroSugar.Mxui.IClipboardFileImportProvider implements MicroSugar.Mxui.IClipboardProvider implements MicroSugar.Mxui.ITextClipboard implements System.IDisposable
+public sealed class MicroSugar.Mxui.iOS.KeyboardProvider implements MicroSugar.Mxui.IApplicationInitializationProvider implements MicroSugar.Mxui.IHardwareKeyboardSource implements MicroSugar.Mxui.IKeyboardProvider
+public sealed class MicroSugar.Mxui.iOS.MessageBoxHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.iOS.MessageBoxPlatform!>!> implements MicroSugar.Mxui.IMessageBoxPresenter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.iOS.MessageBoxPlatform!>!>
+public sealed class MicroSugar.Mxui.iOS.MessageBoxPlatform implements System.IDisposable
+public sealed class MicroSugar.Mxui.iOS.MxuiDispatcher base MicroSugar.Mxui.MxuiDispatcherBase
+public sealed class MicroSugar.Mxui.iOS.PickedFileBookmarkProvider implements MicroSugar.Mxui.IPickedFileBookmarkProvider
+public sealed class MicroSugar.Mxui.iOS.PointerMonitorProvider implements MicroSugar.Mxui.IPointerMonitorProvider
+public sealed class MicroSugar.Mxui.iOS.SystemLanguageProvider base MicroSugar.Mxui.PlatformPreferences.AppleSystemLanguageSource
+public sealed class MicroSugar.Mxui.iOS.SystemThemeProvider implements MicroSugar.Mxui.ISystemThemeProvider
+public sealed class MicroSugar.Mxui.iOS.SystemUiPreferencesProvider base MicroSugar.Mxui.SystemUiPreferencesProviderBase
+public sealed class MicroSugar.Mxui.iOS.TrayIconHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.ITrayIcon!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.iOS.TrayNotificationPlatform!>!> implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITrayIcon!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.iOS.TrayNotificationPlatform!>!>
+public sealed class MicroSugar.Mxui.iOS.TrayNotificationPlatform implements System.IDisposable
+public static CoreText.CTFont! MicroSugar.Mxui.iOS.AppleFonts.WithFallbacks(CoreText.CTFont! font, MicroSugar.Mxui.Typography.FontDescriptor! style)
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.iOS.IOSApplicationRegistration.UseIOS(this MicroSugar.Mxui.ApplicationBuilder! builder)
+public static MicroSugar.Mxui.ApplicationShutdownCallbacks? MicroSugar.Mxui.iOS.IOSContext.ShutdownCallbacks { get; set; }
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.PlatformView<UIKit.UIView!>!>!>! MicroSugar.Mxui.iOS.NativeViewHostHandler.NativeViewHostCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.PlatformView<UIKit.UIButton!>!>!>! MicroSugar.Mxui.iOS.ButtonHandler.ButtonCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.PlatformView<UIKit.UIImageView!>!>!>! MicroSugar.Mxui.iOS.ImageHandler.ImageCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.PlatformView<UIKit.UIView!>!>!>! MicroSugar.Mxui.iOS.PanelHandler.PanelCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.PlatformView<UIKit.UIViewController!>!>!>! MicroSugar.Mxui.iOS.PopupHandler.PopupCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.PlatformView<UIKit.UIScrollView!>!>!>! MicroSugar.Mxui.iOS.ScrollViewerHandler.ScrollViewerCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.PlatformView<UIKit.UILabel!>!>!>! MicroSugar.Mxui.iOS.TextBlockHandler.TextBlockCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.PlatformView<UIKit.UITextField!>!>!>! MicroSugar.Mxui.iOS.TextBoxHandler.TextBoxCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.PlatformView<UIKit.UIWindow!>!>!>! MicroSugar.Mxui.iOS.WindowHandler.WindowCommandMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.PlatformView<UIKit.UIView!>!>!>! MicroSugar.Mxui.iOS.NativeViewHostHandler.NativeViewHostMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.PlatformView<UIKit.UIButton!>!>!>! MicroSugar.Mxui.iOS.ButtonHandler.ButtonMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.PlatformView<UIKit.UIImageView!>!>!>! MicroSugar.Mxui.iOS.ImageHandler.ImageMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.PlatformView<UIKit.UIView!>!>!>! MicroSugar.Mxui.iOS.PanelHandler.PanelMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.PlatformView<UIKit.UIViewController!>!>!>! MicroSugar.Mxui.iOS.PopupHandler.PopupMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.PlatformView<UIKit.UIScrollView!>!>!>! MicroSugar.Mxui.iOS.ScrollViewerHandler.ScrollViewerMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.PlatformView<UIKit.UILabel!>!>!>! MicroSugar.Mxui.iOS.TextBlockHandler.TextBlockMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.PlatformView<UIKit.UITextField!>!>!>! MicroSugar.Mxui.iOS.TextBoxHandler.TextBoxMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.PlatformView<UIKit.UIWindow!>!>!>! MicroSugar.Mxui.iOS.WindowHandler.WindowMapper
+public static MicroSugar.Mxui.Input.SoftKeyboardResult! MicroSugar.Mxui.iOS.IOSSoftKeyboard.Request(UIKit.UITextField! field, bool visible)
+public static UIKit.UIFont! MicroSugar.Mxui.iOS.AppleFonts.WithFallbacks(UIKit.UIFont! font, MicroSugar.Mxui.Typography.FontDescriptor! style)
+public static UIKit.UIWindow? MicroSugar.Mxui.iOS.IOSContext.MainWindow { get; set; }
+public static class MicroSugar.Mxui.iOS.AppleFonts
+public static class MicroSugar.Mxui.iOS.IOSApplicationRegistration
+public static class MicroSugar.Mxui.iOS.IOSContext
+public static class MicroSugar.Mxui.iOS.IOSSoftKeyboard
+public static class MicroSugar.Mxui.iOS.IOSTrayNotifications
+public static readonly MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.Hosting.IForeignWindowHost!, MicroSugar.Mxui.iOS.Hosting.ForeignWindowHostStubHandler!>! MicroSugar.Mxui.iOS.Hosting.ForeignWindowHostStubHandler.CommandMapper
+public static readonly MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.iOS.FileDialogPlatform!>!>!>! MicroSugar.Mxui.iOS.FileDialogHandler.FileDialogCommandMapper
+public static readonly MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.iOS.MessageBoxPlatform!>!>!>! MicroSugar.Mxui.iOS.MessageBoxHandler.MessageBoxCommandMapper
+public static readonly MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.ITrayIcon!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITrayIcon!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.iOS.TrayNotificationPlatform!>!>!>! MicroSugar.Mxui.iOS.TrayIconHandler.TrayCommandMapper
+public static readonly MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.Hosting.IForeignWindowHost!, MicroSugar.Mxui.iOS.Hosting.ForeignWindowHostStubHandler!>! MicroSugar.Mxui.iOS.Hosting.ForeignWindowHostStubHandler.Mapper
+public static readonly MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.iOS.FileDialogPlatform!>!>!>! MicroSugar.Mxui.iOS.FileDialogHandler.FileDialogMapper
+public static readonly MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.iOS.MessageBoxPlatform!>!>!>! MicroSugar.Mxui.iOS.MessageBoxHandler.MessageBoxMapper
+public static readonly MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.ITrayIcon!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITrayIcon!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.iOS.TrayNotificationPlatform!>!>!>! MicroSugar.Mxui.iOS.TrayIconHandler.TrayMapper
+public static string? MicroSugar.Mxui.iOS.AppleFonts.Resolve(MicroSugar.Mxui.Typography.FontDescriptor! style)
+public static void MicroSugar.Mxui.iOS.IOSSoftKeyboard.Reset(UIKit.UITextField! field)
+public static void MicroSugar.Mxui.iOS.IOSSoftKeyboard.Suppress(UIKit.UITextField! field)
+public static void MicroSugar.Mxui.iOS.IOSTrayNotifications.OnApplicationDidEnterBackground()
+public static void MicroSugar.Mxui.iOS.IOSTrayNotifications.OnApplicationWillEnterForeground()
+public string! MicroSugar.Mxui.iOS.MessageBoxPlatform.Message { get; }
+public string! MicroSugar.Mxui.iOS.PickedFileBookmarkProvider.ProviderId { get; }
+public string? MicroSugar.Mxui.iOS.FileDialogPlatform.SuggestedName { get; set; }
+public string? MicroSugar.Mxui.iOS.FileDialogPlatform.TemporaryFilePath { get; }
+public string? MicroSugar.Mxui.iOS.IOSClipboardPlatform.GetText()
+public string? MicroSugar.Mxui.iOS.MessageBoxPlatform.Title { get; }
+public virtual void MicroSugar.Mxui.iOS.MxuiApplicationDelegate.BuildMenu(UIKit.IUIMenuBuilder! builder)
+public void MicroSugar.Mxui.iOS.DisplayProvider.StartWatching()
+public void MicroSugar.Mxui.iOS.DisplayProvider.StopWatching()
+public void MicroSugar.Mxui.iOS.FileDialogPlatform.CleanUp()
+public void MicroSugar.Mxui.iOS.FileDialogPlatform.Dispose()
+public void MicroSugar.Mxui.iOS.IOSClipboardPlatform.Dispose()
+public void MicroSugar.Mxui.iOS.IOSClipboardPlatform.StartWatching()
+public void MicroSugar.Mxui.iOS.IOSClipboardPlatform.StopWatching()
+public void MicroSugar.Mxui.iOS.MessageBoxPlatform.Dispose()
+public void MicroSugar.Mxui.iOS.PointerMonitorProvider.StartWatching()
+public void MicroSugar.Mxui.iOS.PointerMonitorProvider.StopWatching()
+public void MicroSugar.Mxui.iOS.SystemThemeProvider.StartWatching()
+public void MicroSugar.Mxui.iOS.SystemThemeProvider.StopWatching()
+public void MicroSugar.Mxui.iOS.TextBoxHandler.ResetSoftKeyboardPolicy()
+public void MicroSugar.Mxui.iOS.TrayNotificationPlatform.Connect(MicroSugar.Mxui.ITrayIcon! tray)
+public void MicroSugar.Mxui.iOS.TrayNotificationPlatform.Dispose()
+public void MicroSugar.Mxui.iOS.TrayNotificationPlatform.Refresh()

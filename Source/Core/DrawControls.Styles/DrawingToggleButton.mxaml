@@ -1,0 +1,50 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources"
+                    xmlns:d="using:MicroSugar.Mxui.DrawControls"
+                    xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingToggleButton}" TargetType="{x:Type d:DrawingToggleButton}">
+    <Setter Property="Cursor" Value="Hand" />
+    <Style Selector="^:disabled"><Setter Property="Cursor" Value="No" /></Style>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <a:AntDesignInlineLayout>
+          <d:DrawingButtonPresenter x:Name="PART_Chrome" Background="{TemplateBinding Background}"
+              BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}"
+              CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}"
+              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+          <d:DrawingFocusAdorner x:Name="PART_FocusAdorner" Opacity="0" IsInset="True" Offset="1" BorderThickness="1" BorderBrush="{DynamicResource antd.focus}" CornerRadius="{TemplateBinding CornerRadius}" />
+        </a:AntDesignInlineLayout>
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="Background" Value="{DynamicResource antd.surface}" />
+    <Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource antd.border}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource antd.corner-radius}" />
+    <Setter Property="Height" Value="{DynamicResource antd.control-height}" />
+    <Setter Property="FontSize" Value="{DynamicResource antd.font-size}" />
+    <Setter Property="Padding" Value="15,5" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Style Selector="^:pointerover"><Setter Property="BorderBrush" Value="{DynamicResource antd.primary-hover}" /></Style>
+    <Style Selector="^:checked"><Setter Property="BorderBrush" Value="{DynamicResource antd.primary}" />
+      <Setter Property="Background" Value="{DynamicResource antd.primary}" /><Setter Property="Foreground" Value="{DynamicResource antd.text-light}" />
+    </Style>
+    <Style Selector="^:indeterminate"><Setter Property="BorderBrush" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^:focus-visible /template/ d|DrawingFocusAdorner#PART_FocusAdorner"><Setter Property="Opacity" Value="1" /></Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Background" Value="{DynamicResource antd.surface-disabled}" />
+      <Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource antd.border}" />
+    </Style>
+    <Style Selector="^:checked:pointerover"><Setter Property="Background" Value="{DynamicResource antd.primary-hover}" /></Style>
+    <Style Selector="^:pressed"><Setter Property="BorderBrush" Value="{DynamicResource antd.primary-active}" /></Style>
+    <Style Selector="^.outlined:checked"><Setter Property="Background" Value="{DynamicResource antd.surface}" /><Setter Property="Foreground" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^.small"><Setter Property="Height" Value="24" /><Setter Property="Padding" Value="7,0" /><Setter Property="CornerRadius" Value="4" /></Style>
+    <Style Selector="^.large"><Setter Property="Height" Value="40" /><Setter Property="FontSize" Value="16" /><Setter Property="CornerRadius" Value="8" /></Style>
+    <Style Selector="^.outlined:checked:disabled"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /><Setter Property="Background" Value="{DynamicResource antd.surface-disabled}" /><Setter Property="BorderBrush" Value="{DynamicResource antd.border}" /></Style>
+    <Style Selector="^.soft-keyboard-candidate">
+      <Setter Property="Padding" Value="{OnWidth Breakpoint=600, Default='15,5', Below='2,0'}" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

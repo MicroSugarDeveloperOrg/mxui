@@ -1,0 +1,59 @@
+package Mxui.HotReload
+assembly lib/net10.0/Mxui.HotReload.dll
+protected override void MicroSugar.Mxui.HotReload.HotReloadView.OnDispose()
+public MicroSugar.Mxui.HotReload.HotReloadFailure! MicroSugar.Mxui.HotReload.HotReloadFailure.<Clone>$()
+public MicroSugar.Mxui.HotReload.HotReloadFailure.HotReloadFailure(string! Target, System.Exception! Error)
+public MicroSugar.Mxui.HotReload.HotReloadOptions.HotReloadOptions()
+public MicroSugar.Mxui.HotReload.HotReloadResult! MicroSugar.Mxui.HotReload.HotReloadResult.<Clone>$()
+public MicroSugar.Mxui.HotReload.HotReloadResult.HotReloadResult(int UpdatedTargets, System.TimeSpan Elapsed, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.HotReload.HotReloadFailure!>! Failures)
+public MicroSugar.Mxui.HotReload.HotReloadService.HotReloadService(MicroSugar.Mxui.IMxuiDispatcher! dispatcher, [MicroSugar.Mxui.HotReload.HotReloadOptions? options = null])
+public MicroSugar.Mxui.HotReload.HotReloadView.HotReloadView(MicroSugar.Mxui.HotReload.HotReloadService! service, System.Func<MicroSugar.Mxui.DrawControls.IDrawingElement!>! create)
+public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.HotReload.HotReloadFailure!>! MicroSugar.Mxui.HotReload.HotReloadResult.Failures { get; init; }
+public System.Exception! MicroSugar.Mxui.HotReload.HotReloadFailure.Error { get; init; }
+public System.IDisposable! MicroSugar.Mxui.HotReload.HotReloadService.RegisterResources(string! key, MicroSugar.Mxui.DrawControls.DrawingResourceDictionary! resources, System.Func<MicroSugar.Mxui.DrawControls.DrawingResourceDictionary!>! create)
+public System.IDisposable! MicroSugar.Mxui.HotReload.HotReloadService.RegisterStyles(string! key, MicroSugar.Mxui.DrawControls.DrawingStyleCollection! styles, System.Func<MicroSugar.Mxui.DrawControls.IDrawingStyle!>! create)
+public System.IDisposable! MicroSugar.Mxui.HotReload.HotReloadService.RegisterUpdate(string! key, System.Action! update)
+public System.IDisposable! MicroSugar.Mxui.HotReload.HotReloadService.RegisterView(string! key, MicroSugar.Mxui.DrawControls.DrawingDecorator! host, System.Func<MicroSugar.Mxui.DrawControls.IDrawingElement!>! create, [System.Action<MicroSugar.Mxui.DrawControls.IDrawingElement!>? dispose = null])
+public System.IDisposable! MicroSugar.Mxui.HotReload.HotReloadService.TrackScene(MicroSugar.Mxui.DrawControls.DrawingScene! scene)
+public System.Threading.Tasks.Task<MicroSugar.Mxui.HotReload.HotReloadResult!>! MicroSugar.Mxui.HotReload.HotReloadService.ReloadAsync([System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.TimeSpan MicroSugar.Mxui.HotReload.HotReloadOptions.Debounce { get; init; }
+public System.TimeSpan MicroSugar.Mxui.HotReload.HotReloadResult.Elapsed { get; init; }
+public bool MicroSugar.Mxui.HotReload.HotReloadFailure.Equals(MicroSugar.Mxui.HotReload.HotReloadFailure? other)
+public bool MicroSugar.Mxui.HotReload.HotReloadResult.Equals(MicroSugar.Mxui.HotReload.HotReloadResult? other)
+public bool MicroSugar.Mxui.HotReload.HotReloadResult.Succeeded { get; }
+public bool MicroSugar.Mxui.HotReload.HotReloadService.IsRuntimeUpdateSupported { get; }
+public event System.EventHandler<MicroSugar.Mxui.HotReload.HotReloadResult!>? MicroSugar.Mxui.HotReload.HotReloadService.Reloaded
+public int MicroSugar.Mxui.HotReload.HotReloadOptions.MaximumPreservedTextLength { get; init; }
+public int MicroSugar.Mxui.HotReload.HotReloadOptions.MaximumTreeElements { get; init; }
+public int MicroSugar.Mxui.HotReload.HotReloadResult.UpdatedTargets { get; init; }
+public override bool MicroSugar.Mxui.HotReload.HotReloadFailure.Equals(object? obj)
+public override bool MicroSugar.Mxui.HotReload.HotReloadResult.Equals(object? obj)
+public override int MicroSugar.Mxui.HotReload.HotReloadFailure.GetHashCode()
+public override int MicroSugar.Mxui.HotReload.HotReloadResult.GetHashCode()
+public override string! MicroSugar.Mxui.HotReload.HotReloadFailure.ToString()
+public override string! MicroSugar.Mxui.HotReload.HotReloadResult.ToString()
+public override void MicroSugar.Mxui.HotReload.HotReloadView.OnVisualRootChanged(MicroSugar.Mxui.DrawControls.DrawingRootChangedEventArgs! args)
+public sealed class MicroSugar.Mxui.HotReload.HotReloadOptions
+public sealed class MicroSugar.Mxui.HotReload.HotReloadService implements System.IDisposable
+public sealed class MicroSugar.Mxui.HotReload.HotReloadView base MicroSugar.Mxui.DrawControls.DrawingDecorator
+public sealed record MicroSugar.Mxui.HotReload.HotReloadFailure implements System.IEquatable<MicroSugar.Mxui.HotReload.HotReloadFailure>
+public sealed record MicroSugar.Mxui.HotReload.HotReloadResult implements System.IEquatable<MicroSugar.Mxui.HotReload.HotReloadResult>
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.HotReload.HotReloadExtensions.UseHotReload(this MicroSugar.Mxui.ApplicationBuilder! builder, [MicroSugar.Mxui.HotReload.HotReloadOptions? options = null])
+public static MicroSugar.Mxui.HotReload.HotReloadService! MicroSugar.Mxui.HotReload.HotReloadExtensions.GetHotReload(this MicroSugar.Mxui.IMxuiApplication! application)
+public static MicroSugar.Mxui.HotReload.HotReloadService? MicroSugar.Mxui.HotReload.HotReloadExtensions.TryGetHotReload(this MicroSugar.Mxui.IMxuiApplication! application)
+public static MicroSugar.Mxui.HotReload.HotReloadView! MicroSugar.Mxui.HotReload.HotReloadView.Create(MicroSugar.Mxui.HotReload.HotReloadService! service, System.Func<MicroSugar.Mxui.DrawControls.IDrawingElement!>! create)
+public static bool MicroSugar.Mxui.HotReload.HotReloadFailure.operator !=(MicroSugar.Mxui.HotReload.HotReloadFailure? left, MicroSugar.Mxui.HotReload.HotReloadFailure? right)
+public static bool MicroSugar.Mxui.HotReload.HotReloadFailure.operator ==(MicroSugar.Mxui.HotReload.HotReloadFailure? left, MicroSugar.Mxui.HotReload.HotReloadFailure? right)
+public static bool MicroSugar.Mxui.HotReload.HotReloadResult.operator !=(MicroSugar.Mxui.HotReload.HotReloadResult? left, MicroSugar.Mxui.HotReload.HotReloadResult? right)
+public static bool MicroSugar.Mxui.HotReload.HotReloadResult.operator ==(MicroSugar.Mxui.HotReload.HotReloadResult? left, MicroSugar.Mxui.HotReload.HotReloadResult? right)
+public static class MicroSugar.Mxui.HotReload.HotReloadExtensions
+public static class MicroSugar.Mxui.HotReload.HotReloadKey
+public static class MicroSugar.Mxui.HotReload.HotReloadMetadataUpdateHandler
+public static string? MicroSugar.Mxui.HotReload.HotReloadKey.Get(MicroSugar.Mxui.DrawControls.IDrawingElement! element)
+public static void MicroSugar.Mxui.HotReload.HotReloadKey.Set(MicroSugar.Mxui.DrawControls.IDrawingElement! element, string! key)
+public static void MicroSugar.Mxui.HotReload.HotReloadMetadataUpdateHandler.ClearCache(System.Type![]? updatedTypes)
+public static void MicroSugar.Mxui.HotReload.HotReloadMetadataUpdateHandler.UpdateApplication(System.Type![]? updatedTypes)
+public string! MicroSugar.Mxui.HotReload.HotReloadFailure.Target { get; init; }
+public void MicroSugar.Mxui.HotReload.HotReloadFailure.Deconstruct(out string! Target, out System.Exception! Error)
+public void MicroSugar.Mxui.HotReload.HotReloadResult.Deconstruct(out int UpdatedTargets, out System.TimeSpan Elapsed, out System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.HotReload.HotReloadFailure!>! Failures)
+public void MicroSugar.Mxui.HotReload.HotReloadService.Dispose()

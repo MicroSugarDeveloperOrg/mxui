@@ -1,0 +1,53 @@
+package Mxui.Wasm.Render.WebGL2
+assembly lib/net10.0/Mxui.Wasm.Render.WebGL2.dll
+public MicroSugar.Mxui.IPlatformView! MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.PlatformView { get; }
+public MicroSugar.Mxui.Rendering.Composition.GpuBackend! MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.GpuBackend { get; }
+public MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.WorkingColorSpace { get; }
+public MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease! MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.CreateGpuSurface(int width, int height)
+public MicroSugar.Mxui.Rendering.GpuMeshUploadDiagnostics! MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.MeshDiagnostics { get; }
+public MicroSugar.Mxui.Rendering.GpuScene3DCapabilities! MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.SceneCapabilities { get; }
+public MicroSugar.Mxui.Rendering.GpuTriangleTransferDiagnostics! MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.TriangleTransferDiagnostics { get; }
+public MicroSugar.Mxui.Rendering.GpuTriangleTransferStatus! MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.TriangleTransferStatus { get; }
+public MicroSugar.Mxui.Rendering.IDrawingSession! MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.BeginGpuDraw(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info, MicroSugar.Mxui.Rendering.RenderFrame! frame)
+public MicroSugar.Mxui.Rendering.IRenderSurface! MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.Surface { get; }
+public MicroSugar.Mxui.Rendering.RenderSurfaceInfo! MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.Info { get; }
+public MicroSugar.Mxui.Rendering.TextLayout? MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.CreateTextLayout(MicroSugar.Mxui.Rendering.TextLayoutRequest! request)
+public MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.WasmWebGl2DrawingHost()
+public MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.WasmWebGl2DrawingHost(MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! colorSpace)
+public System.Exception? MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.BackgroundRenderError { get; }
+public System.Guid MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.DeviceId { get; }
+public System.Threading.Tasks.Task<MicroSugar.Mxui.Rendering.GpuTriangleTransferStatus!>! MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.ProbeTriangleTransferAsync()
+public TFeature? MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.GetFeature<TFeature>() where TFeature : class!, MicroSugar.Mxui.Rendering.IRenderSurfaceFeature!
+public bool MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.CanImport(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceDescriptor! d)
+public bool MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.IsAvailable { get; }
+public bool MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.IsRecovering { get; }
+public bool MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.IsRecoveryReady { get; }
+public bool MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.IsTransferProfilingEnabled { get; set; }
+public bool MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.IsVisible { get; }
+public bool MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.PreservesContents { get; }
+public bool MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.RequestRecovery()
+public bool MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.TryRecordScene(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! target, MicroSugar.Mxui.Rendering.GpuScene3DSubmission! submission, bool transparent, out System.Threading.Tasks.Task<MicroSugar.Mxui.Rendering.IGpuTriangleSubmission!>? completion)
+public bool MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.TryRecordTriangles(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! target, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! batches, System.Numerics.Matrix4x4! viewProjection, bool transparent, out System.Threading.Tasks.Task<MicroSugar.Mxui.Rendering.IGpuTriangleSubmission!>? completion)
+public event System.EventHandler? MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.BackgroundCapacityAvailable
+public event System.EventHandler? MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.Frame
+public event System.EventHandler? MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.StateChanged
+public event System.EventHandler? MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.TriangleTransferStateChanged
+public int MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.MaximumTrianglePixelDimension { get; }
+public long MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.MaximumTrianglePoolBytes { get; }
+public sealed class MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost implements MicroSugar.Mxui.Rendering.ICompositionSurfaceInteropFeature implements MicroSugar.Mxui.Rendering.IDeferredGpuSurfaceInteropFeature implements MicroSugar.Mxui.Rendering.IDetachedLayoutSource implements MicroSugar.Mxui.Rendering.IGpuMeshDiagnosticsFeature implements MicroSugar.Mxui.Rendering.IGpuScene3DSurfaceFeature implements MicroSugar.Mxui.Rendering.IGpuScene3DTransferSurfaceFeature implements MicroSugar.Mxui.Rendering.IGpuTriangleSurfaceFeature implements MicroSugar.Mxui.Rendering.IGpuTriangleSurfaceLimitsFeature implements MicroSugar.Mxui.Rendering.IGpuTriangleTransferControlFeature implements MicroSugar.Mxui.Rendering.IGpuTriangleTransferSurfaceFeature implements MicroSugar.Mxui.Rendering.IRenderSurface implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceGpuDrawingFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceGpuFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceHost implements MicroSugar.Mxui.Rendering.IRenderSurfacePreShowTextLayoutFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceRecoveryFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceResourceRecoveryFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceTextLayoutFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceTransientPreShowTextLayoutFeature implements MicroSugar.Mxui.Typography.IFontCoverageSource implements System.IDisposable
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingRegistration.UseNativeGPURender(this MicroSugar.Mxui.ApplicationBuilder! builder)
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingRegistration.UseNativeGPURender(this MicroSugar.Mxui.ApplicationBuilder! builder, MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! colorSpace)
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingRegistration.UseNativeGPURender(this MicroSugar.Mxui.ApplicationBuilder! builder, string! renderModuleUrl, [string! drawingModuleUrl = "/Mxui.Wasm.Render.WebGL2/gpu2d.js"])
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingRegistration.UseWasmWebGl2Drawing(this MicroSugar.Mxui.ApplicationBuilder! builder, [string! renderModuleUrl = "/Mxui.Wasm.Render/render.js"], [string! drawingModuleUrl = "/Mxui.Wasm.Render.WebGL2/gpu2d.js"])
+public static System.Threading.Tasks.Task! MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.InitializeAsync([string! moduleUrl = "/Mxui.Wasm.Render.WebGL2/gpu2d.js"])
+public static class MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingRegistration
+public string! MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.BackendName { get; }
+public string! MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.TriangleBackend { get; }
+public void MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.CancelFrame()
+public void MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.Dispose()
+public void MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.RenderScene(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! target, MicroSugar.Mxui.Rendering.GpuScene3DSubmission! submission, bool transparent)
+public void MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.RenderTriangles(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! target, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! batches, System.Numerics.Matrix4x4! viewProjection, bool transparent)
+public void MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.RequestFrame()
+public void MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.ResizeGpuDrawing(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
+public void MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.RetryTriangleTransfer()
+public void MicroSugar.Mxui.Wasm.Rendering.WebGL2.WasmWebGl2DrawingHost.SetFrame(MicroSugar.Mxui.Rect! rect)

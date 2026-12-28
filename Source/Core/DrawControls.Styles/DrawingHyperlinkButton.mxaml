@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:assists="using:MicroSugar.Mxui.DrawControls.Styles.Assists" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.MergedDictionaries><ResourceInclude Source="DrawingButton.mxaml" /></ResourceDictionary.MergedDictionaries>
+  <!-- Standard HyperlinkButton: the Ant link button look (same setters as the .link variant). -->
+  <ControlTheme x:Key="{x:Type d:DrawingHyperlinkButton}" TargetType="{x:Type d:DrawingHyperlinkButton}" BasedOn="{StaticResource {x:Type d:DrawingButton}}">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource antd.primary}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="assists:ControlAssist.DisabledBackground" Value="Transparent" />
+    <Setter Property="assists:ControlAssist.DisabledBorderBrush" Value="Transparent" />
+    <Setter Property="assists:ControlAssist.PointerOverBackground" Value="Transparent" />
+    <Setter Property="assists:ControlAssist.PointerOverBorderBrush" Value="Transparent" />
+    <Setter Property="assists:ControlAssist.PointerOverForeground" Value="{DynamicResource antd.primary-hover}" />
+    <Setter Property="assists:ControlAssist.PressedBackground" Value="Transparent" />
+    <Setter Property="assists:ControlAssist.PressedBorderBrush" Value="Transparent" />
+    <Setter Property="assists:ControlAssist.PressedForeground" Value="{DynamicResource antd.primary-active}" />
+    <Style Selector="^ /template/ a|AntDesignInteractionBorder#PART_Container">
+      <Setter Property="WaveEnabled" Value="False" />
+      <Setter Property="ShadowBrush" Value="Transparent" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

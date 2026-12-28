@@ -1,0 +1,633 @@
+gtk gtk_widget_get_accessible p p
+# library symbol result arguments (l=gint64, s=gssize, p=pointer, i=gint/gboolean, u=guint, n=gsize/GType/gulong on Linux, f=float, d=double)
+# glib/gobject/gobject.h, gtype.h, gsignal.h, glib/gerror.h, gmodule.h
+object g_object_ref p p
+object g_object_ref_sink p p
+object g_object_is_floating i p
+object g_object_unref v p
+object g_object_weak_ref v p p p
+object g_type_check_instance_is_a i p n
+object g_signal_connect_data n p p p p p i
+object g_signal_handler_disconnect v p n
+glib g_error_free v p
+glib g_free v p
+module g_module_open p p i
+module g_module_symbol i p p p
+module g_module_close i p
+# Gtk-3.0, gtkmain.h
+gtk gtk_init_check i p p
+gtk gtk_widget_get_type n
+gtk gtk_widget_get_parent p p
+gtk gtk_widget_set_size_request v p i i
+gtk gtk_widget_get_size_request v p p p
+gtk gtk_widget_set_halign v p i
+gtk gtk_widget_set_valign v p i
+gtk gtk_widget_get_hexpand i p
+gtk gtk_widget_get_vexpand i p
+gtk gtk_widget_set_hexpand v p i
+gtk gtk_widget_set_vexpand v p i
+# WebKit2-4.1, common WebKit2GTK 4.0/4.1 C API, WebKitWebView.h
+webkit webkit_web_view_get_type n
+webkit webkit_web_view_new p
+webkit webkit_web_view_can_go_back i p
+webkit webkit_web_view_can_go_forward i p
+webkit webkit_web_view_go_back v p
+webkit webkit_web_view_go_forward v p
+webkit webkit_web_view_load_html v p p p
+webkit webkit_web_view_load_uri v p p
+webkit webkit_web_view_reload v p
+webkit webkit_web_view_stop_loading v p
+webkit webkit_web_view_get_uri p p
+webkit webkit_web_view_get_title p p
+webkit webkit_web_view_get_estimated_load_progress d p
+webkit webkit_web_view_is_loading i p
+webkit webkit_web_view_get_background_color v p p
+webkit webkit_web_view_set_background_color v p p
+webkit webkit_web_view_get_snapshot v p i i p p p
+webkit webkit_web_view_get_snapshot_finish p p p p
+webkit webkit_web_view_run_javascript v p p p p p
+webkit webkit_web_view_run_javascript_finish p p p p
+webkit webkit_javascript_result_get_js_value p p
+webkit webkit_javascript_result_unref v p
+webkit webkit_navigation_policy_decision_get_navigation_action p p
+webkit webkit_navigation_action_get_request p p
+webkit webkit_uri_request_get_uri p p
+webkit webkit_policy_decision_ignore v p
+webkit webkit_network_error_quark u
+jsc jsc_value_to_string p p
+cairo cairo_surface_write_to_png i p p
+cairo cairo_surface_destroy v p
+# Gtk-3.0 batch 2: borrowed text, floating children and GTK-owned toplevel.
+gtk gtk_window_new p i
+gtk gtk_window_set_title v p p
+gtk gtk_window_get_title p p
+gtk gtk_window_set_default_size v p i i
+gtk gtk_box_new p i i
+gtk gtk_box_pack_start v p p i i u
+gtk gtk_button_new p
+gtk gtk_button_get_label p p
+gtk gtk_button_set_label v p p
+gtk gtk_button_clicked v p
+gtk gtk_label_new p p
+gtk gtk_label_get_text p p
+gtk gtk_label_set_text v p p
+gtk gtk_label_set_attributes v p p
+gtk gtk_entry_new p
+gtk gtk_entry_get_text p p
+gtk gtk_entry_set_text v p p
+gtk gtk_entry_get_placeholder_text p p
+gtk gtk_entry_set_placeholder_text v p p
+gtk gtk_drawing_area_new p
+gtk gtk_widget_queue_draw v p
+gtk gtk_widget_destroy v p
+gtk gtk_widget_show_all v p
+gtk gtk_widget_get_visible i p
+gtk gtk_widget_get_allocated_width i p
+gtk gtk_widget_get_allocated_height i p
+gtk gtk_container_add v p p
+gtk gtk_container_remove v p p
+gtk gtk_events_pending i
+gtk gtk_main_iteration_do i i
+gtk gtk_main_do_event v p
+gtk gtk_get_event_widget p p
+object g_signal_handler_is_connected i p n
+# JavaScriptCore JSON results and GTK rendering
+jsc jsc_value_to_json p p u
+gtk gtk_gl_area_new p
+gtk gtk_gl_area_set_auto_render v p i
+gtk gtk_gl_area_set_has_depth_buffer v p i
+gtk gtk_gl_area_set_has_alpha v p i
+gtk gtk_gl_area_set_use_es v p i
+gtk gtk_gl_area_set_required_version v p i i
+gtk gtk_gl_area_get_error p p
+gtk gtk_gl_area_make_current v p
+gtk gtk_gl_area_get_context p p
+gdk gdk_gl_context_get_current p
+gdk gdk_gl_context_clear_current v
+gtk gtk_gl_area_queue_render v p
+gtk gtk_widget_queue_draw_area v p i i i i
+# Main context, settings and lifecycle
+glib g_main_loop_new p p i
+glib g_main_loop_ref p p
+glib g_main_loop_unref v p
+glib g_main_loop_run v p
+glib g_main_loop_quit v p
+glib g_main_loop_is_running i p
+glib g_idle_add_full u i p p p
+glib g_timeout_add_full u i u p p p
+glib g_source_remove i u
+glib g_set_prgname v p
+gtk gtk_main v
+gtk gtk_main_quit v
+gtk gtk_settings_get_default p
+object g_object_get_property v p p p
+object g_object_set_property v p p p
+object g_value_init p p n
+object g_value_unset v p
+object g_value_get_string p p
+object g_value_get_boolean i p
+object g_value_set_string v p p
+object g_value_set_boolean v p i
+# Layout, style painting and gesture controllers
+gtk gtk_widget_size_allocate v p p
+gtk gtk_widget_get_style_context p p
+gtk gtk_widget_queue_resize v p
+gtk gtk_widget_get_scale_factor i p
+gtk gtk_widget_set_parent v p p
+gtk gtk_widget_unparent v p
+gtk gtk_render_background v p p d d d d
+gtk gtk_render_frame v p p d d d d
+cairo cairo_save v p
+cairo cairo_restore v p
+gtk gtk_gesture_zoom_new p p
+gtk gtk_gesture_rotate_new p p
+gtk gtk_gesture_drag_new p p
+gtk gtk_gesture_long_press_new p p
+gtk gtk_gesture_zoom_get_scale_delta d p
+gtk gtk_gesture_rotate_get_angle_delta d p
+cairo cairo_rectangle v p d d d d
+cairo cairo_clip v p
+cairo cairo_set_operator v p i
+cairo cairo_set_source_rgba v p d d d d
+cairo cairo_paint v p
+gtk gtk_fixed_put v p p i i
+gtk gtk_fixed_move v p p i i
+# GTK3 owned windows (same toplevel for typed and compatibility views).
+gtk gtk_window_get_transient_for p p
+gtk gtk_window_set_transient_for v p p
+# Pango layout coordinates and pixel extents
+gtk gtk_widget_create_pango_layout p p p
+pango pango_layout_get_pixel_size v p p p
+pango pango_layout_set_font_description v p p
+pango pango_layout_set_text v p p i
+pango pango_layout_set_wrap v p i
+pango pango_layout_set_auto_dir v p i
+pango pango_layout_get_context p p
+pango pango_context_set_base_dir v p i
+pango pango_layout_context_changed v p
+pango pango_layout_set_width v p i
+pango pango_layout_set_spacing v p i
+pango pango_version i
+pango pango_attr_list_new p
+pango pango_attr_list_insert v p p
+pango pango_attr_list_unref v p
+pango pango_attr_line_height_new_absolute p i
+pango pango_layout_set_attributes v p p
+pango pango_layout_set_ellipsize v p i
+pango pango_layout_set_height v p i
+pango pango_font_description_from_string p p
+pango pango_font_description_free v p
+pango pango_font_description_set_family v p p
+pango pango_font_description_set_absolute_size v p d
+pango pango_font_description_set_weight v p i
+pango pango_font_description_set_style v p i
+pango pango_layout_get_line_count i p
+pango pango_layout_get_iter p p
+pango pango_layout_iter_get_line_extents v p p p
+pango pango_layout_iter_free v p
+# cairo_region_t and input masks
+cairo cairo_region_create p
+cairo cairo_region_create_rectangles p p i
+cairo cairo_region_destroy v p
+cairo cairo_region_union i p p
+cairo cairo_region_num_rectangles i p
+cairo cairo_region_copy p p
+gtk gtk_widget_input_shape_combine_region v p p
+gdk gdk_window_input_shape_combine_region v p p i i
+gdk gdk_set_program_class v p
+# gtkcssprovider.h gtkstylecontext.h
+gtk gtk_css_provider_new p
+gtk gtk_css_provider_load_from_data i p p s p
+gtk gtk_style_context_add_provider v p p u
+gtk gtk_style_context_remove_provider v p p
+gtk gtk_style_context_has_class i p p
+gtk gtk_style_context_add_class v p p
+gtk gtk_style_context_remove_class v p p
+# gio/gfile.h gio/gfileinfo.h gio/gcontenttype.h
+gio g_file_new_for_path p p
+gio g_file_query_info p p p i p p
+gio g_file_info_get_file_type i p
+gio g_file_info_has_attribute i p p
+gio g_file_info_get_size l p
+gio g_file_info_get_content_type p p
+gio g_content_type_is_unknown i p
+gio g_content_type_get_mime_type p p
+object g_value_get_int i p
+# gtkfilechoosernative.h gtknativedialog.h gtkfilechooser.h gtkfilefilter.h
+gtk gtk_file_chooser_native_new p p p i p p
+gtk gtk_native_dialog_set_modal v p i
+gtk gtk_native_dialog_set_title v p p
+gtk gtk_native_dialog_run i p
+gtk gtk_native_dialog_hide v p
+gtk gtk_file_chooser_get_action i p
+gtk gtk_file_chooser_get_filename p p
+gtk gtk_file_chooser_get_filenames p p
+gtk gtk_file_chooser_list_filters p p
+gtk gtk_file_chooser_remove_filter v p p
+gtk gtk_file_chooser_add_filter v p p
+gtk gtk_file_filter_new p
+gtk gtk_file_filter_set_name v p p
+gtk gtk_file_filter_add_pattern v p p
+gtk gtk_file_filter_add_mime_type v p p
+gtk gtk_file_chooser_set_select_multiple v p i
+gtk gtk_file_chooser_set_current_folder i p p
+gtk gtk_file_chooser_set_current_name v p p
+glib g_slist_free v p
+# gtkclipboard.h gtkselection.h gdkproperty.h gdk-pixbuf-core.h
+gdk gdk_display_get_default p
+gdk gdk_atom_intern p p i
+gtk gtk_clipboard_get p p
+gtk gtk_clipboard_set_text v p p i
+gtk gtk_clipboard_wait_for_text p p
+gtk gtk_clipboard_wait_is_image_available i p
+gtk gtk_clipboard_wait_for_image p p
+gtk gtk_clipboard_set_with_data i p p u p p p
+gtk gtk_clipboard_set_with_owner i p p u p p p
+gtk gtk_clipboard_get_owner p p
+gtk gtk_clipboard_clear v p
+object g_object_get_type n
+gtk gtk_clipboard_request_contents v p p p p
+gtk gtk_selection_data_get_target p p
+gtk gtk_selection_data_get_length i p
+gtk gtk_selection_data_get_data p p
+gtk gtk_selection_data_set v p p i p i
+pixbuf gdk_pixbuf_get_n_channels i p
+pixbuf gdk_pixbuf_get_width i p
+pixbuf gdk_pixbuf_get_height i p
+pixbuf gdk_pixbuf_get_pixels p p
+pixbuf gdk_pixbuf_get_rowstride i p
+# gdkdisplay.h gdkscreen.h gdkmonitor.h
+gdk gdk_screen_get_default p
+gdk gdk_display_get_n_monitors i p
+gdk gdk_display_get_monitor p p i
+gdk gdk_display_get_monitor_at_window p p p
+gdk gdk_display_get_primary_monitor p p
+gdk gdk_monitor_get_geometry v p p
+gdk gdk_monitor_get_workarea v p p
+gdk gdk_monitor_get_scale_factor i p
+gdk gdk_monitor_get_refresh_rate i p
+gdk gdk_monitor_is_primary i p
+gdk gdk_monitor_get_model p p
+gdk gdk_monitor_get_manufacturer p p
+gtk gtk_widget_get_window p p
+# gtkeditable.h gtkentry.h gtklabel.h
+gtk gtk_editable_get_editable i p
+gtk gtk_editable_set_editable v p i
+gtk gtk_editable_get_selection_bounds i p p p
+gtk gtk_editable_select_region v p i i
+gtk gtk_editable_get_position i p
+gtk gtk_editable_set_position v p i
+gtk gtk_editable_delete_selection v p
+gtk gtk_editable_insert_text v p p i p
+gtk gtk_editable_copy_clipboard v p
+gtk gtk_editable_cut_clipboard v p
+gtk gtk_editable_paste_clipboard v p
+gtk gtk_entry_get_input_purpose i p
+gtk gtk_entry_set_input_purpose v p i
+gtk gtk_entry_get_input_hints i p
+gtk gtk_entry_set_input_hints v p i
+gtk gtk_entry_get_visibility i p
+gtk gtk_entry_set_visibility v p i
+gtk gtk_entry_get_max_length i p
+gtk gtk_entry_set_max_length v p i
+gtk gtk_entry_get_alignment f p
+gtk gtk_entry_set_alignment v p f
+gtk gtk_label_get_xalign f p
+gtk gtk_label_set_xalign v p f
+gtk gtk_label_get_line_wrap i p
+gtk gtk_label_set_line_wrap v p i
+gtk gtk_label_get_line_wrap_mode i p
+gtk gtk_label_set_line_wrap_mode v p i
+gtk gtk_label_get_ellipsize i p
+gtk gtk_label_set_ellipsize v p i
+gtk gtk_label_get_lines i p
+gtk gtk_label_set_lines v p i
+# GTK3 menu shells and literal-text message dialogs
+gtk gtk_menu_bar_new p
+gtk gtk_menu_new p
+gtk gtk_menu_shell_append v p p
+gtk gtk_separator_menu_item_new p
+gtk gtk_menu_item_new_with_mnemonic p p
+gtk gtk_check_menu_item_new_with_mnemonic p p
+gtk gtk_check_menu_item_set_active v p i
+gtk gtk_menu_item_set_submenu v p p
+gtk gtk_widget_set_sensitive v p i
+gtk gtk_container_get_children p p
+glib g_list_free v p
+gtk gtk_message_dialog_get_type n
+gtk gtk_message_type_get_type n
+object g_object_new_with_properties p n u p p
+object g_value_set_enum v p i
+gtk gtk_window_set_modal v p i
+gtk gtk_window_set_destroy_with_parent v p i
+gtk gtk_dialog_add_button p p p i
+gtk gtk_dialog_set_default_response v p i
+gtk gtk_dialog_run i p
+# GdkPixbuf decoding, GtkImage, window icons
+pixbuf gdk_pixbuf_new p i i i i i
+pixbuf gdk_pixbuf_new_from_file p p p
+pixbuf gdk_pixbuf_save_to_bufferv i p p p p p p p
+pixbuf gdk_pixbuf_loader_new p
+pixbuf gdk_pixbuf_loader_set_size v p i i
+pixbuf gdk_pixbuf_loader_write i p p n p
+pixbuf gdk_pixbuf_loader_close i p p
+pixbuf gdk_pixbuf_loader_get_pixbuf p p
+gtk gtk_image_new p
+gtk gtk_image_set_from_pixbuf v p p
+gtk gtk_image_clear v p
+gtk gtk_window_set_icon v p p
+gtk gtk_window_set_icon_from_file i p p p
+# GtkScrolledWindow and borrowed adjustments
+gtk gtk_scrolled_window_new p p p
+gtk gtk_scrolled_window_get_hadjustment p p
+gtk gtk_scrolled_window_get_vadjustment p p
+gtk gtk_scrolled_window_set_policy v p i i
+gtk gtk_adjustment_get_value d p
+gtk gtk_adjustment_set_value v p d
+# GtkPopover placement and native visibility
+gtk gtk_popover_new p p
+gtk gtk_popover_get_relative_to p p
+gtk gtk_popover_set_relative_to v p p
+gtk gtk_popover_set_position v p i
+gtk gtk_popover_set_modal v p i
+gtk gtk_popover_set_pointing_to v p p
+gtk gtk_popover_popup v p
+gtk gtk_popover_popdown v p
+gtk gtk_widget_show v p
+gtk gtk_widget_hide v p
+gtk gtk_bin_get_child p p
+gdk gdk_window_resize v p i i
+# GtkDragSource / GtkDragDest, target lists, and owned selection strings
+gtk gtk_target_list_new p p u
+gtk gtk_target_list_add v p p u u
+gtk gtk_target_list_unref v p
+gtk gtk_drag_check_threshold i p i i i i
+gtk gtk_drag_begin_with_coordinates p p p i i p i i
+gtk gtk_drag_set_icon_widget v p p i i
+gtk gtk_drag_cancel v p
+gtk gtk_drag_dest_set v p i p i i
+gtk gtk_drag_dest_set_target_list v p p
+gtk gtk_drag_dest_find_target p p p p
+gtk gtk_drag_get_data v p p p u
+gtk gtk_drag_finish v p i i u
+gdk gdk_drag_context_get_selected_action i p
+gdk gdk_drag_context_get_actions i p
+gdk gdk_drag_context_get_device p p
+gdk gdk_window_get_device_position p p p p p p
+gdk gdk_drag_status v p i u
+gdk gdk_drag_context_list_targets p p
+gdk gdk_atom_name p p
+gtk gtk_selection_data_get_text p p
+# GtkWindow geometry, visibility and activation
+gtk gtk_window_get_default_size v p p p
+gtk gtk_window_get_position v p p p
+gtk gtk_window_get_size v p p p
+gtk gtk_window_move v p i i
+gtk gtk_window_resize v p i i
+gtk gtk_window_set_geometry_hints v p p p i
+gtk gtk_window_set_position v p i
+gtk gtk_window_set_type_hint v p i
+gtk gtk_window_set_keep_above v p i
+gtk gtk_window_set_skip_taskbar_hint v p i
+gtk gtk_window_get_skip_taskbar_hint i p
+gtk gtk_window_set_skip_pager_hint v p i
+gtk gtk_window_set_decorated v p i
+gtk gtk_window_get_decorated i p
+gtk gtk_window_set_resizable v p i
+gtk gtk_window_get_resizable i p
+gtk gtk_window_set_accept_focus v p i
+gtk gtk_window_set_focus_on_map v p i
+gtk gtk_window_get_focus_on_map i p
+gtk gtk_window_get_modal i p
+gtk gtk_window_present v p
+gtk gtk_window_close v p
+gtk gtk_window_iconify v p
+gtk gtk_window_deiconify v p
+gtk gtk_window_maximize v p
+gtk gtk_window_unmaximize v p
+gtk gtk_window_fullscreen v p
+gtk gtk_window_unfullscreen v p
+gtk gtk_window_begin_move_drag v p i i i u
+gtk gtk_window_begin_resize_drag v p i i i i u
+gdk gdk_window_get_state i p
+gdk gdk_window_show_window_menu i p p
+gtk gtk_header_bar_new p
+gtk gtk_header_bar_set_show_close_button v p i
+gtk gtk_header_bar_set_title v p p
+gtk gtk_header_bar_get_title p p
+gtk gtk_header_bar_set_custom_title v p p
+gtk gtk_header_bar_get_custom_title p p
+gtk gtk_header_bar_get_decoration_layout p p
+gtk gtk_header_bar_set_decoration_layout v p p
+gtk gtk_window_set_titlebar v p p
+gtk gtk_overlay_new p
+gtk gtk_overlay_add_overlay v p p
+gtk gtk_widget_add_events v p i
+gdk gdk_event_get_coords i p p p
+gdk gdk_event_get_button i p p
+gdk gdk_event_get_state i p p
+gdk gdk_event_get_time u p
+gdk gdk_event_get_scroll_direction i p p
+gdk gdk_event_get_scroll_deltas i p p p
+gdk gdk_event_get_source_device p p
+gdk gdk_device_get_source i p
+gdk gdk_event_get_keyval i p p
+gtk gtk_widget_get_preferred_size v p p p
+gtk gtk_widget_get_mapped i p
+gtk gtk_widget_get_realized i p
+gtk gtk_widget_draw v p p
+gtk gtk_widget_get_sensitive i p
+gtk gtk_widget_get_direction i p
+gtk gtk_widget_set_direction v p i
+gtk gtk_widget_set_no_show_all v p i
+gtk gtk_widget_set_visible v p i
+gtk gtk_widget_get_margin_top i p
+gtk gtk_widget_set_margin_top v p i
+gtk gtk_widget_set_opacity v p d
+gtk gtk_widget_get_opacity d p
+gtk gtk_widget_realize v p
+gtk gtk_widget_get_can_focus i p
+gtk gtk_widget_grab_focus v p
+gtk gtk_widget_has_focus i p
+gtk gtk_viewport_get_view_window p p
+gtk gtk_viewport_get_bin_window p p
+gtk gtk_viewport_set_shadow_type v p i
+gdk gdk_window_is_visible i p
+gdk gdk_window_show v p
+gdk gdk_screen_get_rgba_visual p p
+gdk gdk_screen_is_composited i p
+gtk gtk_widget_set_visual v p p
+gtk gtk_widget_get_display p p
+gdk gdk_display_supports_shapes i p
+gdk gdk_display_supports_input_shapes i p
+gdk gdk_cursor_new_from_name p p p
+gdk gdk_window_set_cursor v p p
+gdk gdk_window_get_display p p
+gdk gdk_window_has_native i p
+gdk gdk_window_get_scale_factor i p
+gdk gdk_window_get_width i p
+gdk gdk_window_get_height i p
+gdk gdk_window_invalidate_rect v p p i
+gtk gtk_label_set_max_width_chars v p i
+gtk gtk_frame_new p p
+gtk gtk_fixed_new p
+gtk gtk_widget_set_margin_bottom v p i
+gtk gtk_widget_set_margin_start v p i
+gtk gtk_widget_set_margin_end v p i
+gdk gdk_window_add_filter v p p p
+gdk gdk_window_remove_filter v p p p
+gdk gdk_event_get_root_coords i p p p
+gtk gtk_widget_get_allocation v p p
+gtk gtk_widget_translate_coordinates i p p i i p p
+gtk gtk_widget_set_has_window v p i
+gtk gtk_container_get_type n
+gtk gtk_button_get_type n
+gtk gtk_widget_get_toplevel p p
+pangocairo pango_cairo_create_layout p p
+pangocairo pango_cairo_update_layout v p p
+pangocairo pango_cairo_show_layout v p p
+pango pango_font_description_new p
+pango pango_font_description_set_stretch v p i
+pango pango_layout_get_line_readonly p p i
+pango pango_layout_line_index_to_x v p i i p
+pango pango_layout_set_alignment v p i
+pango pango_context_set_language v p p
+pango pango_language_from_string p p
+pango pango_layout_iter_get_line_readonly p p
+pango pango_layout_iter_next_line i p
+pango pango_layout_iter_get_baseline i p
+pango pango_layout_is_ellipsized i p
+cairo cairo_create p p
+cairo cairo_destroy v p
+cairo cairo_status i p
+cairo cairo_surface_status i p
+cairo cairo_image_surface_create p i i i
+cairo cairo_image_surface_get_stride i p
+cairo cairo_image_surface_get_data p p
+cairo cairo_surface_flush v p
+cairo cairo_surface_mark_dirty v p
+cairo cairo_pattern_create_for_surface p p
+cairo cairo_pattern_create_linear p d d d d
+cairo cairo_pattern_create_radial p d d d d d d
+cairo cairo_pattern_add_color_stop_rgba v p d d d d d
+cairo cairo_pattern_destroy v p
+cairo cairo_pattern_set_filter v p i
+cairo cairo_pattern_set_extend v p i
+cairo cairo_pattern_set_matrix v p p
+cairo cairo_set_matrix v p p
+cairo cairo_get_matrix v p p
+cairo cairo_transform v p p
+cairo cairo_new_path v p
+cairo cairo_append_path v p p
+cairo cairo_copy_path p p
+cairo cairo_path_destroy v p
+cairo cairo_path_extents v p p p p p
+cairo cairo_clip_extents v p p p p p
+cairo cairo_close_path v p
+cairo cairo_move_to v p d d
+cairo cairo_line_to v p d d
+cairo cairo_curve_to v p d d d d d d
+cairo cairo_arc v p d d d d d
+cairo cairo_fill v p
+cairo cairo_stroke v p
+cairo cairo_mask v p p
+cairo cairo_paint_with_alpha v p d
+cairo cairo_pop_group p p
+cairo cairo_pop_group_to_source v p
+cairo cairo_push_group v p
+cairo cairo_set_source v p p
+cairo cairo_set_source_surface v p p d d
+cairo cairo_set_dash v p p i d
+cairo cairo_set_line_width v p d
+cairo cairo_get_line_width d p
+cairo cairo_set_line_cap v p i
+cairo cairo_set_line_join v p i
+cairo cairo_set_miter_limit v p d
+cairo cairo_set_antialias v p i
+cairo cairo_set_fill_rule v p i
+cairo cairo_get_operator i p
+cairo cairo_scale v p d d
+cairo cairo_identity_matrix v p
+cairo cairo_translate v p d d
+cairo cairo_surface_set_device_scale v p d d
+cairo cairo_set_font_options v p p
+cairo cairo_get_font_options v p p
+cairo cairo_font_options_create p
+cairo cairo_font_options_destroy v p
+cairo cairo_font_options_set_hint_metrics v p i
+gtk gtk_im_multicontext_new p
+gtk gtk_im_multicontext_set_context_id v p p
+gtk gtk_im_context_set_use_preedit v p i
+gtk gtk_im_context_focus_in v p
+gtk gtk_im_context_focus_out v p
+gtk gtk_im_context_reset v p
+gtk gtk_im_context_filter_keypress i p p
+gtk gtk_im_context_set_cursor_location v p p
+gtk gtk_im_context_set_client_window v p p
+gtk gtk_im_context_get_preedit_string v p p p p
+gtk gtk_input_purpose_get_type n
+gtk gtk_input_hints_get_type n
+object g_value_get_enum i p
+object g_value_get_flags u p
+object g_value_set_flags v p u
+gdk gdk_event_get_event_type i p
+gdk gdk_event_handler_set v p p p
+gdk gdk_event_get_window p p
+gdk gdk_window_get_origin i p p p
+gtk gtk_widget_get_has_window i p
+gtk gtk_widget_set_can_focus v p i
+gtk gtk_window_is_active i p
+gtk gtk_window_get_type n
+gtk gtk_fixed_get_type n
+object g_type_query v n p
+object g_type_register_static_simple n n p u p u p u
+object g_type_parent n n
+gtk gtk_scrolled_window_get_type n
+gdk gdk_display_flush v p
+gtk gtk_widget_add_tick_callback u p p p p
+gtk gtk_widget_remove_tick_callback v p u
+gtk gtk_widget_get_frame_clock p p
+gdk gdk_frame_clock_get_frame_time l p
+gdk gdk_frame_clock_request_phase v p i
+gtk gtk_widget_get_events i p
+gtk gtk_widget_register_window v p p
+gtk gtk_widget_unregister_window v p p
+gdk gdk_window_new p p p i
+gdk gdk_window_destroy v p
+gdk gdk_window_move_resize v p i i i i
+gdk gdk_window_hide v p
+object g_signal_parse_name i p n p p i
+object g_signal_emitv v p u u p
+object g_value_set_object v p p
+object g_value_set_int v p i
+object g_value_set_double v p d
+object g_value_set_uint v p u
+object g_value_set_pointer v p p
+# GTK3 ATK native virtual methods and interfaces
+object g_type_add_interface_static v n n p
+object g_value_get_double d p
+glib g_strdup p p
+glib g_intern_string p p
+gtk gtk_accessible_get_type n
+gtk gtk_accessible_set_widget v p p
+atk atk_object_get_type n
+atk atk_component_get_type n
+atk atk_action_get_type n
+atk atk_selection_get_type n
+atk atk_text_get_type n
+atk atk_editable_text_get_type n
+atk atk_value_get_type n
+atk atk_object_set_name v p p
+atk atk_object_set_description v p p
+atk atk_object_set_parent v p p
+atk atk_object_set_role v p i
+atk atk_object_notify_state_change v p n i
+atk atk_state_set_new p
+atk atk_state_set_add_state i p i
+atk atk_state_set_remove_state i p i
+atk atk_range_new p d d p
+gtk gtk_gl_area_get_type n
+gtk gtk_drawing_area_get_type n
+
+gtk gtk_calendar_new p
+gtk gtk_viewport_new p p p

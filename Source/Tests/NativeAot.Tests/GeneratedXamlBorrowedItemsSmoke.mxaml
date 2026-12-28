@@ -1,0 +1,3 @@
+<DrawingScrollViewer xmlns="urn:mxui:drawing">
+  <DrawingScrollViewer.Items>{BorrowedObject externalItems}</DrawingScrollViewer.Items>
+</DrawingScrollViewer>

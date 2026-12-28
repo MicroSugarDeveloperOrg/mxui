@@ -1,0 +1,4 @@
+<DrawingScene xmlns="urn:mxui:drawing">
+  <DrawingScene.ImageSourceLoader>{BorrowedObject imageLoader}</DrawingScene.ImageSourceLoader>
+  <DrawingImageView source="asset:assets/image-demo.png" />
+</DrawingScene>

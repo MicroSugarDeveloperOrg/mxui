@@ -1,0 +1,18 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Standard DataValidationErrors: the owner's content, then its errors (Ant form-item explain lines). ErrorTemplate
+       presents the whole DisplayErrors list; the default shows one line per error. -->
+  <ControlTheme x:Key="{x:Type d:DrawingDataValidationErrors}" TargetType="{x:Type d:DrawingDataValidationErrors}">
+    <Setter Property="ErrorTemplate" Value="{x:Static a:AntDesignValidationText.Errors}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <d:DrawingStack Orientation="Vertical">
+          <d:DrawingContentPresenter x:Name="PART_ContentPresenter"
+                                     HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                     VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+          <d:DrawingContentPresenter x:Name="PART_Errors" Content="{TemplateBinding DisplayErrors}" ContentTemplate="{TemplateBinding ErrorTemplate}"
+                                     IsVisible="{TemplateBinding HasErrors}" Foreground="{DynamicResource antd.error}" FontSize="12" Margin="0,2,0,0" IsHitTestVisible="False" />
+        </d:DrawingStack>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+</ResourceDictionary>

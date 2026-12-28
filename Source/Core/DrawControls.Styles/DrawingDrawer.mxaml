@@ -1,0 +1,39 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.MergedDictionaries><ResourceInclude Source="DrawingOverlayPopup.mxaml" /><ResourceInclude Source="DrawingThumb.mxaml" /></ResourceDictionary.MergedDictionaries>
+  <!-- transparent hit strip on the inner edge; a 2 DIP primary line shows while hovered or dragged. -->
+  <ControlTheme x:Key="{x:Type d:DrawingDrawerResizeThumb}" TargetType="{x:Type d:DrawingDrawerResizeThumb}" BasedOn="{StaticResource {x:Type d:DrawingThumb}}">
+    <Setter Property="Template"><ControlTemplate>
+        <d:DrawingGrid>
+          <d:DrawingBorder Background="{TemplateBinding Background}" IsHitTestVisible="False" />
+          <d:DrawingBorder x:Name="PART_Line" Background="{DynamicResource antd.primary}" Opacity="0" IsHitTestVisible="False" />
+          <d:DrawingFocusAdorner x:Name="PART_FocusAdorner" Opacity="0" IsInset="True" BorderThickness="1" BorderBrush="{DynamicResource antd.focus}" />
+        </d:DrawingGrid>
+      </ControlTemplate></Setter>
+    <Setter Property="Background" Value="Transparent" /><Setter Property="CornerRadius" Value="0" />
+    <Style Selector="^:dragging"><Setter Property="Background" Value="Transparent" /></Style>
+    <Style Selector="^:pointerover /template/ d|DrawingBorder#PART_Line"><Setter Property="Opacity" Value="1" /></Style>
+    <Style Selector="^:dragging /template/ d|DrawingBorder#PART_Line"><Setter Property="Opacity" Value="1" /></Style>
+    <Style Selector="^:focus-visible /template/ d|DrawingFocusAdorner#PART_FocusAdorner"><Setter Property="Opacity" Value="1" /></Style>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingDrawer}" TargetType="{x:Type d:DrawingDrawer}" BasedOn="{StaticResource {x:Type d:DrawingOverlayPopup}}">
+    <Setter Property="Edge" Value="{OnWidth Breakpoint=600, Default=Right, Below=Bottom}" />
+    <Setter Property="CornerRadius" Value="0" /><Setter Property="Padding" Value="{DynamicResource antd.overlay.padding}" />
+    <Setter Property="Template"><ControlTemplate>
+      <a:AntDesignOverlayBorder Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}">
+        <d:DrawingGrid RowDefinitions="Auto,1,*">
+          <d:DrawingBorder BorderThickness="0" Padding="{DynamicResource antd.drawer.header-padding}">
+            <d:DrawingGrid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+              <d:DrawingButton x:Name="PART_CloseButton" Content="×" FontSize="22" d:DrawingControlText.AutomationNameKey="Common.Close" Width="24" Height="24" Padding="0" BorderThickness="0" Classes="text" IsVisible="{TemplateBinding IsCloseButtonVisible}" />
+              <d:DrawingContentPresenter DrawingGrid.Column="1" Content="{TemplateBinding Title}" ContentTemplate="{TemplateBinding TitleTemplate}" Foreground="{TemplateBinding Foreground}" FontSize="{DynamicResource antd.overlay.title-font-size}" VerticalContentAlignment="Center" />
+            </d:DrawingGrid>
+          </d:DrawingBorder>
+          <d:DrawingBorder DrawingGrid.Row="1" Background="{DynamicResource antd.border}" /><d:DrawingScrollViewer DrawingGrid.Row="2" Margin="{TemplateBinding Padding}"><d:DrawingScrollViewer.Content>
+            <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Foreground="{TemplateBinding Foreground}" />
+          </d:DrawingScrollViewer.Content></d:DrawingScrollViewer>
+          <d:DrawingDrawerResizeThumb x:Name="PART_ResizeThumb" DrawingGrid.RowSpan="3" IsVisible="False" />
+        </d:DrawingGrid>
+      </a:AntDesignOverlayBorder>
+    </ControlTemplate></Setter>
+    <Style Selector="^.large"><Setter Property="Extent" Value="{DynamicResource antd.drawer.large-extent}" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

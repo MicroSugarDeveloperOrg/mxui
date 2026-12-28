@@ -1,0 +1,25 @@
+<Project>
+  <!-- Diagnostic host identity never selects application macros or source items. -->
+  <PropertyGroup>
+    <MxuiHostOS Condition="'$(MxuiHostOS)' == '' and $([MSBuild]::IsOSPlatform('Windows'))">Windows</MxuiHostOS>
+    <MxuiHostOS Condition="'$(MxuiHostOS)' == '' and $([MSBuild]::IsOSPlatform('OSX'))">macOS</MxuiHostOS>
+    <MxuiHostOS Condition="'$(MxuiHostOS)' == ''">Linux</MxuiHostOS>
+    <MxuiCanRunOnCurrentHost>false</MxuiCanRunOnCurrentHost>
+    <MxuiCanRunOnCurrentHost Condition="'$(MxuiPlatform)' == 'GTK3' or '$(MxuiPlatform)' == 'GTK4' or '$(MxuiPlatform)' == 'Android' or '$(MxuiPlatform)' == 'Wasm' or '$(MxuiPlatform)' == 'HarmonyOS'">true</MxuiCanRunOnCurrentHost>
+    <MxuiCanRunOnCurrentHost Condition="('$(MxuiPlatform)' == 'WinForms' or '$(MxuiPlatform)' == 'WinUI') and '$(MxuiHostOS)' == 'Windows'">true</MxuiCanRunOnCurrentHost>
+    <MxuiCanRunOnCurrentHost Condition="('$(MxuiPlatform)' == 'macOS' or '$(MxuiPlatform)' == 'iOS') and '$(MxuiHostOS)' == 'macOS'">true</MxuiCanRunOnCurrentHost>
+    <MxuiRunRequirements Condition="'$(MxuiPlatform)' == 'WinForms' or '$(MxuiPlatform)' == 'WinUI'">Windows with the selected CPU runtime and platform native libraries.</MxuiRunRequirements>
+    <MxuiRunRequirements Condition="'$(MxuiPlatform)' == 'GTK3' or '$(MxuiPlatform)' == 'GTK4'">Matching GTK and platform native libraries. GPU modes additionally require their selected GPU backend; no fallback is performed.</MxuiRunRequirements>
+    <MxuiRunRequirements Condition="'$(MxuiPlatform)' == 'Android'">.NET Android workload, Android SDK/JDK and a connected device or emulator. Run delegates installation and activity startup to the Android SDK; F5 debugging requires its IDE debugger.</MxuiRunRequirements>
+    <MxuiRunRequirements Condition="'$(MxuiPlatform)' == 'macOS'">macOS with the matching .NET macOS workload and Xcode toolchain.</MxuiRunRequirements>
+    <MxuiRunRequirements Condition="'$(MxuiPlatform)' == 'iOS'">macOS with the matching .NET iOS workload, Xcode and a selected simulator/device; device deployment requires signing. Remote Mac builds use the platform IDE tooling.</MxuiRunRequirements>
+    <MxuiRunRequirements Condition="'$(MxuiPlatform)' == 'Wasm'">.NET WebAssembly build tools and a browser supporting the explicitly selected rendering mode. C# debugging/Hot Reload uses the configured IDE or dotnet-watch browser agent.</MxuiRunRequirements>
+    <MxuiRunRequirements Condition="'$(MxuiPlatform)' == 'HarmonyOS'">HarmonyOS 5.0 (API 12+) NDK (OHOS_NDK_HOME), Command Line Tools (OHOS_CLT_HOME: hvigorw/ohpm/hdc), and a connected HarmonyOS 5.0 device or emulator (arm64-v8a or x86_64). Supported on Windows, Linux, and macOS hosts.</MxuiRunRequirements>
+    <MxuiCanRunOnCurrentHost Condition="'$(MxuiPlatform)' == 'LinuxDrm' and '$(MxuiHostOS)' == 'Linux'">true</MxuiCanRunOnCurrentHost>
+    <MxuiRunRequirements Condition="'$(MxuiPlatform)' == 'LinuxDrm'">Linux x64 or arm64 with access to the active DRM/KMS seat and input devices.</MxuiRunRequirements>
+  </PropertyGroup>
+  <Target Name="MxuiValidateRunHost" BeforeTargets="Run" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Error Code="MXUISDK011" Condition="'$(MxuiCanRunOnCurrentHost)' != 'true'"
+           Text="$(MxuiPlatform) cannot run locally on $(MxuiHostOS). $(MxuiRunRequirements) Select a compatible target in Mxui.Platform.props or the IDE. Cross-compilation remains a separate Build operation." />
+  </Target>
+</Project>

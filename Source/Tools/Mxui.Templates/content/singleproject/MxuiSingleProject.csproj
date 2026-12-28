@@ -1,0 +1,17 @@
+<!--/-:msbuild-conditional:noEmit -->
+<Project Sdk="Mxui.Sdk/0.1.12">
+	<PropertyGroup>
+		<RootNamespace>MxuiSingleProject</RootNamespace>
+		<ApplicationId>com.example.mxuiappidstem</ApplicationId>
+		<MxuiVersion>MxuiVersionParameter</MxuiVersion>
+		<MxuiEnableHotReload Condition="'$(Configuration)' == 'Debug' and '$(PublishAot)' != 'true' and '$(RunAOTCompilation)' != 'true'">true</MxuiEnableHotReload>
+	</PropertyGroup>
+<!--#if (MarkupCSharp)-->
+  <ItemGroup>
+    <PackageReference Include="Mxui.CSharpMarkup" Version="$(MxuiVersion)" Condition="'$(MxuiSourceRoot)' == '' and '$(ManagePackageVersionsCentrally)' != 'true'" />
+    <PackageReference Include="Mxui.CSharpMarkup" Condition="'$(MxuiSourceRoot)' == '' and '$(ManagePackageVersionsCentrally)' == 'true'" />
+    <PackageVersion Include="Mxui.CSharpMarkup" Exclude="@(PackageVersion)" Version="$(MxuiVersion)" Condition="'$(MxuiSourceRoot)' == '' and '$(ManagePackageVersionsCentrally)' == 'true'" />
+    <ProjectReference Include="$(MxuiSourceRoot)/Source/Core/Mxui.CSharpMarkup/Mxui.CSharpMarkup.csproj" Condition="'$(MxuiSourceRoot)' != ''" />
+  </ItemGroup>
+<!--#endif-->
+</Project>

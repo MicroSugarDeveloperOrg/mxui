@@ -1,0 +1,50 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTemplate x:Key="AntDesignMultiSelectEditor" TargetType="{x:Type d:DrawingTextBox}"><d:DrawingTextBoxPresenter ClipToBounds="True" /></ControlTemplate>
+  <ControlTemplate x:Key="AntDesignMultiSelectClear" TargetType="{x:Type d:DrawingButton}"><a:AntDesignInputGlyph Kind="Clear" Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" /></ControlTemplate>
+  <ControlTemplate x:Key="AntDesignMultiSelectArrow" TargetType="{x:Type d:DrawingButton}"><a:AntDesignInputGlyph Kind="Decrease" Foreground="{TemplateBinding Foreground}" Margin="4" IsHitTestVisible="False" /></ControlTemplate>
+  <ControlTemplate x:Key="AntDesignMultiSelectTokenClose" TargetType="{x:Type d:DrawingButton}"><a:AntDesignTagGlyph Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" /></ControlTemplate>
+  <ControlTheme x:Key="AntDesignMultiSelectToken" TargetType="{x:Type d:DrawingTag}">
+    <Setter Property="Foreground" Value="{DynamicResource antd.text}" /><Setter Property="Background" Value="{DynamicResource antd.fill-tertiary}" />
+    <Setter Property="HorizontalAlignment" Value="Left" /><Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingBorder Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+        <d:DrawingDockPanel>
+          <d:DrawingButton x:Name="PART_CloseButton" d:DrawingDockPanel.Dock="Right" Theme="{x:Null}" Template="{StaticResource AntDesignMultiSelectTokenClose}" Width="12" Height="12" Margin="4,0,0,0" Padding="0" BorderThickness="0" Background="Transparent" Foreground="{TemplateBinding Foreground}" Focusable="False" Cursor="Hand" IsVisible="{TemplateBinding IsClosable}" Command="{Binding CloseAction, RelativeSource={RelativeSource TemplatedParent}}" d:DrawingControlText.AutomationNameKey="Common.Close" />
+          <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Foreground="{TemplateBinding Foreground}" VerticalContentAlignment="Center" IsHitTestVisible="False" />
+        </d:DrawingDockPanel>
+      </d:DrawingBorder>
+    </ControlTemplate></Setter>
+    <Style Selector="^:disabled"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /></Style>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingMultiSelect}" TargetType="{x:Type d:DrawingMultiSelect}">
+    <Setter Property="d:DrawingPopup.DockToViewportBottom" Value="{OnWidth Breakpoint=600, Default=False, Below=True}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Style Selector="^:disabled"><Setter Property="Cursor" Value="No" /></Style>
+    <Setter Property="OptionTemplate" Value="{x:Static a:AntDesignMultiSelectTemplates.Option}" />
+    <Setter Property="MinWidth" Value="120" /><Setter Property="MinHeight" Value="{OnPlatform Default=32, Android={DynamicResource antd.touch-target.android}, IOS={DynamicResource antd.touch-target.ios}}" /><Setter Property="FontSize" Value="{DynamicResource antd.font-size}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="VerticalAlignment" Value="Top" /><Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="Template"><ControlTemplate>
+      <a:AntDesignMultiSelectLayout ClipToBounds="False">
+        <a:AntDesignInteractionBorder x:Name="PART_Chrome" IsHitTestVisible="False" WaveEnabled="False" ClipToBounds="False" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}">
+          <a:AntDesignInteractionBorder.Transitions><d:Transitions><d:BrushTransition Property="Background" Duration="0:0:0.2" /><d:BrushTransition Property="BorderBrush" Duration="0:0:0.2" /></d:Transitions></a:AntDesignInteractionBorder.Transitions>
+        </a:AntDesignInteractionBorder>
+        <a:AntDesignMultiSelectPresenter x:Name="PART_SelectionPresenter" ClipToBounds="False" TokenTheme="{StaticResource AntDesignMultiSelectToken}">
+          <d:DrawingTextBox x:Name="PART_EditableTextBox" d:DrawingMultiSelectPresenter.Slot="Editor" Theme="{x:Null}" Template="{StaticResource AntDesignMultiSelectEditor}" IsVisible="{TemplateBinding IsSearchEnabled}" MinWidth="40" Background="Transparent" BorderThickness="0" Padding="0" CornerRadius="0" Foreground="{TemplateBinding Foreground}" CaretBrush="{DynamicResource antd.caret}" SelectionBrush="{DynamicResource antd.selection}" />
+          <d:DrawingTextBlock x:Name="PART_Placeholder" d:DrawingMultiSelectPresenter.Slot="Placeholder" Text="{TemplateBinding PlaceholderText}" IsVisible="{Binding IsPlaceholderVisible, RelativeSource={RelativeSource TemplatedParent}}" IsHitTestVisible="False" VerticalAlignment="Center" Trimming="CharacterEllipsis" />
+          <d:DrawingBorder d:DrawingMultiSelectPresenter.Slot="Overflow" Background="{DynamicResource antd.fill-tertiary}" CornerRadius="4" Padding="4,0" VerticalAlignment="Center">
+            <d:DrawingTextBlock Text="{Binding OverflowText, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type d:DrawingMultiSelectPresenter}}}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" />
+          </d:DrawingBorder>
+        </a:AntDesignMultiSelectPresenter>
+        <d:DrawingButton x:Name="PART_ClearButton" Theme="{x:Null}" Template="{StaticResource AntDesignMultiSelectClear}" Focusable="False" Width="14" Height="14" BorderThickness="0" Padding="0" Background="Transparent" Cursor="Hand" Command="{Binding ClearCommand, RelativeSource={RelativeSource TemplatedParent}}" d:DrawingControlText.AutomationNameKey="Common.Clear" />
+        <d:DrawingButton x:Name="PART_DropDownButton" Theme="{x:Null}" Template="{StaticResource AntDesignMultiSelectArrow}" Focusable="False" Width="20" Height="20" BorderThickness="0" Padding="0" Background="Transparent" Cursor="Hand" Command="{Binding ToggleDropDownCommand, RelativeSource={RelativeSource TemplatedParent}}" />
+      </a:AntDesignMultiSelectLayout>
+    </ControlTemplate></Setter>
+    <Style Selector="^.small"><Setter Property="a:MultiSelectAssist.Size" Value="Small" /></Style>
+    <Style Selector="^.large"><Setter Property="a:MultiSelectAssist.Size" Value="Large" /></Style>
+    <Style Selector="^.filled"><Setter Property="a:MultiSelectAssist.Variant" Value="Filled" /></Style>
+    <Style Selector="^.borderless"><Setter Property="a:MultiSelectAssist.Variant" Value="Borderless" /></Style>
+    <Style Selector="^.underlined"><Setter Property="a:MultiSelectAssist.Variant" Value="Underlined" /></Style>
+    <Style Selector="^.error"><Setter Property="a:MultiSelectAssist.Status" Value="Error" /></Style>
+    <Style Selector="^.warning"><Setter Property="a:MultiSelectAssist.Status" Value="Warning" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

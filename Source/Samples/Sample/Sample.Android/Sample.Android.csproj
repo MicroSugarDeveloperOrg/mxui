@@ -1,0 +1,47 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0-android</TargetFramework>
+		<SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+		<OutputType>Exe</OutputType>
+		<ApplicationId>com.companyname.Sample.Android</ApplicationId>
+		<ApplicationVersion>1</ApplicationVersion>
+		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+		<TrimMode>full</TrimMode>
+		<!--
+		  默认 Debug 配置启用 Fast Deployment：mono 运行时会去
+		  /data/user/0/<package>/files/.__override__/arm64-v8a/ 找 assemblies。
+		  本机环境没走那条同步路径，导致应用启动即 abort：
+		    "No assemblies found in '.../files/.__override__/arm64-v8a'."。
+		  改为把 assemblies 直接嵌入 APK，并显式关闭 Fast Deployment。
+		  Release 配置本来就是这么做的，所以 Release APK 可正常启动。
+		-->
+		<EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+		<AndroidFastDeployment>false</AndroidFastDeployment>
+		<!--
+		  Debug 构建会把 mono 调试器运行时组件（libmono-component-debugger.so）
+		  打进 APK，启动时 mono_jit_init_version 会等 IDE 调试器连上来，
+		  超时就直接 abort（dropbox 里 "failed to complete startup"，栈顶在
+		  libmono-component-debugger.so）。本示例不需要挂载调试器，关掉它
+		  即可让 Debug 包稳定启动；需要调试时再临时改回 full。
+		-->
+		<AndroidDebugType>none</AndroidDebugType>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\Bridges\Mxui.Android\Mxui.Android.csproj" />
+		<ProjectReference Include="..\SampleCore\SampleCore.csproj" />
+	</ItemGroup>
+
+	<!--
+    示例图片。Android 上"可执行文件旁边的文件"这个说法不成立 ——
+    资源要进 APK 的 assets/ 才拿得到，所以这里用 AndroidAsset 而不是 None。
+    （贴图在 Android 桥上是阶段三才落地，这份声明先把资源位占好，
+    免得那时候看到的症状是"代码对了但图不出现"。）
+  -->
+	<ItemGroup>
+		<AndroidAsset Include="..\Assets\image-demo.png" Link="assets\image-demo.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<AndroidResource Include="../../Shared/Branding/Android/**/*" Link="Resources/%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+</Project>

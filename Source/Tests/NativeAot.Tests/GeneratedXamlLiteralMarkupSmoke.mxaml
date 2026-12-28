@@ -1,0 +1,17 @@
+<DrawingPanel xmlns="urn:mxui:drawing" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <DrawingPanel.Resources>
+    <DrawingButton x:Key="stored" content="{x:Null}" />
+    <x:Double x:Key="staticWidth">{x:Static Values.Width}</x:Double>
+  </DrawingPanel.Resources>
+  <DrawingButton x:Name="escaped" content="{}{Binding Caption}" />
+  <DrawingButton x:Name="nullPart" content="{x:Null}" />
+  <DrawingButton x:Name="bound" content="{Binding FallbackValue={x:Null}, Path=Caption, TargetNullValue={}{x:Null}, Mode=OneWay, StringFormat='[{0}]'}" />
+  <DrawingContentControl x:Name="nullHost"><DrawingContentControl.Content>{x:Null}</DrawingContentControl.Content></DrawingContentControl>
+  <DrawingScrollViewer x:Name="nullScroll"><DrawingScrollViewer.Items>{x:Null}</DrawingScrollViewer.Items></DrawingScrollViewer>
+  <DrawingContentControl x:Name="resourceHost"><DrawingContentControl.Content>{StaticResource stored}</DrawingContentControl.Content></DrawingContentControl>
+  <DrawingButton x:Name="staticPart" content="{x:Static Values.Caption}" width="{x:Static Values.Width}">
+    <DrawingButton.StyleClasses><x:String>{x:Static Values.Caption}</x:String></DrawingButton.StyleClasses>
+  </DrawingButton>
+  <DrawingButton x:Name="staticBound" width="{Binding Caption, Converter=TextLength, ConverterParameter={x:Static Values.Offset}, FallbackValue={x:Static Values.Width}, TargetNullValue={x:Static Values.Width}}" />
+  <DrawingButton x:Name="nullableParameter" content="{Binding Path=Caption, Converter=AppendNullable, ConverterParameter={x:Null}, StringFormat='Value:{0}'}" />
+</DrawingPanel>

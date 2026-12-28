@@ -1,0 +1,14 @@
+/* Analysis inputs only: these classes are never automatically added to the drawing tree. */
+@keyframes offload-css-fade { from { opacity: 1; } to { opacity: 0.35; } }
+DrawingBorder.offload-css-probe { animation: offload-css-fade 1s linear 2 alternate both; }
+DrawingBorder.offload-css-complex { animation: offload-css-fade 1s cubic-bezier(0.42,0,0.58,1) infinite both; }
+/* Explicit per-target opt-in. No parser or per-platform page exists at runtime. */
+DrawingCanvas.auto-css {
+  DrawingComposition.PreferNativeStyleAnimations: true;
+  animation: offload-css-fade 1s linear both;
+}
+/* These typed matrix paths remain shared until publication equivalence is proved. */
+DrawingCanvas.transform-translation {
+  DrawingComposition.PreferNativeStyleAnimations: true;
+  animation-render-transform: keyframes(1s, 0%=translate(0, 0), 100%=translate(-40, 16));
+}

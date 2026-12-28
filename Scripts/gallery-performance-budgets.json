@@ -1,0 +1,13 @@
+{
+  "shell-first-frame": { "P95Milliseconds": 3000, "P95AllocatedMiB": 256 },
+  "overview-warm": { "P95Milliseconds": 1000, "P95AllocatedMiB": 150 },
+  "search-M": { "P95Milliseconds": 500, "P95AllocatedMiB": 80 },
+  "search-e": { "P95Milliseconds": 250, "P95AllocatedMiB": 50 },
+  "search-n": { "P95Milliseconds": 200, "P95AllocatedMiB": 40 },
+  "search-u": { "P95Milliseconds": 200, "P95AllocatedMiB": 40 },
+  "page-calendar": { "P95Milliseconds": 1000, "P95AllocatedMiB": 120 },
+  "page-pagination": { "P95Milliseconds": 650, "P95AllocatedMiB": 100 },
+  "page-combo-box": { "P95Milliseconds": 650, "P95AllocatedMiB": 100 },
+  "popup-first": { "P95Milliseconds": 180, "P95AllocatedMiB": 30 },
+  "popup-warm": { "P95Milliseconds": 150, "P95AllocatedMiB": 30 }
+}

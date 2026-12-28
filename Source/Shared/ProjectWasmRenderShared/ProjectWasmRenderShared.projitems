@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>460c86b2-33b4-4b00-af04-5ba1430650b4</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>ProjectWasmRenderShared</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Compiled independently into each bridge. MXUI_WEBGL2 selects the GPU
+         namespace and JS module; runtime sessions and caches remain isolated. -->
+    <Compile Include="$(MSBuildThisFileDirectory)WasmGpuDrawingHost.cs" Condition="'$(MxuiWasmDom)' != 'true'" />
+    <Compile Include="$(MSBuildThisFileDirectory)WasmGpuTriangles.cs" Condition="'$(MxuiWasmDom)' != 'true'" />
+    <Compile Include="$(MSBuildThisFileDirectory)WasmWorkerTriangles.cs" Condition="'$(MxuiWasmDom)' != 'true'" />
+    <Compile Include="$(MSBuildThisFileDirectory)WasmDrawingSession.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WasmDrawingSession.BlendLayer.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WasmDrawingSession.CachedLayer.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WasmDrawingInterop.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WasmDrawingCommands.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WasmTextLayout.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WasmTextLayoutKey.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WasmTextLayoutMetrics.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WasmTextLayoutCache.cs" />
+  </ItemGroup>
+</Project>

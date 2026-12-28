@@ -1,0 +1,10 @@
+package Mxui.Render3D.OpenGL
+assembly lib/net10.0/Mxui.Render3D.OpenGL.dll
+public MicroSugar.Mxui.Rendering.GpuMeshUploadDiagnostics! MicroSugar.Mxui.Rendering.ThreeD.OpenGL.OpenGlCube.MeshDiagnostics { get; }
+public MicroSugar.Mxui.Rendering.ThreeD.OpenGL.OpenGlCube.OpenGlCube([bool gles = false])
+public sealed class MicroSugar.Mxui.Rendering.ThreeD.OpenGL.OpenGlCube implements MicroSugar.Mxui.Rendering.IGpuMeshDiagnosticsFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature implements System.IDisposable
+public static float[]! MicroSugar.Mxui.Rendering.ThreeD.OpenGL.OpenGlCube.CubeMesh()
+public string! MicroSugar.Mxui.Rendering.ThreeD.OpenGL.OpenGlCube.Renderer { get; }
+public void MicroSugar.Mxui.Rendering.ThreeD.OpenGL.OpenGlCube.Abandon()
+public void MicroSugar.Mxui.Rendering.ThreeD.OpenGL.OpenGlCube.Dispose()
+public void MicroSugar.Mxui.Rendering.ThreeD.OpenGL.OpenGlCube.Draw(MicroSugar.Mxui.Rendering.ThreeD.NativeRender3DFrame? frame, int width, int height)

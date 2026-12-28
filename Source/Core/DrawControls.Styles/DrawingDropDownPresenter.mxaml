@@ -1,0 +1,14 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingDropDownPresenter}" TargetType="{x:Type d:DrawingDropDownPresenter}">
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingStack Spacing="6">
+        <d:DrawingContentPresenter Content="{TemplateBinding SearchPresenter}" />
+        <d:DrawingGrid ColumnDefinitions="*" RowDefinitions="Auto">
+          <d:DrawingContentPresenter Content="{TemplateBinding ItemsPresenter}" />
+          <d:DrawingContentPresenter Content="{TemplateBinding EmptyPresenter}" />
+        </d:DrawingGrid>
+      </d:DrawingStack>
+    </ControlTemplate></Setter>
+    <Style Selector="^ /template/ d|DrawingContentPresenter:empty"><Setter Property="IsVisible" Value="False" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

@@ -1,0 +1,4 @@
+package Mxui.Headless.XUnit
+assembly lib/net10.0/Mxui.Headless.XUnit.dll
+public MicroSugar.Mxui.Headless.HeadlessFactAttribute.HeadlessFactAttribute()
+public sealed class MicroSugar.Mxui.Headless.HeadlessFactAttribute base Xunit.FactAttribute

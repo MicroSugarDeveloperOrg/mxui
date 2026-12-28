@@ -1,0 +1,86 @@
+package Mxui.Render.Direct3D11
+assembly lib/net10.0/Mxui.Render.Direct3D11.dll
+MicroSugar.Mxui.Rendering.Direct3D11.GpuPresentationStatus.Busy = 2
+MicroSugar.Mxui.Rendering.Direct3D11.GpuPresentationStatus.None = 0
+MicroSugar.Mxui.Rendering.Direct3D11.GpuPresentationStatus.Occluded = 3
+MicroSugar.Mxui.Rendering.Direct3D11.GpuPresentationStatus.Presented = 1
+public MicroSugar.Mxui.Rendering.Composition.GpuBackend! MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device.GpuBackend { get; }
+public MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11SwapChain.ColorSpace { get; }
+public MicroSugar.Mxui.Rendering.Composition.GpuPixelFormat! MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11SwapChain.PixelFormat { get; }
+public MicroSugar.Mxui.Rendering.Composition.GpuSurfaceDescriptor! MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Texture.Descriptor { get; }
+public MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease! MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device.CreateGpuSurface(int pixelWidth, int pixelHeight)
+public MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease! MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device.CreateGpuSurface(int pixelWidth, int pixelHeight, MicroSugar.Mxui.Rendering.Composition.GpuPixelFormat! format, MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! colorSpace)
+public MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease? MicroSugar.Mxui.Rendering.Direct3D11.Direct2DGpuDiagnosticProducer.Render(MicroSugar.Mxui.Rendering.RenderFrame! frame)
+public MicroSugar.Mxui.Rendering.Direct3D11.Direct2DGpuDiagnosticProducer.Direct2DGpuDiagnosticProducer()
+public MicroSugar.Mxui.Rendering.Direct3D11.Direct2DTextureContext.Direct2DTextureContext(MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device! device)
+public MicroSugar.Mxui.Rendering.Direct3D11.Direct2DTextureContext.DrawingSession! MicroSugar.Mxui.Rendering.Direct3D11.Direct2DTextureContext.BeginDraw(MicroSugar.Mxui.Rendering.Direct3D11.Direct2DTextureContext.Target! target, MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! writing)
+public MicroSugar.Mxui.Rendering.Direct3D11.Direct2DTextureContext.SourceImage! MicroSugar.Mxui.Rendering.Direct3D11.Direct2DTextureContext.CreateSourceImage(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceReadFrame! reading)
+public MicroSugar.Mxui.Rendering.Direct3D11.Direct2DTextureContext.Target! MicroSugar.Mxui.Rendering.Direct3D11.Direct2DTextureContext.CreateTarget(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! writing)
+public MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device.Direct3D11Device(MicroSugar.Mxui.Rendering.GraphicsAdapterIdentity? adapterIdentity, [long maximumSurfaceBytes = 134217728])
+public MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device.Direct3D11Device([long maximumSurfaceBytes = 134217728])
+public MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11SwapChain.Direct3D11SwapChain(MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device! device, nint window, int width, int height)
+public MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11SwapChain.Direct3D11SwapChain(MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device! device, nint window, int width, int height, bool transparent)
+public MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11SwapChain.Direct3D11SwapChain(MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device! device, nint window, int width, int height, bool transparent, MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! colorSpace)
+public MicroSugar.Mxui.Rendering.Direct3D11.GpuPresentationStatus MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11SwapChain.LastPresentStatus { get; }
+public MicroSugar.Mxui.Rendering.Direct3D11.GpuPresentationStatus.GpuPresentationStatus()
+public MicroSugar.Mxui.Rendering.GraphicsAdapterIdentity! MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11AdapterInfo.Identity { get; }
+public MicroSugar.Mxui.Rendering.GraphicsAdapterIdentity! MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device.AdapterIdentity { get; }
+public MicroSugar.Mxui.Rendering.GraphicsDeviceIdentity! MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device.Identity { get; }
+public MicroSugar.Mxui.Rendering.IGpuQueueFence! MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device.CreateQueueFence()
+public System.Guid MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device.DeviceId { get; }
+public bool MicroSugar.Mxui.Rendering.Direct3D11.Direct2DTextureContext.DrawingSession.DrawGpuSurface(MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease! surface, MicroSugar.Mxui.Rect! destination)
+public bool MicroSugar.Mxui.Rendering.Direct3D11.Direct2DTextureContext.DrawingSession.DrawGpuSurface(MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease! surface, MicroSugar.Mxui.Rect! destination, MicroSugar.Mxui.Rendering.Direct3D11.Direct2DTextureContext.SourceImage? image)
+public bool MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device.CanImport(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceDescriptor! descriptor)
+public bool MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device.CanImportAdvancedColor(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceDescriptor! descriptor)
+public bool MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device.CheckAccess()
+public bool MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device.IsDeferred { get; }
+public bool MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device.IsDeviceLost { get; }
+public bool MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device.IsDisposed { get; }
+public bool MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11SwapChain.Present()
+public bool MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11SwapChain.TryPresent(MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease! surface)
+public bool MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Texture.BelongsTo(MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device! device)
+public const string! MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Adapters.IdentityKind = "dxgi-luid"
+public enum MicroSugar.Mxui.Rendering.Direct3D11.GpuPresentationStatus : int
+public long MicroSugar.Mxui.Rendering.Direct3D11.Direct2DGpuDiagnosticProducer.SubmittedFrames { get; }
+public long MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device.AllocatedSurfaceBytes { get; }
+public long MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11SwapChain.PresentedFrames { get; }
+public sealed class MicroSugar.Mxui.Rendering.Direct3D11.Direct2DGpuDiagnosticProducer implements MicroSugar.Mxui.Rendering.IGpuSurfaceProducer implements System.IDisposable
+public sealed class MicroSugar.Mxui.Rendering.Direct3D11.Direct2DTextureContext implements System.IDisposable
+public sealed class MicroSugar.Mxui.Rendering.Direct3D11.Direct2DTextureContext.DrawingSession implements System.IDisposable
+public sealed class MicroSugar.Mxui.Rendering.Direct3D11.Direct2DTextureContext.SourceImage implements System.IDisposable
+public sealed class MicroSugar.Mxui.Rendering.Direct3D11.Direct2DTextureContext.Target implements System.IDisposable
+public sealed class MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11AdapterInfo
+public sealed class MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device implements MicroSugar.Mxui.Rendering.IGraphicsAdapterIdentityFeature implements MicroSugar.Mxui.Rendering.IGraphicsDevice implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceGpuFeature implements System.IDisposable
+public sealed class MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11SwapChain implements System.IDisposable
+public sealed class MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Texture implements System.IDisposable
+public static MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device! MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device.BorrowNativeDevice(nint device)
+public static MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device! MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device.BorrowTextureDevice(nint texture)
+public static MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11SwapChain! MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11SwapChain.CreateForComposition(MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device! device, nint ownerWindow, int width, int height, MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! colorSpace, System.Action<nint>! bind)
+public static MicroSugar.Mxui.Rendering.GraphicsAdapterIdentity! MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Adapters.SelectOther(MicroSugar.Mxui.Rendering.GraphicsAdapterIdentity! consumer)
+public static System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11AdapterInfo!>! MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Adapters.Enumerate()
+public static class MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Adapters
+public static void MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Adapters.WithAdapter(MicroSugar.Mxui.Rendering.GraphicsAdapterIdentity! identity, System.Action<nint>! use)
+public string! MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11AdapterInfo.Description { get; }
+public void MicroSugar.Mxui.Rendering.Direct3D11.Direct2DGpuDiagnosticProducer.Attach(MicroSugar.Mxui.Rendering.IRenderSurfaceGpuFeature! device)
+public void MicroSugar.Mxui.Rendering.Direct3D11.Direct2DGpuDiagnosticProducer.Detach()
+public void MicroSugar.Mxui.Rendering.Direct3D11.Direct2DGpuDiagnosticProducer.Dispose()
+public void MicroSugar.Mxui.Rendering.Direct3D11.Direct2DGpuDiagnosticProducer.Resize(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
+public void MicroSugar.Mxui.Rendering.Direct3D11.Direct2DTextureContext.Dispose()
+public void MicroSugar.Mxui.Rendering.Direct3D11.Direct2DTextureContext.DrawingSession.Clear(System.Numerics.Vector4! rgba)
+public void MicroSugar.Mxui.Rendering.Direct3D11.Direct2DTextureContext.DrawingSession.Dispose()
+public void MicroSugar.Mxui.Rendering.Direct3D11.Direct2DTextureContext.DrawingSession.FillRectangle(MicroSugar.Mxui.Rect! rect, System.Numerics.Vector4! rgba)
+public void MicroSugar.Mxui.Rendering.Direct3D11.Direct2DTextureContext.SourceImage.Dispose()
+public void MicroSugar.Mxui.Rendering.Direct3D11.Direct2DTextureContext.Target.Dispose()
+public void MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device.Check()
+public void MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device.CheckDeviceStatus()
+public void MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device.Dispose()
+public void MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device.InvalidateSurfaces()
+public void MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device.WithDevice(System.Action<nint, nint>! use)
+public void MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11SwapChain.Dispose()
+public void MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11SwapChain.DrawBackBuffer(System.Action<nint, nint>! draw)
+public void MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11SwapChain.Resize(int width, int height)
+public void MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11SwapChain.SetCompositionLayout(MicroSugar.Mxui.Rect! bounds, MicroSugar.Mxui.Rect! visibleBounds, int zOrder)
+public void MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11SwapChain.SetCompositionScale(double scaleX, double scaleY)
+public void MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11SwapChain.SetOpacity(double opacity)
+public void MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Texture.Dispose()
+public void MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Texture.WithTexture(System.Action<nint>! use)

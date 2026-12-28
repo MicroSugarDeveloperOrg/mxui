@@ -1,0 +1,48 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+	<Import Project="$(BuildToolsDirectory)Directory.build.common.test.props" />
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NET.Test.Sdk" />
+		<PackageReference Include="MSTest.TestAdapter" />
+		<PackageReference Include="MSTest.TestFramework" />
+		<!-- 被测类型要用的 Core 类型（IMessageBox / MessageBoxButtons / MessageBoxResult）。 -->
+		<ProjectReference Include="../../Core/Core/Core.csproj" />
+	</ItemGroup>
+
+	<!--
+    ★ 刻意**不**引用 Mxui.macOS，而是把纯逻辑文件"源码链接"进来。
+
+    为什么不能引用工程（与 iOS.ContractTests 理由**相同**、与 Wasm.ContractTests **不同**）：
+    本桥的目标框架是 net10.0-macos，本工程是 net10.0 —— 前者比后者窄，
+    MSBuild 直接报 **TFM 不兼容**，`ProjectReference` 是**做不到**，不是"不划算"。
+    （Wasm 那边是"引用得到、但会传染 CA1416"，三者的措辞别互相照抄。）
+    就算绕过 TFM 检查也没用：Mxui.macOS 程序集要 Apple 运行时才加载得起来，本机（Windows）没有。
+
+    为什么源码链接是对的（而不是"绕过限制"）：MessageBoxButtonOrder.cs 刻意只碰
+    BCL 与 Core 的类型、**一个 AppKit 类型都不碰** —— 这正是"能在没有 Apple 运行时的
+    机器上验"这条性质本身。把它编译进本工程，等于把那条性质**变成一个可执行的事实**：
+    哪天有人往这个文件里加了一个 NSAlert 参数，这里立刻编译不过。
+
+    代价（如实记下）：本工程测的是**同一份源码**，不是 Mxui.macOS 程序集里那一份；
+    也就是说它证明"这段逻辑对"，但不证明"MessageBoxHandler 真的在用它"。
+    后者与 GTK3 / GTK4 / Wasm / iOS 四桥的处境相同（那四桥的单元测试也不覆盖 Handler 接线），
+    由人工验收兜底。
+
+    与 GTK.Render.Tests 引 ../Shared/DrawingContextAssertions.cs 是同一个手法。
+  -->
+	<ItemGroup>
+		<Compile Include="../../Bridges/Mxui.macOS/MessageBoxButtonOrder.cs" Link="Bridge/MessageBoxButtonOrder.cs" />
+	</ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../Bridges/Mxui.macOS/Handlers/MacWindowCloseRequest.cs" Link="Bridge/MacWindowCloseRequest.cs" />
+    <Compile Include="../../Bridges/Mxui.macOS/WindowOverlayGeometry.cs" Link="Bridge/WindowOverlayGeometry.cs" />
+    <Compile Include="../../Shared/ProjectApplePlatformServicesShared/AppleGradientStops.cs" Link="Bridge/AppleGradientStops.cs" />
+    <Compile Include="../../Shared/ProjectApplePlatformServicesShared/AppleLinearGradientAxis.cs" Link="Bridge/AppleLinearGradientAxis.cs" />
+  </ItemGroup>
+    <ItemGroup>
+        <Compile Include="../../Shared/ProjectApplePlatformServicesShared/AppleWheel.cs" Link="AppleWheel.cs" />
+    </ItemGroup>
+</Project>

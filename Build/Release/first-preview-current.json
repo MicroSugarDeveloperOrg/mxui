@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 2,
+  "packageVersion": "0.1.0-preview.1",
+  "dotnetSdk": "11.0.100",
+  "consumerSdks": {
+    "net10.0": "10.0.404",
+    "net11.0": "11.0.100"
+  },
+  "packages": [
+    {
+      "id": "MicroSugar.Mxui.Drawing.Style.Compiler",
+      "project": "Source/Tools/Mxui.Drawing.Css.Compiler/Mxui.Drawing.Css.Compiler.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "MicroSugar.Mxui.Templates",
+      "project": "Source/Tools/Mxui.Templates/Mxui.Templates.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.Android",
+      "project": "Source/Bridges/Mxui.Android/Mxui.Android.csproj",
+      "producer": "Android-Software"
+    },
+    {
+      "id": "Mxui.Android.Render",
+      "project": "Source/Bridges/Mxui.Android.Render/Mxui.Android.Render.csproj",
+      "producer": "Android-Software"
+    },
+    {
+      "id": "Mxui.Android.WebView",
+      "project": "Source/Bridges/Mxui.Android.WebView/Mxui.Android.WebView.csproj",
+      "producer": "Android-Software"
+    },
+    {
+      "id": "Mxui.Controls",
+      "project": "Source/Core/Controls/Controls.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.Core",
+      "project": "Source/Core/Core/Core.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.CSharpMarkup",
+      "project": "Source/Core/Mxui.CSharpMarkup/Mxui.CSharpMarkup.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.Dbus.StatusNotifier",
+      "project": "Source/Bridges/Mxui.Dbus.StatusNotifier/Mxui.Dbus.StatusNotifier.csproj",
+      "producer": "GTK3-Software"
+    },
+    {
+      "id": "Mxui.Dbus.SystemTheme",
+      "project": "Source/Bridges/Mxui.Dbus.SystemTheme/Mxui.Dbus.SystemTheme.csproj",
+      "producer": "GTK3-Software"
+    },
+    {
+      "id": "Mxui.DrawControls",
+      "project": "Source/Core/DrawControls/DrawControls.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.DrawControls.Styles",
+      "project": "Source/Core/DrawControls.Styles/DrawControls.Styles.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.GTK",
+      "project": "Source/Bridges/Mxui.GTK/Mxui.GTK.csproj",
+      "producer": "GTK3-Software"
+    },
+    {
+      "id": "Mxui.GTK.Render",
+      "project": "Source/Bridges/Mxui.GTK.Render/Mxui.GTK.Render.csproj",
+      "producer": "GTK3-Software"
+    },
+    {
+      "id": "Mxui.GTK.WebView",
+      "project": "Source/Bridges/Mxui.GTK.WebView/Mxui.GTK.WebView.csproj",
+      "producer": "GTK3-Software"
+    },
+    {
+      "id": "Mxui.GTK4",
+      "project": "Source/Bridges/Mxui.GTK4/Mxui.GTK4.csproj",
+      "producer": "GTK4-Software"
+    },
+    {
+      "id": "Mxui.GTK4.Render",
+      "project": "Source/Bridges/Mxui.GTK4.Render/Mxui.GTK4.Render.csproj",
+      "producer": "GTK4-Software"
+    },
+    {
+      "id": "Mxui.GTK4.WebView",
+      "project": "Source/Bridges/Mxui.GTK4.WebView/Mxui.GTK4.WebView.csproj",
+      "producer": "GTK4-Software"
+    },
+    {
+      "id": "Mxui.HotReload",
+      "project": "Source/Core/Mxui.HotReload/Mxui.HotReload.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.iOS",
+      "project": "Source/Bridges/Mxui.iOS/Mxui.iOS.csproj",
+      "producer": "iOS-Software"
+    },
+    {
+      "id": "Mxui.iOS.Render",
+      "project": "Source/Bridges/Mxui.iOS.Render/Mxui.iOS.Render.csproj",
+      "producer": "iOS-Software"
+    },
+    {
+      "id": "Mxui.iOS.WebView",
+      "project": "Source/Bridges/Mxui.iOS.WebView/Mxui.iOS.WebView.csproj",
+      "producer": "iOS-Software"
+    },
+    {
+      "id": "Mxui.macOS",
+      "project": "Source/Bridges/Mxui.macOS/Mxui.macOS.csproj",
+      "producer": "macOS-Software"
+    },
+    {
+      "id": "Mxui.macOS.Render",
+      "project": "Source/Bridges/Mxui.macOS.Render/Mxui.macOS.Render.csproj",
+      "producer": "macOS-Software"
+    },
+    {
+      "id": "Mxui.macOS.WebView",
+      "project": "Source/Bridges/Mxui.macOS.WebView/Mxui.macOS.WebView.csproj",
+      "producer": "macOS-Software"
+    },
+    {
+      "id": "Mxui.Render",
+      "project": "Source/Core/Render/Render.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.Render.Composition.Gpu",
+      "project": "Source/Core/Render.Composition.Gpu/Render.Composition.Gpu.csproj",
+      "producer": "GTK3-Software"
+    },
+    {
+      "id": "Mxui.Render.Composition.Windows",
+      "project": "Source/Core/Render.Composition.Windows/Render.Composition.Windows.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.Render.Direct2D",
+      "project": "Source/Core/Render.Direct2D/Render.Direct2D.csproj",
+      "producer": "WinForms-NativeGpu"
+    },
+    {
+      "id": "Mxui.Render.Direct3D11",
+      "project": "Source/Core/Render.Direct3D11/Render.Direct3D11.csproj",
+      "producer": "WinForms-NativeGpu"
+    },
+    {
+      "id": "Mxui.Render.Win2D",
+      "project": "Source/Core/Render.Win2D/Render.Win2D.csproj",
+      "producer": "WinUI-NativeGpu"
+    },
+    {
+      "id": "Mxui.Sdk",
+      "project": "Source/Tools/Mxui.Sdk/Mxui.Sdk.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.Wasm",
+      "project": "Source/Bridges/Mxui.Wasm/Mxui.Wasm.csproj",
+      "producer": "Wasm-Software"
+    },
+    {
+      "id": "Mxui.Wasm.Render",
+      "project": "Source/Bridges/Mxui.Wasm.Render/Mxui.Wasm.Render.csproj",
+      "producer": "Wasm-Software"
+    },
+    {
+      "id": "Mxui.Wasm.Render.Skia",
+      "project": "Source/Bridges/Mxui.Wasm.Render.Skia/Mxui.Wasm.Render.Skia.csproj",
+      "producer": "Wasm-SkiaGpu"
+    },
+    {
+      "id": "Mxui.Wasm.Render.WebGL2",
+      "project": "Source/Bridges/Mxui.Wasm.Render.WebGL2/Mxui.Wasm.Render.WebGL2.csproj",
+      "producer": "Wasm-NativeGpu"
+    },
+    {
+      "id": "Mxui.Wasm.WebView",
+      "project": "Source/Bridges/Mxui.Wasm.WebView/Mxui.Wasm.WebView.csproj",
+      "producer": "Wasm-Software"
+    },
+    {
+      "id": "Mxui.WebView",
+      "project": "Source/Core/WebView/WebView.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.WinForms",
+      "project": "Source/Bridges/Mxui.WinForms/Mxui.WinForms.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.WinForms.Render",
+      "project": "Source/Bridges/Mxui.WinForms.Render/Mxui.WinForms.Render.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.WinForms.Render.Direct2D",
+      "project": "Source/Bridges/Mxui.WinForms.Render.Direct2D/Mxui.WinForms.Render.Direct2D.csproj",
+      "producer": "WinForms-NativeGpu"
+    },
+    {
+      "id": "Mxui.WinForms.WebView",
+      "project": "Source/Bridges/Mxui.WinForms.WebView/Mxui.WinForms.WebView.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.WinUI",
+      "project": "Source/Bridges/Mxui.WinUI/Mxui.WinUI.csproj",
+      "producer": "WinUI-Software"
+    },
+    {
+      "id": "Mxui.WinUI.Render",
+      "project": "Source/Bridges/Mxui.WinUI.Render/Mxui.WinUI.Render.csproj",
+      "producer": "WinUI-Software"
+    },
+    {
+      "id": "Mxui.WinUI.Render.Win2D",
+      "project": "Source/Bridges/Mxui.WinUI.Render.Win2D/Mxui.WinUI.Render.Win2D.csproj",
+      "producer": "WinUI-NativeGpu"
+    },
+    {
+      "id": "Mxui.WinUI.WebView",
+      "project": "Source/Bridges/Mxui.WinUI.WebView/Mxui.WinUI.WebView.csproj",
+      "producer": "WinUI-Software"
+    }
+  ],
+  "matrix": [
+    {
+      "profile": "WinForms",
+      "mode": "Software",
+      "architecture": "x64",
+      "runner": "windows-latest"
+    },
+    {
+      "profile": "WinForms",
+      "mode": "NativeGpu",
+      "architecture": "x64",
+      "runner": "windows-latest"
+    },
+    {
+      "profile": "WinUI",
+      "mode": "Software",
+      "architecture": "x64",
+      "runner": "windows-latest"
+    },
+    {
+      "profile": "WinUI",
+      "mode": "NativeGpu",
+      "architecture": "x64",
+      "runner": "windows-latest"
+    },
+    {
+      "profile": "GTK3",
+      "mode": "Software",
+      "architecture": "platform-default",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "profile": "GTK4",
+      "mode": "Software",
+      "architecture": "platform-default",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "profile": "Android",
+      "mode": "Software",
+      "architecture": "platform-default",
+      "runner": "windows-latest"
+    },
+    {
+      "profile": "macOS",
+      "mode": "Software",
+      "architecture": "platform-default",
+      "runner": "macos-latest"
+    },
+    {
+      "profile": "iOS",
+      "mode": "Software",
+      "architecture": "platform-default",
+      "runner": "macos-latest"
+    },
+    {
+      "profile": "Wasm",
+      "mode": "Software",
+      "architecture": "platform-default",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "profile": "Wasm",
+      "mode": "NativeGpu",
+      "architecture": "platform-default",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "profile": "Wasm",
+      "mode": "SkiaGpu",
+      "architecture": "platform-default",
+      "runner": "ubuntu-24.04"
+    }
+  ],
+  "deferred": [
+    "Public NuGet publishing",
+    "IDE extension release",
+    "Package runtime, NativeAOT and performance evidence is recorded separately"
+  ]
+}

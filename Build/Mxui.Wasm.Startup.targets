@@ -1,0 +1,29 @@
+<Project>
+  <!-- Shared by source builds, the platform NuGet package and Mxui.Sdk. The
+       generated document is served before .NET starts; source HTML is untouched. -->
+  <PropertyGroup>
+    <MxuiWasmStartupTargetsImported>true</MxuiWasmStartupTargetsImported>
+    <MxuiWasmStartupColorScheme Condition="'$(MxuiWasmStartupColorScheme)' == ''">light dark</MxuiWasmStartupColorScheme>
+    <MxuiEnableWasmLoadingScreen Condition="'$(MxuiEnableWasmLoadingScreen)' == ''">true</MxuiEnableWasmLoadingScreen>
+    <MxuiWasmLoadingText Condition="'$(MxuiWasmLoadingText)' == ''">Loading application…</MxuiWasmLoadingText>
+  </PropertyGroup>
+  <UsingTask TaskName="MxuiPrepareWasmStartup" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <Task><Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)Tasks/MxuiPrepareWasmStartup.cs" /></Task>
+  </UsingTask>
+  <Target Name="MxuiPrepareWasmStartupHtml" BeforeTargets="ResolveProjectStaticWebAssets"
+          DependsOnTargets="AssignLinkMetadata"
+          Condition="('$(UsingMicrosoftNETSdkWebAssembly)' == 'true' or ('$(UsingMxuiSdk)' == 'true' and '$(MxuiWasmCompilation)' == 'NativeAotLlvm')) and '$(DesignTimeBuild)' != 'true' and '$(NoBuild)' != 'true' and '$(MxuiEnableStartupColorScheme)' != 'false'">
+    <PropertyGroup><_MxuiStartupDirectory>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'mxui-startup'))</_MxuiStartupDirectory></PropertyGroup>
+    <MxuiPrepareWasmStartup Sources="@(Content)" OutputDirectory="$(_MxuiStartupDirectory)" ColorScheme="$(MxuiWasmStartupColorScheme)"
+                            EnableLoadingScreen="$(MxuiEnableWasmLoadingScreen)" LoadingText="$(MxuiWasmLoadingText)">
+      <Output TaskParameter="Originals" ItemName="_MxuiStartupOriginal" />
+      <Output TaskParameter="Generated" ItemName="_MxuiStartupGenerated" />
+    </MxuiPrepareWasmStartup>
+    <ItemGroup>
+      <Content Remove="@(_MxuiStartupOriginal)" />
+      <Content Include="@(_MxuiStartupGenerated)" />
+      <FileWrites Include="@(_MxuiStartupGenerated)" />
+    </ItemGroup>
+  </Target>
+</Project>

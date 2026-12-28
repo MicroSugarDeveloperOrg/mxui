@@ -1,0 +1,74 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:m="using:MicroSugar.Mxui.Media" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.MergedDictionaries><ResourceInclude Source="DrawingListBox.mxaml" /></ResourceDictionary.MergedDictionaries>
+  <ControlTheme x:Key="AntDesignColorPalette" TargetType="{x:Type d:DrawingListBox}" BasedOn="{StaticResource {x:Type d:DrawingListBox}}">
+    <ControlTheme.Resources>
+      <ResourceDictionary.MergedDictionaries><ResourceInclude Source="DrawingListBoxItem.mxaml" /></ResourceDictionary.MergedDictionaries>
+      <ControlTheme x:Key="{x:Type DrawingListBoxItem}" TargetType="{x:Type DrawingListBoxItem}" BasedOn="{StaticResource {x:Type DrawingListBoxItem}}">
+        <Setter Property="Padding" Value="3" /><Setter Property="HorizontalContentAlignment" Value="Center" /><Setter Property="VerticalContentAlignment" Value="Center" /><Setter Property="CornerRadius" Value="4" />
+      </ControlTheme>
+    </ControlTheme.Resources>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingColorView}" TargetType="{x:Type d:DrawingColorView}">
+    <ControlTheme.Resources>
+      <DataTemplate x:Key="ColorPaletteEntryTemplate" DataType="m:ColorPaletteEntry">
+        <d:DrawingColorPreviewer Color="{Binding Color}" Width="18" Height="18" CornerRadius="4" />
+      </DataTemplate>
+    </ControlTheme.Resources>
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+        <d:DrawingStack Spacing="12">
+          <d:DrawingGrid x:Name="PART_Header" ColumnDefinitions="*,32">
+            <d:DrawingComboBox x:Name="PART_Mode" Width="120" HorizontalAlignment="Left" IsVisible="{TemplateBinding AllowGradient}" d:DrawingControlText.AutomationNameKey="Color.Mode" />
+            <d:DrawingButton x:Name="PART_Clear" DrawingGrid.Column="1" Width="24" Height="24" IsVisible="{TemplateBinding AllowClear}" d:DrawingControlText.AutomationNameKey="Color.Clear" Content="×" BorderThickness="0" Background="Transparent" Padding="0" />
+          </d:DrawingGrid>
+          <d:DrawingColorGradientBar x:Name="PART_Gradient" IsVisible="{TemplateBinding IsGradient}" d:DrawingControlText.AutomationNameKey="Color.GradientStops" />
+          <d:DrawingColorSpectrum x:Name="PART_Spectrum" Height="160" IsVisible="{TemplateBinding IsSpectrumVisible}" CornerRadius="6" d:DrawingControlText.AutomationNameKey="Color.Spectrum"
+                                  Components="{TemplateBinding ColorSpectrumComponents}" Shape="{TemplateBinding ColorSpectrumShape}"
+                                  MinHue="{TemplateBinding MinHue}" MaxHue="{TemplateBinding MaxHue}" MinSaturation="{TemplateBinding MinSaturation}"
+                                  MaxSaturation="{TemplateBinding MaxSaturation}" MinValue="{TemplateBinding MinValue}" MaxValue="{TemplateBinding MaxValue}" />
+          <d:DrawingGrid ColumnDefinitions="*,32" ColumnSpacing="12">
+            <d:DrawingStack Spacing="4" VerticalAlignment="Center">
+              <d:DrawingColorSlider x:Name="PART_Hue" Component="Hue" IsVisible="{TemplateBinding IsColorSpectrumSliderVisible}" d:DrawingControlText.AutomationNameKey="Color.Hue" />
+              <d:DrawingColorSlider x:Name="PART_Alpha" Component="Alpha" IsVisible="{TemplateBinding IsAlphaEditorVisible}" d:DrawingControlText.AutomationNameKey="Color.Alpha" />
+            </d:DrawingStack>
+            <a:AntDesignColorSwatch DrawingGrid.Column="1" Fill="{TemplateBinding PreviewBrush}" IsCleared="{TemplateBinding IsCleared}" IsVisible="{TemplateBinding IsColorPreviewVisible}" Width="32" Height="32" VerticalAlignment="Center" />
+          </d:DrawingGrid>
+          <a:AntDesignColorFormatLayout IsVisible="{TemplateBinding IsColorComponentsVisible}">
+            <d:DrawingComboBox x:Name="PART_Format" MinWidth="0" Width="64" BorderThickness="0" IsVisible="{TemplateBinding IsColorModelVisible}" d:DrawingControlText.AutomationNameKey="Color.Format" />
+            <d:DrawingGrid DrawingGrid.Column="1">
+              <d:DrawingTextBox x:Name="PART_TextBox" MinWidth="0" Padding="6,0" IsVisible="{TemplateBinding IsHexFormat}" d:DrawingControlText.AutomationNameKey="Color.Hex" />
+              <d:DrawingGrid IsVisible="{TemplateBinding IsComponentTextInputVisible}">
+              <d:DrawingGrid IsVisible="{TemplateBinding IsRgbFormat}" ColumnDefinitions="*,*,*" ColumnSpacing="2">
+                <d:DrawingNumericUpDown x:Name="PART_Red" MinWidth="0" a:InputNumberAssist.ShowControls="False" d:DrawingControlText.AutomationNameKey="Color.Red" FormatString="F0" />
+                <d:DrawingNumericUpDown x:Name="PART_Green" MinWidth="0" DrawingGrid.Column="1" a:InputNumberAssist.ShowControls="False" d:DrawingControlText.AutomationNameKey="Color.Green" FormatString="F0" />
+                <d:DrawingNumericUpDown x:Name="PART_Blue" MinWidth="0" DrawingGrid.Column="2" a:InputNumberAssist.ShowControls="False" d:DrawingControlText.AutomationNameKey="Color.Blue" FormatString="F0" />
+              </d:DrawingGrid>
+              <d:DrawingGrid IsVisible="{TemplateBinding IsHsbFormat}" ColumnDefinitions="*,*,*" ColumnSpacing="2">
+                <d:DrawingNumericUpDown x:Name="PART_HueInput" MinWidth="0" a:InputNumberAssist.ShowControls="False" d:DrawingControlText.AutomationNameKey="Color.Hue" FormatString="F0" />
+                <d:DrawingNumericUpDown x:Name="PART_SaturationInput" MinWidth="0" DrawingGrid.Column="1" a:InputNumberAssist.ShowControls="False" d:DrawingControlText.AutomationNameKey="Color.Saturation" FormatString="F0" />
+                <d:DrawingNumericUpDown x:Name="PART_ValueInput" MinWidth="0" DrawingGrid.Column="2" a:InputNumberAssist.ShowControls="False" d:DrawingControlText.AutomationNameKey="Color.Brightness" FormatString="F0" />
+              </d:DrawingGrid>
+              </d:DrawingGrid>
+            </d:DrawingGrid>
+            <d:DrawingNumericUpDown x:Name="PART_AlphaInput" DrawingGrid.Column="2" MinWidth="0" IsVisible="{TemplateBinding IsAlphaEditorVisible}" a:InputNumberAssist.ShowControls="False" a:InputNumberAssist.Suffix="%" d:DrawingControlText.AutomationNameKey="Color.Alpha" FormatString="F0" />
+          </a:AntDesignColorFormatLayout>
+          <!-- Existing optional HSV parts remain available to independent templates and callers. -->
+          <d:DrawingStack IsVisible="{TemplateBinding IsComponentSliderVisible}">
+          <d:DrawingStack IsVisible="{TemplateBinding IsHsvVisible}" Spacing="4">
+            <d:DrawingColorSlider x:Name="PART_Saturation" Component="Saturation" d:DrawingControlText.AutomationNameKey="Color.Saturation" />
+            <d:DrawingColorSlider x:Name="PART_Value" Component="Value" d:DrawingControlText.AutomationNameKey="Color.Brightness" />
+          </d:DrawingStack>
+          </d:DrawingStack>
+          <a:AntDesignColorPaletteList x:Name="PART_Palette" IsVisible="{TemplateBinding HasPalette}" BorderThickness="0" Theme="{StaticResource AntDesignColorPalette}" ItemTemplate="{StaticResource ColorPaletteEntryTemplate}" d:DrawingControlText.AutomationNameKey="Color.Presets">
+            <d:DrawingListBox.ItemsPanel><ItemsPanelTemplate><d:DrawingUniformGrid Columns="{Binding PaletteColumnCount, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type d:DrawingColorView}}}" /></ItemsPanelTemplate></d:DrawingListBox.ItemsPanel>
+          </a:AntDesignColorPaletteList>
+        </d:DrawingStack>
+      </d:DrawingBorder>
+    </ControlTemplate></Setter>
+    <Setter Property="Width" Value="280" /><Setter Property="Padding" Value="12" /><Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="Background" Value="{DynamicResource antd.surface}" /><Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource antd.border}" /><Setter Property="BorderThickness" Value="0" /><Setter Property="CornerRadius" Value="8" />
+    <Style Selector="^[AllowGradient=False][AllowClear=False] /template/ d|DrawingGrid#PART_Header"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^:error"><Setter Property="BorderBrush" Value="{DynamicResource antd.error}" /><Setter Property="BorderThickness" Value="1" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

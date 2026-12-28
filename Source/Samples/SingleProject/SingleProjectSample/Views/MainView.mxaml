@@ -1,0 +1,25 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:vm="using:MxuiSingleApp.ViewModels"
+ x:Class="MxuiSingleApp.Views.MainView" x:DataType="vm:MainViewModel">
+  <DrawingStack Spacing="16" Margin="24">
+    <DrawingTextBlock Text="Mxui single project" FontSize="28" />
+    <DrawingTextBlock Text="{Binding Platform}" />
+    <DrawingTextBlock Text="{Binding CountText}" />
+    <DrawingButton Content="Increment" Command="{Binding IncrementCommand}" />
+    <DrawingTextBlock Text="Glass material" />
+    <DrawingSwitch AutomationName="Glass material" IsChecked="{Binding GlassEnabled, Mode=TwoWay}" />
+    <DrawingGrid Height="90">
+      <DrawingStack>
+        <DrawingBorder Height="30" Background="#1677FF" />
+        <DrawingBorder Height="30" Background="#37A790" />
+        <DrawingBorder Height="30" Background="#D59C48" />
+      </DrawingStack>
+      <GlassSurface HorizontalAlignment="Center" VerticalAlignment="Center" Padding="18,10"
+                   CornerRadius="12" BorderThickness="1" BorderBrush="#88FFFFFF" IsGlassEnabled="{Binding GlassEnabled}">
+        <DrawingTextBlock Text="Mxui" />
+      </GlassSurface>
+    </DrawingGrid>
+    <DrawingTextBox Text="One project, platform-specific entry points, shared drawing controls." />
+  </DrawingStack>
+</DrawingUserControl>

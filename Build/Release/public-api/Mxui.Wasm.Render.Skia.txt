@@ -1,0 +1,53 @@
+package Mxui.Wasm.Render.Skia
+assembly lib/net10.0/Mxui.Wasm.Render.Skia.dll
+public MicroSugar.Mxui.IPlatformView! MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.PlatformView { get; }
+public MicroSugar.Mxui.Rendering.Composition.GpuBackend! MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.GpuBackend { get; }
+public MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.WorkingColorSpace { get; }
+public MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease! MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.CreateGpuSurface(int width, int height)
+public MicroSugar.Mxui.Rendering.GpuMeshUploadDiagnostics! MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.MeshDiagnostics { get; }
+public MicroSugar.Mxui.Rendering.GpuScene3DCapabilities! MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.SceneCapabilities { get; }
+public MicroSugar.Mxui.Rendering.GpuTriangleTransferDiagnostics! MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.TriangleTransferDiagnostics { get; }
+public MicroSugar.Mxui.Rendering.GpuTriangleTransferStatus! MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.TriangleTransferStatus { get; }
+public MicroSugar.Mxui.Rendering.IDrawingSession! MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.BeginGpuDraw(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info, MicroSugar.Mxui.Rendering.RenderFrame! frame)
+public MicroSugar.Mxui.Rendering.IRenderSurface! MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.Surface { get; }
+public MicroSugar.Mxui.Rendering.RenderSurfaceInfo! MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.Info { get; }
+public MicroSugar.Mxui.Rendering.TextLayout? MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.CreateTextLayout(MicroSugar.Mxui.Rendering.TextLayoutRequest! request)
+public MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.WasmSkiaGpuDrawingHost()
+public MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.WasmSkiaGpuDrawingHost(MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! colorSpace)
+public System.Exception? MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.BackgroundRenderError { get; }
+public System.Guid MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.DeviceId { get; }
+public System.Threading.Tasks.Task<MicroSugar.Mxui.Rendering.GpuTriangleTransferStatus!>! MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.ProbeTriangleTransferAsync()
+public TFeature? MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.GetFeature<TFeature>() where TFeature : class!, MicroSugar.Mxui.Rendering.IRenderSurfaceFeature!
+public bool MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.CanImport(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceDescriptor! d)
+public bool MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.IsAvailable { get; }
+public bool MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.IsRecovering { get; }
+public bool MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.IsRecoveryReady { get; }
+public bool MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.IsTransferProfilingEnabled { get; set; }
+public bool MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.IsVisible { get; }
+public bool MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.PreservesContents { get; }
+public bool MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.RequestRecovery()
+public bool MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.TryRecordScene(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! target, MicroSugar.Mxui.Rendering.GpuScene3DSubmission! submission, bool transparent, out System.Threading.Tasks.Task<MicroSugar.Mxui.Rendering.IGpuTriangleSubmission!>? completion)
+public bool MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.TryRecordTriangles(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! target, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! batches, System.Numerics.Matrix4x4! viewProjection, bool transparent, out System.Threading.Tasks.Task<MicroSugar.Mxui.Rendering.IGpuTriangleSubmission!>? completion)
+public event System.EventHandler? MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.BackgroundCapacityAvailable
+public event System.EventHandler? MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.Frame
+public event System.EventHandler? MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.StateChanged
+public event System.EventHandler? MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.TriangleTransferStateChanged
+public int MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.MaximumTrianglePixelDimension { get; }
+public long MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.MaximumTrianglePoolBytes { get; }
+public sealed class MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost implements MicroSugar.Mxui.Rendering.ICompositionSurfaceInteropFeature implements MicroSugar.Mxui.Rendering.IDeferredGpuSurfaceInteropFeature implements MicroSugar.Mxui.Rendering.IDetachedLayoutSource implements MicroSugar.Mxui.Rendering.IGpuMeshDiagnosticsFeature implements MicroSugar.Mxui.Rendering.IGpuScene3DSurfaceFeature implements MicroSugar.Mxui.Rendering.IGpuScene3DTransferSurfaceFeature implements MicroSugar.Mxui.Rendering.IGpuTriangleSurfaceFeature implements MicroSugar.Mxui.Rendering.IGpuTriangleSurfaceLimitsFeature implements MicroSugar.Mxui.Rendering.IGpuTriangleTransferControlFeature implements MicroSugar.Mxui.Rendering.IGpuTriangleTransferSurfaceFeature implements MicroSugar.Mxui.Rendering.IRenderSurface implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceGpuDrawingFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceGpuFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceHost implements MicroSugar.Mxui.Rendering.IRenderSurfacePreShowTextLayoutFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceRecoveryFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceResourceRecoveryFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceTextLayoutFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceTransientPreShowTextLayoutFeature implements MicroSugar.Mxui.Typography.IFontCoverageSource implements System.IDisposable
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaDrawingRegistration.UseNativeGPURender(this MicroSugar.Mxui.ApplicationBuilder! builder, [bool enabled = true])
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaDrawingRegistration.UseSkiaRender(this MicroSugar.Mxui.ApplicationBuilder! builder, MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! colorSpace)
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaDrawingRegistration.UseSkiaRender(this MicroSugar.Mxui.ApplicationBuilder! builder, [string! renderModuleUrl = "/Mxui.Wasm.Render/render.js"], [string! drawingModuleUrl = "/Mxui.Wasm.Render.Skia/skia-gpu.js"])
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaDrawingRegistration.UseWasmSkiaDrawing(this MicroSugar.Mxui.ApplicationBuilder! builder, [string! renderModuleUrl = "/Mxui.Wasm.Render/render.js"], [string! drawingModuleUrl = "/Mxui.Wasm.Render.Skia/skia-gpu.js"])
+public static System.Threading.Tasks.Task! MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.InitializeAsync([string! moduleUrl = "/Mxui.Wasm.Render.Skia/skia-gpu.js"])
+public static class MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaDrawingRegistration
+public string! MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.BackendName { get; }
+public string! MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.TriangleBackend { get; }
+public void MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.CancelFrame()
+public void MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.Dispose()
+public void MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.RenderScene(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! target, MicroSugar.Mxui.Rendering.GpuScene3DSubmission! submission, bool transparent)
+public void MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.RenderTriangles(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! target, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! batches, System.Numerics.Matrix4x4! viewProjection, bool transparent)
+public void MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.RequestFrame()
+public void MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.ResizeGpuDrawing(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
+public void MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.RetryTriangleTransfer()
+public void MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaGpuDrawingHost.SetFrame(MicroSugar.Mxui.Rect! rect)

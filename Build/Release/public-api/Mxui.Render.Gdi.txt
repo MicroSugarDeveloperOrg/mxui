@@ -1,0 +1,12 @@
+package Mxui.Render.Gdi
+assembly lib/net10.0/Mxui.Render.Gdi.dll
+MicroSugar.Mxui.Rendering.Gdi.GdiDrawingPurpose.Print = 1
+MicroSugar.Mxui.Rendering.Gdi.GdiDrawingPurpose.Screen = 0
+protected override MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.Gdi.GdiDrawingSnapshotBackend.CaptureCore(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
+public MicroSugar.Mxui.Rendering.Gdi.GdiDrawingPurpose.GdiDrawingPurpose()
+public MicroSugar.Mxui.Rendering.Gdi.GdiDrawingSnapshotBackend.GdiDrawingSnapshotBackend([long maximumPixelBytes = 268435456])
+public enum MicroSugar.Mxui.Rendering.Gdi.GdiDrawingPurpose : int
+public override bool MicroSugar.Mxui.Rendering.Gdi.GdiDrawingSnapshotBackend.TryGetTextLayoutProvider(double pixelScale, out MicroSugar.Mxui.Rendering.ITextLayoutProvider? provider)
+public sealed class MicroSugar.Mxui.Rendering.Gdi.GdiDrawingSnapshotBackend base MicroSugar.Mxui.Rendering.DrawingSnapshotBackend
+public static MicroSugar.Mxui.Rendering.IDrawingSession! MicroSugar.Mxui.Rendering.Gdi.GdiDrawing.Begin(System.Drawing.Graphics! target, MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info, [MicroSugar.Mxui.Rendering.Gdi.GdiDrawingPurpose purpose = MicroSugar.Mxui.Rendering.Gdi.GdiDrawingPurpose.Screen])
+public static class MicroSugar.Mxui.Rendering.Gdi.GdiDrawing

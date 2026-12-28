@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<UseWindowsForms>true</UseWindowsForms>
+		<RootNamespace>MicroSugar.Mxui.WinForms.Rendering</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<FrameworkReference Include="Microsoft.WindowsDesktop.App.WPF" />
+		<ProjectReference Include="../../Core/Render/Render.csproj" />
+		<ProjectReference Include="../../Core/Render.Gdi/Render.Gdi.csproj" />
+		<ProjectReference Include="../../Core/Render.Composition.Windows/Render.Composition.Windows.csproj" />
+		<ProjectReference Include="../Mxui.WinForms/Mxui.WinForms.csproj" />
+	</ItemGroup>
+</Project>

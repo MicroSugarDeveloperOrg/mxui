@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<RootNamespace>MicroSugar.Mxui.Rendering.Gdi</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../Render/Render.csproj" />
+		<PackageReference Include="System.Drawing.Common" />
+	</ItemGroup>
+	<Import Project="../../Shared/ProjectRenderShared/ProjectRenderShared.projitems" Label="Shared" />
+</Project>

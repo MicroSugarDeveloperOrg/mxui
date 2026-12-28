@@ -1,0 +1,30 @@
+﻿<!--/-:msbuild-conditional:noEmit -->
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<RootNamespace>MxuiProject</RootNamespace>
+		<IsAotCompatible>true</IsAotCompatible>
+		<MxuiGenerateHotReloadHandler>false</MxuiGenerateHotReloadHandler>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(MxuiSourceRoot)' == ''">
+		<PackageReference Include="Mxui.Controls" Version="$(MxuiVersion)" />
+		<PackageReference Include="Mxui.DrawControls.Styles" Version="$(MxuiVersion)" />
+		<PackageReference Include="MicroSugar.Mxui.Drawing.Style.Compiler" Version="$(MxuiCompilerVersion)" PrivateAssets="all" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(MxuiSourceRoot)' != ''">
+		<ProjectReference Include="$(MxuiSourceRoot)/Source/Core/Controls/Controls.csproj" />
+		<ProjectReference Include="$(MxuiSourceRoot)/Source/Core/DrawControls.Styles/DrawControls.Styles.csproj" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(Configuration)' == 'Debug' and '$(PublishAot)' != 'true' and '$(RunAOTCompilation)' != 'true' and '$(MxuiEnableHotReload)' != 'false'">
+		<PackageReference Include="Mxui.HotReload" Version="$(MxuiVersion)" PrivateAssets="all" Condition="'$(MxuiSourceRoot)' == ''" />
+		<ProjectReference Include="$(MxuiSourceRoot)/Source/Core/Mxui.HotReload/Mxui.HotReload.csproj" Condition="'$(MxuiSourceRoot)' != ''" />
+	</ItemGroup>
+	<Import Project="$(MxuiSourceRoot)/Build/Mxui.Drawing.Style.targets" Condition="'$(MxuiSourceRoot)' != ''" />
+	<Import Project="$(MxuiSourceRoot)/Build/Mxui.HotReload.targets" Condition="'$(MxuiSourceRoot)' != ''" />
+<!--#if (MarkupCSharp)-->
+  <ItemGroup>
+    <PackageReference Include="Mxui.CSharpMarkup" Version="$(MxuiVersion)" Condition="'$(MxuiSourceRoot)' == ''" />
+    <ProjectReference Include="$(MxuiSourceRoot)/Source/Core/Mxui.CSharpMarkup/Mxui.CSharpMarkup.csproj" Condition="'$(MxuiSourceRoot)' != ''" />
+  </ItemGroup>
+<!--#endif-->
+</Project>

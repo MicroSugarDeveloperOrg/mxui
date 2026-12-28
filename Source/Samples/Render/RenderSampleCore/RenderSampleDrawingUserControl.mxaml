@@ -1,0 +1,33 @@
+<d:DrawingUserControl xmlns:d="using:MicroSugar.Mxui.DrawControls"
+                      xmlns:dr="urn:mxui:drawing"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      x:Class="MicroSugar.Mxui.RenderSample.RenderSampleDrawingUserControl">
+  <d:DrawingUserControl.Resources>
+    <dr:ResourceDictionary>
+      <dr:ResourceDictionary.MergedDictionaries>
+        <dr:ResourceInclude Source="/RenderSamplePageResources.mxaml" />
+      </dr:ResourceDictionary.MergedDictionaries>
+    <dr:ControlTheme x:Key="{x:Type d:DrawingButton}" TargetType="d:DrawingButton" BasedOn="{StaticResource PageButtonBase}">
+      <dr:ControlTheme.Resources>
+        <dr:Brush x:Key="page.chrome">#235789</dr:Brush>
+        <dr:ResourceDictionary.ThemeDictionaries>
+          <dr:ResourceDictionary x:Key="Dark">
+            <dr:Brush x:Key="page.chrome">#4377a8</dr:Brush>
+          </dr:ResourceDictionary>
+        </dr:ResourceDictionary.ThemeDictionaries>
+      </dr:ControlTheme.Resources>
+      <dr:Setter Property="BorderBrush" Value="{DynamicResource page.chrome}" />
+      <dr:Setter Property="BorderThickness" Value="2" />
+      <dr:Setter Property="Template">
+        <dr:ControlTemplate>
+          <d:DrawingButtonPresenter x:Name="PART_Chrome" Background="{TemplateBinding Background}"
+              BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+              CornerRadius="{TemplateBinding CornerRadius}" />
+        </dr:ControlTemplate>
+      </dr:Setter>
+    </dr:ControlTheme>
+    </dr:ResourceDictionary>
+  </d:DrawingUserControl.Resources>
+  <d:DrawingButton x:Name="PageButton" Content="Drawing page with scoped CSS"
+                   Width="240" Height="32" Foreground="White" />
+</d:DrawingUserControl>

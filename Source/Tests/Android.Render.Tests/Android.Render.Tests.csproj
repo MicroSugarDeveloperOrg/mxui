@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Device runners opt in. Desktop contract runs do not need an Android workload. -->
+    <TargetFramework Condition="'$(MxuiAndroidDeviceTests)' == 'true'">net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion Condition="'$(MxuiAndroidDeviceTests)' == 'true'">24</SupportedOSPlatformVersion>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <Import Project="$(BuildToolsDirectory)Directory.build.common.test.props" />
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Condition="'$(MxuiAndroidDeviceTests)' != 'true'" />
+    <PackageReference Include="MSTest.TestAdapter" Condition="'$(MxuiAndroidDeviceTests)' != 'true'" />
+    <PackageReference Include="MSTest.TestFramework" />
+    <ProjectReference Include="../../Core/Core/Core.csproj" />
+    <Compile Include="../../Bridges/Mxui.Android.Render/AndroidTextEditMenu.cs" Link="Bridge/AndroidTextEditMenu.cs" />
+    <Compile Include="../../Bridges/Mxui.Android.Render/AndroidFontMap.cs" Link="Bridge/AndroidFontMap.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MxuiAndroidDeviceTests)' == 'true'">
+    <Compile Include="../Shared/TextLayoutAccessContract.cs" Link="TestSupport/TextLayoutAccessContract.cs" />
+    <Compile Include="../Shared/ColorFilterPixelContract.cs" Link="TestSupport/ColorFilterPixelContract.cs" />
+    <Compile Include="../Shared/PixelEffectPixelContract.cs" Link="TestSupport/PixelEffectPixelContract.cs" />
+    <Compile Include="../Shared/TextLineEndContract.cs" Link="TestSupport/TextLineEndContract.cs" />
+    <ProjectReference Include="../../Core/DrawControls/DrawControls.csproj" />
+    <ProjectReference Include="../../Bridges/Mxui.Android.Render.OpenGLES/Mxui.Android.Render.OpenGLES.csproj" />
+  </ItemGroup>
+</Project>

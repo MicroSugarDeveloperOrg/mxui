@@ -1,0 +1,7 @@
+<DrawingScene xmlns="http://www.microsugar.com/mxui" xmlns:c="using:ExternalUsage">
+  <c:ArcGlyph Width="20" Height="20">
+    <c:ArcGlyph.Transitions>
+      <Transitions><TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2" /></Transitions>
+    </c:ArcGlyph.Transitions>
+  </c:ArcGlyph>
+</DrawingScene>

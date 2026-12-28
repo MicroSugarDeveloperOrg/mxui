@@ -1,0 +1,9 @@
+﻿{
+  "profiles": {
+    "Software": { "commandName": "Project" },
+    "GPU 2D": {
+      "commandName": "Project",
+      "commandLineArgs": "--gpu2d"
+    }
+  }
+}

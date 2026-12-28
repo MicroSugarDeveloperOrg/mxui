@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>85eaf5f7-e891-4597-a0cd-bbb89690e503</SharedGUID>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)AppleApplicationAppearance.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)AppleWheel.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WeakViewNotification.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)AppleSystemLanguageSource.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)TextBoxHandler.Editing.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)AppleDataTransfer.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)AppleFileImports.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)AppleImageCodec.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)AppleHardwareKeyboardSource.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)AppleGradientStops.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)AppleLinearGradientAxis.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)AppleLinearGradientLayer.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,71 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<!-- A process lives for seconds. Profiling its code costs more than it returns. -->
+		<TieredPGO>false</TieredPGO>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net10.0</TargetFramework>
+		<RollForward>Major</RollForward>
+		<!-- The published compiler needs portable Roslyn assemblies on every build host.
+		     Runtime libraries and tests may use a different Roslyn version. Keep the build-time tool's runtime private;
+		     callers consume TargetPath instead of assuming a library directory. -->
+		<OutputPath>$(RepositoryDirectory)Binary/tools/$(MSBuildProjectName)/$(Configuration)/$(NETCoreSdkVersion)/</OutputPath>
+		<OutputPath Condition="'$(MxuiStyleCompilerHostBuild)' == 'true'">$(OutputPath)host/$(MSBuildRuntimeType)/</OutputPath>
+		<IntermediateOutputPath Condition="'$(MxuiStyleCompilerHostBuild)' == 'true'">$(BaseIntermediateOutputPath)host/$(MSBuildRuntimeType)/$(NETCoreSdkVersion)/$(Configuration)/</IntermediateOutputPath>
+		<RootNamespace>MicroSugar.Mxui.Drawing.Css.Compiler</RootNamespace>
+		<SourceLinkEnabled>false</SourceLinkEnabled>
+		<IsPackable>true</IsPackable>
+		<PackageId>MicroSugar.Mxui.Drawing.Style.Compiler</PackageId>
+		<Title>Mxui Drawing Style Compiler</Title>
+		<Version Condition="'$(Version)' == ''">0.1.0-preview</Version>
+		<Authors>MicroSugar</Authors>
+		<Description>Build-time CSS and XAML compiler for Mxui drawing controls.</Description>
+		<PackageReleaseNotes>Preview build-time drawing CSS and XAML compiler with NativeAOT-compatible generated factories. See README for supported syntax and limitations.</PackageReleaseNotes>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageProjectUrl>https://github.com/MicroSugarDeveloperOrg/mxui</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/MicroSugarDeveloperOrg/mxui</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+		<PackageTags>mxui;drawing;xaml;css;build</PackageTags>
+		<IncludeBuildOutput>false</IncludeBuildOutput>
+		<SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+	</PropertyGroup>
+	<ItemGroup>
+		<!-- 5.12 understands C# 15 in .NET 11 projects while remaining runnable on .NET 10. -->
+		<PackageReference Include="Microsoft.CodeAnalysis.CSharp" VersionOverride="5.12.0" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Include="$(TargetDir)Microsoft.CodeAnalysis.dll" Pack="true" PackagePath="tools/net10.0/any/" />
+		<None Include="$(TargetDir)Microsoft.CodeAnalysis.CSharp.dll" Pack="true" PackagePath="tools/net10.0/any/" />
+		<None Include="$(TargetPath)" Pack="true" PackagePath="tools/net10.0/any/" />
+		<None Include="$(TargetDir)$(AssemblyName).deps.json" Pack="true" PackagePath="tools/net10.0/any/" />
+		<None Include="$(TargetDir)$(AssemblyName).runtimeconfig.json" Pack="true" PackagePath="tools/net10.0/any/" />
+		<None Include="../../../Build/Mxui.Drawing.Style.targets" Pack="true" PackagePath="buildTransitive/" />
+		<None Include="../../../Build/Mxui.Drawing.Style.props" Pack="true" PackagePath="buildTransitive/" />
+		<None Include="../../../Build/Mxui.Drawing.Style.DefaultItems.targets" Pack="true" PackagePath="buildTransitive/" />
+		<None Include="../../../Build/Tasks/MxuiReadMarkupClasses.cs" Pack="true" PackagePath="buildTransitive/Tasks/" />
+		<None Include="Packaging/MicroSugar.Mxui.Drawing.Style.Compiler.props" Pack="true" PackagePath="buildTransitive/" />
+		<None Include="Packaging/MicroSugar.Mxui.Drawing.Style.Compiler.targets" Pack="true" PackagePath="buildTransitive/" />
+		<None Include="README.md" Pack="true" PackagePath="/" />
+        <None Include="Packaging/licenses/Roslyn-LICENSE.txt" Pack="true" PackagePath="licenses/Roslyn/" />
+	</ItemGroup>
+
+  <Import Project="../../Shared/ProjectDrawingMotionShared/ProjectDrawingMotionShared.projitems" Label="Shared" />
+  <Import Project="../../Shared/ProjectCssColorShared/ProjectCssColorShared.projitems" Label="Shared" />
+
+	<UsingTask TaskName="MxuiStageCompilerRuntime" TaskFactory="RoslynCodeTaskFactory"
+			   AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+		<Task><Code Type="Class" Language="cs" Source="../../../Build/Tasks/MxuiStageCompilerRuntime.cs" /></Task>
+	</UsingTask>
+	<Target Name="PrepareMxuiCompilerHost" DependsOnTargets="Build" Returns="@(_MxuiCompilerHostEntryPoint)">
+		<!-- A consumer can still be executing a previous compiler while another build runs.
+		     Only publish complete runtimes and never overwrite a published path. -->
+		<ItemGroup>
+			<_MxuiCompilerRuntimeFile Include="$(TargetPath);$(ProjectDepsFilePath);$(ProjectRuntimeConfigFilePath)" />
+			<_MxuiCompilerRuntimeFile Include="@(ReferenceCopyLocalPaths->'$(TargetDir)%(DestinationSubDirectory)%(Filename)%(Extension)')" />
+		</ItemGroup>
+		<MxuiStageCompilerRuntime Files="@(_MxuiCompilerRuntimeFile)" OutputDirectory="$(TargetDir)"
+								 RuntimeDirectory="$(OutputPath)../runtime" EntryPoint="$(TargetFileName)">
+			<Output TaskParameter="StagedEntryPoint" ItemName="_MxuiCompilerHostEntryPoint" />
+		</MxuiStageCompilerRuntime>
+	</Target>
+</Project>

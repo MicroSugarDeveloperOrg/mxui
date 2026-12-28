@@ -1,0 +1,5 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    x:Class="Mxui.TemplateNamespace.MxuiItem">
+  <DrawingGrid />
+</DrawingUserControl>

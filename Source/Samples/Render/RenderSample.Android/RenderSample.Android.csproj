@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0-android</TargetFramework>
+		<!-- Keep the Android device selector and enable named render launch profiles. -->
+		<_KeepLaunchProfiles>true</_KeepLaunchProfiles>
+		<SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+		<OutputType>Exe</OutputType>
+		<ApplicationId>com.companyname.RenderSample.Android</ApplicationId>
+		<ApplicationVersion>1</ApplicationVersion>
+		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+		<!--
+		  与 Sample.Android 相同的三项启动坑规避（详见该工程的注释）：
+		  Fast Deployment 的同步路径在本机环境不可用，Debug 包启动即 abort，
+		  所以把 assemblies 直接嵌进 APK 并关闭 Fast Deployment / 调试器等待。
+		-->
+		<EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+		<AndroidFastDeployment>false</AndroidFastDeployment>
+		<AndroidDebugType>none</AndroidDebugType>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="../../../Bridges/Mxui.Android/Mxui.Android.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.Android.Render/Mxui.Android.Render.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.Android.Render.OpenGLES/Mxui.Android.Render.OpenGLES.csproj" />
+		<ProjectReference Include="..\RenderSampleCore\RenderSampleCore.csproj" />
+	</ItemGroup>
+	<Import Project="../../Shared/ProjectAndroidRenderSampleShared/ProjectAndroidRenderSampleShared.projitems" Label="Shared" />
+	<ItemGroup>
+		<ProjectCapability Include="LaunchProfiles" />
+	</ItemGroup>
+</Project>

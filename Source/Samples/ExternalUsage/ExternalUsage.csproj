@@ -1,0 +1,18 @@
+<Project Sdk="Mxui.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <MxuiEnableDefaultReferences>false</MxuiEnableDefaultReferences>
+    <RootNamespace>ExternalUsage</RootNamespace>
+    <MxuiStyleCompilerBatching>true</MxuiStyleCompilerBatching>
+    <DrawingStyleCompilerCommand>"$(PythonExe)" verify.py --compiler "$(PkgMicroSugar_Mxui_Drawing_Style_Compiler)/tools/net10.0/any/Mxui.Drawing.Css.Compiler.dll"</DrawingStyleCompilerCommand>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Mxui.DrawControls.Styles" Version="$(MxuiVersion)" />
+    <PackageReference Include="Mxui.SkiaRender" Version="$(MxuiVersion)" />
+    <PackageReference Include="MicroSugar.Mxui.Drawing.Style.Compiler" Version="$(MxuiVersion)" PrivateAssets="all" GeneratePathProperty="true" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.153.1" Condition="$([MSBuild]::IsOSPlatform('Linux'))" />
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.Linux" Version="14.2.1.301" Condition="$([MSBuild]::IsOSPlatform('Linux'))" />
+  </ItemGroup>
+</Project>

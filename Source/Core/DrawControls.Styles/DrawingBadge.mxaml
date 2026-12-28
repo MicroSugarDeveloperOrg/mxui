@@ -1,0 +1,43 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingBadge}" TargetType="{x:Type d:DrawingBadge}">
+    <Setter Property="ContentTemplate" Value="{x:Static a:AntDesignBadgeText.Content}" />
+    <Setter Property="Background" Value="{DynamicResource antd.error}" />
+    <Setter Property="Foreground" Value="{DynamicResource antd.text-light}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource antd.surface}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="FontSize" Value="{DynamicResource antd.font-size}" />
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingBadgePresenter Gap="8" ClipToBounds="False">
+        <d:DrawingContentPresenter x:Name="PART_ContentPresenter" d:DrawingBadgePresenter.Part="Content" Foreground="{DynamicResource antd.text}" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+        <a:AntDesignBadgeIndicator x:Name="PART_Indicator" d:DrawingBadgePresenter.Part="Indicator" FontSize="12" Content="{TemplateBinding DisplayCount}" IsVisible="{TemplateBinding IsIndicatorVisible}"
+            Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}" OutlineBrush="{TemplateBinding BorderBrush}"
+            OutlineThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Height="20" MinWidth="20" Padding="6,0"
+            HorizontalContentAlignment="Center" VerticalContentAlignment="Center" IsHitTestVisible="False" ClipToBounds="False" />
+        <d:DrawingTextBlock x:Name="PART_StatusText" d:DrawingBadgePresenter.Part="StatusText" Text="{TemplateBinding Text}" Foreground="{DynamicResource antd.text}" FontSize="14" IsHitTestVisible="False" />
+      </d:DrawingBadgePresenter>
+    </ControlTemplate></Setter>
+    <Style Selector="^[Size=Small] /template/ a|AntDesignBadgeIndicator#PART_Indicator"><Setter Property="Height" Value="14" /><Setter Property="MinWidth" Value="14" /><Setter Property="Padding" Value="4,0" /></Style>
+    <Style Selector="^[IsDot=True] /template/ a|AntDesignBadgeIndicator#PART_Indicator"><Setter Property="Width" Value="6" /><Setter Property="Height" Value="6" /><Setter Property="MinWidth" Value="0" /><Setter Property="Padding" Value="0" /></Style>
+    <Style Selector="^[Status=Default]"><Setter Property="Background" Value="{DynamicResource antd.text-disabled}" /></Style>
+    <Style Selector="^[Status=Success]"><Setter Property="Background" Value="{DynamicResource antd.success}" /></Style>
+    <Style Selector="^[Status=Processing]"><Setter Property="Background" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^[Status=Error]"><Setter Property="Background" Value="{DynamicResource antd.error}" /></Style>
+    <Style Selector="^[Status=Warning]"><Setter Property="Background" Value="{DynamicResource antd.warning}" /></Style>
+    <Style Selector="^[Status=Processing][IsDot=True] /template/ a|AntDesignBadgeIndicator#PART_Indicator"><Setter Property="IsProcessing" Value="True" /></Style>
+    <Style Selector="^.pink"><Setter Property="Background" Value="#eb2f96" /></Style>
+    <Style Selector="^.magenta"><Setter Property="Background" Value="#eb2f96" /></Style>
+    <Style Selector="^.red"><Setter Property="Background" Value="#f5222d" /></Style>
+    <Style Selector="^.volcano"><Setter Property="Background" Value="#fa541c" /></Style>
+    <Style Selector="^.orange"><Setter Property="Background" Value="#fa8c16" /></Style>
+    <Style Selector="^.gold"><Setter Property="Background" Value="#faad14" /></Style>
+    <Style Selector="^.yellow"><Setter Property="Background" Value="#fadb14" /></Style>
+    <Style Selector="^.lime"><Setter Property="Background" Value="#a0d911" /></Style>
+    <Style Selector="^.green"><Setter Property="Background" Value="#52c41a" /></Style>
+    <Style Selector="^.cyan"><Setter Property="Background" Value="#13c2c2" /></Style>
+    <Style Selector="^.blue"><Setter Property="Background" Value="#1677ff" /></Style>
+    <Style Selector="^.geekblue"><Setter Property="Background" Value="#2f54eb" /></Style>
+    <Style Selector="^.purple"><Setter Property="Background" Value="#722ed1" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

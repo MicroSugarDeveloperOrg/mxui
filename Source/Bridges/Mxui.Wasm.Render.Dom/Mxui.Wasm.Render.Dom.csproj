@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.StaticWebAssets">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<IsTrimmable>true</IsTrimmable>
+		<StaticWebAssetBasePath>Mxui.Wasm.Render.Dom</StaticWebAssetBasePath>
+		<RootNamespace>MicroSugar.Mxui.Wasm.Rendering.Dom</RootNamespace>
+		<DefineConstants>$(DefineConstants);MXUI_WASM_DOM</DefineConstants>
+		<MxuiWasmDom>true</MxuiWasmDom>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../Mxui.Wasm.Render/Mxui.Wasm.Render.csproj" />
+		<ProjectReference Include="../../Core/DrawControls/DrawControls.csproj" />
+	</ItemGroup>
+	<Import Project="../../Shared/ProjectWasmRenderShared/ProjectWasmRenderShared.projitems" Label="Shared" />
+</Project>

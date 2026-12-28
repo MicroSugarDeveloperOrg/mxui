@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <RootNamespace>MicroSugar.Mxui.Sample.HarmonyOS</RootNamespace>
+    <AssemblyName>mxui_sample_harmonyos</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\Assets\*.png" LogicalName="assets/%(Filename)%(Extension)" />
+    <ProjectReference Include="..\SampleCore\SampleCore.csproj" />
+    <ProjectReference Include="..\..\..\Core\Controls\Controls.csproj" />
+    <ProjectReference Include="..\..\..\Bridges\Mxui.HarmonyOS\Mxui.HarmonyOS.csproj" />
+    <ProjectReference Include="..\..\..\Bridges\Mxui.HarmonyOS.Render\Mxui.HarmonyOS.Render.csproj" />
+    <ProjectReference Include="..\..\..\Bridges\Mxui.HarmonyOS.Render.OpenGLES\Mxui.HarmonyOS.Render.OpenGLES.csproj" />
+  </ItemGroup>
+
+  <Import Project="../../../Shared/ProjectHarmonyOSHostShared/ProjectHarmonyOSHostShared.projitems" Label="Shared" />
+  <Import Project="$(MSBuildThisFileDirectory)../../../../Build/Mxui.HarmonyOS.Aot.targets" />
+</Project>

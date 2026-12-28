@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.StaticWebAssets">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<IsTrimmable>true</IsTrimmable>
+		<StaticWebAssetBasePath>Mxui.Wasm.Render</StaticWebAssetBasePath>
+		<RootNamespace>MicroSugar.Mxui.Wasm.Rendering</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../../Core/Render/Render.csproj" />
+        <ProjectReference Include="../Mxui.Wasm/Mxui.Wasm.csproj" />
+	</ItemGroup>
+	<Import Project="..\..\Shared\ProjectRenderShared\ProjectRenderShared.projitems" Label="Shared" />
+	<Import Project="..\..\Shared\ProjectWasmRenderShared\ProjectWasmRenderShared.projitems" Label="Shared" />
+</Project>

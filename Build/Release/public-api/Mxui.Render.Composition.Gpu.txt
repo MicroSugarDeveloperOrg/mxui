@@ -1,0 +1,134 @@
+package Mxui.Render.Composition.Gpu
+assembly lib/netstandard2.0/Mxui.Render.Composition.Gpu.dll
+bool MicroSugar.Mxui.Rendering.IndependentGpu.IEglCompositionWindow.IsAndroid { get; }
+bool MicroSugar.Mxui.Rendering.IndependentGpu.IEglPlatformCompositionWindow.OwnsEglDisplay { get; }
+bool MicroSugar.Mxui.Rendering.IndependentGpu.IGpuCompositionFramePacing.IsRefreshPaced { get; }
+int MicroSugar.Mxui.Rendering.IndependentGpu.IEglPlatformCompositionWindow.SwapInterval { get; }
+nint MicroSugar.Mxui.Rendering.IndependentGpu.IEglCompositionWindow.CreateWindow(int nativeVisualId, MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
+nint MicroSugar.Mxui.Rendering.IndependentGpu.IEglCompositionWindow.OpenDisplay()
+public MicroSugar.Mxui.Rect MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame.Bounds
+public MicroSugar.Mxui.Rect? MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame.Clip
+public MicroSugar.Mxui.Rendering.Composition.IIndependentScrollAnimation! MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature.StartScroll(MicroSugar.Mxui.Rendering.IIndependentCompositionLayer! layer, MicroSugar.Mxui.Rendering.Composition.IndependentScrollAnimation! request, [System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.Composition.IndependentScrollVisibility!>? visibility = null])
+public MicroSugar.Mxui.Rendering.Composition.IIndependentSpringAnimation! MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature.StartSpring(MicroSugar.Mxui.Rendering.IIndependentCompositionLayer! layer, MicroSugar.Mxui.Rendering.Composition.IndependentSpringAnimation! request)
+public MicroSugar.Mxui.Rendering.Composition.IIndependentSpringAnimation! MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature.StartSpring(MicroSugar.Mxui.Rendering.IIndependentCompositionLayer! root, MicroSugar.Mxui.Rendering.Composition.IndependentSpringAnimation! animation, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.Composition.IndependentCompositionInitialValue!>! values)
+public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionCapabilities! MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature.IndependentCapabilities { get; }
+public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionGroupGuarantees! MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature.GroupGuarantees { get; }
+public MicroSugar.Mxui.Rendering.Composition.NativeCompositionLayerRegistry! MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature.NativeLayers { get; }
+public MicroSugar.Mxui.Rendering.IIndependentCompositionAnimation! MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature.StartAnimationGroup(MicroSugar.Mxui.Rendering.IIndependentCompositionLayer! root, MicroSugar.Mxui.Rendering.Composition.IndependentCompositionAnimationGroup! animation, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.Composition.IndependentCompositionInitialValue!>! values)
+public MicroSugar.Mxui.Rendering.IIndependentCompositionLayer! MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature.CreateLayer(MicroSugar.Mxui.Rect! bounds, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
+public MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame.GpuCompositionLayerFrame()
+public MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature.GpuIndependentCompositionFeature(MicroSugar.Mxui.Rendering.IRenderSurfaceHost! host, string! backend, System.Func<MicroSugar.Mxui.Rendering.IndependentGpu.IGpuCompositionPresenter!>! factory, System.Func<MicroSugar.Mxui.Rendering.RenderSurfaceInfo!, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>!, byte[]!>! paint, System.Action<System.Action!>! post, [System.Action? readinessChanged = null])
+public MicroSugar.Mxui.Rendering.IndependentGpu.OpenGlesCompositionPresenter.OpenGlesCompositionPresenter(MicroSugar.Mxui.Rendering.IndependentGpu.IEglCompositionWindow! window)
+public MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.Geometry.Geometry()
+public MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.Geometry.Geometry(int x, int y, int width, int height, int clipX, int clipY, int clipWidth, int clipHeight)
+public MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.WaylandCompositionWindow(nint gdkDisplay, nint display, nint parent, MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.Geometry geometry, System.Action<System.Action!>! post, System.Func<nint>! currentParent, System.Action! parentNeedsCommit)
+public MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.WaylandCompositionWindow(nint gdkDisplay, nint display, nint parent, MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.Geometry geometry, System.Action<System.Action!>! post, System.Func<nint>! currentParent, System.Action! parentNeedsCommit, bool requireHdr)
+public MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry! MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry.<Clone>$()
+public MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry.Geometry(int X, int Y, int Width, int Height, int ClipX, int ClipY, int ClipWidth, int ClipHeight)
+public MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.X11CompositionWindow(nuint parent, string! displayName, MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry! geometry)
+public System.Exception? MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature.RenderError { get; }
+public System.IDisposable! MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature.ObservePresentation(System.Action! changed)
+public bool MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature.IsReady { get; }
+public bool MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature.IsWorkerStopped { get; }
+public bool MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature.SupportsContentUpdates { get; }
+public bool MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature.SupportsContinuousSpringState { get; }
+public bool MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature.SupportsPresentedProjections { get; }
+public bool MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature.SupportsPresentedTransforms { get; }
+public bool MicroSugar.Mxui.Rendering.IndependentGpu.OpenGlesCompositionPresenter.IsRefreshPaced { get; }
+public bool MicroSugar.Mxui.Rendering.IndependentGpu.OpenGlesCompositionPresenter.LastFramePresented { get; }
+public bool MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.IsAndroid { get; }
+public bool MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.OwnsEglDisplay { get; }
+public bool MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.SetGeometry(MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.Geometry geometry)
+public bool MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry.Equals(MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry? other)
+public bool MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.IsAndroid { get; }
+public bool MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.SetGeometry(MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry! geometry)
+public double MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame.CenterX
+public double MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame.CenterY
+public double MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame.OffsetX
+public double MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame.OffsetY
+public double MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame.Opacity
+public double MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame.PerspectiveDepth
+public double MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame.RotationAngle
+public double MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame.RotationAngleX
+public double MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame.RotationAngleY
+public double MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame.ScaleX
+public double MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame.ScaleY
+public int MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame.Id
+public int MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame.ParentId
+public int MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.SwapInterval { get; }
+public int MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry.ClipHeight { get; init; }
+public int MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry.ClipWidth { get; init; }
+public int MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry.ClipX { get; init; }
+public int MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry.ClipY { get; init; }
+public int MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry.Height { get; init; }
+public int MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry.Width { get; init; }
+public int MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry.X { get; init; }
+public int MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry.Y { get; init; }
+public interface MicroSugar.Mxui.Rendering.IndependentGpu.IEglClippedCompositionWindow
+public interface MicroSugar.Mxui.Rendering.IndependentGpu.IEglCompositionWindow implements System.IDisposable
+public interface MicroSugar.Mxui.Rendering.IndependentGpu.IEglPlatformCompositionWindow
+public interface MicroSugar.Mxui.Rendering.IndependentGpu.IGpuCompositionFramePacing
+public interface MicroSugar.Mxui.Rendering.IndependentGpu.IGpuCompositionPresenter implements System.IDisposable
+public interface MicroSugar.Mxui.Rendering.IndependentGpu.IGpuCompositionTreePresenter
+public long MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature.PresentedFrames { get; }
+public nint MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.CreateWindow(int nativeVisualId, MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
+public nint MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.OpenDisplay()
+public nint MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.CreateWindow(int nativeVisualId, MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
+public nint MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.OpenDisplay()
+public override bool MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry.Equals(object? obj)
+public override int MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry.GetHashCode()
+public override string! MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry.ToString()
+public readonly MicroSugar.Mxui.Rendering.DrawingProjectiveTransform MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame.LayerTransform { get; }
+public readonly bool MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame.IsProjected { get; }
+public readonly int MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.Geometry.ClipHeight
+public readonly int MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.Geometry.ClipWidth
+public readonly int MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.Geometry.ClipX
+public readonly int MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.Geometry.ClipY
+public readonly int MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.Geometry.Height
+public readonly int MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.Geometry.Width
+public readonly int MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.Geometry.X
+public readonly int MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.Geometry.Y
+public readonly readonly struct MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.Geometry
+public sealed class MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature implements MicroSugar.Mxui.Rendering.Composition.IIndependentCompositionCapabilitiesProvider implements MicroSugar.Mxui.Rendering.Composition.IIndependentCompositionGroupCapabilitiesProvider implements MicroSugar.Mxui.Rendering.Composition.IIndependentCompositionPresentedInputCapabilities implements MicroSugar.Mxui.Rendering.Composition.IIndependentCompositionPresentedProjectionCapabilities implements MicroSugar.Mxui.Rendering.Composition.IIndependentScrollBudget implements MicroSugar.Mxui.Rendering.Composition.IIndependentSpringStateCapabilitiesProvider implements MicroSugar.Mxui.Rendering.Composition.INativeCompositionLayerRegistryProvider implements MicroSugar.Mxui.Rendering.Composition.IRenderSurfaceIndependentCompositionActivationFeature implements MicroSugar.Mxui.Rendering.Composition.IRenderSurfaceIndependentCompositionContentFeature implements MicroSugar.Mxui.Rendering.Composition.IRenderSurfaceIndependentCompositionTreeFeature implements MicroSugar.Mxui.Rendering.Composition.IRenderSurfaceIndependentScrollFeature implements MicroSugar.Mxui.Rendering.Composition.IRenderSurfaceIndependentSpringFeature implements MicroSugar.Mxui.Rendering.Composition.IRenderSurfacePresentationObserverFeature implements MicroSugar.Mxui.Rendering.IIndependentCompositionContentCapabilitiesProvider implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceIndependentCompositionDiagnosticsFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceIndependentCompositionFeature implements System.IDisposable
+public sealed class MicroSugar.Mxui.Rendering.IndependentGpu.OpenGlesCompositionPresenter implements MicroSugar.Mxui.Rendering.IndependentGpu.IGpuCompositionFramePacing implements MicroSugar.Mxui.Rendering.IndependentGpu.IGpuCompositionPresentationStatus implements MicroSugar.Mxui.Rendering.IndependentGpu.IGpuCompositionPresenter implements MicroSugar.Mxui.Rendering.IndependentGpu.IGpuCompositionTreePresenter implements System.IDisposable
+public sealed class MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow implements MicroSugar.Mxui.Rendering.IndependentGpu.IEglClippedCompositionWindow implements MicroSugar.Mxui.Rendering.IndependentGpu.IEglCompositionWindow implements MicroSugar.Mxui.Rendering.IndependentGpu.IEglPlatformCompositionWindow implements System.IDisposable
+public sealed class MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow implements MicroSugar.Mxui.Rendering.IndependentGpu.IEglCompositionWindow implements MicroSugar.Mxui.Rendering.IndependentGpu.IEglVisualFilter implements System.IDisposable
+public sealed record MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry implements System.IEquatable<MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry>
+public static bool MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry.operator !=(MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry? left, MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry? right)
+public static bool MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry.operator ==(MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry? left, MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry? right)
+public static void MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame.ClipMatrix(MicroSugar.Mxui.Rendering.DrawingProjectiveTransform world, MicroSugar.Mxui.Rect rect, MicroSugar.Mxui.Size logical, System.Span<float> matrix)
+public string! MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature.Backend { get; }
+public string! MicroSugar.Mxui.Rendering.IndependentGpu.OpenGlesCompositionPresenter.Renderer { get; }
+public struct MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame
+public uint MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.EglPlatform { get; }
+public void MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature.Dispose()
+public void MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature.InvalidatePresentation()
+public void MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature.SetTree(MicroSugar.Mxui.Rendering.Composition.IndependentCompositionTree! tree)
+public void MicroSugar.Mxui.Rendering.IndependentGpu.GpuIndependentCompositionFeature.UpdateContents(System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.Composition.IndependentCompositionContentUpdate!>! updates)
+public void MicroSugar.Mxui.Rendering.IndependentGpu.OpenGlesCompositionPresenter.Dispose()
+public void MicroSugar.Mxui.Rendering.IndependentGpu.OpenGlesCompositionPresenter.Initialize(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
+public void MicroSugar.Mxui.Rendering.IndependentGpu.OpenGlesCompositionPresenter.Present(MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame[]! layers, int count, MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
+public void MicroSugar.Mxui.Rendering.IndependentGpu.OpenGlesCompositionPresenter.PresentTree(MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame[]! nodes, int count, MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
+public void MicroSugar.Mxui.Rendering.IndependentGpu.OpenGlesCompositionPresenter.Remove(int id)
+public void MicroSugar.Mxui.Rendering.IndependentGpu.OpenGlesCompositionPresenter.Resize(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
+public void MicroSugar.Mxui.Rendering.IndependentGpu.OpenGlesCompositionPresenter.Upload(int id, int width, int height, byte[]! pixels)
+public void MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.AfterPresent()
+public void MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.BeforePresent()
+public void MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.CancelOnUiThread()
+public void MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.Dispose()
+public void MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.GetPixelClip(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info, out int x, out int y, out int width, out int height)
+public void MicroSugar.Mxui.Rendering.IndependentGpu.WaylandCompositionWindow.Resize(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
+public void MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Dispose()
+public void MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Geometry.Deconstruct(out int X, out int Y, out int Width, out int Height, out int ClipX, out int ClipY, out int ClipWidth, out int ClipHeight)
+public void MicroSugar.Mxui.Rendering.IndependentGpu.X11CompositionWindow.Resize(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
+uint MicroSugar.Mxui.Rendering.IndependentGpu.IEglPlatformCompositionWindow.EglPlatform { get; }
+void MicroSugar.Mxui.Rendering.IndependentGpu.IEglClippedCompositionWindow.AfterPresent()
+void MicroSugar.Mxui.Rendering.IndependentGpu.IEglClippedCompositionWindow.BeforePresent()
+void MicroSugar.Mxui.Rendering.IndependentGpu.IEglClippedCompositionWindow.GetPixelClip(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info, out int x, out int y, out int width, out int height)
+void MicroSugar.Mxui.Rendering.IndependentGpu.IEglCompositionWindow.Resize(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
+void MicroSugar.Mxui.Rendering.IndependentGpu.IGpuCompositionPresenter.Initialize(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
+void MicroSugar.Mxui.Rendering.IndependentGpu.IGpuCompositionPresenter.Present(MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame[]! layers, int count, MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
+void MicroSugar.Mxui.Rendering.IndependentGpu.IGpuCompositionPresenter.Remove(int id)
+void MicroSugar.Mxui.Rendering.IndependentGpu.IGpuCompositionPresenter.Resize(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
+void MicroSugar.Mxui.Rendering.IndependentGpu.IGpuCompositionPresenter.Upload(int id, int width, int height, byte[]! premultipliedBgra)
+void MicroSugar.Mxui.Rendering.IndependentGpu.IGpuCompositionTreePresenter.PresentTree(MicroSugar.Mxui.Rendering.IndependentGpu.GpuCompositionLayerFrame[]! layers, int count, MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)

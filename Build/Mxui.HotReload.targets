@@ -1,0 +1,23 @@
+<Project>
+  <!-- Consumer opt-in. Never generate a metadata handler into a release or AOT application. -->
+  <PropertyGroup>
+    <MxuiEnableHotReload Condition="'$(MxuiEnableHotReload)' == '' and '$(Configuration)' == 'Debug' and '$(PublishAot)' != 'true' and '$(RunAOTCompilation)' != 'true'">true</MxuiEnableHotReload>
+    <MxuiEnableHotReload Condition="'$(Configuration)' != 'Debug' or '$(PublishAot)' == 'true' or '$(RunAOTCompilation)' == 'true'">false</MxuiEnableHotReload>
+    <DefineConstants Condition="'$(MxuiEnableHotReload)' == 'true'">$(DefineConstants);MXUI_HOT_RELOAD</DefineConstants>
+  </PropertyGroup>
+  <!-- Packaged debug applications need this runtime assembly even though it remains a private dependency. -->
+  <Target Name="MxuiIncludeHotReloadInDebugBundle" BeforeTargets="_ComputePackageReferencePublish" Condition="'$(MxuiEnableHotReload)' == 'true'">
+    <ItemGroup>
+      <PackageReference Update="Mxui.HotReload" Publish="true" Condition="'%(PackageReference.Publish)' == ''" />
+    </ItemGroup>
+  </Target>
+  <Target Name="MxuiGenerateHotReloadHandler" BeforeTargets="CoreCompile" Condition="'$(MxuiEnableHotReload)' == 'true' and '$(MxuiGenerateHotReloadHandler)' != 'false'">
+    <PropertyGroup><_MxuiHotReloadHandler>$(IntermediateOutputPath)Mxui.HotReload.Handler.g.cs</_MxuiHotReloadHandler></PropertyGroup>
+    <WriteLinesToFile File="$(_MxuiHotReloadHandler)" Overwrite="true" WriteOnlyWhenDifferent="true"
+      Lines="[assembly: global::System.Reflection.Metadata.MetadataUpdateHandler(typeof(global::MicroSugar.Mxui.HotReload.HotReloadMetadataUpdateHandler))]" />
+    <ItemGroup>
+      <Compile Include="$(_MxuiHotReloadHandler)" Visible="false" />
+      <FileWrites Include="$(_MxuiHotReloadHandler)" />
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,12 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <HasSharedItems>true</HasSharedItems>
+    <Sharedbfb2d876-6437-44b9-94fd-3b6eb8f4cf1f>bfb2d876-6437-44b9-94fd-3b6eb8f4cf1f</Sharedbfb2d876-6437-44b9-94fd-3b6eb8f4cf1f>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>ProjectWindowsRenderSampleShared</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Program.cs" />
+  </ItemGroup>
+</Project>

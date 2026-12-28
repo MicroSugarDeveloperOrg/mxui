@@ -1,0 +1,62 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:d="using:MicroSugar.Mxui.DrawControls"
+                    x:Class="MicroSugar.Mxui.RenderSample.RenderSampleValueControls">
+  <DrawingStack x:Name="ControlLayout" Spacing="12">
+    <DrawingStack x:Name="ComboExamples" Spacing="12">
+      <DrawingTextBlock Text="Select：鼠标/触摸展开，方向键选择，Enter 确认，Escape 或点击外部关闭。" Wrapping="Wrap" />
+      <DrawingComboBox x:Name="PrimaryCombo" Classes="emphasis" PlaceholderText="请选择城市" MaxDropDownHeight="160" />
+      <DrawingComboBox x:Name="LargeCombo" PlaceholderText="5,000 项虚拟化列表" MaxDropDownHeight="192" />
+      <DrawingComboBox x:Name="EditableCity" IsEditable="True" PlaceholderText="输入城市前缀，或自由输入" MaxDropDownHeight="160" />
+      <DrawingAutoCompleteBox x:Name="AutoCompleteCity" TextSearchMode="Contains" PlaceholderText="本地自动补全：输入至少一个字" MaxDropDownHeight="160" />
+      <DrawingAutoCompleteBox x:Name="AsyncCity" SearchDelay="180" PlaceholderText="异步建议：旧查询自动取消" MaxDropDownHeight="160" />
+      <DrawingComboBox PlaceholderText="禁用的选择器" IsEnabled="False" />
+      <DrawingButton x:Name="AddChoice" Content="新增一个选项" />
+      <DrawingButton x:Name="RemoveChoice" Content="删除当前选项" />
+    </DrawingStack>
+    <DrawingStack x:Name="ExpanderExamples" Spacing="12">
+      <DrawingTextBlock Text="Collapse：点击标题或聚焦后按 Space/Enter；折叠后内容不占布局空间。" Wrapping="Wrap" />
+      <DrawingExpander x:Name="PrimaryExpander" Header="折叠面板 / 默认向下" IsExpanded="True">
+        <DrawingStack Spacing="8"><DrawingTextBlock Text="内容与外观模板分离，可以放置输入控件。" Wrapping="Wrap" /><DrawingTextBox Placeholder="内容折叠再展开，输入仍保留" /></DrawingStack>
+      </DrawingExpander>
+      <DrawingExpander Header="向上展开" ExpandDirection="Up" Content="展开方向由模板布局处理。" />
+      <DrawingExpander Header="自定义 HeaderTemplate" Content="ToggleButton.IsChecked 双向绑定 IsExpanded，模板按钮不会触发父页头的第二次切换。">
+        <DrawingExpander.HeaderTemplate>
+          <DataTemplate>
+            <DrawingToggleButton Content="自定义标题开关" Height="40"
+                IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type d:DrawingExpander}, Tree=Visual}}" />
+          </DataTemplate>
+        </DrawingExpander.HeaderTemplate>
+      </DrawingExpander>
+      <DrawingExpander Header="禁用面板" Content="不能通过输入改变展开状态。" IsEnabled="False" />
+    </DrawingStack>
+    <DrawingStack x:Name="SliderExamples" Spacing="12">
+      <DrawingTextBlock Text="Slider：拖动滑块，点击轨道大步调整；方向键、Home/End、PageUp/PageDown 可用。" Wrapping="Wrap" />
+      <DrawingSlider x:Name="PrimarySlider" Minimum="0" Maximum="100" Value="35" SmallChange="1" LargeChange="10" />
+      <DrawingProgressBar Value="{Binding Value, ElementName=PrimarySlider, Mode=OneWay}" ShowProgressText="True" />
+      <DrawingSlider Minimum="0" Maximum="10" Value="4" TickFrequency="2" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True" />
+      <DrawingTextBlock Text="显式刻度（Ticks=0,20,50,80,100，TickPlacement）：拖动或方向键只停在刻度上，刻度显示为轨道上的圆点。" Wrapping="Wrap" />
+      <DrawingSlider Minimum="0" Maximum="100" Value="50" Ticks="0,20,50,80,100" TickPlacement="BottomRight" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True" />
+      <DrawingSlider Minimum="0" Maximum="10" Value="4" TickFrequency="2" TickPlacement="Outside" IsSnapToTickEnabled="True" />
+      <DrawingSlider Value="70" IsDirectionReversed="True" />
+      <DrawingSlider Value="50" IsEnabled="False" />
+      <DrawingSlider x:Name="VerticalSlider" Orientation="Vertical" Value="40" HorizontalAlignment="Left" />
+    </DrawingStack>
+    <DrawingStack x:Name="ProgressExamples" Spacing="12">
+      <DrawingTextBlock Text="Progress：确定进度、成功/错误状态和不确定进度，共用场景帧驱动。" Wrapping="Wrap" />
+      <DrawingProgressBar x:Name="PrimaryProgress" Value="30" ShowProgressText="True" />
+      <DrawingProgressBar Classes="success" Value="100" ShowProgressText="True" />
+      <DrawingProgressBar Classes="error" Value="65" ShowProgressText="True" />
+      <DrawingProgressBar x:Name="BusyProgress" IsIndeterminate="True" />
+      <DrawingButton x:Name="AdvanceProgress" Content="增加 10%" />
+      <DrawingButton x:Name="ToggleBusy" Content="切换不确定进度" />
+    </DrawingStack>
+    <DrawingStack x:Name="TabExamples" Spacing="12">
+      <DrawingTextBlock Text="TabControl：AntDesign 顶部导航；悬停与选中下划线、禁用项。方向键 / Home / End 切换页面。" Wrapping="Wrap" />
+      <DrawingTabControl x:Name="PrimaryTabs" Height="260" />
+      <DrawingButton x:Name="AddTab" Content="新增标签页" />
+      <DrawingButton x:Name="RemoveTab" Content="关闭当前标签页" />
+      <DrawingButton x:Name="PlaceTabs" Content="切换标签栏位置" />
+    </DrawingStack>
+    <DrawingTextBlock x:Name="ControlStatus" Wrapping="Wrap" />
+  </DrawingStack>
+</DrawingUserControl>

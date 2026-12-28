@@ -1,0 +1,4 @@
+DrawingAccessText.mnemonic-preview {
+  foreground: #1677ff;
+  show-access-key: true;
+}

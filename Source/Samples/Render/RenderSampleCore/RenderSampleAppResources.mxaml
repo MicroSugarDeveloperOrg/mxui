@@ -1,0 +1,5 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources"
+                    xmlns:d="urn:mxui:drawing"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <d:Brush x:Key="sample.application-accent">#1677ff</d:Brush>
+</ResourceDictionary>

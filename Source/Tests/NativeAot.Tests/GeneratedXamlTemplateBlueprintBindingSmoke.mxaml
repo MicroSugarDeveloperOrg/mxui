@@ -1,0 +1,75 @@
+<ControlTemplate xmlns="urn:mxui:drawing-template" xmlns:d="urn:mxui:drawing"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 TargetType="DrawingContentControl">
+  <d:DrawingPanel>
+    <d:DrawingPanel.Resources>
+      <x:String x:Key="fallback">Missing</x:String>
+      <x:String x:Key="empty">Root empty</x:String>
+      <x:Double x:Key="offset">2</x:Double>
+      <d:DrawingButton x:Key="boundButton" x:Shared="False" x:Name="boundClone">
+        <d:DrawingButton.content>{Binding Profile.Caption, FallbackValue={StaticResource fallback}, TargetNullValue={DynamicResource empty}}</d:DrawingButton.content>
+      </d:DrawingButton>
+      <d:DrawingButton x:Key="staticConvertedButton" x:Shared="False">
+        <d:DrawingButton.width>{Binding Profile.Caption, Converter=TextLength, ConverterParameter={StaticResource offset}}</d:DrawingButton.width>
+        <d:DrawingButton.content>{StaticResource fallback}</d:DrawingButton.content>
+      </d:DrawingButton>
+      <d:DrawingButton x:Key="literalConvertedButton" x:Shared="False"
+                       width="{Binding Profile.Caption, Converter=TextLength, ConverterParameter=4}" />
+      <d:DrawingButton x:Key="dynamicConvertedButton" x:Shared="False">
+        <d:DrawingButton.width>{Binding Profile.Caption, Converter=TextLength, ConverterParameter={DynamicResource offset}}</d:DrawingButton.width>
+        <d:DrawingButton.content>{DynamicResource empty}</d:DrawingButton.content>
+      </d:DrawingButton>
+      <d:DrawingPanel x:Key="namedLeaf" x:Shared="False" x:Name="leaf">
+        <d:DrawingButton x:Name="leafPart" content="Leaf" />
+      </d:DrawingPanel>
+      <d:DrawingContentControl x:Key="namedContainer" x:Shared="False" x:Name="group">
+        <d:DrawingContentControl.Content>{StaticResource namedLeaf}</d:DrawingContentControl.Content>
+      </d:DrawingContentControl>
+      <d:DrawingPanel x:Key="elementPair" x:Shared="False" x:Name="pair">
+        <d:DrawingButton x:Name="target">
+          <d:DrawingButton.width>{Binding content, ElementName=source, Converter=TextLength, ConverterParameter={DynamicResource offset}, FallbackValue={StaticResource offset}, TargetNullValue={DynamicResource offset}}</d:DrawingButton.width>
+        </d:DrawingButton>
+        <d:DrawingButton x:Name="source" content="Hello" />
+      </d:DrawingPanel>
+    </d:DrawingPanel.Resources>
+    <d:DrawingContentControl x:Name="firstBoundHost">
+      <d:DrawingContentControl.Resources>
+        <x:String x:Key="fallback">Shadow missing</x:String>
+        <x:String x:Key="empty">First empty</x:String>
+      </d:DrawingContentControl.Resources>
+      <d:DrawingContentControl.Content>{StaticResource boundButton}</d:DrawingContentControl.Content>
+    </d:DrawingContentControl>
+    <d:DrawingContentControl x:Name="secondBoundHost">
+      <d:DrawingContentControl.Content>{StaticResource boundButton}</d:DrawingContentControl.Content>
+    </d:DrawingContentControl>
+    <d:DrawingContentControl x:Name="staticConvertedHost">
+      <d:DrawingContentControl.Resources>
+        <x:Double x:Key="offset">9</x:Double>
+        <x:String x:Key="fallback">Shadow missing</x:String>
+      </d:DrawingContentControl.Resources>
+      <d:DrawingContentControl.Content>{StaticResource staticConvertedButton}</d:DrawingContentControl.Content>
+    </d:DrawingContentControl>
+    <d:DrawingContentControl x:Name="literalConvertedHost">
+      <d:DrawingContentControl.Content>{StaticResource literalConvertedButton}</d:DrawingContentControl.Content>
+    </d:DrawingContentControl>
+    <d:DrawingContentControl x:Name="dynamicConvertedHost">
+      <d:DrawingContentControl.Resources>
+        <x:Double x:Key="offset">7</x:Double>
+        <x:String x:Key="empty">Dynamic initial</x:String>
+      </d:DrawingContentControl.Resources>
+      <d:DrawingContentControl.Content>{StaticResource dynamicConvertedButton}</d:DrawingContentControl.Content>
+    </d:DrawingContentControl>
+    <d:DrawingContentControl x:Name="firstNamedHost">
+      <d:DrawingContentControl.Content>{StaticResource namedContainer}</d:DrawingContentControl.Content>
+    </d:DrawingContentControl>
+    <d:DrawingContentControl x:Name="secondNamedHost">
+      <d:DrawingContentControl.Content>{StaticResource namedContainer}</d:DrawingContentControl.Content>
+    </d:DrawingContentControl>
+    <d:DrawingContentControl x:Name="firstElementPairHost">
+      <d:DrawingContentControl.Content>{StaticResource elementPair}</d:DrawingContentControl.Content>
+    </d:DrawingContentControl>
+    <d:DrawingContentControl x:Name="secondElementPairHost">
+      <d:DrawingContentControl.Content>{StaticResource elementPair}</d:DrawingContentControl.Content>
+    </d:DrawingContentControl>
+  </d:DrawingPanel>
+</ControlTemplate>

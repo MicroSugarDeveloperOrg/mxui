@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>125c882f-7fdf-445e-b032-9084dfbdf393</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>ProjectAppleRender3DShared</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)MetalCubePresenter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../ProjectAppleMetalRenderShared/MetalScene3DShaders.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../ProjectAppleMetalRenderShared/MetalTrianglePipeline.cs" />
+  </ItemGroup>
+</Project>

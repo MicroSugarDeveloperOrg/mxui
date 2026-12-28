@@ -1,0 +1,7 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:s="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.MergedDictionaries><ResourceInclude Source="DrawingButton.mxaml" /></ResourceDictionary.MergedDictionaries>
+  <ControlTheme x:Key="{x:Type d:DrawingDataGridRowGroupHeader}" TargetType="{x:Type d:DrawingDataGridRowGroupHeader}" BasedOn="{StaticResource {x:Type d:DrawingButton}}">
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="Padding" Value="{Binding Level, RelativeSource=Self, Converter=s:DrawingDataGridGroupHeaderAppearance.Indent}" />
+  </ControlTheme>
+</ResourceDictionary>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup><HasSharedItems>true</HasSharedItems><SharedGUID>e7c22082-fb81-4a65-91c5-fb1e2b930d2e</SharedGUID></PropertyGroup>
+  <PropertyGroup Label="Configuration"><Import_RootNamespace>MicroSugar.Mxui.Rendering</Import_RootNamespace></PropertyGroup>
+  <ItemGroup>
+    <!-- Render owns one implementation; backend assemblies consume its internal contract. -->
+    <Compile Include="$(MSBuildThisFileDirectory)Bidi/*.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)TextBidiLevels.cs" />
+    <None Include="$(MSBuildThisFileDirectory)Bidi/LICENSE.txt;$(MSBuildThisFileDirectory)Bidi/UNICODE-LICENSE.txt;$(MSBuildThisFileDirectory)Bidi/APACHE-2.0.txt;$(MSBuildThisFileDirectory)Bidi/NOTICE.md" Pack="true" PackagePath="licenses/Render/Bidi/" />
+  </ItemGroup>
+</Project>

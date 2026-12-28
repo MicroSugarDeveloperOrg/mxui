@@ -1,0 +1,27 @@
+<!--/-:msbuild-conditional:noEmit -->
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0-ios</TargetFramework>
+		<OutputType>Exe</OutputType>
+		<RootNamespace>MxuiProject.iOS</RootNamespace>
+		<SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../MxuiPathNameToken.Shared/MxuiPathNameToken.Shared.csproj" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(MxuiSourceRoot)' == ''">
+		<PackageReference Include="Mxui.iOS" Version="$(MxuiVersion)" />
+
+	</ItemGroup>
+	<ItemGroup Condition="'$(MxuiSourceRoot)' != ''">
+		<ProjectReference Include="$(MxuiSourceRoot)/Source/Bridges/Mxui.iOS/Mxui.iOS.csproj" />
+
+	</ItemGroup>
+	<ItemGroup Condition="'$(Configuration)' == 'Debug' and '$(PublishAot)' != 'true' and '$(RunAOTCompilation)' != 'true' and '$(MxuiEnableHotReload)' != 'false'">
+		<PackageReference Include="Mxui.HotReload" Version="$(MxuiVersion)" PrivateAssets="all" Condition="'$(MxuiSourceRoot)' == ''" />
+		<ProjectReference Include="$(MxuiSourceRoot)/Source/Core/Mxui.HotReload/Mxui.HotReload.csproj" Condition="'$(MxuiSourceRoot)' != ''" />
+	</ItemGroup>
+	<Import Project="$(MxuiSourceRoot)/Build/Mxui.HotReload.targets" Condition="'$(MxuiSourceRoot)' != ''" />
+	<PropertyGroup><MxuiHost>iOS</MxuiHost><MxuiGpuSuffix>Metal</MxuiGpuSuffix></PropertyGroup>
+	<Import Project="../Build/Mxui.Render.targets" />
+</Project>

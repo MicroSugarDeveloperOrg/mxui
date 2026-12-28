@@ -1,0 +1,3 @@
+<ControlTheme xmlns="urn:mxui:drawing-theme" TargetType="DrawingButton">
+  <Setter Property="FontSize" Value="14" />
+</ControlTheme>

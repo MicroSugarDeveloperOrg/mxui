@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingTreeDataGrid}" TargetType="{x:Type d:DrawingTreeDataGrid}">
+    <Setter Property="Background" Value="{DynamicResource antd.surface}"/>
+    <Setter Property="Foreground" Value="{DynamicResource antd.text}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource antd.border}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <d:DrawingBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" ClipToBounds="True">
+          <d:DrawingGrid RowDefinitions="Auto,*">
+            <d:DrawingTreeDataGridColumnHeadersPresenter x:Name="PART_ColumnHeadersPresenter" ClipToBounds="True"/>
+            <d:DrawingScrollViewer x:Name="PART_ScrollViewer" DrawingGrid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+              <d:DrawingTreeDataGridRowsPresenter x:Name="PART_RowsPresenter" EstimatedRowHeight="{OnWidth Breakpoint=600, Default=32, Below={DynamicResource antd.touch-target.compact}}" ClipToBounds="True"/>
+            </d:DrawingScrollViewer>
+          </d:DrawingGrid>
+        </d:DrawingBorder>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingTreeDataGridCellsPresenter}" TargetType="{x:Type d:DrawingTreeDataGridCellsPresenter}">
+    <Setter Property="Foreground" Value="{DynamicResource antd.text}"/>
+    <Setter Property="SelectedForeground" Value="{DynamicResource antd.primary}"/>
+    <Setter Property="CellPadding" Value="10,5"/>
+    <Setter Property="SelectedBackground" Value="{DynamicResource antd.selection}"/>
+    <Setter Property="LineBrush" Value="{DynamicResource antd.border}"/>
+    <Setter Property="LineThickness" Value="1"/>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingTreeDataGridGridLinesPresenter}" TargetType="{x:Type d:DrawingTreeDataGridGridLinesPresenter}">
+    <Setter Property="LineBrush" Value="{DynamicResource antd.border}"/>
+    <Setter Property="LineThickness" Value="1"/>
+    <Setter Property="IsHitTestVisible" Value="False"/>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingTreeDataGridRow}" TargetType="{x:Type d:DrawingTreeDataGridRow}">
+    <Setter Property="MinHeight" Value="{OnWidth Breakpoint=600, Default=32, Below={DynamicResource antd.touch-target.compact}}"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <d:DrawingBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}">
+          <d:DrawingTreeDataGridCellsPresenter x:Name="PART_CellsPresenter" Items="{TemplateBinding Columns}" Rows="{TemplateBinding Rows}" ElementFactory="{TemplateBinding ElementFactory}" ClipToBounds="True"/>
+        </d:DrawingBorder>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="{DynamicResource antd.selection}"/>
+    </Style>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingTreeDataGridTextCell}" TargetType="{x:Type d:DrawingTreeDataGridTextCell}">
+    <Setter Property="Padding" Value="10,5"/>
+    <Setter Property="Foreground" Value="{DynamicResource antd.text}"/>
+    <Setter Property="DisplayTemplate">
+      <DataTemplate x:DataType="d:DrawingTreeDataGridCellContext">
+        <d:DrawingTextBlock Text="{Binding Text}" Foreground="{Binding Foreground}" TextAlignment="{Binding TextAlignment}" Trimming="{Binding TextTrimming}" Wrapping="{Binding TextWrapping}"/>
+      </DataTemplate>
+    </Setter>
+    <Setter Property="EditingTemplate">
+      <DataTemplate x:DataType="d:DrawingTreeDataGridCellContext">
+        <d:DrawingTextBox Text="{Binding EditText, Mode=TwoWay}" ReturnCommand="{Binding CommitEditCommand}" MinWidth="24"/>
+      </DataTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <d:DrawingGrid>
+          <d:DrawingBorder Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}">
+            <d:DrawingTreeDataGridCellPresenter Foreground="{TemplateBinding Foreground}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+          </d:DrawingBorder>
+          <d:DrawingTreeDataGridGridLinesPresenter GridLinesVisibility="{TemplateBinding GridLinesVisibility}"/>
+        </d:DrawingGrid>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:selected">
+      <Setter Property="Foreground" Value="{DynamicResource antd.primary}"/>
+    </Style>
+    <Style Selector="^:invalid">
+      <Setter Property="BorderBrush" Value="{DynamicResource antd.error}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingTreeDataGridCheckBoxCell}" TargetType="{x:Type d:DrawingTreeDataGridCheckBoxCell}">
+    <Setter Property="Padding" Value="10,5"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <d:DrawingGrid>
+          <d:DrawingBorder Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+            <d:DrawingCheckBox IsChecked="{TemplateBinding Value, Mode=TwoWay}" IsThreeState="{TemplateBinding IsThreeState}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </d:DrawingBorder>
+          <d:DrawingTreeDataGridGridLinesPresenter GridLinesVisibility="{TemplateBinding GridLinesVisibility}"/>
+        </d:DrawingGrid>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:readonly /template/ d|DrawingCheckBox">
+      <Setter Property="IsEnabled" Value="False"/>
+    </Style>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingTreeDataGridExpanderCell}" TargetType="{x:Type d:DrawingTreeDataGridExpanderCell}">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <d:DrawingGrid>
+          <d:DrawingGrid ColumnDefinitions="Auto,24,*">
+            <d:DrawingTreeDataGridIndentPresenter Indent="{TemplateBinding Indent}" Unit="18"/>
+            <d:DrawingToggleButton x:Name="PART_Expander" DrawingGrid.Column="1" Content="+" Padding="0" Width="20" Height="22" VerticalAlignment="Center" IsTabStop="False" IsVisible="{TemplateBinding ShowExpander}" IsChecked="{TemplateBinding IsExpanded, Mode=TwoWay}"/>
+            <d:DrawingContentPresenter x:Name="PART_ContentPresenter" DrawingGrid.Column="2" VerticalContentAlignment="Stretch"/>
+          </d:DrawingGrid>
+          <d:DrawingTreeDataGridGridLinesPresenter GridLinesVisibility="{TemplateBinding GridLinesVisibility}"/>
+        </d:DrawingGrid>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:expanded /template/ d|DrawingToggleButton#PART_Expander">
+      <Setter Property="Content" Value="−"/>
+    </Style>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingTreeDataGridTemplateCell}" TargetType="{x:Type d:DrawingTreeDataGridTemplateCell}">
+    <Setter Property="Padding" Value="10,5"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <d:DrawingGrid>
+          <d:DrawingBorder Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+            <d:DrawingTreeDataGridCellPresenter/>
+          </d:DrawingBorder>
+          <d:DrawingTreeDataGridGridLinesPresenter GridLinesVisibility="{TemplateBinding GridLinesVisibility}"/>
+        </d:DrawingGrid>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingTreeDataGridRowHeaderCell}" TargetType="{x:Type d:DrawingTreeDataGridRowHeaderCell}">
+    <Setter Property="Padding" Value="8,5"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <d:DrawingGrid>
+          <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+          <d:DrawingTreeDataGridGridLinesPresenter GridLinesVisibility="{TemplateBinding GridLinesVisibility}"/>
+        </d:DrawingGrid>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingTreeDataGridColumnHeader}" TargetType="{x:Type d:DrawingTreeDataGridColumnHeader}">
+    <Setter Property="Background" Value="{DynamicResource antd.surface-disabled}"/>
+    <Setter Property="Foreground" Value="{DynamicResource antd.text}"/>
+    <Setter Property="Padding" Value="10,7"/>
+    <Setter Property="MinHeight" Value="{OnWidth Breakpoint=600, Default=36, Below={DynamicResource antd.touch-target.compact}}"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <d:DrawingBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}">
+          <d:DrawingGrid ColumnDefinitions="*,Auto,Auto">
+            <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Padding="{TemplateBinding Padding}" Foreground="{TemplateBinding Foreground}"/>
+            <d:DrawingTextBlock x:Name="PART_SortGlyph" DrawingGrid.Column="1" VerticalAlignment="Center"/>
+            <d:DrawingThumb x:Name="PART_ResizeThumb" DrawingGrid.Column="2" Width="5" Cursor="SizeLeftRight" IsVisible="False"/>
+          </d:DrawingGrid>
+        </d:DrawingBorder>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:resizable /template/ d|DrawingThumb#PART_ResizeThumb">
+      <Setter Property="IsVisible" Value="True"/>
+    </Style>
+    <Style Selector="^:sortascending /template/ d|DrawingTextBlock#PART_SortGlyph">
+      <Setter Property="Text" Value="↑"/>
+    </Style>
+    <Style Selector="^:sortdescending /template/ d|DrawingTextBlock#PART_SortGlyph">
+      <Setter Property="Text" Value="↓"/>
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

@@ -1,0 +1,5 @@
+<ControlTheme xmlns="urn:mxui:drawing-theme" TargetType="DrawingButton"
+              TemplateFactory="global::MicroSugar.Mxui.RenderSample.RenderSampleButtonTemplate.Create">
+  <Setter Property="font-family" Value="{DynamicResource body-font}" />
+  <Setter Property="font-size" Value="14" />
+</ControlTheme>

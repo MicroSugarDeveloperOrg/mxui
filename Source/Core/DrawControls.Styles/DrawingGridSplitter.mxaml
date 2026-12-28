@@ -1,0 +1,23 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.MergedDictionaries><ResourceInclude Source="DrawingThumb.mxaml" /></ResourceDictionary.MergedDictionaries>
+  <!-- Standard GridSplitter: a thin divider; the core control resizes the adjacent grid tracks. -->
+  <ControlTheme x:Key="{x:Type d:DrawingGridSplitter}" TargetType="{x:Type d:DrawingGridSplitter}" BasedOn="{StaticResource {x:Type d:DrawingThumb}}">
+    <Setter Property="Template"><ControlTemplate>
+        <d:DrawingGrid ClipToBounds="False">
+          <d:DrawingBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False" />
+          <d:DrawingFocusAdorner x:Name="PART_FocusAdorner" Opacity="0" IsInset="True" Offset="1" BorderThickness="1" BorderBrush="{DynamicResource antd.focus}" CornerRadius="{TemplateBinding CornerRadius}" />
+          <!-- ShowsPreview: follows PreviewOffset while dragging; PreviewContent replaces the default bar. -->
+          <d:DrawingGridSplitterPreview x:Name="PART_Preview" Content="{TemplateBinding PreviewContent}" Background="{DynamicResource antd.primary}" Opacity="0.5" />
+        </d:DrawingGrid>
+      </ControlTemplate></Setter>
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="Background" Value="{DynamicResource antd.border}" />
+    <Setter Property="MinWidth" Value="4" />
+    <Setter Property="MinHeight" Value="4" />
+    <Style Selector="^:pointerover"><Setter Property="Background" Value="{DynamicResource antd.primary-hover}" /></Style>
+    <Style Selector="^:dragging"><Setter Property="Background" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^ /template/ d|DrawingGridSplitterPreview#PART_Preview"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^:previewing /template/ d|DrawingGridSplitterPreview#PART_Preview"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:focus-visible /template/ d|DrawingFocusAdorner#PART_FocusAdorner"><Setter Property="Opacity" Value="1" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

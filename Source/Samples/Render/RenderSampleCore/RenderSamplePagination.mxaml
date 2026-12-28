@@ -1,0 +1,14 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="MicroSugar.Mxui.RenderSample.RenderSamplePagination">
+  <DrawingStack x:Name="ControlLayout" Spacing="12">
+    <DrawingTextBlock Text="Pagination：标准、简洁、每页数量、快速跳页。页码按钮有界复用；数据查询由应用负责，不枚举完整数据。" Wrapping="Wrap" />
+    <DrawingPagination x:Name="Pager" AutomationName="标准分页" TotalItems="20000" ShowSizeChanger="True" ShowQuickJumper="True" ShowTotal="True" />
+    <DrawingPagination x:Name="Simple" AutomationName="简洁分页" TotalItems="20000" IsSimple="True" />
+    <DrawingPagination AutomationName="紧凑分页" TotalItems="1000" Classes="small" ShowLessItems="True" />
+    <DrawingPagination AutomationName="禁用分页" TotalItems="50" IsEnabled="False" ShowQuickJumper="True" ShowSizeChanger="True" />
+    <DrawingListBox x:Name="Rows" Height="240" ItemExtent="32" />
+    <DrawingWrapPanel ItemSpacing="8" LineSpacing="8">
+      <DrawingButton x:Name="LastPage" Content="最后一页" /><DrawingButton x:Name="LargePageSize" Content="模型设为每页 50 条" /><DrawingButton x:Name="Reset" Content="空集合 / 恢复总数" />
+    </DrawingWrapPanel>
+    <DrawingTextBlock x:Name="Status" Wrapping="Wrap" />
+  </DrawingStack>
+</DrawingUserControl>

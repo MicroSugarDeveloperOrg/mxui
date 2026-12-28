@@ -1,0 +1,49 @@
+package Mxui.iOS.Render.Metal
+assembly lib/net10.0-ios26.0/Mxui.iOS.Render.Metal.dll
+(int Width, int Height) MicroSugar.Mxui.Rendering.Metal.IMetalGpuCompositionFeature.GetGpuSurfaceSize(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! target)
+System.IDisposable! MicroSugar.Mxui.Rendering.Metal.IMetalGpuCompositionFeature.OwnGpuInterop(System.Action! release)
+nint MicroSugar.Mxui.Rendering.Metal.IMetalGpuCompositionFeature.NativeDevice { get; }
+nint MicroSugar.Mxui.Rendering.Metal.IMetalGpuCompositionFeature.NativeQueue { get; }
+public MicroSugar.Mxui.IPlatformView! MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.PlatformView { get; }
+public MicroSugar.Mxui.Rendering.GpuFencePoint! MicroSugar.Mxui.Rendering.Metal.MetalQueueFence.Signal()
+public MicroSugar.Mxui.Rendering.GraphicsDeviceIdentity! MicroSugar.Mxui.Rendering.Metal.MetalQueueFence.Identity { get; }
+public MicroSugar.Mxui.Rendering.IDrawingSession! MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.BeginGpuDraw(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info, MicroSugar.Mxui.Rendering.RenderFrame! frame)
+public MicroSugar.Mxui.Rendering.IRenderSurface! MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.Surface { get; }
+public MicroSugar.Mxui.Rendering.Metal.MetalQueueFence.MetalQueueFence(Metal.IMTLDevice! device, Metal.IMTLCommandQueue! queue, MicroSugar.Mxui.Rendering.GraphicsDeviceIdentity! identity, System.Func<bool>! isCurrent)
+public MicroSugar.Mxui.Rendering.RenderSurfaceInfo! MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.Info { get; }
+public MicroSugar.Mxui.Rendering.TextLayout! MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.CreateTextLayout(MicroSugar.Mxui.Rendering.TextLayoutRequest! request)
+public MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.AppleMetalRenderSurfaceHost([long maximumTextureBytes = 67108864], [MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! colorSpace = 0])
+public System.Exception? MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.LastError { get; }
+public TFeature? MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.GetFeature<TFeature>() where TFeature : class!, MicroSugar.Mxui.Rendering.IRenderSurfaceFeature!
+public bool MicroSugar.Mxui.Rendering.Metal.MetalQueueFence.CanWait(MicroSugar.Mxui.Rendering.GpuFencePoint! point)
+public bool MicroSugar.Mxui.Rendering.Metal.MetalQueueFence.IsComplete(MicroSugar.Mxui.Rendering.GpuFencePoint! point)
+public bool MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.IsAvailable { get; }
+public bool MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.IsRecovering { get; }
+public bool MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.IsRecoveryReady { get; }
+public bool MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.IsVisible { get; }
+public bool MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.PreservesContents { get; }
+public bool MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.RequestRecovery()
+public event System.Action<System.Exception!>? MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.RenderFailed
+public event System.EventHandler<MicroSugar.Mxui.Rendering.RenderSurfaceExposeEventArgs!>? MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.Exposed
+public event System.EventHandler? MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.Frame
+public event System.EventHandler? MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.StateChanged
+public interface MicroSugar.Mxui.Rendering.Metal.IMetalGpuCompositionFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature
+public long MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.DrawCalls { get; }
+public long MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.SubmittedFrames { get; }
+public long MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.TextureBytes { get; }
+public sealed class MicroSugar.Mxui.Rendering.Metal.MetalQueueFence implements MicroSugar.Mxui.Rendering.IGpuQueueFence implements System.IDisposable
+public sealed class MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost implements MicroSugar.Mxui.Rendering.IDeferredGpuSurfaceInteropFeature implements MicroSugar.Mxui.Rendering.IDetachedLayoutSource implements MicroSugar.Mxui.Rendering.IRenderSurface implements MicroSugar.Mxui.Rendering.IRenderSurfaceExposeHost implements MicroSugar.Mxui.Rendering.IRenderSurfaceFailureFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceGpuDrawingFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceHost implements MicroSugar.Mxui.Rendering.IRenderSurfaceRecoveryFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceResourceRecoveryFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceTextLayoutFeature implements MicroSugar.Mxui.Typography.IFontCoverageSource implements System.IDisposable
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.iOS.Rendering.Metal.IOSNativeGpuRenderBuilderExtensions.UseNativeGPURender(this MicroSugar.Mxui.ApplicationBuilder! builder)
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.iOS.Rendering.Metal.IOSNativeGpuRenderBuilderExtensions.UseNativeGPURender(this MicroSugar.Mxui.ApplicationBuilder! builder, MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! colorSpace)
+public static MicroSugar.Mxui.Rendering.IDrawingGlyphRasterizer! MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.CreateGlyphRasterizer(System.Func<MicroSugar.Mxui.Rendering.RenderSurfaceInfo?>! current, out object! owner)
+public static class MicroSugar.Mxui.iOS.Rendering.Metal.IOSNativeGpuRenderBuilderExtensions
+public string! MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.BackendName { get; }
+public void MicroSugar.Mxui.Rendering.Metal.MetalQueueFence.Dispose()
+public void MicroSugar.Mxui.Rendering.Metal.MetalQueueFence.EnqueueWait(MicroSugar.Mxui.Rendering.GpuFencePoint! point)
+public void MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.CancelFrame()
+public void MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.Dispose()
+public void MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.RequestFrame()
+public void MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.ResizeGpuDrawing(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
+public void MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.RetryGpuDrawing()
+public void MicroSugar.Mxui.iOS.Rendering.Metal.AppleMetalRenderSurfaceHost.SetFrame(MicroSugar.Mxui.Rect! rect)
+void MicroSugar.Mxui.Rendering.Metal.IMetalGpuCompositionFeature.WithGpuSurfaceTarget(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! target, System.Action<Metal.IMTLCommandBuffer!, Metal.IMTLTexture!>! encode, System.Action<bool>! publication)

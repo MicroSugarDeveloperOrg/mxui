@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>MicroSugar.Mxui.Headless</RootNamespace>
+    <Description>Run MSTest tests on the Mxui headless UI thread.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MSTest.TestFramework" />
+    <ProjectReference Include="../Mxui.Headless/Mxui.Headless.csproj" />
+    <Compile Include="../../Shared/ProjectHeadlessTestShared/HeadlessExecution.cs" Link="HeadlessExecution.cs" />
+  </ItemGroup>
+</Project>

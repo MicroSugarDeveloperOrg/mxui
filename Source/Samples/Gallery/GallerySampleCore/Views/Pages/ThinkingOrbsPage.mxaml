@@ -1,0 +1,14 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="using:MicroSugar.Mxui.GallerySample.ViewModels.Pages"
+                    x:Class="MicroSugar.Mxui.GallerySample.ThinkingOrbsPage"
+                    x:DataType="vm:ThinkingOrbsPageViewModel">
+  <DrawingStack Classes="page" Spacing="16">
+    <DrawingTextBlock Text="{Binding Title}" FontSize="28" FontWeight="Bold" Wrapping="Wrap"/>
+    <DrawingWrapPanel ItemSpacing="18" LineSpacing="10">
+      <DrawingCheckBox Content="播放动画" IsChecked="{Binding IsPlaying, Mode=TwoWay}"/>
+      <DrawingCheckBox Content="行内尺寸" IsChecked="{Binding UseSmallSize, Mode=TwoWay}"/>
+    </DrawingWrapPanel>
+    <DrawingWrapPanel x:Name="OrbGrid" ItemWidth="94" ItemSpacing="10" LineSpacing="20"/>
+  </DrawingStack>
+</DrawingUserControl>

@@ -1,0 +1,11 @@
+{
+  "types": {
+    "AntDesignTheme": "global::MicroSugar.Mxui.DrawControls.Styles.AntDesignTheme"
+  },
+  "resourceFactories": {
+    "AntDesignButtonTheme": {
+      "type": "global::MicroSugar.Mxui.DrawControls.DrawingControlTheme",
+      "factory": "global::MicroSugar.Mxui.DrawControls.Styles.AntDesignButtonTheme.Create"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<RootNamespace>MicroSugar.Mxui.Rendering.Shaders</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../../Tools/Mxui.Shader.Compiler/Mxui.Shader.Compiler.csproj" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" GlobalPropertiesToRemove="TargetFramework;TargetFrameworks" />
+		<EmbeddedResource Include="../../Shaders/VertexColor/Vertex.cso" LogicalName="Mxui.VertexColor.D3D11.Vertex" />
+		<EmbeddedResource Include="../../Shaders/VertexColor/Fragment.cso" LogicalName="Mxui.VertexColor.D3D11.Fragment" />
+		<EmbeddedResource Include="../../Shaders/BasicMesh/Vertex.glsl" LogicalName="Mxui.BasicMesh.Vertex" />
+		<EmbeddedResource Include="../../Shaders/BasicMesh/Fragment.glsl" LogicalName="Mxui.BasicMesh.Fragment" />
+		<EmbeddedResource Include="../../Shaders/BasicMesh/Mesh.metal" LogicalName="Mxui.BasicMesh.Metal" />
+		<EmbeddedResource Include="../../Shaders/BasicMesh/*.cso" LogicalName="Mxui.BasicMesh.D3D11.%(Filename)" />
+		<EmbeddedResource Include="../../Shaders/Scene3D/Scene3D.MeshVS.cso" LogicalName="Mxui.Scene3D.D3D11.MeshVS" />
+		<EmbeddedResource Include="../../Shaders/Scene3D/Scene3D.MeshInstancedVS.cso" LogicalName="Mxui.Scene3D.D3D11.MeshInstancedVS" />
+		<EmbeddedResource Include="../../Shaders/Scene3D/Scene3D.MeshPS.cso" LogicalName="Mxui.Scene3D.D3D11.MeshPS" />
+		<EmbeddedResource Include="../../Shaders/Scene3D/Scene3D.LinePointVS.cso" LogicalName="Mxui.Scene3D.D3D11.LinePointVS" />
+		<EmbeddedResource Include="../../Shaders/Scene3D/Scene3D.LinePointPS.cso" LogicalName="Mxui.Scene3D.D3D11.LinePointPS" />
+		<EmbeddedResource Include="../../Shaders/Scene3D/Scene3D.Phase7.MeshVS.cso" LogicalName="Mxui.Scene3D.D3D11.Phase7.MeshVS" />
+		<EmbeddedResource Include="../../Shaders/Scene3D/Scene3D.Phase7.MeshInstancedVS.cso" LogicalName="Mxui.Scene3D.D3D11.Phase7.MeshInstancedVS" />
+		<EmbeddedResource Include="../../Shaders/Scene3D/Scene3D.Phase7.MeshPS.cso" LogicalName="Mxui.Scene3D.D3D11.Phase7.MeshPS" />
+		<EmbeddedResource Include="../../Shaders/Scene3D/Scene3D.Phase7.ShadowPS.cso" LogicalName="Mxui.Scene3D.D3D11.Phase7.ShadowPS" />
+		<EmbeddedResource Include="../../Shaders/Scene3D/Scene3D.Phase7.LinePointVS.cso" LogicalName="Mxui.Scene3D.D3D11.Phase7.LinePointVS" />
+		<EmbeddedResource Include="../../Shaders/Scene3D/Scene3D.Phase7.LinePointPS.cso" LogicalName="Mxui.Scene3D.D3D11.Phase7.LinePointPS" />
+		<EmbeddedResource Include="../../Shaders/Scene3D/scene_mesh.vert.spv" LogicalName="Mxui.Scene3D.Vulkan.MeshVert" />
+		<EmbeddedResource Include="../../Shaders/Scene3D/scene_mesh.frag.spv" LogicalName="Mxui.Scene3D.Vulkan.MeshFrag" />
+		<EmbeddedResource Include="../../Shaders/Scene3D/line_point.vert.spv" LogicalName="Mxui.Scene3D.Vulkan.LinePointVert" />
+		<EmbeddedResource Include="../../Shaders/Scene3D/line_point.frag.spv" LogicalName="Mxui.Scene3D.Vulkan.LinePointFrag" />
+	</ItemGroup>
+	<Target Name="VerifyBasicMeshShaderPackage" BeforeTargets="CoreCompile" DependsOnTargets="ResolveProjectReferences" Condition="'$(DesignTimeBuild)' != 'true'">
+		<MSBuild Projects="../../Tools/Mxui.Shader.Compiler/Mxui.Shader.Compiler.csproj" Targets="GetTargetPath" Properties="Configuration=$(Configuration);TargetFramework=net10.0"
+                 RemoveProperties="RuntimeIdentifier;RuntimeIdentifiers;SelfContained;PublishAot;PublishTrimmed;OutputPath;OutDir">
+			<Output TaskParameter="TargetOutputs" ItemName="_MxuiShaderCompiler" />
+		</MSBuild>
+		<Exec Command="dotnet &quot;@(_MxuiShaderCompiler->'%(FullPath)')&quot; --verify &quot;$(MSBuildThisFileDirectory)../../Shaders/BasicMesh/BasicMesh.mxshader.json&quot;" />
+	</Target>
+</Project>

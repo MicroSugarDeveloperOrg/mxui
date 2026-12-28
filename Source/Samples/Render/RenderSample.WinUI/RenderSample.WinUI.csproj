@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+		<TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+		<RootNamespace>MicroSugar.Mxui.RenderSurface.WinUI</RootNamespace>
+		<ApplicationManifest>app.manifest</ApplicationManifest>
+		<Platforms>x86;x64;ARM64</Platforms>
+		<RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
+		<UseWinUI>true</UseWinUI>
+		<WinUISDKReferences>false</WinUISDKReferences>
+		<EnableMsixTooling>false</EnableMsixTooling>
+		<WindowsPackageType>None</WindowsPackageType>
+		<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Windows.SDK.BuildTools" />
+		<PackageReference Include="Microsoft.WindowsAppSDK" />
+		<ProjectReference Include="../../../Core/Controls/Controls.csproj" />
+		<ProjectReference Include="..\RenderSampleCore\RenderSampleCore.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.WinUI/Mxui.WinUI.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.WinUI.Render/Mxui.WinUI.Render.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.WinUI.Render.Win2D/Mxui.WinUI.Render.Win2D.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<Manifest Include="$(ApplicationManifest)" />
+	</ItemGroup>
+	<Import Project="../../Shared/ProjectWinUIRenderSampleShared/ProjectWinUIRenderSampleShared.projitems" Label="Shared" />
+	<ItemGroup>
+		<ProjectCapability Include="LaunchProfiles" />
+	</ItemGroup>
+  <Import Project="../../../../Build/Mxui.WinUI.Application.props" />
+<ItemGroup><Compile Include="../../../Tests/Shared/RenderSmoke/RenderSample.WinUI/WindowLifetimeSmoke.cs" Link="Validation/WindowLifetimeSmoke.cs" /></ItemGroup>
+<ItemGroup><Compile Include="../../../Tests/Shared/RenderSmoke/RenderSample.WinUI/Win2DRendererSmoke.cs" Link="Validation/Win2DRendererSmoke.cs" /></ItemGroup>
+<ItemGroup><Compile Include="../../../Tests/Shared/RenderSmoke/RenderSample.WinUI/NativeMenuSmoke.cs" Link="Validation/NativeMenuSmoke.cs" /></ItemGroup>
+</Project>

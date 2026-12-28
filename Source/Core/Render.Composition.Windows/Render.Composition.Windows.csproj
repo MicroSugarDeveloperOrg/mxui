@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<RootNamespace>MicroSugar.Mxui.Rendering.NativeWindows</RootNamespace>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../Render/Render.csproj" />
+		<Compile Include="../../Shared/ProjectRenderShared/WindowsTimerResolution.cs" Link="Shared/WindowsTimerResolution.cs" />
+	</ItemGroup>
+</Project>

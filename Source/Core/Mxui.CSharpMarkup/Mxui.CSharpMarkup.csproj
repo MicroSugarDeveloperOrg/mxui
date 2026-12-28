@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>netstandard2.0</TargetFramework><RootNamespace>MicroSugar.Mxui.CSharpMarkup</RootNamespace></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../DrawControls/DrawControls.csproj" />
+    <ProjectReference Include="../../Tools/Mxui.CSharpMarkup.Generator/Mxui.CSharpMarkup.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <Target Name="PackMarkupGenerator" BeforeTargets="_GetPackageFiles" DependsOnTargets="ResolveProjectReferences">
+    <ItemGroup><None Include="$(RepositoryDirectory)Binary/tools/Mxui.CSharpMarkup.Generator/$(Configuration)/netstandard2.0/Mxui.CSharpMarkup.Generator.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" /></ItemGroup>
+  </Target>
+</Project>

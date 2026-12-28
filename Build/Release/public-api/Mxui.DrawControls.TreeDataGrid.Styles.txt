@@ -1,0 +1,31 @@
+package Mxui.DrawControls.TreeDataGrid.Styles
+assembly lib/netstandard2.0/Mxui.DrawControls.TreeDataGrid.Styles.dll
+protected override MicroSugar.Mxui.Size! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridIndentPresenter.MeasureOverride(MicroSugar.Mxui.Size! constraint)
+protected override void MicroSugar.Mxui.DrawControls.DrawingTreeDataGridGridLinesPresenter.OnDraw(MicroSugar.Mxui.Rendering.IDrawingContext! context)
+public MicroSugar.Mxui.DrawControls.DrawingResourceDictionary! MicroSugar.Mxui.DrawControls.TreeDataGrid.Styles.AntDesignTreeDataGridTheme.Resources { get; }
+public MicroSugar.Mxui.DrawControls.DrawingTreeDataGridGridLinesPresenter.DrawingTreeDataGridGridLinesPresenter()
+public MicroSugar.Mxui.DrawControls.DrawingTreeDataGridGridLinesVisibility! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridGridLinesPresenter.GridLinesVisibility { get; set; }
+public MicroSugar.Mxui.DrawControls.DrawingTreeDataGridIndentConverter.DrawingTreeDataGridIndentConverter()
+public MicroSugar.Mxui.DrawControls.DrawingTreeDataGridIndentPresenter.DrawingTreeDataGridIndentPresenter()
+public MicroSugar.Mxui.DrawControls.TreeDataGrid.Styles.AntDesignTreeDataGridTheme.AntDesignTreeDataGridTheme()
+public MicroSugar.Mxui.Media.Brush? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridGridLinesPresenter.LineBrush { get; set; }
+public System.IDisposable! MicroSugar.Mxui.DrawControls.TreeDataGrid.Styles.AntDesignTreeDataGridTheme.Attach(MicroSugar.Mxui.DrawControls.IDrawingElement! root, [bool applicationScope = false], [int scopeDepth = 0])
+public class MicroSugar.Mxui.DrawControls.DrawingTreeDataGridGridLinesPresenter base MicroSugar.Mxui.DrawControls.DrawingControl
+public class MicroSugar.Mxui.DrawControls.DrawingTreeDataGridIndentPresenter base MicroSugar.Mxui.DrawControls.DrawingControl
+public double MicroSugar.Mxui.DrawControls.DrawingTreeDataGridGridLinesPresenter.LineThickness { get; set; }
+public double MicroSugar.Mxui.DrawControls.DrawingTreeDataGridIndentPresenter.Unit { get; set; }
+public int MicroSugar.Mxui.DrawControls.DrawingTreeDataGridIndentPresenter.Indent { get; set; }
+public object! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridIndentConverter.Convert(object? value, System.Type! targetType, object? parameter, System.Globalization.CultureInfo! culture)
+public object! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridIndentConverter.ConvertBack(object? value, System.Type! targetType, object? parameter, System.Globalization.CultureInfo! culture)
+public sealed class MicroSugar.Mxui.DrawControls.DrawingTreeDataGridIndentConverter implements MicroSugar.Mxui.Data.IValueConverter
+public sealed class MicroSugar.Mxui.DrawControls.TreeDataGrid.Styles.AntDesignTreeDataGridTheme implements MicroSugar.Mxui.DrawControls.IDrawingPassiveLayoutStyle implements MicroSugar.Mxui.DrawControls.IDrawingStyle
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.DrawControls.TreeDataGrid.Styles.AntDesignTreeDataGridThemeRegistration.UseAntDesignTreeDataGrid(this MicroSugar.Mxui.ApplicationBuilder! builder)
+public static MicroSugar.Mxui.DrawControls.DrawingResourceDictionary! MicroSugar.Mxui.DrawControls.TreeDataGrid.Styles.DrawingTreeDataGridResources.Create()
+public static MicroSugar.Mxui.DrawControls.DrawingTreeDataGridIndentConverter! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridIndentConverter.Instance { get; }
+public static class MicroSugar.Mxui.DrawControls.TreeDataGrid.Styles.AntDesignTreeDataGridThemeRegistration
+public static class MicroSugar.Mxui.DrawControls.TreeDataGrid.Styles.DrawingTreeDataGridResources
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridGridLinesPresenter!, MicroSugar.Mxui.DrawControls.DrawingTreeDataGridGridLinesVisibility!>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridGridLinesPresenter.GridLinesVisibilityProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridGridLinesPresenter!, MicroSugar.Mxui.Media.Brush?>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridGridLinesPresenter.LineBrushProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridGridLinesPresenter!, double>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridGridLinesPresenter.LineThicknessProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridIndentPresenter!, double>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridIndentPresenter.UnitProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridIndentPresenter!, int>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridIndentPresenter.IndentProperty

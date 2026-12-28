@@ -1,0 +1,76 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:s="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingMenuItem}" TargetType="{x:Type d:DrawingMenuItem}">
+    <Setter Property="Template"><ControlTemplate>
+        <d:DrawingGrid>
+        <s:AntDesignInteractionBorder WaveBrush="{DynamicResource antd.primary}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}"
+            CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}" IsHitTestVisible="False">
+          <s:AntDesignMenuItemLayout x:Name="PART_Layout">
+            <d:DrawingBorder x:Name="PART_CheckSlot" Width="16">
+              <d:DrawingCheckIndicator x:Name="PART_Check" Height="16" IsChecked="{TemplateBinding IsChecked}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" />
+            </d:DrawingBorder>
+            <d:DrawingContentPresenter x:Name="PART_Icon" Content="{TemplateBinding Icon}" Foreground="{TemplateBinding Foreground}" VerticalContentAlignment="Center" />
+            <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Foreground="{TemplateBinding Foreground}"
+                Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}"
+                RecognizesAccessKey="True" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="Center" />
+            <d:DrawingTextBlock x:Name="PART_Gesture" Text="{TemplateBinding InputGesture}" Foreground="{DynamicResource antd.placeholder}" VerticalAlignment="Center" />
+            <d:DrawingTextBlock x:Name="PART_SubMenu" Width="12" Text="›" IsVisible="{TemplateBinding HasSubMenu}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" />
+          </s:AntDesignMenuItemLayout>
+        </s:AntDesignInteractionBorder>
+          <s:AntDesignMenuSelectionIndicator x:Name="PART_SelectedLine" Height="2" VerticalAlignment="Bottom" Margin="20,0" Background="{TemplateBinding Foreground}" IsHitTestVisible="False" IsVisible="False" />
+          <d:DrawingFocusAdorner x:Name="PART_FocusAdorner" Opacity="0" IsInset="True" Offset="1" BorderThickness="1" BorderBrush="{DynamicResource antd.focus}" CornerRadius="{TemplateBinding CornerRadius}" />
+        </d:DrawingGrid>
+      </ControlTemplate></Setter>
+    <Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="Padding" Value="{DynamicResource antd.menu.item-padding}" /><Setter Property="MinHeight" Value="{DynamicResource antd.menu.item-height}" /><Setter Property="CornerRadius" Value="{DynamicResource antd.menu.radius}" />
+    <Style Selector="^:selected"><Setter Property="Background" Value="{DynamicResource antd.fill-tertiary}" /></Style>
+    <Style Selector="^:open"><Setter Property="Background" Value="{DynamicResource antd.menu-selected}" /><Setter Property="Foreground" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^:focus-visible /template/ d|DrawingFocusAdorner#PART_FocusAdorner"><Setter Property="Opacity" Value="1" /></Style>
+    <Style Selector="^[ToggleType=Radio] /template/ d|DrawingCheckIndicator#PART_Check"><Setter Property="IsRound" Value="True" /></Style>
+
+    <Style Selector="^:toplevel[ToggleType=None] /template/ d|DrawingBorder#PART_CheckSlot"><Setter Property="Width" Value="0" /></Style>
+    <Style Selector="^:toplevel[Icon=null] /template/ d|DrawingContentPresenter#PART_Icon"><Setter Property="Width" Value="0" /></Style>
+
+    <Style Selector="^:navigation-selected"><Setter Property="Background" Value="{DynamicResource antd.menu-selected}" /><Setter Property="Foreground" Value="{DynamicResource antd.menu-navigation-text}" /></Style>
+    <Style Selector="^:selected-path"><Setter Property="Foreground" Value="{DynamicResource antd.menu-navigation-text}" /></Style>
+    <Style Selector="^[MenuAssist.IsDanger=True]"><Setter Property="Foreground" Value="{DynamicResource antd.error}" /></Style>
+    <Style Selector="^[MenuAssist.IsDanger=True]:navigation-selected"><Setter Property="Background" Value="{DynamicResource antd.error-surface}" /></Style>
+    <Style Selector="^[PresentationMode=Vertical]"><Setter Property="Margin" Value="{DynamicResource antd.menu.item-margin}" /></Style>
+    <Style Selector="^[PresentationMode=Inline]"><Setter Property="Margin" Value="{DynamicResource antd.menu.item-margin}" /><Setter Property="Padding" Value="{DynamicResource antd.menu.inline-padding}" /></Style>
+    <Style Selector="^:horizontal-menu"><Setter Property="MinHeight" Value="{DynamicResource antd.menu.horizontal-height}" /><Setter Property="CornerRadius" Value="0" /><Setter Property="Padding" Value="{DynamicResource antd.menu.horizontal-padding}" /></Style>
+    <Style Selector="^:horizontal-menu:selected"><Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{DynamicResource antd.menu-navigation-text}" /></Style>
+    <Style Selector="^:horizontal-menu:navigation-selected"><Setter Property="Background" Value="Transparent" /></Style>
+    <Style Selector="^:horizontal-menu /template/ s|AntDesignMenuSelectionIndicator#PART_SelectedLine"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:group-header"><Setter Property="Background" Value="Transparent" /><Setter Property="MinHeight" Value="{DynamicResource antd.menu.group-height}" /><Setter Property="Padding" Value="{DynamicResource antd.menu.group-padding}" /></Style>
+    <Style Selector="^:group-header /template/ s|AntDesignInteractionBorder"><Setter Property="WaveEnabled" Value="False" /></Style>
+    <Style Selector="^:group-header /template/ s|AntDesignMenuSelectionIndicator"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^:disabled"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /></Style>
+    <Style Selector="^:group-header"><Setter Property="Foreground" Value="{DynamicResource antd.menu-group-text}" /></Style>
+    <Style Selector="^[ThemeVariant=dark][MenuAssist.ColorScheme=Auto]:navigation-selected"><Setter Property="Background" Value="{DynamicResource antd.primary}" /><Setter Property="Foreground" Value="White" /></Style>
+    <Style Selector="^[MenuAssist.ColorScheme=Light]"><Setter Property="Foreground" Value="#e0000000" /></Style>
+    <Style Selector="^[MenuAssist.ColorScheme=Light]:selected"><Setter Property="Background" Value="#f5f5f5" /></Style>
+    <Style Selector="^[MenuAssist.ColorScheme=Light]:open"><Setter Property="Foreground" Value="{DynamicResource antd.primary}" /><Setter Property="Background" Value="Transparent" /></Style>
+    <Style Selector="^[MenuAssist.ColorScheme=Light]:selected-path"><Setter Property="Foreground" Value="#0958d9" /></Style>
+    <Style Selector="^[MenuAssist.ColorScheme=Light]:navigation-selected"><Setter Property="Background" Value="#e6f4ff" /><Setter Property="Foreground" Value="#0958d9" /></Style>
+    <Style Selector="^[MenuAssist.ColorScheme=Light]:disabled"><Setter Property="Foreground" Value="#40000000" /></Style>
+    <Style Selector="^[MenuAssist.ColorScheme=Light]:group-header"><Setter Property="Foreground" Value="#a6000000" /></Style>
+    <Style Selector="^[MenuAssist.ColorScheme=Dark]"><Setter Property="Foreground" Value="#a6ffffff" /></Style>
+    <Style Selector="^[MenuAssist.ColorScheme=Dark]:selected"><Setter Property="Foreground" Value="White" /><Setter Property="Background" Value="Transparent" /></Style>
+    <Style Selector="^[MenuAssist.ColorScheme=Dark]:open"><Setter Property="Foreground" Value="White" /><Setter Property="Background" Value="Transparent" /></Style>
+    <Style Selector="^[MenuAssist.ColorScheme=Dark]:selected-path"><Setter Property="Foreground" Value="White" /></Style>
+    <Style Selector="^[MenuAssist.ColorScheme=Dark]:navigation-selected"><Setter Property="Background" Value="{DynamicResource antd.primary}" /><Setter Property="Foreground" Value="White" /></Style>
+    <Style Selector="^[MenuAssist.ColorScheme=Dark]:group-header"><Setter Property="Foreground" Value="#a6ffffff" /><Setter Property="Background" Value="Transparent" /></Style>
+    <Style Selector="^[MenuAssist.ColorScheme=Dark]:disabled"><Setter Property="Foreground" Value="#40ffffff" /></Style>
+    <Style Selector="^[MenuAssist.IsDanger=True][MenuAssist.ColorScheme=Dark]"><Setter Property="Foreground" Value="{DynamicResource antd.error}" /></Style>
+    <Style Selector="^[MenuAssist.IsDanger=True][MenuAssist.ColorScheme=Dark]:navigation-selected"><Setter Property="Background" Value="{DynamicResource antd.error}" /><Setter Property="Foreground" Value="White" /></Style>
+    <Style Selector="^:horizontal-menu:navigation-selected"><Setter Property="Background" Value="Transparent" /></Style>
+    <Style Selector="^[MenuAssist.IsDanger=True][MenuAssist.ColorScheme=Light]"><Setter Property="Foreground" Value="{DynamicResource antd.error}" /></Style>
+    <Style Selector="^[MenuAssist.IsDanger=True][MenuAssist.ColorScheme=Light]:navigation-selected"><Setter Property="Background" Value="#fff2f0" /></Style>
+    <Style Selector="^[MenuAssist.IsDanger=True][ThemeVariant=dark][MenuAssist.ColorScheme=Auto]:navigation-selected"><Setter Property="Background" Value="{DynamicResource antd.error}" /><Setter Property="Foreground" Value="White" /></Style>
+    <Style Selector="^[ThemeVariant=dark][MenuAssist.ColorScheme=Auto]:horizontal-menu:navigation-selected"><Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{DynamicResource antd.menu-navigation-text}" /></Style>
+    <Style Selector="^[ThemeVariant=dark][MenuAssist.ColorScheme=Auto]:navigation-selected:disabled"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /></Style>
+    <Style Selector="^[MenuAssist.ColorScheme=Dark]:horizontal-menu:navigation-selected"><Setter Property="Background" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^[MenuAssist.ColorScheme=Dark]:horizontal-menu /template/ s|AntDesignMenuSelectionIndicator#PART_SelectedLine"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^[MenuAssist.IsDanger=True][MenuAssist.ColorScheme=Light]:disabled"><Setter Property="Foreground" Value="#40000000" /></Style>
+    <Style Selector="^[MenuAssist.IsDanger=True][MenuAssist.ColorScheme=Dark]:disabled"><Setter Property="Foreground" Value="#40ffffff" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

@@ -1,0 +1,27 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui" xmlns:m="using:MicroSugar.Mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="MicroSugar.Mxui.RenderSample.RenderSampleDateTimeInput">
+  <DrawingStack x:Name="ControlLayout" Spacing="12">
+    <DrawingStack x:Name="CalendarExamples" Spacing="8">
+      <DrawingTextBlock Text="Calendar：固定 42 个可复用日期格，键盘方向 / PageUp / PageDown；今天与禁选日期" Wrapping="Wrap" />
+      <DrawingCalendar x:Name="Calendar" FirstDayOfWeek="Monday" CultureName="zh-CN" />
+      <DrawingButton x:Name="CalendarMultiple" Content="切换多日期选择" />
+      <DrawingButton x:Name="CalendarRange" Content="选择今天起七天（遇禁选区间会拒绝）" />
+      <DrawingButton x:Name="CalendarPeriods" Content="切换月 / 年 / 十年面板" />
+    </DrawingStack>
+    <DrawingStack x:Name="DateExamples" Spacing="8">
+      <DrawingTextBlock Text="CalendarDatePicker：日期文本提交、范围/禁选验证、同 Scene 弹出日历" Wrapping="Wrap" />
+      <DrawingCalendarDatePicker x:Name="Date" SelectedDate="2026-10-05" PlaceholderText="yyyy-MM-dd" DisplayDateStart="2026-01-01" DisplayDateEnd="2027-12-31">
+        <DrawingCalendarDatePicker.BlackoutDates><m:DateRange Start="2026-10-10" End="2026-10-12" /></DrawingCalendarDatePicker.BlackoutDates>
+      </DrawingCalendarDatePicker>
+      <DrawingDatePicker IsReadOnly="True" SelectedDate="2026-10-05" />
+      <DrawingDateRangePicker x:Name="DateRange" PlaceholderText="开始日期 .. 结束日期；或弹出后选择两次" />
+      <DrawingButton x:Name="ClearDate" Content="清空日期" />
+    </DrawingStack>
+    <DrawingStack x:Name="TimeExamples" Spacing="8">
+      <DrawingTextBlock Text="TimePicker：12/24 小时制、秒与分钟步进、同 Scene 选择器" Wrapping="Wrap" />
+      <DrawingTimePicker x:Name="Time" SelectedTime="13:30:00" MinuteIncrement="5" SecondIncrement="10" UseSeconds="True" />
+      <DrawingTimePicker SelectedTime="18:15:00" ClockIdentifier="12HourClock" />
+      <DrawingButton x:Name="ClearTime" Content="清空时间" />
+    </DrawingStack>
+    <DrawingTextBlock x:Name="Status" />
+  </DrawingStack>
+</DrawingUserControl>

@@ -1,0 +1,25 @@
+<!--/-:msbuild-conditional:noEmit -->
+<Project>
+  <PropertyGroup>
+    <DefineConstants Condition="'$(MxuiRenderMode)' == 'NativeGpu' or '$(MxuiRenderMode)' == 'SkiaGpu'">$(DefineConstants);MXUI_RENDER_GPU</DefineConstants>
+    <DefineConstants Condition="'$(MxuiRenderMode)' == 'SkiaSoftware' or '$(MxuiRenderMode)' == 'SkiaGpu'">$(DefineConstants);MXUI_RENDER_SKIA</DefineConstants>
+    <DefineConstants Condition="'$(MxuiEnableVulkan)' == 'true'">$(DefineConstants);MXUI_RENDER_VULKAN</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <_MxuiRenderer Include="Mxui.$(MxuiHost).Render" />
+    <_MxuiRenderer Include="Mxui.$(MxuiHost).Render.$(MxuiGpuSuffix)" Condition="'$(MxuiRenderMode)' == 'NativeGpu'" />
+    <_MxuiRenderer Include="Mxui.Wasm.Render.Skia" Condition="'$(MxuiHost)' == 'Wasm' and '$(MxuiRenderMode)' == 'SkiaGpu'" />
+    <_MxuiExtensionRenderer Include="Mxui.$(MxuiHost).Render.Skia" Condition="'$(MxuiHost)' != 'Wasm' and ('$(MxuiRenderMode)' == 'SkiaSoftware' or '$(MxuiRenderMode)' == 'SkiaGpu')" />
+    <_MxuiExtensionRenderer Include="Mxui.$(MxuiHost).Render3D.Vulkan" Condition="'$(MxuiEnableVulkan)' == 'true' and '$(MxuiHost)' != 'Wasm'" />
+    <PackageReference Include="@(_MxuiRenderer);@(_MxuiExtensionRenderer)" Version="$(MxuiVersion)" Condition="'$(MxuiSourceRoot)' == ''" />
+    <ProjectReference Include="@(_MxuiRenderer->'$(MxuiSourceRoot)/Source/Bridges/%(Identity)/%(Identity).csproj')" Condition="'$(MxuiSourceRoot)' != ''" />
+    <!-- Skia and Vulkan live in mxui-extensions, so a build from sources needs a checkout of it too. -->
+    <ProjectReference Include="@(_MxuiExtensionRenderer->'$(MxuiExtensionsSourceRoot)/Source/Bridges/%(Identity)/%(Identity).csproj')" Condition="'$(MxuiSourceRoot)' != '' and '$(MxuiExtensionsSourceRoot)' != ''" />
+  </ItemGroup>
+  <Import Project="$(MxuiExtensionsSourceRoot)/Build/Mxui.Vulkan.MoltenVk.targets" Condition="'$(MxuiExtensionsSourceRoot)' != '' and '$(MxuiSourceRoot)' != '' and '$(MxuiEnableVulkan)' == 'true' and ('$(MxuiHost)' == 'macOS' or '$(MxuiHost)' == 'iOS')" />
+  <Target Name="ValidateMxuiRenderer" BeforeTargets="PrepareForBuild;CollectPackageReferences">
+    <Error Code="MXUITPL001" Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(MxuiRenderMode)', '^(Software|NativeGpu|SkiaSoftware|SkiaGpu)$'))" Text="Unknown MxuiRenderMode '$(MxuiRenderMode)'." />
+    <Error Code="MXUITPL003" Condition="'$(MxuiSourceRoot)' != '' and '$(MxuiExtensionsSourceRoot)' == '' and '@(_MxuiExtensionRenderer)' != ''" Text="@(_MxuiExtensionRenderer) is in the mxui-extensions repository. Set MxuiExtensionsSourceRoot to a checkout of it." />
+    <Error Code="MXUITPL002" Condition="'$(MxuiHost)' == 'Wasm' and ('$(MxuiRenderMode)' == 'SkiaSoftware' or '$(MxuiEnableVulkan)' == 'true')" Text="Wasm supports Software, NativeGpu (WebGL2) and SkiaGpu (CanvasKit). SkiaSoftware and Vulkan require a native host; no fallback is performed." />
+  </Target>
+</Project>

@@ -1,0 +1,15 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingBorderBeam}" TargetType="{x:Type d:DrawingBorderBeam}">
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingGrid ClipToBounds="False">
+        <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}"
+            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}"
+            Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+        <a:AntDesignBorderBeamEffect x:Name="PART_Beam" IsHitTestVisible="False" ClipToBounds="False" ZIndex="1"
+            GlowRadius="{TemplateBinding GlowRadius}" IsReversed="{TemplateBinding IsReversed}"
+            PrimaryBrush="{DynamicResource antd.primary}" HoverBrush="{DynamicResource antd.primary-hover}" />
+      </d:DrawingGrid>
+    </ControlTemplate></Setter>
+  </ControlTheme>
+</ResourceDictionary>

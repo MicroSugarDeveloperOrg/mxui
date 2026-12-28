@@ -1,0 +1,24 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTemplate x:Key="AntDesignSpinnerUp" TargetType="{x:Type d:DrawingRepeatButton}"><d:DrawingBorder Background="{TemplateBinding Background}" IsHitTestVisible="False"><a:AntDesignInputGlyph Kind="Increase" Width="8" Height="8" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" /></d:DrawingBorder></ControlTemplate>
+  <ControlTemplate x:Key="AntDesignSpinnerDown" TargetType="{x:Type d:DrawingRepeatButton}"><d:DrawingBorder Background="{TemplateBinding Background}" IsHitTestVisible="False"><a:AntDesignInputGlyph Kind="Decrease" Width="8" Height="8" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" /></d:DrawingBorder></ControlTemplate>
+  <ControlTheme x:Key="{x:Type d:DrawingButtonSpinner}" TargetType="{x:Type d:DrawingButtonSpinner}">
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" ClipToBounds="True">
+        <d:DrawingDockPanel>
+          <d:DrawingGrid x:Name="PART_Spinner" d:DrawingDockPanel.Dock="{TemplateBinding SpinnerDock}" Width="22" IsVisible="{TemplateBinding ShowButtonSpinner}" RowDefinitions="*,*">
+            <d:DrawingRepeatButton x:Name="PART_IncreaseButton" Theme="{x:Null}" Template="{StaticResource AntDesignSpinnerUp}" Focusable="False" IsEnabled="{TemplateBinding CanIncrease}" Background="Transparent" Foreground="{DynamicResource antd.text-secondary}" />
+            <d:DrawingRepeatButton x:Name="PART_DecreaseButton" d:DrawingGrid.Row="1" Theme="{x:Null}" Template="{StaticResource AntDesignSpinnerDown}" Focusable="False" IsEnabled="{TemplateBinding CanDecrease}" Background="Transparent" Foreground="{DynamicResource antd.text-secondary}" />
+          </d:DrawingGrid>
+          <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Foreground="{TemplateBinding Foreground}" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+        </d:DrawingDockPanel>
+      </d:DrawingBorder>
+    </ControlTemplate></Setter>
+    <Setter Property="MinHeight" Value="{DynamicResource antd.control-height}" /><Setter Property="Background" Value="{DynamicResource antd.surface}" />
+    <Setter Property="Foreground" Value="{DynamicResource antd.text}" /><Setter Property="BorderBrush" Value="{DynamicResource antd.border}" />
+    <Setter Property="BorderThickness" Value="1" /><Setter Property="CornerRadius" Value="{DynamicResource antd.corner-radius}" />
+    <Setter Property="VerticalContentAlignment" Value="Center" /><Setter Property="Padding" Value="8,0" />
+    <Style Selector="^:pointerover"><Setter Property="BorderBrush" Value="{DynamicResource antd.primary-hover}" /></Style>
+    <Style Selector="^:focus-within"><Setter Property="BorderBrush" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^:disabled"><Setter Property="Background" Value="{DynamicResource antd.fill-tertiary}" /><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

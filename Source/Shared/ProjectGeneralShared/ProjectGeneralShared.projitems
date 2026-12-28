@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>35908c81-6b1e-4bdb-8678-57a7e0dffa31</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>ProjectGeneralShared</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)CssGradientText.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)CssImageText.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ImageBytes.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PickedFileStorage.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)NativeFileImports.cs" />
+  </ItemGroup>
+</Project>

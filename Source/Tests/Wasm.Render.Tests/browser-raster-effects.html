@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Mxui Canvas2D raster-effect pixel gate</title>
+</head>
+<body>
+    <pre id="result">RUNNING</pre>
+    <script type="module">
+        const result = document.getElementById('result');
+        const requirePixel = (condition, message) => {
+            if (!condition) throw new Error(message);
+        };
+        const makeCanvas = (width, height) => {
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            return canvas;
+        };
+        const pixel = (canvas, x, y) => {
+            const bytes = canvas.getContext('2d').getImageData(x, y, 1, 1).data;
+            return { red: bytes[0], green: bytes[1], blue: bytes[2], alpha: bytes[3] };
+        };
+
+        try {
+            const drawing = await import('../../Bridges/Mxui.Wasm.Render/wwwroot/drawing.js');
+            const blur = makeCanvas(96, 64);
+            let session = drawing.begin(blur, 1, 1, 96, 64);
+            drawing.pushRasterEffect(session, 'blur(4px)');
+            drawing.fillRectangle(session, 18, 18, 12, 12, '#ff0000ff');
+            drawing.popRasterEffect(session);
+            drawing.end(session);
+            requirePixel(pixel(blur, 24, 24).alpha > 0, 'Blur lost the source.');
+            requirePixel(pixel(blur, 14, 24).alpha > 0, 'Blur did not extend beyond the source.');
+            requirePixel(pixel(blur, 4, 24).alpha === 0, 'Blur reached an unrelated pixel.');
+            requirePixel(pixel(blur, 14, 24).red > pixel(blur, 14, 24).blue,
+                'Blur changed the source color.');
+
+            const shadow = makeCanvas(96, 64);
+            session = drawing.begin(shadow, 1, 1, 96, 64);
+            drawing.pushRasterEffect(session, 'drop-shadow(6px 0px 2px #0000ffff)');
+            drawing.fillRectangle(session, 20, 20, 12, 12, '#ff0000ff');
+            drawing.popRasterEffect(session);
+            drawing.end(session);
+            requirePixel(pixel(shadow, 22, 25).red > 200, 'Shadow obscured the source.');
+            const halo = pixel(shadow, 35, 25);
+            requirePixel(halo.alpha > 0 && halo.blue > halo.red,
+                'Shadow did not appear at its physical offset.');
+            for (let frame = 0; frame < 3; frame++) {
+                session = drawing.begin(shadow, 1, 1, 96, 64);
+                drawing.pushRasterEffect(session, 'drop-shadow(6px 0px 2px #0000ffff)');
+                drawing.fillRectangle(session, 20, 20, 12, 12, '#ff0000ff');
+                drawing.popRasterEffect(session);
+                drawing.end(session);
+                requirePixel(pixel(shadow, 35, 25).alpha === halo.alpha,
+                    'Repeated redraw darkened the translucent shadow.');
+            }
+
+            const scaled = makeCanvas(192, 128);
+            session = drawing.begin(scaled, 2, 2, 96, 64);
+            drawing.pushRasterEffect(session, 'blur(8px)');
+            drawing.fillRectangle(session, 20, 20, 12, 12, '#ff0000ff');
+            drawing.popRasterEffect(session);
+            drawing.end(session);
+            requirePixel(pixel(scaled, 52, 52).alpha > 0,
+                'DPR 2 blur lost the scaled source.');
+            requirePixel(pixel(scaled, 35, 52).alpha > 0,
+                'DPR 2 blur did not expand in physical pixels.');
+            requirePixel(pixel(scaled, 10, 52).alpha === 0,
+                'DPR 2 blur escaped its expected extent.');
+
+            const diagnostics = drawing.getDiagnostics();
+            requirePixel(diagnostics.activeSessions === 0 &&
+                diagnostics.activeStagingSurfaces === 0,
+                'A raster-effect session or staging surface remained active.');
+            result.textContent = `PASS: Canvas2D blur, stable drop-shadow redraws, DPR 2 pixels, and cleanup; ` +
+                `DPR=${window.devicePixelRatio}; userAgent=${navigator.userAgent}`;
+        } catch (error) {
+            result.textContent = `FAIL: ${error.stack || error}`;
+        }
+    </script>
+</body>
+</html>

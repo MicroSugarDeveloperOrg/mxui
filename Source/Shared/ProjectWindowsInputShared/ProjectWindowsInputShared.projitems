@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>3973c8bc-b403-4284-8576-5355f7b2803b</SharedGUID>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)ClipboardPersistence.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ClipboardDib.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WindowsClipboardReader.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WindowsInputPane.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WindowsPointerContacts.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WindowsHardwareKeyboard.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WindowsInputPaneObservation.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WindowsIndependentInputRegion.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WindowsWindowChrome.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WindowsCaptionInteraction.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WindowsSubclass.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WindowsInputBlock.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WindowsTopMostBand.cs" />
+  </ItemGroup>
+</Project>

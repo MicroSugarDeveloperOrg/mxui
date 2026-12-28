@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <ApplicationId>com.microsugar.mxui.pointerinputprobe</ApplicationId>
+    <ApplicationTitle>Mxui Pointer Input Probe</ApplicationTitle>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <AndroidFastDeployment>false</AndroidFastDeployment>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Bridges/Mxui.Android.Render/Mxui.Android.Render.csproj" />
+  </ItemGroup>
+</Project>

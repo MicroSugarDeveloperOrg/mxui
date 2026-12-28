@@ -1,0 +1,5 @@
+<DrawingStack xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Spacing="12">
+  <DrawingTextBlock x:Name="title" Text="MARKUP_BEFORE" Classes="probe" />
+  <DrawingTextBox x:Name="editor" Text="default" />
+  <DrawingTemplatedControl x:Name="badge" />
+</DrawingStack>

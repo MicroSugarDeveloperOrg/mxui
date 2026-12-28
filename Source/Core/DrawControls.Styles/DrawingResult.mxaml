@@ -1,0 +1,28 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingResult}" TargetType="{x:Type d:DrawingResult}">
+    <Setter Property="Padding" Value="32,48"/><Setter Property="Foreground" Value="{DynamicResource antd.text}"/>
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingBorder Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+        <d:DrawingStack Spacing="16" HorizontalAlignment="Center">
+          <a:AntDesignFeedbackGlyph x:Name="PART_ResultIcon" Width="72" Height="72" Foreground="{DynamicResource antd.primary}" HorizontalAlignment="Center" IsHitTestVisible="False"/>
+          <d:DrawingTextBlock x:Name="PART_ResultCode" IsVisible="False" FontSize="64" FontWeight="Bold" Foreground="{DynamicResource antd.primary}" HorizontalAlignment="Center"/>
+          <d:DrawingHeaderContentPresenter x:Name="PART_CoverPresenter" IsVisible="{TemplateBinding HasCover}" HorizontalContentAlignment="Center"/>
+          <d:DrawingHeaderContentPresenter x:Name="PART_HeaderPresenter" IsVisible="{TemplateBinding HasHeader}" Foreground="{TemplateBinding Foreground}" FontSize="24" HorizontalContentAlignment="Center"/>
+          <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Foreground="{DynamicResource antd.text-secondary}" HorizontalContentAlignment="Center"/>
+          <d:DrawingHeaderContentPresenter x:Name="PART_FooterPresenter" IsVisible="{TemplateBinding HasFooter}" HorizontalContentAlignment="Center" Margin="0,8,0,0"/>
+        </d:DrawingStack>
+      </d:DrawingBorder>
+    </ControlTemplate></Setter>
+    <Style Selector="^[Status=Success] /template/ a|AntDesignFeedbackGlyph"><Setter Property="Status" Value="Success"/><Setter Property="Foreground" Value="{DynamicResource antd.success}"/></Style>
+    <Style Selector="^[Status=Warning] /template/ a|AntDesignFeedbackGlyph"><Setter Property="Status" Value="Warning"/><Setter Property="Foreground" Value="{DynamicResource antd.warning}"/></Style>
+    <Style Selector="^[Status=Error] /template/ a|AntDesignFeedbackGlyph"><Setter Property="Status" Value="Error"/><Setter Property="Foreground" Value="{DynamicResource antd.error}"/></Style>
+    <Style Selector="^[Status=Forbidden] /template/ d|DrawingTextBlock#PART_ResultCode"><Setter Property="IsVisible" Value="True"/><Setter Property="Text" Value="403"/></Style>
+    <Style Selector="^[Status=NotFound] /template/ d|DrawingTextBlock#PART_ResultCode"><Setter Property="IsVisible" Value="True"/><Setter Property="Text" Value="404"/></Style>
+    <Style Selector="^[Status=InternalError] /template/ d|DrawingTextBlock#PART_ResultCode"><Setter Property="IsVisible" Value="True"/><Setter Property="Text" Value="500"/></Style>
+    <Style Selector="^[Status=Forbidden] /template/ a|AntDesignFeedbackGlyph"><Setter Property="IsVisible" Value="False"/></Style>
+    <Style Selector="^[Status=NotFound] /template/ a|AntDesignFeedbackGlyph"><Setter Property="IsVisible" Value="False"/></Style>
+    <Style Selector="^[Status=InternalError] /template/ a|AntDesignFeedbackGlyph"><Setter Property="IsVisible" Value="False"/></Style>
+    <Style Selector="^[HasCover=True] /template/ a|AntDesignFeedbackGlyph"><Setter Property="IsVisible" Value="False"/></Style>
+    <Style Selector="^[HasCover=True] /template/ d|DrawingTextBlock#PART_ResultCode"><Setter Property="IsVisible" Value="False"/></Style>
+  </ControlTheme>
+</ResourceDictionary>

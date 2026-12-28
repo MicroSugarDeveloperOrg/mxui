@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>MicroSugar.Mxui.Mcp</RootNamespace>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>mxui-mcp</ToolCommandName>
+    <RollForward>Major</RollForward>
+    <PackageId>Mxui.Mcp</PackageId>
+    <Version>0.1.0-preview.1</Version>
+    <Authors>MicroSugar</Authors>
+    <Description>Local MCP reference server for the Mxui SDK, templates and controls.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="ModelContextProtocol" />
+    <None Include="../../../LICENSE" Pack="true" PackagePath="/" />
+    <None Include="../../../docs/mxui-agent-tools.md" Pack="true" PackagePath="README.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <ReferenceDocument Include="../../../README.md;
+                               ../../../docs/framework-guide.md;
+                               ../../../docs/single-project-build-commands.md;
+                               ../../../docs/drawing-xaml-type-discovery.md;
+                               ../../../docs/drawing-default-styles-and-mixed-xaml.md;
+                               ../../../docs/csharp-markup.md;
+                               ../../../docs/drawing-css-design.md;
+                               ../../../docs/drawing-user-control-layout.md;
+                               ../../../docs/popup-capability-matrix.md;
+                               ../../../docs/treedatagrid.md" />
+    <EmbeddedResource Include="@(ReferenceDocument)" LogicalName="Mxui.Reference.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../Mxui.Templates/content/singleproject/README.md" LogicalName="Mxui.Reference.single-project-template.md" />
+  </ItemGroup>
+</Project>

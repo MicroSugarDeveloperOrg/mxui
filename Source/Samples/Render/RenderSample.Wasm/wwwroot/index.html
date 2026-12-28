@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Mxui Wasm render surfaces</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <script type='module' src="./main.js"></script>
+</head>
+
+<body>
+    <label style="position:fixed;right:8px;bottom:8px;z-index:10000;padding:8px;background:Canvas;color:CanvasText;border:1px solid GrayText;font:14px sans-serif">绘制模式（切换后重新加载）
+        <select id="drawing-mode" aria-label="绘制模式"><option value="software">Canvas2D</option><option value="gpu">GPU / WebGL2</option><option value="skia-gpu">GPU / Skia（原型）</option></select>
+        <a id="datagrid-performance-link" href="?mxuiPage=datagrid&mxuiPerformance=1">DataGrid 性能对比</a>
+        <output id="datagrid-benchmark-result" style="display:block;max-width:560px;white-space:normal"></output>
+        <a id="datagrid-benchmark-download" download="mxui-datagrid-benchmark.json" hidden>导出本次测试 JSON</a>
+    </label>
+    <div id="error-display" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;padding:20px;background:Canvas;color:red;font-family:monospace;font-size:14px;white-space:pre-wrap;z-index:99999;overflow:auto;"></div>
+    <script>
+        window.addEventListener('error', function (e) {
+            var div = document.getElementById('error-display');
+            div.textContent = (e.error && e.error.stack) ? e.error.stack : (e.message || String(e));
+            div.style.display = 'block';
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+            var div = document.getElementById('error-display');
+            var msg = e.reason;
+            if (msg && typeof msg === 'object') {
+                msg = msg.stack || msg.message || JSON.stringify(msg);
+            }
+            div.textContent = 'Unhandled rejection: ' + msg;
+            div.style.display = 'block';
+        });
+    </script>
+</body>
+</html>

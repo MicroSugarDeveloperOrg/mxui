@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+	<Import Project="$(BuildToolsDirectory)Directory.build.common.test.props" />
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NET.Test.Sdk" />
+		<PackageReference Include="MSTest.TestAdapter" />
+		<PackageReference Include="MSTest.TestFramework" />
+		<!-- Pure asynchronous ownership/publication contracts. No fake native Metal or GPU claims. -->
+		<Compile Include="../../Shared/ProjectAppleMetalRenderShared/MetalSubmissionSlots.cs" Link="Metal/MetalSubmissionSlots.cs" />
+		<Compile Include="../../Shared/ProjectAppleMetalRenderShared/MetalFramePublication.cs" Link="Metal/MetalFramePublication.cs" />
+		<Compile Include="../../Shared/ProjectAppleMetalRenderShared/MetalInteropLifetimes.cs" Link="Metal/MetalInteropLifetimes.cs" />
+		<Compile Include="../../Shared/ProjectAppleMetalRenderShared/MetalFrameObservers.cs" Link="Metal/MetalFrameObservers.cs" />
+		<Compile Include="../../Shared/ProjectAppleMetalRenderShared/MetalPixelUpload.cs" Link="Metal/MetalPixelUpload.cs" />
+	</ItemGroup>
+</Project>

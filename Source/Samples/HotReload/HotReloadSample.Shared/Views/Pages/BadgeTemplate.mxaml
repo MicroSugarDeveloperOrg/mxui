@@ -1,0 +1,4 @@
+﻿<ControlTemplate xmlns="urn:mxui:drawing-template" xmlns:d="urn:mxui:drawing"
+                 TargetType="DrawingTemplatedControl">
+  <d:DrawingTextBlock Text="Template factory is reloadable" FontSize="18" />
+</ControlTemplate>

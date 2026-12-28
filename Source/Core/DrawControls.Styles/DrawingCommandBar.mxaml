@@ -1,0 +1,88 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.MergedDictionaries><ResourceInclude Source="DrawingToolBar.mxaml" /></ResourceDictionary.MergedDictionaries>
+  <!-- Standard CommandBar: content on the start side, commands (with the toolbar's overflow) on the end side. -->
+  <ControlTheme x:Key="{x:Type d:DrawingCommandBar}" TargetType="{x:Type d:DrawingCommandBar}" BasedOn="{StaticResource {x:Type d:DrawingToolBar}}">
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}">
+        <d:DrawingDockPanel>
+          <d:DrawingContentPresenter x:Name="PART_ContentPresenter" d:DrawingDockPanel.Dock="Left" VerticalAlignment="Center" Margin="8,0"
+                                     Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+          <d:DrawingToolBarPresenter x:Name="PART_ItemsPresenter" HorizontalAlignment="Right">
+            <d:DrawingButton x:Name="PART_OverflowButton" Content="⋯" d:DrawingControlText.AutomationNameKey="Toolbar.More" IsVisible="{TemplateBinding IsOverflowButtonVisible}"
+                             Width="{TemplateBinding OverflowButtonExtent}" Height="{TemplateBinding OverflowButtonExtent}" />
+            <d:DrawingToolBarPresenter.OverflowPopup>
+              <d:DrawingFlyout x:Name="PART_OverflowPopup" MinWidth="160" MaxWidth="320" MaxPopupHeight="320">
+                <d:DrawingScrollViewer MaxHeight="320">
+                  <d:DrawingScrollViewer.Content>
+                    <d:DrawingToolBarOverflowPresenter x:Name="PART_OverflowPresenter" Spacing="4" />
+                  </d:DrawingScrollViewer.Content>
+                </d:DrawingScrollViewer>
+              </d:DrawingFlyout>
+            </d:DrawingToolBarPresenter.OverflowPopup>
+          </d:DrawingToolBarPresenter>
+        </d:DrawingDockPanel>
+      </d:DrawingBorder>
+    </ControlTemplate></Setter>
+    <Setter Property="Spacing" Value="4" />
+  </ControlTheme>
+
+  <!-- Command buttons: Ant text-button look; icon over label (bottom), beside it (right), or icon only (collapsed / compact). -->
+  <ControlTheme x:Key="{x:Type d:DrawingCommandBarButton}" TargetType="{x:Type d:DrawingCommandBarButton}">
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingBorder Background="{TemplateBinding Background}" CornerRadius="{DynamicResource antd.corner-radius}" Padding="{TemplateBinding Padding}">
+        <d:DrawingStack x:Name="PART_Layout" Orientation="Vertical" Spacing="2" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <d:DrawingContentPresenter x:Name="PART_IconPresenter" Content="{TemplateBinding Icon}" HorizontalAlignment="Center" />
+          <d:DrawingTextBlock x:Name="PART_Label" Text="{TemplateBinding Label}" FontSize="12" HorizontalAlignment="Center" />
+        </d:DrawingStack>
+      </d:DrawingBorder>
+    </ControlTemplate></Setter>
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="Padding" Value="8,4" />
+    <Setter Property="MinWidth" Value="40" />
+    <Setter Property="Width" Value="{Binding ItemWidth, RelativeSource=Self}" />
+    <Style Selector="^:pointerover"><Setter Property="Background" Value="{DynamicResource antd.fill-tertiary}" /></Style>
+    <Style Selector="^:pressed"><Setter Property="Background" Value="{DynamicResource antd.fill}" /></Style>
+    <Style Selector="^:disabled"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /></Style>
+    <Style Selector="^:label-right /template/ d|DrawingStack#PART_Layout"><Setter Property="Orientation" Value="Horizontal" /><Setter Property="Spacing" Value="6" /></Style>
+    <Style Selector="^:overflow /template/ d|DrawingStack#PART_Layout"><Setter Property="Orientation" Value="Horizontal" /><Setter Property="Spacing" Value="8" /><Setter Property="HorizontalAlignment" Value="Left" /></Style>
+    <Style Selector="^:label-collapsed /template/ d|DrawingTextBlock#PART_Label"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^:compact /template/ d|DrawingTextBlock#PART_Label"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^:overflow /template/ d|DrawingTextBlock#PART_Label"><Setter Property="IsVisible" Value="True" /></Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type d:DrawingCommandBarToggleButton}" TargetType="{x:Type d:DrawingCommandBarToggleButton}">
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingBorder Background="{TemplateBinding Background}" CornerRadius="{DynamicResource antd.corner-radius}" Padding="{TemplateBinding Padding}">
+        <d:DrawingStack x:Name="PART_Layout" Orientation="Vertical" Spacing="2" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <d:DrawingContentPresenter x:Name="PART_IconPresenter" Content="{TemplateBinding Icon}" HorizontalAlignment="Center" />
+          <d:DrawingTextBlock x:Name="PART_Label" Text="{TemplateBinding Label}" FontSize="12" HorizontalAlignment="Center" />
+        </d:DrawingStack>
+      </d:DrawingBorder>
+    </ControlTemplate></Setter>
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="Padding" Value="8,4" />
+    <Setter Property="MinWidth" Value="40" />
+    <Setter Property="Width" Value="{Binding ItemWidth, RelativeSource=Self}" />
+    <Style Selector="^:pointerover"><Setter Property="Background" Value="{DynamicResource antd.fill-tertiary}" /></Style>
+    <Style Selector="^:checked"><Setter Property="Background" Value="{DynamicResource antd.selection}" /><Setter Property="Foreground" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^:disabled"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /></Style>
+    <Style Selector="^:label-right /template/ d|DrawingStack#PART_Layout"><Setter Property="Orientation" Value="Horizontal" /><Setter Property="Spacing" Value="6" /></Style>
+    <Style Selector="^:overflow /template/ d|DrawingStack#PART_Layout"><Setter Property="Orientation" Value="Horizontal" /><Setter Property="Spacing" Value="8" /><Setter Property="HorizontalAlignment" Value="Left" /></Style>
+    <Style Selector="^:label-collapsed /template/ d|DrawingTextBlock#PART_Label"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^:compact /template/ d|DrawingTextBlock#PART_Label"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^:overflow /template/ d|DrawingTextBlock#PART_Label"><Setter Property="IsVisible" Value="True" /></Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type d:DrawingCommandBarSeparator}" TargetType="{x:Type d:DrawingCommandBarSeparator}">
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingBorder Background="{DynamicResource antd.border}" />
+    </ControlTemplate></Setter>
+    <!-- 1px across the bar's direction: a vertical rule inline, a horizontal rule in the overflow list. -->
+    <Setter Property="MinWidth" Value="1" />
+    <Setter Property="MinHeight" Value="1" />
+    <Setter Property="Margin" Value="4,8" />
+    <Style Selector="^:overflow"><Setter Property="Margin" Value="0,4" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

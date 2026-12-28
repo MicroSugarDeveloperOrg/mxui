@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <RootNamespace>MicroSugar.Mxui.DrawControls.TreeDataGrid.Styles</RootNamespace>
+    <Description>Ant Design theme of the Mxui tree and table control.</Description>
+    <MxuiResourceIndexOutput>$(OutputPath)$(TargetFramework)/assets/DrawControls.TreeDataGrid.Styles.mxuiassets.json</MxuiResourceIndexOutput>
+    <MxuiCompilerMetadataIndexOutput>$(OutputPath)$(TargetFramework)/assets/DrawControls.TreeDataGrid.Styles.mxuimetadata.json</MxuiCompilerMetadataIndexOutput>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../DrawControls.TreeDataGrid/DrawControls.TreeDataGrid.csproj" />
+    <ProjectReference Include="../DrawControls.Styles/DrawControls.Styles.csproj" />
+    <MxuiResource Include="DrawingTreeDataGrid.mxaml" />
+    <MxuiXaml Include="DrawingTreeDataGrid.mxaml"><OutputFile>$(IntermediateOutputPath)DrawingTreeDataGridResources.g.cs</OutputFile><Namespace>MicroSugar.Mxui.DrawControls.TreeDataGrid.Styles</Namespace><ClassName>DrawingTreeDataGridResources</ClassName></MxuiXaml>
+  </ItemGroup>
+  <Import Project="../../../Build/Mxui.Drawing.Style.targets" />
+</Project>

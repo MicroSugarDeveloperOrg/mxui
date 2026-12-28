@@ -1,0 +1,27 @@
+<!--/-:msbuild-conditional:noEmit -->
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+	<PropertyGroup>
+		<TargetFramework>net10.0-browser</TargetFramework>
+		<OutputType>Exe</OutputType>
+		<RootNamespace>MxuiProject.Wasm</RootNamespace>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../MxuiPathNameToken.Shared/MxuiPathNameToken.Shared.csproj" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(MxuiSourceRoot)' == ''">
+		<PackageReference Include="Mxui.Wasm" Version="$(MxuiVersion)" />
+
+	</ItemGroup>
+	<ItemGroup Condition="'$(MxuiSourceRoot)' != ''">
+		<ProjectReference Include="$(MxuiSourceRoot)/Source/Bridges/Mxui.Wasm/Mxui.Wasm.csproj" />
+
+	</ItemGroup>
+	<ItemGroup Condition="'$(Configuration)' == 'Debug' and '$(PublishAot)' != 'true' and '$(RunAOTCompilation)' != 'true' and '$(MxuiEnableHotReload)' != 'false'">
+		<PackageReference Include="Mxui.HotReload" Version="$(MxuiVersion)" PrivateAssets="all" Condition="'$(MxuiSourceRoot)' == ''" />
+		<ProjectReference Include="$(MxuiSourceRoot)/Source/Core/Mxui.HotReload/Mxui.HotReload.csproj" Condition="'$(MxuiSourceRoot)' != ''" />
+	</ItemGroup>
+	<Import Project="$(MxuiSourceRoot)/Build/Mxui.HotReload.targets" Condition="'$(MxuiSourceRoot)' != ''" />
+	<PropertyGroup><MxuiHost>Wasm</MxuiHost><MxuiGpuSuffix>WebGL2</MxuiGpuSuffix></PropertyGroup>
+	<Import Project="../Build/Mxui.Render.targets" />
+</Project>

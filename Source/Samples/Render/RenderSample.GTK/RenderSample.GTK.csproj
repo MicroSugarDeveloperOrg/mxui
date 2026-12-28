@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0</TargetFramework>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\RenderSampleCore\RenderSampleCore.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.GTK/Mxui.GTK.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.GTK.Render/Mxui.GTK.Render.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.GTK.Render.OpenGL/Mxui.GTK.Render.OpenGL.csproj" />
+	</ItemGroup>
+</Project>

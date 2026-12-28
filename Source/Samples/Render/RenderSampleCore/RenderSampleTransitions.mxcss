@@ -1,0 +1,17 @@
+DrawingBorder.css-motion {
+    transition: opacity 400ms ease, background 400ms ease;
+    background: #1677ff;
+    opacity: 0.6;
+}
+DrawingBorder.css-motion:pointerover {
+    background: #52c41a;
+    opacity: 1;
+}
+
+@keyframes shared-css-pulse {
+    from { opacity: 1; }
+    to { opacity: 0.45; }
+}
+DrawingBorder.css-motion:pointerover {
+    animation: shared-css-pulse 0.8s ease-in-out infinite alternate both;
+}

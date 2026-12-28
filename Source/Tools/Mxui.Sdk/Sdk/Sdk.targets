@@ -1,0 +1,150 @@
+<Project>
+  <PropertyGroup>
+    <MxuiRenderMode Condition="'$(MxuiRenderMode)' == ''">Software</MxuiRenderMode>
+    <_MxuiEnabledPlatforms>$([System.Text.RegularExpressions.Regex]::Replace('$(MxuiPlatforms)', '\s+', ''))</_MxuiEnabledPlatforms>
+    <_MxuiUserOutputRoot Condition="'$(BaseOutputPath)' != '$(_MxuiPropsBaseOutputPath)'">$(BaseOutputPath)</_MxuiUserOutputRoot>
+    <_MxuiUserOutputRoot Condition="'$(OutputPath)' != '$(_MxuiPropsOutputPath)'">$(OutputPath)</_MxuiUserOutputRoot>
+    <MxuiOutputRoot Condition="'$(MxuiOutputRoot)' == ''">$(_MxuiUserOutputRoot)</MxuiOutputRoot>
+    <MxuiOutputRoot Condition="'$(MxuiOutputRoot)' == ''">$(MSBuildProjectDirectory)/bin/</MxuiOutputRoot>
+    <MxuiOutputRoot>$([MSBuild]::EnsureTrailingSlash('$(MxuiOutputRoot)'))</MxuiOutputRoot>
+    <OutputPath Condition="'$(MxuiUseSdkOutputPaths)' != 'false'">$(MxuiOutputRoot)$(MxuiPlatform)/$(Configuration)/$(MxuiRenderMode)/$(_MxuiWasmCompilationDirectory)$(_MxuiVulkanDirectory)</OutputPath>
+    <IntermediateOutputPath>$(_MxuiIntermediateOutputPath)</IntermediateOutputPath>
+    <!-- Mxui.Sdk projects are applications. Libraries use Microsoft.NET.Sdk. -->
+    <IsPackable Condition="'$(IsPackable)' == ''">false</IsPackable>
+    <!-- CPS cannot track source edits in libraries outside the solution. Let
+         MSBuild's incremental dependency checks run for source-mode F5 builds. -->
+    <DisableFastUpToDateCheck Condition="'$(MxuiSourceRoot)' != '' and '$(DisableFastUpToDateCheck)' == ''">true</DisableFastUpToDateCheck>
+  </PropertyGroup>
+  <!-- WinUI publishes precompiled code: the first window otherwise JITs its framework code on the UI thread
+       (about 1.25 s before the full Gallery's first frame). NativeAOT and an explicit setting win. -->
+  <PropertyGroup Condition="'$(MxuiPlatform)' == 'WinUI' and '$(PublishReadyToRun)' == '' and '$(PublishAot)' != 'true'">
+    <PublishReadyToRun>true</PublishReadyToRun>
+  </PropertyGroup>
+  <!-- Debug outputs link to the libraries of the package cache instead of copying them. MSBuild deletes a link before it
+       writes a file. The application's own content is always copied: a program that changes its appsettings.json in the
+       output must not change the source. Apple builds sign files in place, so they copy everything. -->
+  <PropertyGroup>
+    <MxuiUseHardLinks Condition="'$(MxuiUseHardLinks)' == '' and '$(Configuration)' == 'Debug' and '$(MxuiPlatform)' != 'iOS' and '$(MxuiPlatform)' != 'macOS' and !$([MSBuild]::IsOSPlatform('OSX'))">true</MxuiUseHardLinks>
+    <CreateHardLinksForCopyLocalIfPossible Condition="'$(MxuiUseHardLinks)' == 'true' and '$(CreateHardLinksForCopyLocalIfPossible)' == ''">true</CreateHardLinksForCopyLocalIfPossible>
+  </PropertyGroup>
+  <Import Project="References.targets" />
+  <Import Project="$(MxuiSourceRoot)/Source/Bridges/Mxui.WinUI/buildTransitive/Mxui.WinUI.targets" Condition="'$(MxuiPlatform)' == 'WinUI' and '$(MxuiSourceRoot)' != '' and '$(MxuiWinUIPublishTargetsImported)' != 'true'" />
+  <Import Project="Resources.targets" />
+  <Import Project="WasmCompilation.targets" />
+  <Import Project="HarmonyOS.targets" Condition="'$(MxuiPlatform)' == 'HarmonyOS'" />
+  <!-- NuGet compiler targets run inside the underlying SDK import. Filter their
+       input first, so they cannot add Compile items for inactive generated files. -->
+  <ItemGroup>
+    <_MxuiInactive Include="Platforms/**/*" Exclude="Platforms/$(MxuiPlatform)/**/*;$(_MxuiHapOutputs)" />
+    <MxuiXaml Remove="@(_MxuiInactive)" /><MxuiCss Remove="@(_MxuiInactive)" /><DrawingStyleSource Remove="@(_MxuiInactive)" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" Condition="'$(MxuiPlatform)' != 'Wasm'" />
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk.WebAssembly" Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiWasmCompilation)' != 'NativeAotLlvm'" />
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk.StaticWebAssets" Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiWasmCompilation)' == 'NativeAotLlvm'" />
+  <Import Project="WasmDebug.targets" />
+  <Import Project="WasmLaunch.targets" />
+  <Import Project="HostEnvironment.targets" />
+  <!-- The Apple manifest task tracks its input list separately from the path
+       property. Include explicit platform manifests so editing one invalidates
+       the compiled plist on incremental builds as well. -->
+  <Target Name="MxuiTrackAppleManifest" BeforeTargets="_CompileAppManifestInputs"
+          Condition="('$(MxuiPlatform)' == 'iOS' or '$(MxuiPlatform)' == 'macOS') and Exists('$(AppBundleManifest)')">
+    <ItemGroup><_CompileAppManifestInputFile Include="$(AppBundleManifest)" /></ItemGroup>
+  </Target>
+  <Import Project="$(MxuiSourceRoot)/Build/Mxui.Wasm.Startup.targets" Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiWasmStartupTargetsImported)' != 'true' and '$(MxuiSourceRoot)' != ''" />
+  <Import Project="Mxui.Wasm.Startup.targets" Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiWasmStartupTargetsImported)' != 'true' and '$(MxuiSourceRoot)' == ''" />
+  <!-- A freshly selected VS host/mode may lack package imports at evaluation.
+       Besides WinUI XAML, AndroidX needs its imported Java library rules.
+       Restore and evaluate a new project instance once; never use stale rules. -->
+  <PropertyGroup>
+    <_MxuiMissingHostImports Condition="'$(MxuiPlatform)' == 'WinUI' and '$(MarkupCompilePass1DependsOn)' == ''">true</_MxuiMissingHostImports>
+    <_MxuiMissingHostImports Condition="'$(MxuiPlatform)' == 'Android' and '$(MxuiEnableDefaultReferences)' != 'false' and '$(AndroidFragmentType)' != 'AndroidX.Fragment.App.Fragment'">true</_MxuiMissingHostImports>
+    <_MxuiMissingHostImports Condition="'$(MxuiPlatform)' == 'Wasm' and '$(IsRidAgnostic)' != 'true'">true</_MxuiMissingHostImports>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(BuildingInsideVisualStudio)' == 'true' and '$(DesignTimeBuild)' != 'true' and '$(_MxuiRestoredIdeBuild)' != 'true' and ('$(_MxuiMissingPackageImports)' == 'true' or '$(_MxuiMissingHostImports)' == 'true')">
+    <BuildDependsOn>MxuiRestoreIdeBuild</BuildDependsOn>
+  </PropertyGroup>
+  <Target Name="MxuiRestoreIdeBuild">
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Restore"
+             RemoveProperties="Platform;ExcludeRestorePackageImports;MSBuildIsRestoring;IsRestoring"
+             Properties="MxuiPlatform=$(MxuiPlatform);MxuiRenderMode=$(MxuiRenderMode);MxuiArchitecture=$(MxuiArchitecture);Platform=$(PlatformTarget);BuildingInsideVisualStudio=false" />
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Build"
+             RemoveProperties="Platform;ExcludeRestorePackageImports;MSBuildIsRestoring;IsRestoring"
+             Properties="MxuiPlatform=$(MxuiPlatform);MxuiRenderMode=$(MxuiRenderMode);MxuiArchitecture=$(MxuiArchitecture);Platform=$(PlatformTarget);_MxuiRestoredIdeBuild=true" />
+  </Target>
+  <!-- SDK defaults and user items are now known. Remove inactive platform items
+       before discovery, resource processing, XAML compilation and restore. -->
+  <ItemGroup>
+    <Compile Remove="@(_MxuiInactive)" /><None Remove="@(_MxuiInactive)" /><Content Remove="@(_MxuiInactive)" />
+    <EmbeddedResource Remove="@(_MxuiInactive)" /><Page Remove="@(_MxuiInactive)" /><ApplicationDefinition Remove="@(_MxuiInactive)" />
+    <AndroidResource Remove="@(_MxuiInactive)" /><AndroidAsset Remove="@(_MxuiInactive)" /><BundleResource Remove="@(_MxuiInactive)" />
+    <InterfaceDefinition Remove="@(_MxuiInactive)" /><ImageAsset Remove="@(_MxuiInactive)" /><AtlasTexture Remove="@(_MxuiInactive)" />
+    <CoreMLModel Remove="@(_MxuiInactive)" /><Metal Remove="@(_MxuiInactive)" /><SceneKitAsset Remove="@(_MxuiInactive)" />
+    <AndroidJavaSource Remove="@(_MxuiInactive)" /><AndroidLibrary Remove="@(_MxuiInactive)" /><AndroidNativeLibrary Remove="@(_MxuiInactive)" />
+    <MxuiXaml Remove="@(_MxuiInactive)" /><MxuiCss Remove="@(_MxuiInactive)" /><DrawingStyleSource Remove="@(_MxuiInactive)" />
+    <None Include="@(_MxuiInactive)" Exclude="@(None)" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" Pack="false" />
+    <Compile Update="@(MxuiXaml->'%(RootDir)%(Directory)%(Filename).cs')" DependentUpon="%(Filename).mxaml" />
+  </ItemGroup>
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants);MXUI_SINGLE_PROJECT;MXUI_$([System.String]::Copy('$(MxuiPlatform)').ToUpperInvariant())</DefineConstants>
+    <DefineConstants Condition="'$(MxuiRenderMode)' == 'NativeGpu' or '$(MxuiRenderMode)' == 'SkiaGpu'">$(DefineConstants);MXUI_RENDER_GPU</DefineConstants>
+    <DefineConstants Condition="'$(MxuiRenderMode)' == 'SkiaSoftware' or '$(MxuiRenderMode)' == 'SkiaGpu'">$(DefineConstants);MXUI_RENDER_SKIA</DefineConstants>
+    <DefineConstants Condition="'$(MxuiRenderMode)' == 'Dom'">$(DefineConstants);MXUI_RENDER_DOM</DefineConstants>
+    <DefineConstants Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiWasmCompilation)' == 'NativeAotLlvm'">$(DefineConstants);MXUI_WASM_NATIVEAOT_LLVM</DefineConstants>
+    <DefineConstants Condition="'$(MxuiEnableVulkan)' == 'true'">$(DefineConstants);MXUI_RENDER_VULKAN</DefineConstants>
+  </PropertyGroup>
+  <Import Project="$(MxuiExtensionsSourceRoot)/Build/Mxui.Vulkan.MoltenVk.targets" Condition="'$(MxuiSourceRoot)' != '' and '$(MxuiExtensionsSourceRoot)' != '' and '$(MxuiEnableVulkan)' == 'true' and ('$(MxuiPlatform)' == 'macOS' or '$(MxuiPlatform)' == 'iOS')" />
+  <Import Project="$(MxuiSourceRoot)/Build/Mxui.Drawing.Style.targets" Condition="'$(MxuiSourceRoot)' != ''" />
+  <Import Project="$(MxuiSourceRoot)/Build/Mxui.HotReload.targets" Condition="'$(MxuiSourceRoot)' != '' and '$(MxuiEnableHotReload)' == 'true'" />
+  <!-- Without mainAssembly the browser host picks the first manifest in the
+       output directory, which may belong to a referenced rendering library. -->
+  <Target Name="MxuiWasmRuntimeConfig" BeforeTargets="ProvideDefaultUserRuntimeConfig"
+          Condition="'$(MxuiPlatform)' == 'Wasm' and !Exists('$(UserRuntimeConfig)')">
+    <PropertyGroup><UserRuntimeConfig>$(IntermediateOutputPath)Mxui.browser.runtimeconfig.template.json</UserRuntimeConfig></PropertyGroup>
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <WriteLinesToFile File="$(UserRuntimeConfig)" Overwrite="true" WriteOnlyWhenDifferent="true"
+                     Lines="{ &quot;wasmHostProperties&quot;: { &quot;mainAssembly&quot;: &quot;$(TargetFileName)&quot;, &quot;perHostConfig&quot;: [{ &quot;name&quot;: &quot;browser&quot;, &quot;host&quot;: &quot;browser&quot; }] } }" />
+  </Target>
+  <!-- ResolvePackageAssets can add transitive references before assignment.
+       Keep a child platform selected by MSBuild, and only isolate unmapped references. -->
+  <Target Name="MxuiIsolateProjectReferencePlatform" AfterTargets="AssignProjectConfiguration">
+    <ItemGroup>
+      <ProjectReferenceWithConfiguration Condition="'%(ProjectReferenceWithConfiguration.SetPlatform)' == ''">
+        <GlobalPropertiesToRemove>%(ProjectReferenceWithConfiguration.GlobalPropertiesToRemove);Platform</GlobalPropertiesToRemove>
+      </ProjectReferenceWithConfiguration>
+    </ItemGroup>
+  </Target>
+  <Import Project="BuildExternalProjectReferences.targets" />
+  <!-- WinUI builds a temporary assembly before CoreCompile. Shared MXAML must
+       already exist when that assembly compiles the application's partials. -->
+  <Target Name="MxuiPrepareWinUISharedMarkup" BeforeTargets="MarkupCompilePass1" DependsOnTargets="GenerateDrawingStyles"
+          Condition="'$(MxuiPlatform)' == 'WinUI' and '$(DesignTimeBuild)' != 'true'" />
+  <Target Name="MxuiValidateSingleProject" BeforeTargets="PrepareForBuild;CollectPackageReferences">
+    <Error Code="MXUISDK001" Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(MxuiPlatform)', '^(WinForms|WinUI|GTK3|GTK4|Android|iOS|macOS|Wasm|HarmonyOS|LinuxDrm)$'))" Text="Unknown MxuiPlatform '$(MxuiPlatform)'." />
+    <Error Code="MXUISDK002" Condition="'$(MxuiPlatform)' != '$(_MxuiSelectedPlatform)'" Text="Set MxuiPlatform before SDK imports, using -p:MxuiPlatform, the IDE Platform, or Mxui.Platform.props." />
+    <Error Code="MXUISDK003" Condition="!$([System.String]::Copy(';$(_MxuiEnabledPlatforms);').Contains(';$(MxuiPlatform);'))" Text="MxuiPlatform '$(MxuiPlatform)' is not enabled in MxuiPlatforms." />
+    <Error Code="MXUISDK004" Condition="('$(_MxuiSelectedTargetFramework)' != 'net10.0' and '$(_MxuiSelectedTargetFramework)' != 'net11.0') or '$(MxuiTargetFramework)' != '$(_MxuiSelectedTargetFramework)'"
+           Text="Set MxuiTargetFramework to net10.0 or net11.0 before SDK imports, using -p:MxuiTargetFramework, Directory.Build.props, or Mxui.Platform.props." />
+    <Error Code="MXUISDK004" Condition="'$(TargetFrameworks)' != '' or ('$(TargetFramework)' != '$(_MxuiExpectedFramework)' and !('$(MxuiPlatform)' == 'WinForms' and $([System.Text.RegularExpressions.Regex]::IsMatch('$(TargetFramework)', '^$([System.Text.RegularExpressions.Regex]::Escape('$(_MxuiExpectedFramework)'))[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$'))))" Text="Mxui.Sdk selects one host per build. Expected '$(_MxuiExpectedFramework)' for $(MxuiPlatform); WinForms also accepts an explicitly versioned Windows target." />
+    <Error Code="MXUISDK005" Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(MxuiRenderMode)', '^(Software|NativeGpu|SkiaSoftware|SkiaGpu|Dom)$'))" Text="Unknown MxuiRenderMode '$(MxuiRenderMode)'." />
+    <Error Code="MXUISDK010" Condition="'$(MxuiRenderMode)' == 'Dom' and '$(MxuiPlatform)' != 'Wasm'" Text="DOM presentation is available only on Wasm." />
+    <Error Code="MXUISDK007" Condition="'$(MxuiRenderMode)' != '$(_MxuiSelectedRenderMode)'" Text="Set MxuiRenderMode in Mxui.Platform.props or -p:MxuiRenderMode before SDK imports so restore and render-mode caches remain isolated." />
+    <Error Code="MXUISDK008" Condition="('$(MxuiPlatform)' == 'WinForms' or '$(MxuiPlatform)' == 'WinUI') and (!$([System.Text.RegularExpressions.Regex]::IsMatch('$(MxuiArchitecture)', '^(?i:x64|x86|arm64)$')) or '$(RuntimeIdentifier)' != 'win-$(MxuiArchitecture)' or '$(PlatformTarget)' != '$(MxuiArchitecture)')" Text="MxuiArchitecture='$(MxuiArchitecture)', PlatformTarget='$(PlatformTarget)' and RuntimeIdentifier='$(RuntimeIdentifier)' must select the same supported Windows CPU architecture (x64, x86 or ARM64)." />
+    <Error Code="MXUISDK009" Condition="'$(MxuiEnableVulkan)' == 'true' and '$(MxuiPlatform)' == 'Wasm'" Text="Vulkan is an optional native 3D backend and is not available on Wasm. Disable MxuiEnableVulkan explicitly; no backend fallback is performed." />
+    <!-- Report a default reference that this release does not publish before NuGet fails with NU1101. -->
+    <ItemGroup Condition="'$(MxuiSourceRoot)' == '' and '$(_MxuiHasPublishedPackageList)' == 'true'">
+      <_MxuiUnpublishedLibrary Remove="@(_MxuiUnpublishedLibrary)" />
+      <_MxuiUnpublishedLibrary Include="@(_MxuiFoundation)" Exclude="$(_MxuiPublishedPackages)" />
+      <_MxuiUnpublishedLibrary Include="@(_MxuiExtension)" Exclude="$(_MxuiPublishedPackages)" Condition="'$(_MxuiExplicitExtensionsVersion)' != 'true'" />
+    </ItemGroup>
+    <Error Code="MXUISDK005" Condition="'$(MxuiPlatform)' == 'LinuxDrm' and ('$(MxuiRenderMode)' != 'Software' or '$(MxuiEnableVulkan)' == 'true')" Text="LinuxDrm supports software rendering only." />
+    <Error Code="MXUISDK012" Condition="'@(_MxuiUnpublishedLibrary)' != ''"
+           Text="Mxui $(MxuiVersion) does not publish @(_MxuiUnpublishedLibrary, ', '), required by $(MxuiPlatform) with MxuiRenderMode=$(MxuiRenderMode). Select another MxuiRenderMode or a newer MxuiVersion, or set MxuiSourceRoot to use source project references." />
+  </Target>
+  <Import Project="CleanOtherTargets.targets" />
+  <Target Name="MxuiDescribeTarget" DependsOnTargets="MxuiValidateSingleProject">
+    <Message Importance="high" Text="Mxui $(MxuiPlatform): $(TargetFramework), $(MxuiRenderMode), CPU=$(PlatformTarget), RID=$(RuntimeIdentifier), obj=$(MSBuildProjectExtensionsPath), output=$(OutputPath)" />
+    <Message Importance="high" Text="Host=$(MxuiHostOS), local Run supported=$(MxuiCanRunOnCurrentHost). This describes host compatibility, not installed dependencies or F5 validation." />
+    <Message Importance="high" Text="Requirements: $(MxuiRunRequirements)" />
+  </Target>
+</Project>

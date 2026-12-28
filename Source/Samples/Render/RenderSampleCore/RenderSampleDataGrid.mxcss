@@ -1,0 +1,6 @@
+.grid-status { text-foreground: resource(antd.primary); }
+/* DataGrid theming through page styles layered on the built-in theme (no template copy): :odd/:even striping,
+   the frozen pane and a column style class. The Amount column adds the "amount" class through CellStyleClasses. */
+DrawingDataGridRow:even:not(:selected):not(:pointerover) { background: resource(antd.fill-tertiary); }
+DrawingDataGridCell.amount { foreground: resource(antd.primary); }
+DrawingDataGridCell:frozen:not(:selected):not(:current) { background: resource(antd.fill-tertiary); }

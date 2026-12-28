@@ -1,0 +1,19 @@
+<ControlTheme xmlns="urn:mxui:drawing-theme" TargetType="DrawingTextBox"
+              TemplateFactory="global::MicroSugar.Mxui.RenderSample.RenderSampleTextBoxTemplate.Create">
+  <ControlTheme.Resources>
+    <ResourceDictionary>
+      <Brush xmlns="urn:mxui:drawing" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Key="sample.editor-caret">#1677ff</Brush>
+    </ResourceDictionary>
+  </ControlTheme.Resources>
+  <Setter Property="background"><Setter.Value>
+    <SolidColorBrush xmlns="using:MicroSugar.Mxui.Media" Color="#ffffff"/>
+  </Setter.Value></Setter>
+  <Setter Property="BorderBrush" Value="#d9d9d9" />
+  <Setter Property="BorderThickness" Value="1" />
+  <Setter Property="editor-foreground" Value="#192330" />
+  <Setter Property="caret-brush" Value="{DynamicResource sample.editor-caret}" />
+  <Setter Property="placeholder-brush" Value="#696f78" />
+  <Setter Property="font-size"><Setter.Value>
+    <x:Double xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">14</x:Double>
+  </Setter.Value></Setter>
+</ControlTheme>

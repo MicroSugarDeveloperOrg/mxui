@@ -1,0 +1,244 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<IsAotCompatible>true</IsAotCompatible>
+		<RootNamespace>MicroSugar.Mxui.RenderSample</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Mvvm" />
+		<MxuiXaml Include="Views/Pages/RenderSampleCursors.mxaml" PageCss="$(MSBuildThisFileDirectory)Views/Pages/RenderSampleCursors.mxcss" />
+		<MxuiXaml Include="Views/Windows/ShapedWidgetWindow.mxaml" PageCss="$(MSBuildThisFileDirectory)Views/Windows/ShapedWidgetWindow.mxcss" />
+		<MxuiXaml Include="Views/Windows/TitleBarSampleWindow.mxaml" PageCss="$(MSBuildThisFileDirectory)Views/Windows/TitleBarSampleWindow.mxcss" />
+		<EmbeddedResource Include="Resources/WidgetBubble.png" LogicalName="Mxui.WidgetBubble.png" />
+		<EmbeddedResource Include="Resources/WidgetAlternate.png" LogicalName="Mxui.WidgetAlternate.png" />
+
+		<Compile Include="../../Shared/Effects/EffectsSample.cs" Link="Effects/EffectsSample.cs" />
+		<Compile Include="../../Shared/CssColors/CssColorSampleModel.cs" Link="CssColors/CssColorSampleModel.cs" />
+		<MxuiCss Include="../../Shared/Effects/EffectsMotion.mxcss">
+			<OutputFile>$(IntermediateOutputPath)EffectsMotion.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.SampleEffects</Namespace>
+			<ClassName>EffectsMotion</ClassName>
+		</MxuiCss>
+		<MxuiXaml Include="RenderSampleShapes.mxaml">
+			<OutputFile>$(IntermediateOutputPath)RenderSampleShapes.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleShapes</ClassName>
+			<PageCss>$(MSBuildThisFileDirectory)RenderSampleShapes.mxcss</PageCss>
+		</MxuiXaml>
+		<MxuiXaml Include="RenderSampleComposition.mxaml">
+			<OutputFile>$(IntermediateOutputPath)RenderSampleComposition.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleComposition</ClassName>
+			<PageCss>$(MSBuildThisFileDirectory)RenderSampleComposition.mxcss</PageCss>
+		</MxuiXaml>
+		<MxuiXaml Include="RenderSamplePageTransitions.mxaml">
+			<OutputFile>$(IntermediateOutputPath)RenderSamplePageTransitions.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSamplePageTransitions</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="RenderSampleOverlayTree.mxaml">
+			<OutputFile>$(IntermediateOutputPath)RenderSampleOverlayTree.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleOverlayTree</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="RenderSampleValueControls.mxaml">
+			<OutputFile>$(IntermediateOutputPath)RenderSampleValueControls.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleValueControls</ClassName>
+			<PageCss>$(MSBuildThisFileDirectory)RenderSampleValueControls.mxcss</PageCss>
+		</MxuiXaml>
+		<MxuiXaml Include="RenderSampleMobileForm.mxaml;RenderSampleGalleryWindow.mxaml;RenderSampleGalleryPage.mxaml;RenderSampleMultiSurfaceWindow.mxaml;RenderSampleCommands.mxaml;RenderSampleScrollViewer.mxaml;RenderSampleTreeSelection.mxaml;RenderSamplePagination.mxaml;RenderSampleTransitionContent.mxaml;RenderSampleFunctionalParts.mxaml">
+
+			<OutputFile>$(IntermediateOutputPath)%(Filename).g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>%(Filename)</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="RenderSampleAccessKeys.mxaml">
+			<OutputFile>$(IntermediateOutputPath)RenderSampleAccessKeys.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleAccessKeys</ClassName>
+			<PageCss>$(MSBuildThisFileDirectory)RenderSampleAccessKeys.mxcss</PageCss>
+		</MxuiXaml>
+		<MxuiXaml Include="RenderSampleTransitions.mxaml">
+			<OutputFile>$(IntermediateOutputPath)RenderSampleTransitions.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleTransitions</ClassName>
+			<PageCss>$(MSBuildThisFileDirectory)RenderSampleTransitions.mxcss</PageCss>
+		</MxuiXaml>
+		<MxuiXaml Include="RenderSampleItemsPanels.mxaml">
+			<OutputFile>$(IntermediateOutputPath)RenderSampleItemsPanels.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleItemsPanels</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="RenderSampleDataTemplates.mxaml">
+			<OutputFile>$(IntermediateOutputPath)RenderSampleDataTemplates.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleDataTemplates</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="RenderSampleStyleCompatibility.mxaml">
+			<OutputFile>$(IntermediateOutputPath)RenderSampleStyleCompatibility.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleStyleCompatibility</ClassName>
+			<PageCss>$(MSBuildThisFileDirectory)../../Shared/CssColors/CssColors.mxcss</PageCss>
+		</MxuiXaml>
+		<MxuiXaml Include="RenderSampleControlLibrary.mxaml">
+			<OutputFile>$(IntermediateOutputPath)RenderSampleControlLibrary.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleControlLibrary</ClassName>
+		</MxuiXaml>
+		<ProjectReference Include="../../../Core/Controls/Controls.csproj" />
+		<ProjectReference Include="../../../Core/Mxui.Markups/Mxui.Markups.csproj" />
+		<ProjectReference Include="../../../Core/DrawControls/DrawControls.csproj" />
+		<ProjectReference Include="../../../Core/DrawControls.Styles/DrawControls.Styles.csproj" />
+		<ProjectReference Include="../../../Core/Render/Render.csproj" />
+		<!--
+      编译器是**构建期工具**：这里只借它保证构建顺序；公共 targets 构建工具后直接批量调用 DLL，
+      不再逐文件 dotnet run。它绝不该进入任何宿主的运行期闭包。
+
+      ⚠️ 只写 ReferenceOutputAssembly="false" 是不够的 —— 它只挡「编译期引用」，
+         **挡不住「引用方要不要连它的输出一起收」**。后者的判定条件是 Private：
+
+           Microsoft.Common.CurrentVersion.targets 的 _GetCopyToOutputDirectoryItemsFromTransitiveProjectReferences
+             Condition="... and '%(_MSBuildProjectReferenceExistent.Private)' != 'false' ..."
+
+         于是编译器工程作为 Exe，会顺流把两样东西带进**所有引用方**（含 iOS/macOS 应用）的输出与发布列表：
+
+           · apphost        —— Microsoft.NET.Sdk.targets 以 None + CopyToOutputDirectory=PreserveNewest
+                                登记 $(AppHostIntermediatePath)，即
+                                .vs/Intermediate/Mxui.Drawing.Css.Compiler/Debug/net10.0/apphost
+           · runtimeconfig  —— 同文件的目标名就直说了：
+                                AddDepsJsonAndRuntimeConfigToCopyItemsForReferencingProjects
+
+        这两样在 iOS/macOS 包里毫无意义（应用由 UIKit/AppKit 启动，根本没有 dotnet 宿主进程），
+        于是 Apple SDK 在 ComputeBundleLocation 里报：
+          "The file '...' does not specify a 'PublishFolderType' metadata,
+           and a default value could not be calculated. The file will not be copied to the app bundle."
+
+        补上 Private="false" 后该通道关闭，两条警告消失。
+
+      ⚠️ Private 不影响构建顺序：ResolveProjectReferences 卡的是 BuildReference（默认 true），
+         Private 只管 copy-local / 内容传递。所以工具仍会先被构建。
+    -->
+		<ProjectReference Include="../../../Tools/Mxui.Drawing.Css.Compiler/Mxui.Drawing.Css.Compiler.csproj" ReferenceOutputAssembly="false" Private="false" />
+	</ItemGroup>
+	<ItemGroup>
+		<EmbeddedResource Include="Assets/image-demo.rgba.zlib" LogicalName="MicroSugar.Mxui.RenderSample.Assets.ImageDemoRgba" />
+		<EmbeddedResource Include="Assets/image-demo.png" LogicalName="MicroSugar.Mxui.RenderSample.Assets.render-sample.image-demo" />
+	</ItemGroup>
+	<ItemGroup>
+
+		<MxuiXaml Include="RenderSampleApp.mxaml">
+			<OutputFile>$(IntermediateOutputPath)RenderSampleApp.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleApp</ClassName>
+		</MxuiXaml>
+		<MxuiCss Include="RenderSampleAppearance.mxcss">
+
+			<OutputFile>$(IntermediateOutputPath)RenderSampleAppearance.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleAppearance</ClassName>
+		</MxuiCss>
+
+		<MxuiXaml Include="RenderSampleButtonTheme.mxaml">
+
+			<OutputFile>$(IntermediateOutputPath)RenderSampleButtonTheme.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleButtonTheme</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="RenderSampleButtonTemplate.mxaml">
+			<OutputFile>$(IntermediateOutputPath)RenderSampleButtonTemplate.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleButtonTemplate</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="RenderSampleScrollingTextAreaTemplate.mxaml">
+			<OutputFile>$(IntermediateOutputPath)RenderSampleScrollingTextAreaTemplate.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleScrollingTextAreaTemplate</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="RenderSampleTwoPartListTemplate.mxaml">
+			<OutputFile>$(IntermediateOutputPath)RenderSampleTwoPartListTemplate.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleTwoPartListTemplate</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="RenderSampleHeaderListTemplate.mxaml">
+			<OutputFile>$(IntermediateOutputPath)RenderSampleHeaderListTemplate.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleHeaderListTemplate</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="RenderSampleTextBoxTemplate.mxaml">
+			<OutputFile>$(IntermediateOutputPath)RenderSampleTextBoxTemplate.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleTextBoxTemplate</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="RenderSampleTextBoxTheme.mxaml">
+
+			<OutputFile>$(IntermediateOutputPath)RenderSampleTextBoxTheme.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleTextBoxTheme</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="RenderSampleScene.mxaml">
+
+			<OutputFile>$(IntermediateOutputPath)RenderSampleScene.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleScene</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="RenderSampleWindow.mxaml">
+
+			<OutputFile>$(IntermediateOutputPath)RenderSampleWindow.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleWindow</ClassName>
+			<PageCss>$(MSBuildThisFileDirectory)RenderSampleWindow.mxcss</PageCss>
+		</MxuiXaml>
+		<MxuiXaml Include="RenderSampleUserControl.mxaml">
+
+			<OutputFile>$(IntermediateOutputPath)RenderSampleUserControl.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleUserControl</ClassName>
+			<PageCss>$(MSBuildThisFileDirectory)RenderSampleUserControl.mxcss</PageCss>
+		</MxuiXaml>
+		<MxuiXaml Include="RenderSampleDrawingUserControl.mxaml">
+
+			<OutputFile>$(IntermediateOutputPath)RenderSampleDrawingUserControl.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleDrawingUserControl</ClassName>
+			<PageCss>$(MSBuildThisFileDirectory)RenderSampleDrawingUserControl.mxcss</PageCss>
+		</MxuiXaml>
+
+	</ItemGroup>
+	<ItemGroup>
+		<MxuiXaml Include="RenderSampleMenus.mxaml">
+			<OutputFile>$(IntermediateOutputPath)RenderSampleMenus.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleMenus</ClassName>
+		</MxuiXaml>
+	</ItemGroup>
+	<ItemGroup>
+		<MxuiXaml Include="RenderSampleDataGrid.mxaml">
+			<OutputFile>$(IntermediateOutputPath)RenderSampleDataGrid.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>RenderSampleDataGrid</ClassName>
+			<PageCss>$(MSBuildThisFileDirectory)RenderSampleDataGrid.mxcss</PageCss>
+		</MxuiXaml>
+		<MxuiXaml Include="RenderSampleSwitch.mxaml;RenderSampleInputPrimitives.mxaml;RenderSampleNumericInput.mxaml;RenderSampleDateTimeInput.mxaml;RenderSampleLayoutPanels.mxaml">
+			<OutputFile>$(IntermediateOutputPath)%(Filename).g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.RenderSample</Namespace>
+			<ClassName>%(Filename)</ClassName>
+		</MxuiXaml>
+		<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+			<_Parameter1>WinForms.Render.Tests</_Parameter1>
+		</AssemblyAttribute>
+		<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+			<_Parameter1>GTK.Render.Tests</_Parameter1>
+		</AssemblyAttribute>
+		<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+			<_Parameter1>Core.ContractTests</_Parameter1>
+		</AssemblyAttribute>
+		<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+			<_Parameter1>NativeAot.Tests</_Parameter1>
+		</AssemblyAttribute>
+	</ItemGroup>
+	<Import Project="../../../../Build/Mxui.Drawing.Style.targets" />
+	<ItemGroup>
+		<ProjectReference Include="../../../Core/Mxui.Imaging/Mxui.Imaging.csproj" />
+	</ItemGroup>
+</Project>

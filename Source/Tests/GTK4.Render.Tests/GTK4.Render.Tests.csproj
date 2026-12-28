@@ -1,0 +1,50 @@
+<Project>
+	<Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+	<Import Project="$(BuildToolsDirectory)Directory.build.common.test.props" />
+	<PropertyGroup>
+		<!-- GTK3 and GTK4 have separate bindings and must not share test outputs. -->
+	</PropertyGroup>
+	<ItemGroup>
+    <Compile Include="../Shared/ScopedThemeChecks.cs" Link="Shared/ScopedThemeChecks.cs" />
+		<Compile Include="../Shared/ColorFilterPixelContract.cs" Link="Shared/ColorFilterPixelContract.cs" />
+		<Compile Include="../Shared/PixelEffectPixelContract.cs" Link="Shared/PixelEffectPixelContract.cs" />
+		<Compile Include="../Shared/TextLineEndContract.cs" Link="Shared/TextLineEndContract.cs" />
+		<PackageReference Include="Microsoft.NET.Test.Sdk" />
+		<PackageReference Include="MSTest.TestAdapter" />
+		<PackageReference Include="MSTest.TestFramework" />
+		<ProjectReference Include="../../Bridges/Mxui.GTK4.Render/Mxui.GTK4.Render.csproj" />
+		<ProjectReference Include="../../Bridges/Mxui.GTK4.Render.OpenGL/Mxui.GTK4.Render.OpenGL.csproj" />
+		<ProjectReference Include="../../Core/DrawControls.Styles/DrawControls.Styles.csproj" />
+		<ProjectReference Include="../../Samples/Render/RenderSampleCore/RenderSampleCore.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<Compile Include="../Shared/DrawingContextAssertions.cs" Link="DrawingContextAssertions.cs" />
+		<Compile Include="../Shared/GtkRasterFrameTests.cs" Link="GtkRasterFrameTests.cs" />
+		<Compile Include="../Shared/GtkHanFallbackTests.cs" Link="GtkHanFallbackTests.cs" />
+		<Compile Include="../Shared/GtkGridBackgroundTests.cs" Link="GtkGridBackgroundTests.cs" />
+		<Compile Include="../Shared/GtkWindowDialogTests.cs" Link="GtkWindowDialogTests.cs" />
+	</ItemGroup>
+	<Import Project="../Shared/ProjectGtkGpuInteractionTestShared/ProjectGtkGpuInteractionTestShared.projitems" Label="Shared" />
+	<Import Project="../Shared/ProjectGpuCapabilityTestShared/ProjectGpuCapabilityTestShared.projitems" Label="Shared" />
+	<Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+	<PropertyGroup>
+		<DefineConstants>$(DefineConstants);MXUI_TEST_GTK4</DefineConstants>
+	</PropertyGroup>
+	<ItemGroup>
+		<Compile Include="../Shared/MountedTextSnapshot.cs" Link="MountedTextSnapshot.cs" />
+	</ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/TextLayoutAccessContract.cs" Link="TestSupport/TextLayoutAccessContract.cs" />
+    <ProjectReference Include="../../Core/DrawControls/DrawControls.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/GTK4.Render.Tests/Gtk4TestFrames.Shared.cs" Link="Shared/Gtk4TestFrames.Shared.cs" />
+    <Compile Include="../Shared/GTK4.Render.Tests/GtkGpuInteractionTests.cs" Link="Shared/GtkGpuInteractionTests.cs" />
+    <Compile Include="../Shared/ProjectGtkGpuInteractionTestShared/GtkGpuInteractionTests.Shared.cs" Link="Shared/GtkGpuInteractionTests.Shared.cs" />
+  </ItemGroup>
+    <Import Project="../Shared/ProjectImageCodecTestShared/ProjectImageCodecTestShared.projitems" Label="Shared" />
+</Project>

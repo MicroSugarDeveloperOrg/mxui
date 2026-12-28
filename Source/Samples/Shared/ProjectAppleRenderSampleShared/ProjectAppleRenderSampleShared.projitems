@@ -1,0 +1,16 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <HasSharedItems>true</HasSharedItems>
+    <Sharedab2d1e63-5ce0-4997-a97d-76217613e362>ab2d1e63-5ce0-4997-a97d-76217613e362</Sharedab2d1e63-5ce0-4997-a97d-76217613e362>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>ProjectAppleRenderSampleShared</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)AppleRenderSampleMode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)iOS.Main.cs" Condition="'$(MXApplePlatform)' == 'iOS' or '$(PlatformKind)' == 'iOS'" />
+    <Compile Include="$(MSBuildThisFileDirectory)iOS.AppDelegate.cs" Condition="'$(MXApplePlatform)' == 'iOS' or '$(PlatformKind)' == 'iOS'" />
+    <Compile Include="$(MSBuildThisFileDirectory)macOS.Main.cs" Condition="'$(MXApplePlatform)' == 'macOS' or '$(PlatformKind)' == 'macOS'" />
+    <Compile Include="$(MSBuildThisFileDirectory)macOS.AppDelegate.cs" Condition="'$(MXApplePlatform)' == 'macOS' or '$(PlatformKind)' == 'macOS'" />
+  </ItemGroup>
+</Project>

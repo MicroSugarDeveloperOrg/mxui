@@ -1,0 +1,7 @@
+[
+  { "id": "usercontrol", "title": "Mxui UserControl", "defaultName": "UserControl", "extension": ".mxaml", "files": ["MxuiItem.mxaml", "MxuiItem.cs"] },
+  { "id": "styles", "title": "Mxui XAML Styles", "defaultName": "Styles", "extension": ".mxaml", "files": ["MxuiItem.mxaml"] },
+  { "id": "css", "title": "Mxui CSS Styles", "defaultName": "Styles", "extension": ".mxcss", "files": ["MxuiItem.mxcss"] },
+  { "id": "resources", "title": "Mxui Resource Dictionary", "defaultName": "Resources", "extension": ".mxaml", "files": ["MxuiItem.mxaml"] },
+  { "id": "theme", "title": "Mxui Control Theme", "defaultName": "ControlTheme", "extension": ".mxaml", "files": ["MxuiItem.mxaml"] }
+]

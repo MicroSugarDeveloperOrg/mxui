@@ -1,0 +1,143 @@
+<Solution>
+  <Configurations>
+<!--#if (UseWinForms) -->
+    <Platform Name="WinForms" />
+    <Platform Name="WinForms-Software" />
+    <Platform Name="WinForms-NativeGpu" />
+    <Platform Name="WinForms-SkiaSoftware" />
+    <Platform Name="WinForms-SkiaGpu" />
+<!--#endif -->
+<!--#if (UseWinUI) -->
+    <Platform Name="WinUI" />
+    <Platform Name="WinUI-Software" />
+    <Platform Name="WinUI-NativeGpu" />
+    <Platform Name="WinUI-SkiaSoftware" />
+    <Platform Name="WinUI-SkiaGpu" />
+<!--#endif -->
+<!--#if (UseGTK3) -->
+    <Platform Name="GTK3" />
+    <Platform Name="GTK3-Software" />
+    <Platform Name="GTK3-NativeGpu" />
+    <Platform Name="GTK3-SkiaSoftware" />
+    <Platform Name="GTK3-SkiaGpu" />
+<!--#endif -->
+<!--#if (UseGTK4) -->
+    <Platform Name="GTK4" />
+    <Platform Name="GTK4-Software" />
+    <Platform Name="GTK4-NativeGpu" />
+    <Platform Name="GTK4-SkiaSoftware" />
+    <Platform Name="GTK4-SkiaGpu" />
+<!--#endif -->
+<!--#if (UseAndroid) -->
+    <Platform Name="Android" />
+    <Platform Name="Android-Software" />
+    <Platform Name="Android-NativeGpu" />
+    <Platform Name="Android-SkiaSoftware" />
+    <Platform Name="Android-SkiaGpu" />
+<!--#endif -->
+<!--#if (UseiOS) -->
+    <Platform Name="iOS" />
+    <Platform Name="iOS-Software" />
+    <Platform Name="iOS-NativeGpu" />
+    <Platform Name="iOS-SkiaSoftware" />
+    <Platform Name="iOS-SkiaGpu" />
+<!--#endif -->
+<!--#if (UsemacOS) -->
+    <Platform Name="macOS" />
+    <Platform Name="macOS-Software" />
+    <Platform Name="macOS-NativeGpu" />
+    <Platform Name="macOS-SkiaSoftware" />
+    <Platform Name="macOS-SkiaGpu" />
+<!--#endif -->
+<!--#if (UseWasm) -->
+    <Platform Name="Wasm" />
+    <Platform Name="Wasm-Software" />
+    <Platform Name="Wasm-NativeGpu" />
+    <Platform Name="Wasm-SkiaGpu" />
+    <Platform Name="Wasm-SkiaSoftware" />
+    <Platform Name="Wasm-Dom" />
+<!--#endif -->
+<!--#if (UseLinuxDrm) -->
+    <Platform Name="LinuxDrm" />
+    <Platform Name="LinuxDrm-Software" />
+<!--#endif -->
+<!--#if (UseHarmonyOS) -->
+    <Platform Name="HarmonyOS" />
+    <Platform Name="HarmonyOS-Software" />
+    <Platform Name="HarmonyOS-NativeGpu" />
+<!--#endif -->
+  </Configurations>
+  <Project Path="MxuiPathNameToken.csproj">
+<!--#if (UseAndroid) -->
+    <Deploy Solution="*|Android" />
+    <Deploy Solution="*|Android-Software" />
+    <Deploy Solution="*|Android-NativeGpu" />
+    <Deploy Solution="*|Android-SkiaSoftware" />
+    <Deploy Solution="*|Android-SkiaGpu" />
+    <Platform Solution="*|Android" Project="Android" />
+    <Platform Solution="*|Android-Software" Project="Android-Software" />
+    <Platform Solution="*|Android-NativeGpu" Project="Android-NativeGpu" />
+    <Platform Solution="*|Android-SkiaSoftware" Project="Android-SkiaSoftware" />
+    <Platform Solution="*|Android-SkiaGpu" Project="Android-SkiaGpu" />
+<!--#endif -->
+<!--#if (UseWinForms) -->
+    <Platform Solution="*|WinForms" Project="WinForms" />
+    <Platform Solution="*|WinForms-Software" Project="WinForms-Software" />
+    <Platform Solution="*|WinForms-NativeGpu" Project="WinForms-NativeGpu" />
+    <Platform Solution="*|WinForms-SkiaSoftware" Project="WinForms-SkiaSoftware" />
+    <Platform Solution="*|WinForms-SkiaGpu" Project="WinForms-SkiaGpu" />
+<!--#endif -->
+<!--#if (UseWinUI) -->
+    <Platform Solution="*|WinUI" Project="WinUI" />
+    <Platform Solution="*|WinUI-Software" Project="WinUI-Software" />
+    <Platform Solution="*|WinUI-NativeGpu" Project="WinUI-NativeGpu" />
+    <Platform Solution="*|WinUI-SkiaSoftware" Project="WinUI-SkiaSoftware" />
+    <Platform Solution="*|WinUI-SkiaGpu" Project="WinUI-SkiaGpu" />
+<!--#endif -->
+<!--#if (UseGTK3) -->
+    <Platform Solution="*|GTK3" Project="GTK3" />
+    <Platform Solution="*|GTK3-Software" Project="GTK3-Software" />
+    <Platform Solution="*|GTK3-NativeGpu" Project="GTK3-NativeGpu" />
+    <Platform Solution="*|GTK3-SkiaSoftware" Project="GTK3-SkiaSoftware" />
+    <Platform Solution="*|GTK3-SkiaGpu" Project="GTK3-SkiaGpu" />
+<!--#endif -->
+<!--#if (UseGTK4) -->
+    <Platform Solution="*|GTK4" Project="GTK4" />
+    <Platform Solution="*|GTK4-Software" Project="GTK4-Software" />
+    <Platform Solution="*|GTK4-NativeGpu" Project="GTK4-NativeGpu" />
+    <Platform Solution="*|GTK4-SkiaSoftware" Project="GTK4-SkiaSoftware" />
+    <Platform Solution="*|GTK4-SkiaGpu" Project="GTK4-SkiaGpu" />
+<!--#endif -->
+<!--#if (UseiOS) -->
+    <Platform Solution="*|iOS" Project="iOS" />
+    <Platform Solution="*|iOS-Software" Project="iOS-Software" />
+    <Platform Solution="*|iOS-NativeGpu" Project="iOS-NativeGpu" />
+    <Platform Solution="*|iOS-SkiaSoftware" Project="iOS-SkiaSoftware" />
+    <Platform Solution="*|iOS-SkiaGpu" Project="iOS-SkiaGpu" />
+<!--#endif -->
+<!--#if (UsemacOS) -->
+    <Platform Solution="*|macOS" Project="macOS" />
+    <Platform Solution="*|macOS-Software" Project="macOS-Software" />
+    <Platform Solution="*|macOS-NativeGpu" Project="macOS-NativeGpu" />
+    <Platform Solution="*|macOS-SkiaSoftware" Project="macOS-SkiaSoftware" />
+    <Platform Solution="*|macOS-SkiaGpu" Project="macOS-SkiaGpu" />
+<!--#endif -->
+<!--#if (UseWasm) -->
+    <Platform Solution="*|Wasm" Project="Wasm" />
+    <Platform Solution="*|Wasm-Software" Project="Wasm-Software" />
+    <Platform Solution="*|Wasm-NativeGpu" Project="Wasm-NativeGpu" />
+    <Platform Solution="*|Wasm-SkiaGpu" Project="Wasm-SkiaGpu" />
+    <Platform Solution="*|Wasm-SkiaSoftware" Project="Wasm-SkiaSoftware" />
+    <Platform Solution="*|Wasm-Dom" Project="Wasm-Dom" />
+<!--#endif -->
+<!--#if (UseLinuxDrm) -->
+    <Platform Solution="*|LinuxDrm" Project="LinuxDrm" />
+    <Platform Solution="*|LinuxDrm-Software" Project="LinuxDrm-Software" />
+<!--#endif -->
+<!--#if (UseHarmonyOS) -->
+    <Platform Solution="*|HarmonyOS" Project="HarmonyOS" />
+    <Platform Solution="*|HarmonyOS-Software" Project="HarmonyOS-Software" />
+    <Platform Solution="*|HarmonyOS-NativeGpu" Project="HarmonyOS-NativeGpu" />
+<!--#endif -->
+  </Project>
+</Solution>

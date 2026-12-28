@@ -1,0 +1,37 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="AntDesignImagePreviewAction" TargetType="{x:Type d:DrawingButton}">
+    <Setter Property="FontSize" Value="22" /><Setter Property="Foreground" Value="White" /><Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template"><ControlTemplate><d:DrawingBorder x:Name="PART_ActionChrome" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="4"><d:DrawingContentPresenter x:Name="PART_ContentPresenter" Foreground="{TemplateBinding Foreground}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" /></d:DrawingBorder></ControlTemplate></Setter>
+    <Style Selector="^:pointerover /template/ d|DrawingBorder#PART_ActionChrome"><Setter Property="Background" Value="#26ffffff" /></Style>
+    <Style Selector="^:pressed /template/ d|DrawingBorder#PART_ActionChrome"><Setter Property="Background" Value="#40ffffff" /></Style>
+    <Style Selector="^:focus-visible /template/ d|DrawingBorder#PART_ActionChrome"><Setter Property="BorderBrush" Value="White" /></Style>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingImagePreview}" TargetType="{x:Type d:DrawingImagePreview}">
+    <Setter Property="MaskBrush" Value="#a6000000" /><Setter Property="Foreground" Value="White" />
+    <Setter Property="Template"><ControlTemplate>
+      <a:AntDesignOverlayBorder Padding="0" Background="Transparent" ShadowEnabled="False">
+        <d:DrawingGrid RowDefinitions="Auto,*,Auto">
+          <d:DrawingDockPanel Height="52" Margin="12,8">
+            <d:DrawingButton Theme="{StaticResource AntDesignImagePreviewAction}" x:Name="PART_CloseButton" d:DrawingDockPanel.Dock="Right" Content="×" Width="40" Height="40" Classes="text" Foreground="White" Background="Transparent" d:DrawingControlText.AutomationNameKey="Common.Close" />
+            <d:DrawingTextBlock Text="{TemplateBinding Caption}" Foreground="White" VerticalAlignment="Center" />
+          </d:DrawingDockPanel>
+          <a:AntDesignImagePreviewPresenter x:Name="PART_Viewport" DrawingGrid.Row="1" />
+          <d:DrawingBorder DrawingGrid.Row="2" Background="#40000000" CornerRadius="24" Padding="12,0" Margin="16" HorizontalAlignment="Center">
+            <d:DrawingSpace Spacing="8" Wrap="True">
+              <d:DrawingButton Theme="{StaticResource AntDesignImagePreviewAction}" Content="‹" Command="{Binding PreviousCommand, RelativeSource={RelativeSource TemplatedParent}}" Width="40" Height="44" Classes="text" Foreground="White" Background="Transparent" d:DrawingControlText.AutomationNameKey="Common.Previous" />
+              <d:DrawingButton Theme="{StaticResource AntDesignImagePreviewAction}" Content="↔" Command="{Binding FlipHorizontalCommand, RelativeSource={RelativeSource TemplatedParent}}" Width="40" Height="44" Classes="text" Foreground="White" Background="Transparent" d:DrawingControlText.AutomationNameKey="Image.FlipHorizontal" />
+              <d:DrawingButton Theme="{StaticResource AntDesignImagePreviewAction}" Content="↕" Command="{Binding FlipVerticalCommand, RelativeSource={RelativeSource TemplatedParent}}" Width="40" Height="44" Classes="text" Foreground="White" Background="Transparent" d:DrawingControlText.AutomationNameKey="Image.FlipVertical" />
+              <d:DrawingButton Theme="{StaticResource AntDesignImagePreviewAction}" Content="↶" Command="{Binding RotateLeftCommand, RelativeSource={RelativeSource TemplatedParent}}" Width="40" Height="44" Classes="text" Foreground="White" Background="Transparent" d:DrawingControlText.AutomationNameKey="Image.RotateLeft" />
+              <d:DrawingButton Theme="{StaticResource AntDesignImagePreviewAction}" Content="↷" Command="{Binding RotateRightCommand, RelativeSource={RelativeSource TemplatedParent}}" Width="40" Height="44" Classes="text" Foreground="White" Background="Transparent" d:DrawingControlText.AutomationNameKey="Image.RotateRight" />
+              <d:DrawingButton Theme="{StaticResource AntDesignImagePreviewAction}" Content="−" Command="{Binding ZoomOutCommand, RelativeSource={RelativeSource TemplatedParent}}" Width="40" Height="44" Classes="text" Foreground="White" Background="Transparent" d:DrawingControlText.AutomationNameKey="Image.ZoomOut" />
+              <d:DrawingButton Theme="{StaticResource AntDesignImagePreviewAction}" Content="+" Command="{Binding ZoomInCommand, RelativeSource={RelativeSource TemplatedParent}}" Width="40" Height="44" Classes="text" Foreground="White" Background="Transparent" d:DrawingControlText.AutomationNameKey="Image.ZoomIn" />
+              <d:DrawingButton Theme="{StaticResource AntDesignImagePreviewAction}" Content="↺" Command="{Binding ResetCommand, RelativeSource={RelativeSource TemplatedParent}}" Width="40" Height="44" Classes="text" Foreground="White" Background="Transparent" d:DrawingControlText.AutomationNameKey="Image.Reset" />
+              <d:DrawingButton Theme="{StaticResource AntDesignImagePreviewAction}" Content="›" Command="{Binding NextCommand, RelativeSource={RelativeSource TemplatedParent}}" Width="40" Height="44" Classes="text" Foreground="White" Background="Transparent" d:DrawingControlText.AutomationNameKey="Common.Next" />
+            </d:DrawingSpace>
+          </d:DrawingBorder>
+        </d:DrawingGrid>
+      </a:AntDesignOverlayBorder>
+    </ControlTemplate></Setter>
+    <Style Selector="^ /template/ d|DrawingButton:disabled"><Setter Property="Opacity" Value="0.35" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

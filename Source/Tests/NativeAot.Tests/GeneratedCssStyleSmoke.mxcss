@@ -1,0 +1,9 @@
+/* The build target must strip comments before generating this AOT style. */
+DrawingButton.primary:focus-visible { content: "focused"; opacity: 75%; effects: opacity(0.5) clip(0, 0, 20, 20) blur(2px) aot-tint(0.25, #ff0000); }
+DrawingButton.variable { --local-caption: "cross-sheet"; }
+DrawingButton.keyframe-css {
+  --frame-note: "AOT";
+  animation-opacity: keyframes(100ms, 0%=1, 100%=0);
+  animation-foreground: keyframes(100ms, 0%=#000000, 100%=#ff0000);
+  animation-render-transform: keyframes(100ms, 0%=translate(0, 0), 100%=translate(20, 0));
+}

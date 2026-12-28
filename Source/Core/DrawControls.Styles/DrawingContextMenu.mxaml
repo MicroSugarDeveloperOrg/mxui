@@ -1,0 +1,16 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:s="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingContextMenu}" TargetType="{x:Type d:DrawingContextMenu}">
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingGrid ColumnDefinitions="auto" RowDefinitions="auto" ClipToBounds="False">
+      <s:AntDesignOverlayBorder MinWidth="{TemplateBinding MinWidth}" ClipToBounds="False" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+          BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" Padding="4">
+        <s:AntDesignDropdownMenuPresenter x:Name="PART_ItemsPresenter" />
+      </s:AntDesignOverlayBorder>
+      <s:AntDesignDropdownArrow ClipToBounds="False" />
+      </d:DrawingGrid>
+    </ControlTemplate></Setter>
+    <Setter Property="ClipToBounds" Value="False" /><Setter Property="Background" Value="{DynamicResource antd.surface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource antd.border}" />
+    <Setter Property="BorderThickness" Value="0" /><Setter Property="CornerRadius" Value="8" /><Setter Property="MinWidth" Value="180" />
+  </ControlTheme>
+</ResourceDictionary>

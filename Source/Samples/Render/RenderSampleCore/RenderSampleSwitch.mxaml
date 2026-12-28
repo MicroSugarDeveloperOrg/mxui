@@ -1,0 +1,20 @@
+<DrawingUserControl Background="{DynamicResource antd.surface}" xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vm="using:MicroSugar.Mxui.RenderSample" x:DataType="vm:RenderSampleSwitchModel" x:Class="MicroSugar.Mxui.RenderSample.RenderSampleSwitch">
+  <DrawingStack x:Name="ControlLayout" Spacing="12">
+    <DrawingTextBlock Text="Switch：Space / Enter / 点击；双向绑定、加载、禁用与局部主题" />
+    <DrawingSwitch x:Name="PrimarySwitch" IsChecked="{Binding Checked, Mode=TwoWay}" IsEnabled="{Binding Enabled}" Command="{Binding Activate}" Content="通知" AutomationName="Notifications" />
+    <DrawingSwitch IsEnabled="False" IsChecked="True" AutomationName="Disabled switch" />
+    <DrawingSwitch x:Name="BusySwitch" IsChecked="{Binding BusyChecked, Mode=TwoWay}" IsLoading="{Binding Loading}" IsEnabled="{Binding Enabled}" Command="{Binding Activate}" Content="加载状态" AutomationName="Loading switch" />
+    <DrawingSwitch Classes="small" IsChecked="True" AutomationName="Small switch" />
+    <DrawingSwitch CheckedContent="开启" UncheckedContent="关闭" IsChecked="True" AutomationName="Text switch" />
+    <DrawingSwitch Classes="small" IsLoading="True" IsChecked="True" AutomationName="Small loading switch" />
+    <DrawingSpace Spacing="12" Wrap="True">
+      <DrawingButton Content="从绑定源切换开关" Command="{Binding ToggleValue}" />
+      <DrawingButton Content="切换加载开关绑定值" Command="{Binding ToggleBusyValue}" />
+      <DrawingButton Content="切换 loading" Command="{Binding ToggleLoading}" />
+      <DrawingButton Content="切换 enabled" Command="{Binding ToggleEnabled}" />
+      <DrawingButton Content="切换 CanExecute" Command="{Binding ToggleCommand}" />
+      <DrawingButton x:Name="ThemeButton" Content="切换局部 Light / Dark" />
+    </DrawingSpace>
+    <DrawingTextBlock x:Name="Status" Text="{Binding Status}" />
+  </DrawingStack>
+</DrawingUserControl>

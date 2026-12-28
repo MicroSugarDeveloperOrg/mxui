@@ -1,0 +1,38 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingTimeline}" TargetType="{x:Type d:DrawingTimeline}">
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="Template"><ControlTemplate><d:DrawingTimelinePresenter x:Name="PART_ItemsPresenter" /></ControlTemplate></Setter>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingTimelineItem}" TargetType="{x:Type d:DrawingTimelineItem}">
+    <Setter Property="FontSize" Value="{DynamicResource antd.font-size}" /><Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingTimelineLayout x:Name="PART_Layout" Orientation="{TemplateBinding Orientation}" Placement="{TemplateBinding Placement}" HasOppositeLane="{TemplateBinding HasOppositeLane}" TitleWidth="{TemplateBinding TitleWidth}" IsLast="{TemplateBinding IsLast}" Gap="4" NodeOffset="0" ItemSpacing="20" RailThickness="2" RailInset="7">
+        <a:AntDesignTimelineRail x:Name="PART_Rail" d:DrawingTimelineLayout.Part="Rail" Background="{DynamicResource antd.fill}" IsDashed="{TemplateBinding IsLoading}" IsHitTestVisible="False" />
+        <a:AntDesignTimelineIndicator x:Name="PART_Indicator" d:DrawingTimelineLayout.Part="Indicator" Width="22" Height="22" FontSize="16" AccentBrush="{DynamicResource antd.primary}" Variant="{TemplateBinding Variant}" IsLoading="{TemplateBinding IsLoading}" Icon="{TemplateBinding Icon}" IconTemplate="{TemplateBinding IconTemplate}" IsHitTestVisible="False" />
+        <d:DrawingGrid d:DrawingTimelineLayout.Part="Title" IsVisible="{TemplateBinding HasTitle}">
+          <d:DrawingTextBlock x:Name="PART_TitleText" Text="{TemplateBinding Title}" Foreground="{DynamicResource antd.placeholder}" Wrapping="Wrap" TextAlignment="End" FontSize="14" />
+          <d:DrawingContentPresenter x:Name="PART_Title" Content="{TemplateBinding Item}" ContentTemplate="{TemplateBinding TitleTemplate}" IsVisible="False" Foreground="{DynamicResource antd.placeholder}" HorizontalContentAlignment="Right" />
+        </d:DrawingGrid>
+        <d:DrawingGrid d:DrawingTimelineLayout.Part="Content">
+          <d:DrawingTextBlock x:Name="PART_Text" Text="{TemplateBinding Text}" IsVisible="{TemplateBinding IsText}" Foreground="{TemplateBinding Foreground}" Wrapping="Wrap" FontSize="14" />
+          <d:DrawingContentPresenter x:Name="PART_ContentPresenter" IsVisible="False" Foreground="{TemplateBinding Foreground}" OwnsProjectedTextMeasure="True" />
+        </d:DrawingGrid>
+      </d:DrawingTimelineLayout>
+    </ControlTemplate></Setter>
+    <Style Selector="^[IsText=False] /template/ d|DrawingContentPresenter#PART_ContentPresenter"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^[HasTitleTemplate=True] /template/ d|DrawingTextBlock#PART_TitleText"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^[HasTitleTemplate=True] /template/ d|DrawingContentPresenter#PART_Title"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^[Color=Success] /template/ a|AntDesignTimelineIndicator"><Setter Property="AccentBrush" Value="{DynamicResource antd.success}" /></Style>
+    <Style Selector="^[Color=Error] /template/ a|AntDesignTimelineIndicator"><Setter Property="AccentBrush" Value="{DynamicResource antd.error}" /></Style>
+    <Style Selector="^[Color=Disabled] /template/ a|AntDesignTimelineIndicator"><Setter Property="AccentBrush" Value="{DynamicResource antd.text-disabled}" /></Style>
+    <Style Selector="^[Placement=End][Orientation=Vertical] /template/ d|DrawingTextBlock#PART_Text"><Setter Property="TextAlignment" Value="End" /></Style>
+    <Style Selector="^[Placement=End][Orientation=Vertical] /template/ d|DrawingContentPresenter#PART_ContentPresenter"><Setter Property="HorizontalContentAlignment" Value="Right" /></Style>
+    <Style Selector="^[Placement=End] /template/ d|DrawingContentPresenter#PART_Title"><Setter Property="HorizontalContentAlignment" Value="Left" /></Style>
+    <Style Selector="^[Placement=End] /template/ d|DrawingTextBlock#PART_TitleText"><Setter Property="TextAlignment" Value="Start" /></Style>
+    <Style Selector="^[Orientation=Horizontal] /template/ d|DrawingTimelineLayout"><Setter Property="Gap" Value="12" /></Style>
+    <Style Selector="^[Orientation=Horizontal] /template/ d|DrawingContentPresenter#PART_Title"><Setter Property="HorizontalContentAlignment" Value="Left" /></Style>
+    <Style Selector="^[Orientation=Horizontal] /template/ d|DrawingTextBlock#PART_TitleText"><Setter Property="TextAlignment" Value="Start" /></Style>
+    <Style Selector="^[HasIndicatorBrush=True] /template/ a|AntDesignTimelineIndicator"><Setter Property="AccentBrush" Value="{TemplateBinding IndicatorBrush}" /></Style>
+    <Style Selector="^:disabled"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

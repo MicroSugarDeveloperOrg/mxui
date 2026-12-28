@@ -1,0 +1,10 @@
+<ControlTemplate xmlns="urn:mxui:drawing-template" xmlns:d="urn:mxui:drawing"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 TargetType="DrawingContentControl">
+  <d:DrawingPanel>
+    <d:DrawingPanel.Resources>
+      <d:FactoryResource x:Key="helper" Factory="ContentTheme" />
+    </d:DrawingPanel.Resources>
+    <d:DrawingButton />
+  </d:DrawingPanel>
+</ControlTemplate>

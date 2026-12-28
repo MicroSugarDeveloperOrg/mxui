@@ -1,0 +1,16 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingSoftKeyboard}" TargetType="{x:Type d:DrawingSoftKeyboard}">
+    <Setter Property="Background" Value="{DynamicResource antd.surface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource antd.border}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource antd.corner-radius}" />
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingSoftKeyboardViewportPresenter x:Name="PART_KeyboardPresenter" PresentationMode="Adaptive">
+        <d:DrawingBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{OnWidth Breakpoint=600, Default=12, Below=4}">
+          <d:DrawingSoftKeyboardPresenter KeySpacing="{OnWidth Breakpoint=600, Default=6, Below=3}" />
+        </d:DrawingBorder>
+      </d:DrawingSoftKeyboardViewportPresenter>
+    </ControlTemplate></Setter>
+    <Style Selector="^[IsOpen=False]"><Setter Property="IsVisible" Value="False" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

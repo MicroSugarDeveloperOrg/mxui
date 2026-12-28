@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<UseWindowsForms>true</UseWindowsForms>
+		<PlatformTarget>x64</PlatformTarget>
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+		<RootNamespace>MicroSugar.Mxui.GallerySample.WinForms</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\GallerySampleCore\GallerySampleCore.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.WinForms/Mxui.WinForms.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.WinForms.Render/Mxui.WinForms.Render.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.WinForms.Render.Direct2D/Mxui.WinForms.Render.Direct2D.csproj" />
+	</ItemGroup>
+</Project>

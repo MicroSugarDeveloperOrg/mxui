@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "packageVersion": "0.1.0-preview.1",
+  "dotnetSdk": "11.0.100",
+  "dotnet10ConsumerSdk": "10.0.404",
+  "publicSource": "https://api.nuget.org/v3/index.json",
+  "tools": [
+    "Source/Tools/Mxui.Drawing.Css.Compiler/Mxui.Drawing.Css.Compiler.csproj",
+    "Source/Tools/Mxui.Sdk/Mxui.Sdk.csproj",
+    "Source/Tools/Mxui.Templates/Mxui.Templates.csproj"
+  ],
+  "commonRoots": [
+    "Source/Core/Controls/Controls.csproj",
+    "Source/Core/DrawControls.Styles/DrawControls.Styles.csproj",
+    "Source/Core/Mxui.HotReload/Mxui.HotReload.csproj",
+    "Source/Core/Mxui.CSharpMarkup/Mxui.CSharpMarkup.csproj"
+  ],
+  "profiles": {
+    "WinForms": {
+      "hosts": [
+        "windows"
+      ],
+      "bridge": "Mxui.WinForms",
+      "gpu": "Direct2D",
+      "modes": [
+        "Software",
+        "NativeGpu",
+        "SkiaSoftware",
+        "SkiaGpu"
+      ]
+    },
+    "WinUI": {
+      "hosts": [
+        "windows"
+      ],
+      "bridge": "Mxui.WinUI",
+      "gpu": "Win2D",
+      "modes": [
+        "Software",
+        "NativeGpu",
+        "SkiaSoftware",
+        "SkiaGpu"
+      ]
+    },
+    "GTK3": {
+      "hosts": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "bridge": "Mxui.GTK",
+      "gpu": "OpenGL",
+      "modes": [
+        "Software",
+        "NativeGpu",
+        "SkiaSoftware",
+        "SkiaGpu"
+      ]
+    },
+    "GTK4": {
+      "hosts": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "bridge": "Mxui.GTK4",
+      "gpu": "OpenGL",
+      "modes": [
+        "Software",
+        "NativeGpu",
+        "SkiaSoftware",
+        "SkiaGpu"
+      ]
+    },
+    "Android": {
+      "hosts": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "bridge": "Mxui.Android",
+      "gpu": "OpenGLES",
+      "modes": [
+        "Software",
+        "NativeGpu",
+        "SkiaSoftware",
+        "SkiaGpu"
+      ]
+    },
+    "macOS": {
+      "hosts": [
+        "macos"
+      ],
+      "bridge": "Mxui.macOS",
+      "gpu": "Metal",
+      "modes": [
+        "Software",
+        "NativeGpu",
+        "SkiaSoftware",
+        "SkiaGpu"
+      ]
+    },
+    "iOS": {
+      "hosts": [
+        "macos"
+      ],
+      "bridge": "Mxui.iOS",
+      "gpu": "Metal",
+      "modes": [
+        "Software",
+        "NativeGpu",
+        "SkiaSoftware",
+        "SkiaGpu"
+      ]
+    },
+    "Wasm": {
+      "hosts": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "bridge": "Mxui.Wasm",
+      "gpu": "WebGL2",
+      "modes": [
+        "Software",
+        "NativeGpu",
+        "SkiaGpu",
+        "Dom"
+      ]
+    }
+  },
+  "deferred": [
+    "Performance optimization",
+    "Device/computer-use acceptance",
+    "Public publishing"
+  ]
+}

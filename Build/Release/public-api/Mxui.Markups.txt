@@ -1,0 +1,41 @@
+package Mxui.Markups
+assembly lib/netstandard2.0/Mxui.Markups.dll
+System.IDisposable! MicroSugar.Mxui.Markups.IResourceObservable.Subscribe(object! key, System.Action<bool, object?>! publish)
+bool MicroSugar.Mxui.Markups.IResourceResolver.TryFindResource(object! key, out object? value)
+object! MicroSugar.Mxui.Markups.IProvideValueTarget.TargetObject { get; }
+object! MicroSugar.Mxui.Markups.IProvideValueTarget.TargetProperty { get; }
+object! MicroSugar.Mxui.Markups.IRootObjectProvider.RootObject { get; }
+object? MicroSugar.Mxui.Markups.IMarkupExtension.ProvideValue(System.IServiceProvider! serviceProvider)
+protected MicroSugar.Mxui.Markups.MarkupExtension.MarkupExtension()
+public MicroSugar.Mxui.Markups.IMarkupExtension! MicroSugar.Mxui.Markups.MarkupValueFactory.Create(System.IServiceProvider! services)
+public MicroSugar.Mxui.Markups.MarkupContext.MarkupContext(object! target, object! property, [object? root = null], [System.IServiceProvider? additional = null])
+public MicroSugar.Mxui.Markups.MarkupValueFactory! MicroSugar.Mxui.Markups.MarkupValueFactory.WithRoot(object! root)
+public MicroSugar.Mxui.Markups.MarkupValueFactory.MarkupValueFactory(System.Func<System.IServiceProvider!, MicroSugar.Mxui.Markups.IMarkupExtension!>! create)
+public MicroSugar.Mxui.Markups.ResourceExtension.ResourceExtension()
+public MicroSugar.Mxui.Markups.ResourceExtension.ResourceExtension(string! key)
+public System.IDisposable! MicroSugar.Mxui.Markups.MarkupContext.Subscribe(object! key, System.Action<bool, object?>! publish)
+public abstract class MicroSugar.Mxui.Markups.MarkupExtension implements MicroSugar.Mxui.Markups.IMarkupExtension
+public abstract object? MicroSugar.Mxui.Markups.MarkupExtension.ProvideValue(System.IServiceProvider! serviceProvider)
+public bool MicroSugar.Mxui.Markups.MarkupContext.TryFindResource(object! key, out object? value)
+public bool MicroSugar.Mxui.Markups.ResourceExtension.IsDynamic { get; set; }
+public class MicroSugar.Mxui.Markups.ResourceExtension base MicroSugar.Mxui.Markups.MarkupExtension
+public interface MicroSugar.Mxui.Markups.IMarkupExtension
+public interface MicroSugar.Mxui.Markups.IProvideValueTarget
+public interface MicroSugar.Mxui.Markups.IResourceObservable implements MicroSugar.Mxui.Markups.IResourceResolver
+public interface MicroSugar.Mxui.Markups.IResourceResolver
+public interface MicroSugar.Mxui.Markups.IRootObjectProvider
+public object! MicroSugar.Mxui.Markups.MarkupContext.RootObject { get; }
+public object! MicroSugar.Mxui.Markups.MarkupContext.TargetObject { get; }
+public object! MicroSugar.Mxui.Markups.MarkupContext.TargetProperty { get; }
+public object? MicroSugar.Mxui.Markups.MarkupContext.GetService(System.Type! serviceType)
+public object? MicroSugar.Mxui.Markups.MarkupValueFactory.Evaluate(MicroSugar.Mxui.BindableObject! target, MicroSugar.Mxui.Data.BindableProperty! property)
+public object? MicroSugar.Mxui.Markups.ResourceExtension.ResourceKey { get; set; }
+public override object? MicroSugar.Mxui.Markups.ResourceExtension.ProvideValue(System.IServiceProvider! serviceProvider)
+public sealed [EditorBrowsable(Never)] class MicroSugar.Mxui.Markups.MarkupValueFactory implements MicroSugar.Mxui.Data.IBindableValueFactory
+public sealed class MicroSugar.Mxui.Markups.MarkupContext implements MicroSugar.Mxui.Markups.IProvideValueTarget implements MicroSugar.Mxui.Markups.IResourceObservable implements MicroSugar.Mxui.Markups.IResourceResolver implements MicroSugar.Mxui.Markups.IRootObjectProvider implements System.IServiceProvider
+public static T MicroSugar.Mxui.Markups.MarkupRuntime.ClrFactoryValue<T>(MicroSugar.Mxui.Markups.MarkupValueFactory! factory, object! target, string! property, [object? root = null])
+public static T MicroSugar.Mxui.Markups.MarkupRuntime.ClrValue<T>(MicroSugar.Mxui.Markups.IMarkupExtension! extension, object! target, string! property, [object? root = null])
+public static T MicroSugar.Mxui.Markups.MarkupRuntime.Resource<T>(System.IServiceProvider! services, object! key)
+public static T MicroSugar.Mxui.Markups.MarkupRuntime.Value<T>(MicroSugar.Mxui.Markups.IMarkupExtension! extension, System.IServiceProvider! services)
+public static [EditorBrowsable(Never)] class MicroSugar.Mxui.Markups.MarkupRuntime
+public string! MicroSugar.Mxui.Markups.ResourceExtension.Key { get; set; }

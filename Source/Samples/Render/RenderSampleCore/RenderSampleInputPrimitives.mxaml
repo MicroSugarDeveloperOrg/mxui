@@ -1,0 +1,12 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="MicroSugar.Mxui.RenderSample.RenderSampleInputPrimitives">
+  <DrawingStack x:Name="ControlLayout" Spacing="12">
+    <DrawingTextBlock Text="Thumb：拖动方块；坐标是父级局部坐标" />
+    <DrawingCanvas x:Name="DragArea" Height="80" Background="{DynamicResource antd.fill-tertiary}">
+      <DrawingThumb x:Name="Thumb" Width="32" Height="32" />
+    </DrawingCanvas>
+    <DrawingTextBlock Text="ScrollBar：ViewportSize 控制滑块比例；Up / Down 递减 / 递增" />
+    <DrawingScrollBar x:Name="HorizontalBar" AutoHide="False" Maximum="1000" ViewportSize="200" Value="250" Height="16" />
+    <DrawingScrollBar x:Name="VerticalBar" AutoHide="False" HorizontalAlignment="Left" Orientation="Vertical" Maximum="1000" ViewportSize="100" Height="140" />
+    <DrawingTextBlock x:Name="Status" />
+  </DrawingStack>
+</DrawingUserControl>

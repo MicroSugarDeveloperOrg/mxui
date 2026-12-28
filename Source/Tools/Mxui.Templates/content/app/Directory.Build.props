@@ -1,0 +1,25 @@
+<!--/-:msbuild-conditional:noEmit -->
+<Project>
+	<PropertyGroup>
+		<Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+		<Platform Condition="'$(Platform)' == ''">AnyCPU</Platform>
+		<MxuiRenderMode Condition="'$(MxuiRenderMode)' == ''">MxuiRenderModeToken</MxuiRenderMode>
+        <MxuiEnableVulkan Condition="'$(MxuiEnableVulkan)' == ''">MxuiVulkanToken</MxuiEnableVulkan>
+        <!-- .NET 11 Wasm stages Debug symbols from the intermediate path. Keep it rooted at the project. -->
+        <BaseIntermediateOutputPath>$(MSBuildProjectDirectory)/obj/$(Configuration)/$(Platform)/$(MxuiRenderMode)/$(MxuiEnableVulkan)/</BaseIntermediateOutputPath>
+        <OutputPath>bin/$(Configuration)/$(Platform)/$(MxuiRenderMode)/$(MxuiEnableVulkan)/</OutputPath>
+        <DefaultItemExcludes>$(DefaultItemExcludes);**/obj/**;**/bin/**</DefaultItemExcludes>
+        <Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<LangVersion>latest</LangVersion>
+		<ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+		<MxuiVersion Condition="'$(MxuiVersion)' == ''">MxuiVersionParameter</MxuiVersion>
+		<MxuiExtensionsVersion Condition="'$(MxuiExtensionsVersion)' == ''">$(MxuiVersion)</MxuiExtensionsVersion>
+		<MxuiCompilerVersion Condition="'$(MxuiCompilerVersion)' == ''">0.1.0-preview</MxuiCompilerVersion>
+		<!-- A HarmonyOS application is always compiled ahead of time, also in Debug. -->
+		<MxuiEnableHotReload Condition="'$(MxuiHarmonyOSAot)' == 'true'">false</MxuiEnableHotReload>
+		<!-- Optional source-checkout mode: pass -p:MxuiSourceRoot=/absolute/path/to/mxui. -->
+		<MxuiSourceRoot Condition="'$(MxuiSourceRoot)' == ''">$(MXUI_SOURCE_ROOT)</MxuiSourceRoot>
+	</PropertyGroup>
+	<Import Project="$(MxuiSourceRoot)/Build/Mxui.Drawing.Style.props" Condition="'$(MxuiSourceRoot)' != ''" />
+</Project>

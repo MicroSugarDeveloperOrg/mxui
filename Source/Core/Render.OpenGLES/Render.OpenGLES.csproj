@@ -1,0 +1,18 @@
+<Project>
+	<Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<RootNamespace>MicroSugar.Mxui.Rendering.OpenGLES</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../Render/Render.csproj" />
+		<ProjectReference Include="../Render.Shaders/Render.Shaders.csproj" />
+	</ItemGroup>
+	<Import Project="../../Shared/ProjectRenderShared/ProjectRenderShared.projitems" Label="Shared" />
+	<Import Project="../../Shared/ProjectOpenGlRenderShared/ProjectOpenGlRenderShared.projitems" Label="Shared" />
+	<Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+	<PropertyGroup>
+		<DefineConstants>$(DefineConstants);MXUI_GLES</DefineConstants>
+	</PropertyGroup>
+</Project>

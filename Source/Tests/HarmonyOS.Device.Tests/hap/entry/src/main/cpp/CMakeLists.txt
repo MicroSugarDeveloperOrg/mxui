@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.5.0)
+project(mxui_sample_host)
+set(MXUI_APP mxui_probe_harmonyos)
+set(MXUI_TAG MxuiProbe)
+include("${CMAKE_CURRENT_LIST_DIR}/../../../../../../../../Build/HarmonyOS/Host.cmake")

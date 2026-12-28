@@ -1,0 +1,28 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vm="using:MicroSugar.Mxui.GallerySample.ViewModels.Pages"
+                    x:Class="MicroSugar.Mxui.GallerySample.SoundWavePage" x:DataType="vm:SoundWavePageViewModel">
+  <DrawingStack Classes="page" Spacing="16">
+    <DrawingTextBlock Text="{Binding Title}" FontSize="28" FontWeight="Bold" Wrapping="Wrap"/>
+    <DrawingTextBlock Text="{Binding Description}" Wrapping="Wrap"/>
+    <DrawingWrapPanel ItemSpacing="18" LineSpacing="10">
+      <DrawingCheckBox Content="播放动画" IsChecked="{Binding IsPlaying, Mode=TwoWay}"/>
+      <DrawingCheckBox Content="发光效果" IsChecked="{Binding HasGlow, Mode=TwoWay}"/>
+    </DrawingWrapPanel>
+    <DrawingWrapPanel ItemSpacing="18" LineSpacing="12">
+      <DrawingStack Orientation="Horizontal" Spacing="12"><DrawingTextBlock Text="振幅" VerticalAlignment="Center"/><DrawingSlider Minimum="0" Maximum="1" Value="{Binding Amplitude, Mode=TwoWay}" Width="220"/></DrawingStack>
+      <DrawingStack Orientation="Horizontal" Spacing="12"><DrawingTextBlock Text="速度" VerticalAlignment="Center"/><DrawingSlider Minimum="0" Maximum="4" Value="{Binding Speed, Mode=TwoWay}" Width="220"/></DrawingStack>
+    </DrawingWrapPanel>
+    <DrawingTextBlock Text="多层波峰／波谷 · 同一控件 Mode=Layered" FontSize="18" Wrapping="Wrap"/>
+    <DrawingSoundWave x:Name="LayeredWave" Mode="Layered" Height="180" Background="#070B18" CornerRadius="10" Foreground="#1677FF" AccentBrush="#00E5FF" IsPlaying="{Binding IsPlaying}" Amplitude="{Binding Amplitude}" Speed="{Binding Speed}" HasGlow="{Binding HasGlow}"/>
+    <DrawingTextBlock Text="脉冲线 · Mode=Pulse" FontSize="18" Wrapping="Wrap"/>
+    <DrawingSoundWave x:Name="PulseWave" Mode="Pulse" Height="130" Background="#070B18" CornerRadius="10" Foreground="#F759AB" AccentBrush="#FFD666" IsPlaying="{Binding IsPlaying}" Amplitude="{Binding Amplitude}" Speed="{Binding Speed}" HasGlow="{Binding HasGlow}"/>
+    <DrawingTextBlock Text="环形波动与点阵 · Mode=Ring" FontSize="18" Wrapping="Wrap"/>
+    <DrawingWrapPanel ItemSpacing="20" LineSpacing="12">
+      <DrawingSoundWave x:Name="RingWave" Mode="Ring" Width="240" Height="240" Background="#070B18" CornerRadius="10" Foreground="#36CFC9" AccentBrush="#F759AB" IsPlaying="{Binding IsPlaying}" Amplitude="{Binding Amplitude}" Speed="{Binding Speed}" HasGlow="{Binding HasGlow}"/>
+      <DrawingStack Spacing="12" MaxWidth="360">
+        <DrawingTextBlock Text="主题令牌版本" FontSize="18" Wrapping="Wrap"/>
+        <DrawingSoundWave x:Name="ThemeWave" Mode="Layered" Height="130" IsPlaying="{Binding IsPlaying}" Amplitude="{Binding Amplitude}" Speed="{Binding Speed}" HasGlow="{Binding HasGlow}"/>
+        <DrawingTextBlock Text="右侧示例的颜色来自主题令牌；可用 Gallery 明暗切换验证。替换 ControlTheme／Template 可完全改变外观。隐藏、离开页面或禁用动画时停止帧订阅。" Wrapping="Wrap"/>
+      </DrawingStack>
+    </DrawingWrapPanel>
+  </DrawingStack>
+</DrawingUserControl>

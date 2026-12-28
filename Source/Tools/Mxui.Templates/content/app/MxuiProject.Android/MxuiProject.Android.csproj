@@ -1,0 +1,32 @@
+<!--/-:msbuild-conditional:noEmit -->
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0-android</TargetFramework>
+		<OutputType>Exe</OutputType>
+		<!-- The Android workload selects its ABIs. Do not infer a desktop RID for trimmed Release builds. -->
+		<UseDefaultPublishRuntimeIdentifier Condition="'$(UseDefaultPublishRuntimeIdentifier)' == ''">false</UseDefaultPublishRuntimeIdentifier>
+		<RootNamespace>MxuiProject.Android</RootNamespace>
+		<SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+		<ApplicationId>com.example.mxuiappidstem</ApplicationId>
+		<ApplicationVersion>1</ApplicationVersion>
+		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../MxuiPathNameToken.Shared/MxuiPathNameToken.Shared.csproj" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(MxuiSourceRoot)' == ''">
+		<PackageReference Include="Mxui.Android" Version="$(MxuiVersion)" />
+
+	</ItemGroup>
+	<ItemGroup Condition="'$(MxuiSourceRoot)' != ''">
+		<ProjectReference Include="$(MxuiSourceRoot)/Source/Bridges/Mxui.Android/Mxui.Android.csproj" />
+
+	</ItemGroup>
+	<ItemGroup Condition="'$(Configuration)' == 'Debug' and '$(PublishAot)' != 'true' and '$(RunAOTCompilation)' != 'true' and '$(MxuiEnableHotReload)' != 'false'">
+		<PackageReference Include="Mxui.HotReload" Version="$(MxuiVersion)" PrivateAssets="all" Condition="'$(MxuiSourceRoot)' == ''" />
+		<ProjectReference Include="$(MxuiSourceRoot)/Source/Core/Mxui.HotReload/Mxui.HotReload.csproj" Condition="'$(MxuiSourceRoot)' != ''" />
+	</ItemGroup>
+	<Import Project="$(MxuiSourceRoot)/Build/Mxui.HotReload.targets" Condition="'$(MxuiSourceRoot)' != ''" />
+	<PropertyGroup><MxuiHost>Android</MxuiHost><MxuiGpuSuffix>OpenGLES</MxuiGpuSuffix></PropertyGroup>
+	<Import Project="../Build/Mxui.Render.targets" />
+</Project>

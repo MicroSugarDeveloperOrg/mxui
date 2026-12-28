@@ -1,0 +1,23 @@
+<Project>
+  <!-- The host SDK's ReadyToRun images can target a different CPU than the
+       designer. Match the portable compiler used by Mxui.Drawing.Css.Compiler. -->
+  <ItemGroup Condition="'$(MxuiRoslynAssembliesPath)' == ''">
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" VersionOverride="5.12.0" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MxuiRoslynAssembliesPath)' != ''">
+    <Reference Include="Microsoft.CodeAnalysis" Private="true" />
+    <Reference Include="Microsoft.CodeAnalysis.CSharp" Private="true" />
+  </ItemGroup>
+  <Target Name="ResolveMxuiRoslynReferences" BeforeTargets="ResolveAssemblyReferences" Condition="'$(MxuiRoslynAssembliesPath)' != ''">
+    <Error Condition="!Exists('$(MxuiRoslynAssembliesPath)/Microsoft.CodeAnalysis.dll') or !Exists('$(MxuiRoslynAssembliesPath)/Microsoft.CodeAnalysis.CSharp.dll')"
+           Text="MXUI1100: Cannot locate the SDK Roslyn assemblies at '$(MxuiRoslynAssembliesPath)'. Check the selected .NET SDK or set MxuiRoslynAssembliesPath to its Roslyn/bincore directory." />
+    <ItemGroup>
+      <Reference Condition="'%(Reference.Identity)' == 'Microsoft.CodeAnalysis'">
+        <HintPath>$(MxuiRoslynAssembliesPath)/Microsoft.CodeAnalysis.dll</HintPath>
+      </Reference>
+      <Reference Condition="'%(Reference.Identity)' == 'Microsoft.CodeAnalysis.CSharp'">
+        <HintPath>$(MxuiRoslynAssembliesPath)/Microsoft.CodeAnalysis.CSharp.dll</HintPath>
+      </Reference>
+    </ItemGroup>
+  </Target>
+</Project>

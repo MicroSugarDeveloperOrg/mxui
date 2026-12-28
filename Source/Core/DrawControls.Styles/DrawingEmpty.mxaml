@@ -1,0 +1,20 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingEmpty}" TargetType="{x:Type d:DrawingEmpty}">
+    <Setter Property="Foreground" Value="{DynamicResource antd.text-secondary}"/>
+    <Setter Property="Padding" Value="24"/><Setter Property="FontSize" Value="14"/>
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingBorder Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+        <d:DrawingStack Spacing="8" HorizontalAlignment="Center">
+          <a:AntDesignFeedbackGlyph x:Name="PART_DefaultIllustration" IsEmpty="True" Width="128" Height="88" Foreground="{DynamicResource antd.text-disabled}" IsHitTestVisible="False" HorizontalAlignment="Center"/>
+          <d:DrawingHeaderContentPresenter x:Name="PART_CoverPresenter" IsVisible="{TemplateBinding HasCover}" HorizontalContentAlignment="Center"/>
+          <d:DrawingHeaderContentPresenter x:Name="PART_HeaderPresenter" IsVisible="{TemplateBinding HasHeader}" Foreground="{TemplateBinding Foreground}" HorizontalContentAlignment="Center"/>
+          <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Foreground="{TemplateBinding Foreground}" HorizontalContentAlignment="Center"/>
+          <d:DrawingHeaderContentPresenter x:Name="PART_FooterPresenter" IsVisible="{TemplateBinding HasFooter}" HorizontalContentAlignment="Center" Margin="0,8,0,0"/>
+        </d:DrawingStack>
+      </d:DrawingBorder>
+    </ControlTemplate></Setter>
+    <Style Selector="^[HasCover=True] /template/ a|AntDesignFeedbackGlyph#PART_DefaultIllustration"><Setter Property="IsVisible" Value="False"/></Style>
+    <Style Selector="^[EmptyAssist.Illustration=None] /template/ a|AntDesignFeedbackGlyph#PART_DefaultIllustration"><Setter Property="IsVisible" Value="False"/></Style>
+    <Style Selector="^[EmptyAssist.Illustration=Simple] /template/ a|AntDesignFeedbackGlyph#PART_DefaultIllustration"><Setter Property="Width" Value="64"/><Setter Property="Height" Value="40"/><Setter Property="IsSimple" Value="True"/></Style>
+  </ControlTheme>
+</ResourceDictionary>

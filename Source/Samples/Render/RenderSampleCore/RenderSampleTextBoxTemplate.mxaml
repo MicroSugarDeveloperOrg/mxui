@@ -1,0 +1,6 @@
+<ControlTemplate xmlns="urn:mxui:drawing-template" xmlns:d="urn:mxui:drawing"
+                 TargetType="DrawingTextBox">
+  <d:DrawingTextBoxPresenter Background="{TemplateBinding Background}"
+                             BorderBrush="{TemplateBinding BorderBrush}"
+                             BorderThickness="{TemplateBinding BorderThickness}" />
+</ControlTemplate>

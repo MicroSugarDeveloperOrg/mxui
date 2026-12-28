@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+	<PropertyGroup>
+		<TargetFramework>net10.0-browser</TargetFramework>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<OutputType>WinExe</OutputType>
+		<RootNamespace>MicroSugar.Mxui.RenderDemo.Wasm</RootNamespace>
+		<!--
+		  启动/运行性能（2026-10-01 优化）：
+		  - RunAOTCompilation 仅在 Release 发布生效——AOT 后启动与运行大幅提速；
+		  - WasmStripILAfterAOT 把已 AOT 的方法 IL 剥掉，减小包体；
+		  - TrimMode=full 用于发布裁剪；图片由浏览器解码；
+		  - InvariantGlobalization 省掉 ICU 全球化数据。
+		  Debug 默认保留运行时调试支持；断开调试器不等于关闭该配置。
+		  可用 ?mxuiPerformance=1 显式关闭本次页面的运行时调试支持，作同程序集对照；
+		  此模式不能下托管断点，不替代 `dotnet publish -c Release` 的 AOT 性能验证。
+		-->
+		<RunAOTCompilation>false</RunAOTCompilation>
+		<WasmStripILAfterAOT>false</WasmStripILAfterAOT>
+		<RunAOTCompilation Condition="'$(Configuration)' == 'Release'">true</RunAOTCompilation>
+		<WasmStripILAfterAOT Condition="'$(Configuration)' == 'Release'">true</WasmStripILAfterAOT>
+		<PublishTrimmed>true</PublishTrimmed>
+		<TrimMode>full</TrimMode>
+		<!-- Keep throughput specializations in development; leave the existing
+		     Release/AOT size policy unchanged until publish-size/AOT validation. -->
+		<UseSizeOptimizedLinq Condition="'$(UseSizeOptimizedLinq)' == '' And '$(Configuration)' == 'Debug'">false</UseSizeOptimizedLinq>
+		<InvariantGlobalization>true</InvariantGlobalization>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../../../Core/Controls/Controls.csproj" />
+		<ProjectReference Include="..\RenderSampleCore\RenderSampleCore.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.Wasm/Mxui.Wasm.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.Wasm.Render/Mxui.Wasm.Render.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.Wasm.Render.WebGL2/Mxui.Wasm.Render.WebGL2.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.Wasm.Render.Skia/Mxui.Wasm.Render.Skia.csproj" />
+	</ItemGroup>
+	<Import Project="../../Shared/ProjectWasmRenderSampleShared/ProjectWasmRenderSampleShared.projitems" Label="Shared" />
+</Project>

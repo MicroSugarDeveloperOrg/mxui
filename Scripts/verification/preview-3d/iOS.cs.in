@@ -1,0 +1,15 @@
+using Foundation;
+using MicroSugar.Mxui.iOS;
+using UIKit;
+
+UIApplication.Main(args, null, typeof(ProbeAppDelegate));
+
+[Register("AppDelegate")]
+public sealed class ProbeAppDelegate : MxuiApplicationDelegate { }
+
+[Register("MxuiRender3DSceneDelegate")]
+[Preserve(AllMembers = true)]
+public sealed class ProbeSceneDelegate : MxuiWindowSceneDelegate
+{
+    protected override Task<bool> StartApplicationAsync() => global::Entry.RunAsync();
+}

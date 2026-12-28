@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <!-- Read by the runtime package and, inside Mxui.Sdk, by apps. The upstream version; add a positive fourth
+         component when the package changes and OpenSSL does not. A published version never changes. -->
+    <MxuiHarmonyOSOpenSslVersion>3.5.10</MxuiHarmonyOSOpenSslVersion>
+    <!-- preview.7 plan-main.json and public-bytes.json: the same entries plus NuGet's .signature.p7s.
+         Keep these pins with their published version when preparing a new runtime. -->
+    <_MxuiPublishedOpenSslVersion>3.5.10</_MxuiPublishedOpenSslVersion>
+    <_MxuiOpenSslOriginalSha256>76c51ff8a33775ffeedcd99a4631e90df3885b136806a10091dad315ff88f80b</_MxuiOpenSslOriginalSha256>
+    <_MxuiOpenSslPublicSha256>bd0a084e5a011eade0eae650b2785f3581e1862ecce2ab4178e8d24a148f67d2</_MxuiOpenSslPublicSha256>
+  </PropertyGroup>
+</Project>

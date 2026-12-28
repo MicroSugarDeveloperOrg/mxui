@@ -1,0 +1,39 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="MicroSugar.Mxui.RenderSample.RenderSampleScrollViewer">
+  <DrawingStack x:Name="ControlLayout" Spacing="12">
+    <DrawingTextBlock Text="三阶段覆盖式滚动条：离开视口隐藏 → 进入视口显示细条 → 移入边缘展开双箭头和圆角滑块；箭头支持长按，滑块支持拖动，不挤占内容。下方外置滚动条用于对比独立控件。" Wrapping="Wrap" />
+    <DrawingTextBlock Text="普通内容支持横向和纵向滚动。聚焦视口后可用方向键和翻页键，外置滚动条也会同步当前位置。" Wrapping="Wrap" />
+    <DrawingGrid Width="580" HorizontalAlignment="Left" ColumnDefinitions="*,16" RowDefinitions="240,16" ColumnSpacing="4" RowSpacing="4">
+      <DrawingScrollViewer x:Name="Ordinary" HorizontalScrollBarVisibility="Auto" AutomationName="双轴滚动视口" Focusable="True" Background="{DynamicResource antd.fill-tertiary}" />
+      <DrawingScrollBar x:Name="VerticalBar" DrawingGrid.Column="1" Orientation="Vertical" />
+      <DrawingScrollBar x:Name="HorizontalBar" DrawingGrid.Row="1" />
+    </DrawingGrid>
+    <DrawingButton x:Name="RevealLast" Content="聚焦最后一个按钮：最小滚动到可见位置" />
+    <DrawingStack Orientation="Horizontal" Spacing="8">
+      <DrawingButton x:Name="Home" Content="普通内容回到起点" />
+      <DrawingButton x:Name="MoveToOffsets" Content="定位到双轴坐标" />
+      <DrawingButton x:Name="ToggleDirection" Content="切换滚动方向 LTR / RTL" />
+    </DrawingStack>
+    <DrawingScrollViewer x:Name="HorizontalOnly" HorizontalScrollBarVisibility="Auto" Width="560" Height="78" HorizontalAlignment="Left"
+                         AutomationName="仅横向滚动视口" Focusable="True" VerticalScrollBarVisibility="Disabled"
+                         Background="{DynamicResource antd.fill-tertiary}" />
+    <DrawingTextBlock x:Name="OrdinaryStatus" Wrapping="Wrap" />
+    <DrawingButton x:Name="ToggleContent" Content="切换滚动内容（普通 / 嵌套 / 编辑）" />
+    <DrawingTextBlock Text="纵向虚拟列表默认显示 20,000 个按钮，可载入 40,000 项并定位末项。" Wrapping="Wrap" />
+    <DrawingScrollViewer x:Name="Virtual" AutomationName="纵向虚拟按钮视口" Focusable="True" Height="240"
+                         HorizontalScrollBarVisibility="Disabled" />
+    <DrawingButton x:Name="VirtualLast" Content="虚拟列表定位末项 / 回到起点" />
+    <DrawingTextBlock x:Name="Status" Wrapping="Wrap" />
+    <DrawingListBox x:Name="VirtualList" AutomationName="纵向虚拟选项列表" Height="144" ItemExtent="48" />
+    <DrawingWrapPanel ItemSpacing="8" LineSpacing="8">
+      <DrawingButton x:Name="LoadLongVertical" Content="载入超长纵向数据" />
+      <DrawingButton x:Name="JumpLongVertical" Content="定位纵向长程" />
+      <DrawingButton x:Name="ToggleVerticalFlow" Content="切换纵向列表 RTL" />
+      <DrawingButton x:Name="ShrinkVertical" Content="缩短纵向数据" />
+      <DrawingButton x:Name="ReadLongVertical" Content="读取纵向实现窗口" />
+      <DrawingButton x:Name="ToggleVirtualWrap" Content="切换虚拟换行布局" />
+      <DrawingButton x:Name="ToggleVirtualSnap" Content="切换虚拟吸附" />
+      <DrawingButton x:Name="ToggleVirtualGroups" Content="切换虚拟分组" />
+    </DrawingWrapPanel>
+    <DrawingTextBlock x:Name="LongVerticalStatus" IsVisible="False" Wrapping="Wrap" />
+  </DrawingStack>
+</DrawingUserControl>

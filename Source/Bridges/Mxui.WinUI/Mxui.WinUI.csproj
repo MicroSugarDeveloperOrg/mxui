@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+		<TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+		<RootNamespace>MicroSugar.Mxui.WinUI</RootNamespace>
+		<UseWinUI>true</UseWinUI>
+		<WinUISDKReferences>false</WinUISDKReferences>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Windows.SDK.BuildTools" />
+		<PackageReference Include="Microsoft.WindowsAppSDK" />
+		<PackageReference Include="TerraFX.Interop.Windows" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\..\Core\Core\Core.csproj" />
+		<InternalsVisibleTo Include="Mxui.WinUI.Render" />
+		<InternalsVisibleTo Include="WinUI.Platform.Tests" />
+	</ItemGroup>
+
+	<!--
+	  只借共享项目里的**一个**文件（内存态贴图来源的落盘机制），而不是 Import 整个
+	  ProjectGeneralShared.projitems —— 那会把 CssGradientText / CssImageText 一起编进来，
+	  而那两份只服务 CSS 平台（GTK3 / GTK4 / Wasm），WinUI 用不到（本平台走原生 ImageBrush）。
+	  显式 <Compile Include> 的好处是"共享了什么"一眼可见，不会随共享项目扩张而被动变大。
+	-->
+	<ItemGroup>
+		<Compile Include="..\..\Shared\ProjectGeneralShared\ImageBytes.cs" Link="Shared\ImageBytes.cs" />
+	</ItemGroup>
+	<Import Project="../../Shared/ProjectWindowsUiPreferencesShared/ProjectWindowsUiPreferencesShared.projitems" Label="Shared" />
+	<Import Project="../../Shared/ProjectWindowsInputShared/ProjectWindowsInputShared.projitems" Label="Shared" />
+	<Import Project="../../Shared/ProjectWindowsImagingShared/ProjectWindowsImagingShared.projitems" Label="Shared" />
+  <ItemGroup><None Update="buildTransitive/Mxui.WinUI.targets" Pack="true" PackagePath="buildTransitive/Mxui.WinUI.targets" /></ItemGroup>
+</Project>

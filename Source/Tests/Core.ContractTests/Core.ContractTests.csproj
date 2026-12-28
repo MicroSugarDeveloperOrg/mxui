@@ -1,0 +1,165 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<RootNamespace>MicroSugar.Mxui.ContractTests</RootNamespace>
+
+		<!-- 测试工程不参与打包 -->
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+
+	<!--
+		把输出集中到 Binary/test/<project>/<configuration>/<tfm>，与仓库其它产物同一处，
+		避免测试工程在源码树里生成 bin/obj。见 Build/Directory.build.common.test.props。
+	-->
+	<Import Project="$(BuildToolsDirectory)Directory.build.common.test.props" />
+
+	<Import Project="../Shared/TestSnapshots.projitems" />
+
+	<ItemGroup>
+		<Compile Include="../Shared/ThemeParts.cs" Link="Shared/ThemeParts.cs" />
+        <Compile Include="../Shared/ColorFilterPixelContract.cs" Link="Shared/ColorFilterPixelContract.cs" />
+		<Compile Include="../Shared/TextLayoutAccessContract.cs" Link="TextLayoutAccessContract.cs" />
+        <Compile Include="../../Bridges/Mxui.Wasm.Render.Dom/DomTemplateLayoutBindings.cs" Link="Wasm/DomTemplateLayoutBindings.cs" />
+        <Compile Include="../../Bridges/Mxui.Wasm.Render.Dom/DomTablePolicy.cs" Link="Wasm/DomTablePolicy.cs" />
+        <Compile Include="../../Bridges/Mxui.Wasm.Render.Dom/DomContentIdentities.cs" Link="Wasm/DomContentIdentities.cs" />
+		<Compile Include="../../Bridges/Mxui.Wasm.Render.Dom/DomNativeControlPolicy.cs" Link="Wasm/DomNativeControlPolicy.cs" />
+        <Compile Include="../../Bridges/Mxui.Wasm.Render.Dom/DomPickerPolicy.cs" Link="Wasm/DomPickerPolicy.cs" />
+        <Compile Include="../../Bridges/Mxui.Wasm.Render.Dom/DomColorPickerPolicy.cs" Link="Wasm/DomColorPickerPolicy.cs" />
+		<Compile Include="../../Bridges/Mxui.Wasm.Render.Dom/DomBrushMaskPaint.cs" Link="Wasm/DomBrushMaskPaint.cs" />
+		<Compile Include="../../Shared/ProjectWindowsInputShared/WindowsInputPane.cs" Link="Platform/WindowsInputPane.cs" />
+		<Compile Include="../../Shared/ProjectWindowsInputShared/WindowsPointerContacts.cs" Link="Platform/WindowsPointerContacts.cs" />
+		<Compile Include="../../Bridges/Mxui.WinUI/WinUIPointerInput.cs" Link="WinUI/WinUIPointerInput.cs" />
+		<Compile Include="../../Shared/ProjectWasmRenderShared/WasmTextLayoutKey.cs" Link="Wasm/WasmTextLayoutKey.cs" />
+		<Compile Include="../../Shared/ProjectWasmRenderShared/WasmTextLayoutMetrics.cs" Link="Wasm/WasmTextLayoutMetrics.cs" />
+		<Compile Include="../../Shared/ProjectWindowsInputShared/WindowsInputPaneObservation.cs" Link="Platform/WindowsInputPaneObservation.cs" />
+		<Compile Include="../../Samples/Shared/DesignVerification/ComponentVerificationView.cs" Link="TestSupport/ComponentVerificationView.cs" />
+		<Compile Include="../../Bridges/Mxui.macOS/MacMouseInputRegionState.cs" Link="Apple/MacMouseInputRegionState.cs" />
+		<Compile Include="../../Bridges/Mxui.macOS/MacInputRegionProjection.cs" Link="Apple/MacInputRegionProjection.cs" />
+		<Compile Include="../../Shared/ProjectAppleMetalRenderShared/MetalSubmissionSlots.cs" Link="Apple/MetalSubmissionSlots.cs" />
+		<Compile Include="../Shared/RenderDiagnostics/RenderSamplePerformanceLog.cs" Link="TestSupport/RenderSamplePerformanceLog.cs" />
+		<Compile Include="../Shared/RenderDiagnostics/RenderSampleStageTimings.cs" Link="TestSupport/RenderSampleStageTimings.cs" />
+		<Compile Include="../Shared/DrawingPickerTestTemplates.cs" Link="TestSupport/DrawingPickerTestTemplates.cs" />
+		<ProjectReference Include="../../Core/Mxui.Markups/Mxui.Markups.csproj" />
+        <ProjectReference Include="../../Samples/Gallery/GallerySampleCore/GallerySampleCore.csproj" Aliases="GalleryFeature" />
+        <Compile Include="../../Tools/Mxui.Avalonia.Converter/*.cs" Exclude="../../Tools/Mxui.Avalonia.Converter/Program.cs" Link="Converter/%(Filename)%(Extension)" />
+		<PackageReference Include="Microsoft.NET.Test.Sdk" />
+		<PackageReference Include="MSTest.TestAdapter" />
+		<PackageReference Include="MSTest.TestFramework" />
+        <PackageReference Include="CommunityToolkit.Mvvm" GeneratePathProperty="true" />
+        <None Include="$(PkgCommunityToolkit_Mvvm)/analyzers/dotnet/roslyn5.0/cs/CommunityToolkit.Mvvm.SourceGenerators.dll"
+              Link="assets/CommunityToolkit.Mvvm.SourceGenerators.dll" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Include="../../Bridges/Mxui.WinUI.Render/WinUIFrameSubscription.cs" Link="WinUI/WinUIFrameSubscription.cs" />
+		<Compile Include="../../Bridges/Mxui.WinUI.Render/WinUICompositionCommit.cs" Link="WinUI/WinUICompositionCommit.cs" />
+		<Compile Include="../../Shared/ProjectRenderShared/WindowsTimerResolution.cs" Link="WinUI/WindowsTimerResolution.cs" />
+		<Compile Include="../../Bridges/Mxui.WinUI.Render/WinUISurfaceFocusPolicy.cs" Link="WinUI/WinUISurfaceFocusPolicy.cs" />
+		<Compile Include="../../Bridges/Mxui.WinUI.Render/WinUICompositionGroupPlan.cs" Link="WinUI/WinUICompositionGroupPlan.cs" />
+		<Compile Include="../../Bridges/Mxui.WinUI.Render/WinUICompositionGroupSession.cs" Link="WinUI/WinUICompositionGroupSession.cs" />
+		<Compile Include="../Shared/WinUICompositionExpressionEvaluator.cs" Link="TestSupport/WinUICompositionExpressionEvaluator.cs" />
+		<Compile Include="../../Shared/ProjectAppleRenderShared/AppleCompositionGroupPlan.cs" Link="Apple/AppleCompositionGroupPlan.cs" />
+		<Compile Include="../../Shared/ProjectAppleRenderShared/AppleCompositionGroupSession.cs" Link="Apple/AppleCompositionGroupSession.cs" />
+		<Compile Include="../../Shared/ProjectAppleRenderShared/AppleIndependentComposition.cs" Link="Apple/AppleIndependentComposition.cs" />
+		<Compile Include="../Shared/AppleCompositionNativeDoubles.cs" Link="TestSupport/AppleCompositionNativeDoubles.cs" />
+		<Compile Include="../../Bridges/Mxui.Android.Render/AndroidCompositionGroupPlan.cs" Link="Android/AndroidCompositionGroupPlan.cs" />
+		<Compile Include="../../Bridges/Mxui.Android.Render/AndroidCompositionGroupSession.cs" Link="Android/AndroidCompositionGroupSession.cs" />
+		<Compile Include="../../Bridges/Mxui.Android.Render/AndroidCompositionGroupNative.cs" Link="Android/AndroidCompositionGroupNative.cs" />
+		<Compile Include="../Shared/AndroidCompositionNativeDoubles.cs" Link="TestSupport/AndroidCompositionNativeDoubles.cs" />
+		<Compile Include="../../Bridges/Mxui.Wasm.Render/WasmSemanticSerializer.cs" Link="Wasm/WasmSemanticSerializer.cs" />
+		<Compile Include="../../Bridges/Mxui.Wasm.Render/WasmCompositionGroupSerializer.cs" Link="Wasm/WasmCompositionGroupSerializer.cs" />
+		<!-- Build-time compiler source is tested without adding it to any runtime/AOT assembly. -->
+		<!-- Keep helper/partial sources in sync; do not import the executable entry point or obj files. -->
+		<Compile Include="../../Tools/Mxui.Drawing.Css.Compiler/*.cs"
+		         Exclude="../../Tools/Mxui.Drawing.Css.Compiler/Program.cs"
+		         Link="Compiler/%(Filename)%(Extension)" />
+		<Compile Include="../../Tools/Mxui.SampleBoundary.Check/SampleBoundaryRules.cs" Link="SampleBoundary/SampleBoundaryRules.cs" />
+		<ProjectReference Include="../../Tools/Mxui.Drawing.Css.Compiler/Mxui.Drawing.Css.Compiler.csproj" ReferenceOutputAssembly="false" />
+		<ProjectReference Include="..\..\Core\Core\Core.csproj" />
+		<ProjectReference Include="..\..\Core\Render\Render.csproj" Aliases="global,FoundationRender" />
+		<ProjectReference Include="../../Core/Render.Composition.Gpu/Render.Composition.Gpu.csproj" />
+		<Compile Include="../Shared/Projection3DSceneFixture.cs" Link="Shared/Projection3DSceneFixture.cs" />
+		<ProjectReference Include="../../Core/DrawControls/DrawControls.csproj" />
+		<ProjectReference Include="../../Core/Mxui.Headless/Mxui.Headless.csproj" />
+		<ProjectReference Include="../../Core/Render.Shaders/Render.Shaders.csproj" />
+		<ProjectReference Include="../../Core/DrawControls.Styles/DrawControls.Styles.csproj" />
+		<!-- Explicit names also work on a clean build, before the indexes exist. -->
+		<None Include="$(RepositoryDirectory)Binary/library/DrawControls.Styles/$(Configuration)/netstandard2.0/assets/DrawControls.Styles.mxuiassets.json;$(RepositoryDirectory)Binary/library/DrawControls.Styles/$(Configuration)/netstandard2.0/assets/DrawControls.Styles.mxuimetadata.json"
+		      Link="style-indexes/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+		<!--
+			引用 Controls 是为了测真实的容器控件（Border / Panel）。
+			Controls 依赖 Core，不是反向 —— 这里引用两者不构成环。
+
+			为什么不去就地造一个假 Panel：Border 的契约正是"它继承 Panel 的布局语义、
+			只在测量与排布里多扣一层边框内缩"。用假的基类测"继承是否正确"没有意义，
+			测的是假货自己的行为。
+		-->
+		<ProjectReference Include="..\..\Core\Controls\Controls.csproj" />
+		<ProjectReference Include="..\..\Samples\Render\RenderSampleCore\RenderSampleCore.csproj" />
+		<None Include="../../Samples/Render/RenderSampleCore/Assets/image-demo.png" Link="assets/render-sample-image-demo.png" CopyToOutputDirectory="PreserveNewest" />
+		<None Update="Assets/bidi-character-test.txt" Link="assets/bidi-character-test.txt" CopyToOutputDirectory="PreserveNewest" />
+
+	</ItemGroup>
+
+	<Import Project="..\..\Shared\ProjectRenderShared\ProjectRenderShared.projitems" Label="Shared" />
+	<Import Project="../Shared/ProjectImageCodecTestShared/ProjectImageCodecTestShared.projitems" Label="Shared" />
+	<ItemGroup>
+		<PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all" />
+	</ItemGroup>
+	<ItemGroup>
+		<!-- Build-time restore task contracts only; never reference MSBuild from runtime/AOT projects. -->
+		<PackageReference Include="Microsoft.Build.Utilities.Core" PrivateAssets="all" />
+		<Compile Include="../../../Build/Tasks/MxuiRestoreCanvasKitAssets.cs" Link="Build/MxuiRestoreCanvasKitAssets.cs" />
+		<Compile Include="../../../Build/Tasks/MxuiPrepareWasmStartup.cs" Link="Build/MxuiPrepareWasmStartup.cs" />
+		<Compile Include="../../Shared/ProjectGeneralShared/PickedFileStorage.cs" Link="Bridge/PickedFileStorage.cs" />
+		<Compile Include="../../Shared/ProjectGeneralShared/ImageBytes.cs" Link="Bridge/ImageBytes.cs" />
+		<Compile Include="../../Bridges/Mxui.Android/ApplicationActivityTracker.cs" Link="Android/ApplicationActivityTracker.cs" />
+		<Compile Include="../../Bridges/Mxui.Android/AndroidNativeThemeRegistry.cs" Link="Android/AndroidNativeThemeRegistry.cs" />
+		<Compile Include="../../Bridges/Mxui.Dbus.SystemTheme/PortalColorScheme.cs" Link="GTK/PortalColorScheme.cs" />
+		<Compile Include="../../Shared/ProjectGTKPlatformServicesShared/GtkSystemThemeBaseline.cs" Link="GTK/GtkSystemThemeBaseline.cs" />
+		<Compile Include="../../Shared/ProjectGTKPlatformServicesShared/PortalUiPreferenceState.cs" Link="GTK/PortalUiPreferenceState.cs" />
+		<Compile Include="../../Shared/ProjectGTKPlatformServicesShared/GtkThemeVariantPolicy.cs" Link="GTK/GtkThemeVariantPolicy.cs" />
+		<Compile Include="../../Shared/ProjectWindowsUiPreferencesShared/NativeApplicationThemeSession.cs" Link="GTK/NativeApplicationThemeSession.cs" />
+		<Compile Include="../../Bridges/Mxui.GTK4/Gtk4ClipboardTextureReader.cs" Link="GTK/Gtk4ClipboardTextureReader.cs" />
+		<Compile Include="../../Bridges/Mxui.GTK4.Render/Gtk4UiCallbackGate.cs" Link="GTK/Gtk4UiCallbackGate.cs" />
+	</ItemGroup>
+	<ItemGroup>
+	</ItemGroup>
+	<Import Project="../../Shared/ProjectDrawingMotionShared/ProjectDrawingMotionShared.projitems" Label="Shared" />
+	<ItemGroup>
+		<ProjectReference Include="../../Tools/Mxui.DataGrid.Generator/Mxui.DataGrid.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+	</ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/PerformanceThreadScope.cs" Link="TestSupport/PerformanceThreadScope.cs" />
+    <Compile Include="../Shared/WindowsPerformanceProcess.cs" Link="TestSupport/WindowsPerformanceProcess.cs" />
+  </ItemGroup>
+	<ItemGroup>
+		<Compile Include="../Shared/MountedTextSnapshot.cs" Link="MountedTextSnapshot.cs" />
+	</ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/Core.ContractTests/ApplicationInitializationContractTests.Shared.cs" Link="Shared/ApplicationInitializationContractTests.Shared.cs" />
+    <Compile Include="../Shared/Core.ContractTests/BuiltInCompilerMetadataContractTests.Shared.cs" Link="Shared/BuiltInCompilerMetadataContractTests.Shared.cs" />
+    <Compile Include="../Shared/Core.ContractTests/CoreTestAssembly.cs" Link="Shared/CoreTestAssembly.cs" />
+    <Compile Include="../Shared/Core.ContractTests/DataTransferTests.Shared.cs" Link="Shared/DataTransferTests.Shared.cs" />
+    <Compile Include="../Shared/Core.ContractTests/DomDataGridContractTests.Shared.cs" Link="Shared/DomDataGridContractTests.Shared.cs" />
+    <Compile Include="../Shared/Core.ContractTests/DrawingCalendarPickerFooterContractTests.Shared.cs" Link="Shared/DrawingCalendarPickerFooterContractTests.Shared.cs" />
+    <Compile Include="../Shared/Core.ContractTests/DrawingGalleryDamageContractTests.Shared.cs" Link="Shared/DrawingGalleryDamageContractTests.Shared.cs" />
+    <Compile Include="../Shared/Core.ContractTests/DrawingImageViewTests.Shared.cs" Link="Shared/DrawingImageViewTests.Shared.cs" />
+    <Compile Include="../Shared/Core.ContractTests/DrawingSoftKeyboardTests.Shared.cs" Link="Shared/DrawingSoftKeyboardTests.Shared.cs" />
+    <Compile Include="../Shared/Core.ContractTests/DrawingSoftKeyboardViewportTests.Shared.cs" Link="Shared/DrawingSoftKeyboardViewportTests.Shared.cs" />
+    <Compile Include="../Shared/Core.ContractTests/DrawingSubtreeContentTransactionTests.Shared.cs" Link="Shared/DrawingSubtreeContentTransactionTests.Shared.cs" />
+    <Compile Include="../Shared/Core.ContractTests/DrawingSubtreeSnapshotTests.Shared.cs" Link="Shared/DrawingSubtreeSnapshotTests.Shared.cs" />
+    <Compile Include="../Shared/Core.ContractTests/DrawingUiThreadTest.Shared.cs" Link="Shared/DrawingUiThreadTest.Shared.cs" />
+    <Compile Include="../Shared/Core.ContractTests/GallerySearchNavigationTests.Shared.cs" Link="Shared/GallerySearchNavigationTests.Shared.cs" />
+    <Compile Include="../Shared/Core.ContractTests/GpuLazyProducerTests.Shared.cs" Link="Shared/GpuLazyProducerTests.Shared.cs" />
+    <Compile Include="../Shared/Core.ContractTests/MeshPickingExtensionTests.Shared.cs" Link="Shared/MeshPickingExtensionTests.Shared.cs" />
+    <Compile Include="../Shared/Core.ContractTests/MxuiTypeDiscoveryContractTests.Shared.cs" Link="Shared/MxuiTypeDiscoveryContractTests.Shared.cs" />
+    <Compile Include="../Shared/Core.ContractTests/NativeRender3DTests.Shared.cs" Link="Shared/NativeRender3DTests.Shared.cs" />
+    <Compile Include="../Shared/Core.ContractTests/TestAppContext.cs" Link="Shared/TestAppContext.cs" />
+  </ItemGroup>
+    <ItemGroup>
+        <MxuiXaml Include="ThirdPartyBadge.mxaml" Namespace="MicroSugar.Mxui.ThirdPartyBadgeTests" ClassName="ThirdPartyBadge" />
+    </ItemGroup>
+    <Import Project="../../../Build/Mxui.Drawing.Style.targets" />
+</Project>

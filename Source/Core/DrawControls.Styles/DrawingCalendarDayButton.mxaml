@@ -1,0 +1,44 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- A date cell needs no left/right button slots or general-purpose button
+       class rules. Keep its appearance replaceable through the normal theme. -->
+  <ControlTheme x:Key="{x:Type d:DrawingCalendarDayButton}" TargetType="{x:Type d:DrawingCalendarDayButton}">
+    <Setter Property="Template"><ControlTemplate>
+        <d:DrawingGrid ColumnDefinitions="*" RowDefinitions="*">
+        <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Width="{DynamicResource antd.calendar.cell-extent}" Height="{DynamicResource antd.calendar.cell-extent}" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="False" IsHitTestVisible="False"
+            Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}"
+            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}"
+            CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}"
+            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+          <d:DrawingBorder x:Name="PART_CellRule" Height="2" VerticalAlignment="Top" Background="{DynamicResource antd.border}" IsVisible="False" IsHitTestVisible="False" />
+          <d:DrawingTextBlock x:Name="PART_DateNumber" Text="{TemplateBinding DateText}" Foreground="{TemplateBinding Foreground}" Margin="8" TextAlignment="End" HorizontalAlignment="Right" VerticalAlignment="Top" IsVisible="False" IsHitTestVisible="False" />
+          <d:DrawingFocusAdorner x:Name="PART_FocusAdorner" Opacity="0" IsInset="True" Offset="1" BorderThickness="1" BorderBrush="{DynamicResource antd.focus}" CornerRadius="{TemplateBinding CornerRadius}" />
+        </d:DrawingGrid>
+      </ControlTemplate></Setter>
+    <Setter Property="Padding" Value="0" /><Setter Property="MinWidth" Value="0" /><Setter Property="Height" Value="Auto" />
+    <Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource antd.border}" /><Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource antd.calendar.cell-radius}" /><Setter Property="FontSize" Value="{DynamicResource antd.font-size}" /><Setter Property="Cursor" Value="Hand" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" /><Setter Property="VerticalContentAlignment" Value="Center" />
+    <Style Selector="^:outside"><Setter Property="Foreground" Value="{DynamicResource antd.placeholder}" /></Style>
+    <Style Selector="^:pointerover"><Setter Property="Background" Value="{DynamicResource antd.fill-tertiary}" /></Style>
+    <Style Selector="^:pressed"><Setter Property="Background" Value="{DynamicResource antd.fill}" /></Style>
+    <Style Selector="^:today"><Setter Property="BorderBrush" Value="{DynamicResource antd.primary}" /><Setter Property="BorderThickness" Value="1" /></Style>
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="{DynamicResource antd.primary}" /><Setter Property="Foreground" Value="{DynamicResource antd.text-light}" />
+      <Style Selector="^:pointerover"><Setter Property="Background" Value="{DynamicResource antd.primary-hover}" /></Style>
+      <Style Selector="^:pressed"><Setter Property="Background" Value="{DynamicResource antd.primary-active}" /></Style>
+    </Style>
+    <Style Selector="^:focus-visible /template/ d|DrawingFocusAdorner#PART_FocusAdorner"><Setter Property="Opacity" Value="1" /></Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Cursor" Value="No" /><Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" />
+    </Style>
+    <Style Selector="^[CalendarAssist.IsFullscreen=True]"><Setter Property="CornerRadius" Value="0" /><Setter Property="Margin" Value="4,0" /><Setter Property="Padding" Value="8,32,8,4" /><Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="VerticalContentAlignment" Value="Top" /><Setter Property="BorderThickness" Value="0" /></Style>
+    <Style Selector="^[CalendarAssist.IsFullscreen=True]:selected"><Setter Property="Background" Value="{DynamicResource antd.menu-selected}" /><Setter Property="Foreground" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^[CalendarAssist.IsFullscreen=True] /template/ d|DrawingContentPresenter#PART_ContentPresenter"><Setter Property="Width" Value="Auto" /><Setter Property="Height" Value="Auto" /><Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="VerticalAlignment" Value="Stretch" /></Style>
+    <Style Selector="^[CalendarAssist.IsFullscreen=True] /template/ d|DrawingBorder#PART_CellRule"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^[CalendarAssist.IsFullscreen=True]:selected /template/ d|DrawingBorder#PART_CellRule"><Setter Property="Background" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^[CalendarAssist.IsFullscreen=True] /template/ d|DrawingTextBlock#PART_DateNumber"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^[CalendarAssist.IsFullscreen=True][HasCellContent=False] /template/ d|DrawingContentPresenter#PART_ContentPresenter"><Setter Property="IsVisible" Value="False" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

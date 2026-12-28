@@ -1,0 +1,8 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingSpace}" TargetType="{x:Type d:DrawingSpace}">
+    <Setter Property="HorizontalAlignment" Value="Left" /><Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="Spacing" Value="8" />
+    <Style Selector="^[Size=Medium]"><Setter Property="Spacing" Value="16" /></Style>
+    <Style Selector="^[Size=Large]"><Setter Property="Spacing" Value="24" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

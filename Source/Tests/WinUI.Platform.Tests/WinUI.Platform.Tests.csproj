@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+	<Import Project="$(BuildToolsDirectory)Directory.build.common.test.props" />
+	<ItemGroup>
+		<ProjectReference Include="../../Core/Core/Core.csproj" />
+		<ProjectReference Include="../../Bridges/Mxui.WinUI/Mxui.WinUI.csproj" Aliases="MxuiWinUI" />
+		<PackageReference Include="Microsoft.NET.Test.Sdk" />
+		<PackageReference Include="MSTest.TestAdapter" />
+		<PackageReference Include="MSTest.TestFramework" />
+		<!-- Compile the exact pre-window provider without requiring a XAML message
+         loop. Windows UISettings/Win32 still run against the native OS. -->
+		<Compile Include="../../Bridges/Mxui.WinUI/SystemUiPreferencesProvider.cs" Link="Platform/SystemUiPreferencesProvider.cs" />
+	</ItemGroup>
+	<Import Project="../../Shared/ProjectWindowsUiPreferencesShared/ProjectWindowsUiPreferencesShared.projitems" Label="Shared" />
+  <ItemGroup>
+    <Compile Include="../../Bridges/Mxui.WinUI/WindowOverlayInterop.cs" Link="Platform/WindowOverlayInterop.cs" />
+    <Compile Include="../../Bridges/Mxui.WinUI/User32Interop.cs" Link="Platform/User32Interop.cs" />
+    <Compile Include="../../Bridges/Mxui.WinUI/ShcoreInterop.cs" Link="Platform/ShcoreInterop.cs" />
+  </ItemGroup>
+</Project>

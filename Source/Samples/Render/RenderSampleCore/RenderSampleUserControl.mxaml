@@ -1,0 +1,33 @@
+﻿<UserControl xmlns="urn:mxui:native"
+             xmlns:d="using:MicroSugar.Mxui.DrawControls"
+             xmlns:dr="urn:mxui:drawing"
+             xmlns:r="urn:mxui:render"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MicroSugar.Mxui.RenderSample.RenderSampleUserControl">
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="/RenderSamplePageResources.mxaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <dr:Brush x:Key="sample.page-accent">#1677ff</dr:Brush>
+      <ControlTheme x:Key="{x:Type d:DrawingButton}" TargetType="d:DrawingButton"
+                    BasedOn="{StaticResource PageButtonBase}">
+        <Setter Property="CornerRadius" Value="6" />
+      </ControlTheme>
+    </ResourceDictionary>
+  </UserControl.Resources>
+  <UserControl.Styles>
+    <Style Selector="DrawingButton">
+      <Setter Property="BorderBrush" Value="{DynamicResource sample.page-accent}" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+  </UserControl.Styles>
+  <StackPanel x:Name="ContentStack">
+    <Button x:Name="NativeMarkupButton" Content="Native from UserControl XAML" Width="260" Height="38" />
+    <r:DrawingContentView Width="260" Height="44">
+      <d:DrawingScene x:Name="UserControlDrawingScene">
+        <d:DrawingButton Content="Drawing in UserControl" Width="240" Height="32" />
+      </d:DrawingScene>
+    </r:DrawingContentView>
+  </StackPanel>
+</UserControl>

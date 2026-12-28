@@ -1,0 +1,27 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="MicroSugar.Mxui.RenderSample.RenderSampleTreeSelection">
+  <DrawingStack x:Name="ControlLayout" Spacing="12">
+    <DrawingTextBlock Text="TreeSelect / Cascader：单场景浮层、虚拟化列表、搜索、完整选择路径和显式懒加载" Wrapping="Wrap" />
+    <DrawingTreeSelect x:Name="Tree" AutomationName="树形地区选择" PlaceholderText="选择树节点；F4 或 Alt+Down 打开" />
+    <DrawingCascader x:Name="Cascade" AutomationName="级联地区选择" PlaceholderText="逐级选择叶节点" />
+    <DrawingTextBlock Text="键盘：F4 / Alt+↓ 打开，搜索框 ↓ 进入候选；TreeSelect 的 Enter 可直接选择父项，左右键展开/收起。仅叶子可选时父项 Enter 展开；级联父项 Enter 进入下级。Escape 取消；列方向跟随 RTL。无障碍名称保持不变，已选值单独报告。" Wrapping="Wrap" />
+    <DrawingButton x:Name="SetFromModel" Content="从模型选择 Group 3" />
+    <DrawingSpace Spacing="8" Wrap="True">
+      <DrawingButton x:Name="LoadLongRegion" Content="载入长程地区" />
+      <DrawingButton x:Name="SelectLongRegion" Content="从模型选择长程末项" IsEnabled="False" />
+    </DrawingSpace>
+    <DrawingButton x:Name="DisableTree" Content="切换树形选择可用状态" />
+    <DrawingButton x:Name="SetCascadeFromModel" Content="从模型选择预设地区" />
+    <DrawingSpace Spacing="8" Wrap="True">
+      <DrawingButton x:Name="LoadLongCascade" Content="载入级联长程地区" />
+      <DrawingButton x:Name="SelectLongCascade" Content="从模型选择级联长程末项" IsEnabled="False" />
+    </DrawingSpace>
+    <DrawingButton x:Name="DisableCascade" Content="切换级联选择可用状态" />
+    <DrawingButton x:Name="Clear" Content="清空选择" />
+    <DrawingTextBlock Text="模型中的树形选择" />
+    <DrawingTextBlock x:Name="TreeValue" Wrapping="Wrap" />
+    <DrawingTextBlock Text="模型中的级联选择" />
+    <DrawingTextBlock x:Name="CascadeValue" Wrapping="Wrap" />
+    <DrawingTextBlock Text="辅助技术可在折叠状态查询当前所选项；该查询不会打开弹层、创建候选模板或触发懒加载。清空选择后逻辑所选项同步移除。" Wrapping="Wrap" />
+    <DrawingTextBlock x:Name="LoadStatus" Wrapping="Wrap" />
+  </DrawingStack>
+</DrawingUserControl>

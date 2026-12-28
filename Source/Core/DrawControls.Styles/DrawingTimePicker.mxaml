@@ -1,0 +1,31 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTemplate x:Key="AntDesignDrawingTimePickerEditor" TargetType="{x:Type d:DrawingTextBox}"><d:DrawingTextBoxPresenter ClipToBounds="False" /></ControlTemplate>
+  <ControlTemplate x:Key="AntDesignDrawingTimePickerIcon" TargetType="{x:Type d:DrawingButton}"><a:AntDesignInputGlyph Kind="Clock" Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" /></ControlTemplate>
+  <ControlTemplate x:Key="AntDesignDrawingTimePickerClear" TargetType="{x:Type d:DrawingButton}"><a:AntDesignInputGlyph Kind="Clear" Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" /></ControlTemplate>
+  <ControlTheme x:Key="{x:Type d:DrawingTimePicker}" TargetType="{x:Type d:DrawingTimePicker}">
+    <Setter Property="MinHeight" Value="{OnPlatform Default=0, Android={DynamicResource antd.touch-target.android}, IOS={DynamicResource antd.touch-target.ios}}" />
+    <Setter Property="d:DrawingPopup.DockToViewportBottom" Value="{OnWidth Breakpoint=600, Default=False, Below=True}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Style Selector="^:disabled"><Setter Property="Cursor" Value="No" /></Style>
+    <Setter Property="Template"><ControlTemplate>
+      <a:AntDesignPickerLayout ClipToBounds="False">
+        <a:AntDesignInteractionBorder x:Name="PART_PickerChrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" WaveEnabled="False" IsHitTestVisible="False" />
+        <d:DrawingContentPresenter x:Name="PART_Prefix" Content="{TemplateBinding a:PickerAssist.Prefix}" Foreground="{TemplateBinding Foreground}" VerticalContentAlignment="Center" />
+        <d:DrawingTextBox x:Name="PART_TextBox" Theme="{x:Null}" Template="{StaticResource AntDesignDrawingTimePickerEditor}" IsReadOnly="{TemplateBinding IsReadOnly}" Foreground="{TemplateBinding Foreground}" Placeholder="{TemplateBinding PlaceholderText}" Padding="0" BorderThickness="0" Background="Transparent" Height="Auto" CaretBrush="{DynamicResource antd.caret}" SelectionBrush="{DynamicResource antd.selection}" />
+        <d:DrawingContentPresenter x:Name="PART_Suffix" Content="{TemplateBinding a:PickerAssist.Suffix}" Foreground="{TemplateBinding Foreground}" VerticalContentAlignment="Center" />
+        <d:DrawingButton x:Name="PART_DropDownButton" Theme="{x:Null}" Template="{StaticResource AntDesignDrawingTimePickerIcon}" IsEnabled="{TemplateBinding CanOpenDropDown}" Width="14" Height="14" Foreground="{DynamicResource antd.placeholder}" BorderThickness="0" Padding="0" Focusable="False" AutomationName="打开选择面板" />
+        <d:DrawingButton x:Name="PART_ClearButton" Theme="{x:Null}" Template="{StaticResource AntDesignDrawingTimePickerClear}" Width="14" Height="14" IsVisible="False" Foreground="{DynamicResource antd.placeholder}" BorderThickness="0" Padding="0" Focusable="False" AutomationName="清除" />
+      </a:AntDesignPickerLayout>
+    </ControlTemplate></Setter>
+    <Setter Property="Background" Value="{DynamicResource antd.surface}" /><Setter Property="Foreground" Value="{DynamicResource antd.text}" /><Setter Property="BorderBrush" Value="{DynamicResource antd.border}" /><Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Height" Value="{OnInteraction Default={DynamicResource antd.control-height}, Touch={DynamicResource antd.touch-target.coarse}}" /><Setter Property="MinWidth" Value="160" /><Setter Property="FontSize" Value="{DynamicResource antd.font-size}" /><Setter Property="CornerRadius" Value="{DynamicResource antd.corner-radius}" /><Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="UseSeconds" Value="True" />
+    <Style Selector="^.small"><Setter Property="a:PickerAssist.Size" Value="Small" /></Style>
+    <Style Selector="^.large"><Setter Property="a:PickerAssist.Size" Value="Large" /></Style>
+    <Style Selector="^.filled"><Setter Property="a:PickerAssist.Variant" Value="Filled" /></Style>
+    <Style Selector="^.borderless"><Setter Property="a:PickerAssist.Variant" Value="Borderless" /></Style>
+    <Style Selector="^.underlined"><Setter Property="a:PickerAssist.Variant" Value="Underlined" /></Style>
+    <Style Selector="^.error"><Setter Property="a:PickerAssist.Status" Value="Error" /></Style>
+    <Style Selector="^.warning"><Setter Property="a:PickerAssist.Status" Value="Warning" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

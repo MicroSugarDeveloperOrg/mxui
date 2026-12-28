@@ -1,0 +1,31 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.MergedDictionaries><ResourceInclude Source="DrawingButton.mxaml" /></ResourceDictionary.MergedDictionaries>
+  <ControlTheme x:Key="{x:Type d:DrawingPaginationPageButton}" TargetType="{x:Type d:DrawingPaginationPageButton}" BasedOn="{StaticResource {x:Type d:DrawingButton}}">
+    <Setter Property="MinWidth" Value="{DynamicResource antd.pagination.item-extent}" /><Setter Property="Height" Value="{DynamicResource antd.pagination.item-extent}" /><Setter Property="Padding" Value="{DynamicResource antd.pagination.item-padding}" /><Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" />
+    <Style Selector="^ /template/ a|AntDesignInteractionBorder"><Setter Property="ShadowBrush" Value="Transparent" /></Style>
+    <Style Selector="^:current"><Setter Property="Background" Value="{DynamicResource antd.surface}" /><Setter Property="BorderThickness" Value="1" /><Setter Property="Foreground" Value="{DynamicResource antd.primary}" /><Setter Property="BorderBrush" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^:current:pointerover"><Setter Property="BorderBrush" Value="{DynamicResource antd.primary-hover}" /></Style>
+    <Style Selector="^:current:pressed"><Setter Property="BorderBrush" Value="{DynamicResource antd.primary-active}" /></Style>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingPagination}" TargetType="{x:Type d:DrawingPagination}">
+    <Setter Property="Template"><ControlTemplate>
+      <a:AntDesignPaginationLayout ItemSpacing="{DynamicResource antd.pagination.spacing}" LineSpacing="{DynamicResource antd.pagination.spacing}">
+        <d:DrawingTextBlock x:Name="PART_Summary" IsVisible="False" VerticalAlignment="Center" />
+        <d:DrawingButton x:Name="PART_Previous" IsEnabled="{TemplateBinding CanGoPrevious}" Content="‹" d:DrawingControlText.AutomationNameKey="Pagination.Previous" MinWidth="32" Height="32" Padding="0" BorderThickness="0" Background="Transparent" />
+        <d:DrawingStack x:Name="PART_SimpleInput" Orientation="Horizontal" Spacing="8" IsVisible="False">
+          <d:DrawingNumericUpDown x:Name="PART_SimplePage" d:DrawingControlText.AutomationNameKey="Pagination.Jump" Width="48" Minimum="1" FormatString="0" a:InputNumberAssist.ShowControls="False" />
+          <d:DrawingTextBlock x:Name="PART_SimpleTotal" VerticalAlignment="Center" />
+        </d:DrawingStack>
+        <d:DrawingPaginationPresenter x:Name="PART_Pages" Orientation="Horizontal" Spacing="{DynamicResource antd.pagination.spacing}" />
+        <d:DrawingButton x:Name="PART_Next" IsEnabled="{TemplateBinding CanGoNext}" Content="›" d:DrawingControlText.AutomationNameKey="Pagination.Next" MinWidth="32" Height="32" Padding="0" BorderThickness="0" Background="Transparent" />
+        <d:DrawingComboBox x:Name="PART_PageSize" d:DrawingControlText.AutomationNameKey="Pagination.PageSize" IsVisible="{TemplateBinding ShowSizeChanger}" Width="110" />
+        <d:DrawingNumericUpDown x:Name="PART_Jump" d:DrawingControlText.AutomationNameKey="Pagination.Jump" IsVisible="{TemplateBinding ShowQuickJumper}" Minimum="1" Width="110" FormatString="0" />
+        <d:DrawingButton x:Name="PART_Go" IsVisible="{TemplateBinding ShowQuickJumper}" d:DrawingControlText.ContentKey="Pagination.Go" />
+      </a:AntDesignPaginationLayout>
+    </ControlTemplate></Setter>
+    <Style Selector="^.small"><Setter Property="a:PaginationAssist.IsSmall" Value="True" /></Style>
+    <Style Selector="^:show-total /template/ d|DrawingTextBlock#PART_Summary"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:simple /template/ d|DrawingStack#PART_SimpleInput"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:simple /template/ d|DrawingPaginationPresenter#PART_Pages"><Setter Property="IsVisible" Value="False" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

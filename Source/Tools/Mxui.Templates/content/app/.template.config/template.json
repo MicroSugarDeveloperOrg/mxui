@@ -1,0 +1,372 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "MicroSugar",
+  "classifications": [
+    "Mxui",
+    "Cross-platform",
+    "Drawing"
+  ],
+  "name": "Mxui Multi-Project Application",
+  "identity": "MicroSugar.Mxui.App",
+  "shortName": [
+    "mxui.multi",
+    "mxui.app"
+  ],
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "sourceName": "MxuiProject",
+  "preferNameDirectory": true,
+  "defaultName": "MxuiApp",
+  "symbols": {
+    "ProjectPathName": {
+      "type": "derived",
+      "valueSource": "name",
+      "valueTransform": "xmlEncode",
+      "replaces": "MxuiPathNameToken"
+    },
+    "ApplicationIdStem": {
+      "type": "derived",
+      "valueSource": "name",
+      "valueTransform": "ApplicationIdForm",
+      "replaces": "mxuiappidstem"
+    },
+    "AssemblyFileName": {
+      "type": "derived",
+      "valueSource": "name",
+      "valueTransform": "identity",
+      "replaces": "MxuiAssemblyNameToken"
+    },
+    "mxui-version": {
+      "datatype": "string",
+      "type": "parameter",
+      "replaces": "MxuiVersionParameter",
+      "defaultValue": "1.0.0"
+    },
+    "platform": {
+      "description": "Platform host; repeat the option for several. HarmonyOS needs DevEco Studio and is not part of all.",
+      "datatype": "choice",
+      "type": "parameter",
+      "choices": [
+        {
+          "choice": "current",
+          "description": "The platform of this computer: WinForms on Windows, macOS on a Mac, GTK elsewhere"
+        },
+        {
+          "choice": "all",
+          "description": "WinForms, WinUI, GTK, GTK4, Android, iOS, macOS and Wasm hosts sharing App/Views/ViewModels (without HarmonyOS)"
+        },
+        {
+          "description": "WinForms",
+          "choice": "winforms"
+        },
+        {
+          "description": "WinUI",
+          "choice": "winui"
+        },
+        {
+          "description": "GTK",
+          "choice": "gtk"
+        },
+        {
+          "description": "GTK4",
+          "choice": "gtk4"
+        },
+        {
+          "description": "Android",
+          "choice": "android"
+        },
+        {
+          "description": "iOS",
+          "choice": "ios"
+        },
+        {
+          "description": "macOS",
+          "choice": "macos"
+        },
+        {
+          "description": "Wasm",
+          "choice": "wasm"
+        },
+        {
+          "description": "Linux DRM/KMS (explicit only, local extension feed, software only)",
+          "choice": "linuxdrm"
+        },
+        {
+          "description": "HarmonyOS (needs DevEco Studio; not included in all; software, nativegpu and vulkan only)",
+          "choice": "harmonyos"
+        }
+      ],
+      "defaultValue": "current",
+      "allowMultipleValues": true
+    },
+    "backend": {
+      "type": "parameter",
+      "datatype": "choice",
+      "defaultValue": "software",
+      "description": "Default drawing backend; vulkan selects NativeGpu 2D plus optional Vulkan 3D.",
+      "choices": [
+        {
+          "choice": "software",
+          "description": "Software"
+        },
+        {
+          "choice": "nativegpu",
+          "description": "NativeGpu"
+        },
+        {
+          "choice": "skia",
+          "description": "SkiaSoftware"
+        },
+        {
+          "choice": "skiagpu",
+          "description": "SkiaGpu"
+        },
+        {
+          "choice": "vulkan",
+          "description": "NativeGpu + native Vulkan 3D (not Wasm)"
+        }
+      ]
+    },
+    "vulkan": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false",
+      "description": "Add native Vulkan 3D independently of the 2D backend."
+    },
+    "RenderMode": {
+      "type": "generated",
+      "generator": "switch",
+      "parameters": {
+        "cases": [
+          {
+            "condition": "backend == \"software\"",
+            "value": "Software"
+          },
+          {
+            "condition": "backend == \"nativegpu\"",
+            "value": "NativeGpu"
+          },
+          {
+            "condition": "backend == \"skia\"",
+            "value": "SkiaSoftware"
+          },
+          {
+            "condition": "backend == \"skiagpu\"",
+            "value": "SkiaGpu"
+          },
+          {
+            "condition": "backend == \"vulkan\"",
+            "value": "NativeGpu"
+          }
+        ]
+      },
+      "replaces": "MxuiRenderModeToken"
+    },
+    "EnableVulkan": {
+      "type": "generated",
+      "generator": "switch",
+      "parameters": {
+        "cases": [
+          {
+            "condition": "backend == \"vulkan\" || vulkan",
+            "value": "true"
+          },
+          {
+            "condition": "true",
+            "value": "false"
+          }
+        ]
+      },
+      "replaces": "MxuiVulkanToken"
+    },
+    "markup": {
+      "type": "parameter",
+      "datatype": "choice",
+      "defaultValue": "xaml",
+      "description": "Layout authoring syntax; both use the same controls and themes.",
+      "choices": [
+        {
+          "choice": "xaml",
+          "description": "MXAML (default)"
+        },
+        {
+          "choice": "csharp",
+          "description": "Static factories and fluent C# Markup"
+        }
+      ]
+    },
+    "MarkupCSharp": {
+      "type": "computed",
+      "value": "(markup == \"csharp\")"
+    },
+    "HostOsVariable": {
+      "type": "bind",
+      "binding": "env:OS",
+      "defaultValue": ""
+    },
+    "HostHomeVariable": {
+      "type": "bind",
+      "binding": "env:HOME",
+      "defaultValue": ""
+    },
+    "HostIsMac": {
+      "type": "generated",
+      "generator": "regexMatch",
+      "datatype": "bool",
+      "parameters": {
+        "source": "HostHomeVariable",
+        "pattern": "^/(Users|var/root)(/|$)"
+      }
+    },
+    "HostIsWindows": {
+      "type": "computed",
+      "value": "(HostOsVariable == \"Windows_NT\")"
+    },
+    "UseWinForms": {
+      "type": "computed",
+      "value": "(platform == \"winforms\" || platform == \"all\" || (platform == \"current\" && HostIsWindows))"
+    },
+    "UseWinUI": {
+      "type": "computed",
+      "value": "(platform == \"winui\" || platform == \"all\")"
+    },
+    "UseGTK3": {
+      "type": "computed",
+      "value": "(platform == \"gtk\" || platform == \"all\" || (platform == \"current\" && !HostIsWindows && !HostIsMac))"
+    },
+    "UseGTK4": {
+      "type": "computed",
+      "value": "(platform == \"gtk4\" || platform == \"all\")"
+    },
+    "UseAndroid": {
+      "type": "computed",
+      "value": "(platform == \"android\" || platform == \"all\")"
+    },
+    "UseiOS": {
+      "type": "computed",
+      "value": "(platform == \"ios\" || platform == \"all\")"
+    },
+    "UsemacOS": {
+      "type": "computed",
+      "value": "(platform == \"macos\" || platform == \"all\" || (platform == \"current\" && !HostIsWindows && HostIsMac))"
+    },
+    "UseWasm": {
+      "type": "computed",
+      "value": "(platform == \"wasm\" || platform == \"all\")"
+    },
+    "UseLinuxDrm": {
+      "type": "computed",
+      "value": "(platform == \"linuxdrm\")"
+    },
+    "UseHarmonyOS": {
+      "type": "computed",
+      "value": "(platform == \"harmonyos\")"
+    }
+  },
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "condition": "!UseWinForms",
+          "exclude": [
+            "MxuiProject.WinForms/**"
+          ]
+        },
+        {
+          "condition": "!UseWinUI",
+          "exclude": [
+            "MxuiProject.WinUI/**"
+          ]
+        },
+        {
+          "condition": "!UseGTK3",
+          "exclude": [
+            "MxuiProject.GTK/**"
+          ]
+        },
+        {
+          "condition": "!UseGTK4",
+          "exclude": [
+            "MxuiProject.GTK4/**"
+          ]
+        },
+        {
+          "condition": "!UseAndroid",
+          "exclude": [
+            "MxuiProject.Android/**"
+          ]
+        },
+        {
+          "condition": "!UseiOS",
+          "exclude": [
+            "MxuiProject.iOS/**"
+          ]
+        },
+        {
+          "condition": "!UsemacOS",
+          "exclude": [
+            "MxuiProject.macOS/**"
+          ]
+        },
+        {
+          "condition": "!UseWasm",
+          "exclude": [
+            "MxuiProject.Wasm/**"
+          ]
+        },
+        {
+          "condition": "!UseLinuxDrm",
+          "exclude": [
+            "MxuiProject.LinuxDrm/**"
+          ]
+        },
+        {
+          "condition": "!UseHarmonyOS",
+          "exclude": [
+            "MxuiProject.HarmonyOS/**"
+          ]
+        },
+        {
+          "condition": "MarkupCSharp",
+          "exclude": [
+            "MxuiProject.Shared/Views/MainView.mxaml",
+            "MxuiProject.Shared/Views/MainView.cs"
+          ],
+          "rename": {
+            "MxuiProject.Shared/Views/MainView.csharp.cs": "MxuiProject.Shared/Views/MainView.cs"
+          }
+        },
+        {
+          "condition": "!MarkupCSharp",
+          "exclude": [
+            "MxuiProject.Shared/Views/MainView.csharp.cs"
+          ]
+        }
+      ],
+      "source": "./",
+      "target": "./"
+    }
+  ],
+  "forms": {
+    "ApplicationIdForm": {
+      "identifier": "chain",
+      "steps": [
+        "ApplicationIdAscii",
+        "ApplicationIdStartsWithLetter",
+        "lowerCaseInvariant"
+      ]
+    },
+    "ApplicationIdAscii": {
+      "identifier": "replace",
+      "pattern": "[^A-Za-z0-9]+",
+      "replacement": ""
+    },
+    "ApplicationIdStartsWithLetter": {
+      "identifier": "replace",
+      "pattern": "^(?![A-Za-z])",
+      "replacement": "app"
+    }
+  }
+}

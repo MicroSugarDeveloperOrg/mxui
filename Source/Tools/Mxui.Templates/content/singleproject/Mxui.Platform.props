@@ -1,0 +1,38 @@
+<!--/-:msbuild-conditional:noEmit -->
+<Project>
+  <PropertyGroup>
+<!--#if (UseWinForms) -->
+    <MxuiPlatforms>$(MxuiPlatforms);WinForms</MxuiPlatforms>
+<!--#endif -->
+<!--#if (UseWinUI) -->
+    <MxuiPlatforms>$(MxuiPlatforms);WinUI</MxuiPlatforms>
+<!--#endif -->
+<!--#if (UseGTK3) -->
+    <MxuiPlatforms>$(MxuiPlatforms);GTK3</MxuiPlatforms>
+<!--#endif -->
+<!--#if (UseGTK4) -->
+    <MxuiPlatforms>$(MxuiPlatforms);GTK4</MxuiPlatforms>
+<!--#endif -->
+<!--#if (UseAndroid) -->
+    <MxuiPlatforms>$(MxuiPlatforms);Android</MxuiPlatforms>
+<!--#endif -->
+<!--#if (UseiOS) -->
+    <MxuiPlatforms>$(MxuiPlatforms);iOS</MxuiPlatforms>
+<!--#endif -->
+<!--#if (UsemacOS) -->
+    <MxuiPlatforms>$(MxuiPlatforms);macOS</MxuiPlatforms>
+<!--#endif -->
+<!--#if (UseWasm) -->
+    <MxuiPlatforms>$(MxuiPlatforms);Wasm</MxuiPlatforms>
+<!--#endif -->
+<!--#if (UseLinuxDrm) -->
+    <MxuiPlatforms>$(MxuiPlatforms);LinuxDrm</MxuiPlatforms>
+<!--#endif -->
+<!--#if (UseHarmonyOS) -->
+    <MxuiPlatforms>$(MxuiPlatforms);HarmonyOS</MxuiPlatforms>
+<!--#endif -->
+    <MxuiPlatforms>$(MxuiPlatforms.Trim(';'))</MxuiPlatforms>
+    <MxuiRenderMode>MxuiRenderModeToken</MxuiRenderMode>
+    <MxuiEnableVulkan>MxuiVulkanToken</MxuiEnableVulkan>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,76 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nav="using:MicroSugar.Mxui.GallerySample.Navigation"
+                    xmlns:vm="using:MicroSugar.Mxui.GallerySample.ViewModels.Pages"
+                    x:Class="MicroSugar.Mxui.GallerySample.OverviewPage"
+                    x:DataType="vm:OverviewPageViewModel">
+  <!--
+    结构对齐 antd 的「组件总览」：标题 + 导语，然后每组一个「标题 + 数量角标」，
+    组内是等宽卡片网格，窄屏减少列数，给标题留出两行。
+  -->
+  <DrawingStack Classes="page" Spacing="40">
+    <DrawingStack Spacing="12">
+      <DrawingTextBlock Classes="page-title" Text="{Binding Title}" FontSize="30" FontWeight="Bold" />
+      <DrawingTextBlock Classes="page-description" Text="{Binding Description}" FontSize="14" Wrapping="Wrap" />
+    </DrawingStack>
+
+    <DrawingItemsControl ItemsSource="{Binding Groups}">
+      <DrawingItemsControl.ItemTemplate>
+        <DataTemplate DataType="nav:GalleryComponentGroup">
+          <DrawingBorder Padding="0,0,0,24">
+            <DrawingStack Spacing="16">
+            <DrawingStack Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+              <DrawingTextBlock Classes="group-title" Text="{Binding Title}" FontSize="20" FontWeight="Bold" />
+              <DrawingBorder Classes="count-tag" Height="22" Padding="8,0" CornerRadius="4" VerticalAlignment="Center">
+                <DrawingTextBlock Classes="count-tag-text" Text="{Binding CountText}" FontSize="12" VerticalAlignment="Center" />
+              </DrawingBorder>
+            </DrawingStack>
+
+            <!-- 卡片之间的 16px 间距用外层 Padding 做：ItemsControl 的条目容器不会应用子项 Margin。 -->
+            <DrawingItemsControl ItemsSource="{Binding Items}">
+              <DrawingItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <DrawingUniformGrid Columns="{OnWidth Breakpoint=1000, Default=4, Below=2}" />
+                </ItemsPanelTemplate>
+              </DrawingItemsControl.ItemsPanel>
+              <DrawingItemsControl.ItemTemplate>
+                <DataTemplate DataType="nav:GalleryComponent">
+                  <DrawingBorder Padding="8">
+                    <DrawingBorder Classes="component-card" CornerRadius="8" BorderThickness="1">
+                      <DrawingGrid RowDefinitions="Auto,1,84">
+                        <DrawingBorder Padding="12,0" Height="{OnWidth Breakpoint=1000, Default=34, Below=44}" DrawingGrid.Row="0">
+                          <DrawingGrid ColumnDefinitions="*,Auto">
+                            <DrawingTextBlock Classes="card-title" Text="{Binding Title}" FontSize="14" Wrapping="Wrap"
+                                              MaxLines="{OnWidth Breakpoint=1000, Default=1, Below=2}" Trimming="CharacterEllipsis" VerticalAlignment="Center" />
+                            <DrawingBorder Classes="card-status" Padding="7,0" Height="18" CornerRadius="9"
+                                           VerticalAlignment="Center" IsVisible="{Binding IsImplemented}"
+                                           DrawingGrid.Column="1">
+                              <DrawingTextBlock Classes="card-status-text" Text="{Binding StatusText}" FontSize="11"
+                                                VerticalAlignment="Center" />
+                            </DrawingBorder>
+                          </DrawingGrid>
+                        </DrawingBorder>
+
+                        <DrawingBorder Classes="card-rule" Height="1" DrawingGrid.Row="1" />
+
+                        <DrawingBorder Classes="card-body" Padding="12,10" DrawingGrid.Row="2">
+                          <DrawingGrid RowDefinitions="*,Auto">
+                            <DrawingTextBlock Classes="card-summary" Text="{Binding Summary}" FontSize="12"
+                                              Wrapping="Wrap" MaxLines="2" Trimming="CharacterEllipsis" DrawingGrid.Row="0" />
+                            <DrawingTextBlock Classes="card-variants" Text="{Binding Variants}" FontSize="11"
+                                              MaxLines="1" Trimming="CharacterEllipsis" DrawingGrid.Row="1" />
+                          </DrawingGrid>
+                        </DrawingBorder>
+                      </DrawingGrid>
+                    </DrawingBorder>
+                  </DrawingBorder>
+                </DataTemplate>
+              </DrawingItemsControl.ItemTemplate>
+            </DrawingItemsControl>
+            </DrawingStack>
+          </DrawingBorder>
+        </DataTemplate>
+      </DrawingItemsControl.ItemTemplate>
+    </DrawingItemsControl>
+  </DrawingStack>
+</DrawingUserControl>

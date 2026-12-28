@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework Condition="'$(MxuiTargetFramework)' != 'net11.0'">net10.0-ios</TargetFramework>
+		<TargetFrameworks Condition="'$(MxuiTargetFramework)' == 'net11.0'">net10.0-ios;net11.0-ios</TargetFrameworks>
+		<SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+		<IsTrimmable>true</IsTrimmable>
+		<RootNamespace>MicroSugar.Mxui.iOS</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Core\Core\Core.csproj" />
+		<InternalsVisibleTo Include="Mxui.iOS.Render" />
+	</ItemGroup>
+
+	<Import Project="..\..\Shared\ProjectAppleTypograhyShared\ProjectAppleTypograhyShared.projitems" Label="Shared" />
+	<ItemGroup>
+		<Compile Include="..\..\Shared\ProjectGeneralShared\PickedFileAppleStorage.cs" Link="Shared\PickedFileAppleStorage.cs" />
+		<Compile Include="../../Shared/ProjectGeneralShared/SystemBarIcons.cs" Link="Shared/SystemBarIcons.cs" />
+		<Compile Include="..\..\Shared\ProjectGeneralShared\ApplePickedFileBookmarks.cs" Link="Shared\ApplePickedFileBookmarks.cs" />
+	</ItemGroup>
+	<Import Project="../../Shared/ProjectApplePlatformServicesShared/ProjectApplePlatformServicesShared.projitems" Label="Shared" />
+  <!-- The Windows Apple SDK asks project references for bundle resources without passing their selected TFM. -->
+  <Target Name="GetBundleResourceWithLogicalNameItems"
+          Condition="'$(IsCrossTargetingBuild)' == 'true' and $([MSBuild]::IsOSPlatform('Windows'))"
+          Returns="@(_MxuiIOSBundleResources)">
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="GetBundleResourceWithLogicalNameItems"
+             Properties="TargetFramework=$(MxuiTargetFramework)-ios">
+      <Output TaskParameter="TargetOutputs" ItemName="_MxuiIOSBundleResources" />
+    </MSBuild>
+  </Target>
+</Project>

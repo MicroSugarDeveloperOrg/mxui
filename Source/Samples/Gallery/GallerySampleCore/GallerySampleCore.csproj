@@ -1,0 +1,81 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<ItemGroup>
+		<Compile Include="../../Shared/DesignVerification/DesignVerificationView.cs" Link="DesignVerification/DesignVerificationView.cs" />
+		<Compile Include="../../Shared/DesignVerification/ComponentVerificationView.cs" Link="DesignVerification/ComponentVerificationView.cs" />
+	</ItemGroup>
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<IsAotCompatible>true</IsAotCompatible>
+		<RootNamespace>MicroSugar.Mxui.GallerySample</RootNamespace>
+		<MxuiGenerateHotReloadHandler>false</MxuiGenerateHotReloadHandler>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../../../Core/Mxui.HotReload/Mxui.HotReload.csproj" Condition="'$(Configuration)' == 'Debug' and '$(PublishAot)' != 'true' and '$(RunAOTCompilation)' != 'true' and '$(MxuiEnableHotReload)' != 'false'" />
+		<ProjectReference Include="../../Render/RenderSampleCore/RenderSampleCore.csproj" />
+		<!-- 应用级：主题资源 + 页面 DataTemplate 映射（VM -> View） -->
+		<MxuiXaml Include="GallerySampleApp.mxaml">
+			<OutputFile>$(IntermediateOutputPath)GallerySampleApp.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.GallerySample</Namespace>
+			<ClassName>GallerySampleApp</ClassName>
+		</MxuiXaml>
+		<!-- 应用级 CSS：只在 Gallery 自己的 scene 作用域内生效 -->
+		<MxuiCss Include="Styles/GalleryAppearance.mxcss">
+			<OutputFile>$(IntermediateOutputPath)GalleryAppearance.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.GallerySample</Namespace>
+			<ClassName>GalleryAppearance</ClassName>
+		</MxuiCss>
+		<!-- Shell -->
+		<MxuiXaml Include="Views/GalleryWindow.mxaml">
+			<OutputFile>$(IntermediateOutputPath)GalleryWindow.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.GallerySample</Namespace>
+			<ClassName>GalleryWindow</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="Views/GalleryShell.mxaml">
+			<OutputFile>$(IntermediateOutputPath)GalleryShell.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.GallerySample</Namespace>
+			<ClassName>GalleryShell</ClassName>
+		</MxuiXaml>
+		<!-- 组件页：一个页面 = 一份 mxaml + 可选 mxcss + 一个 VM -->
+		<MxuiXaml Update="Views/Pages/PopupPage.mxaml">
+			<PageCss>$(MSBuildThisFileDirectory)Views/Pages/PopupPage.mxcss</PageCss>
+		</MxuiXaml>
+		<MxuiXaml Include="Views/Pages/OverviewPage.mxaml">
+			<OutputFile>$(IntermediateOutputPath)OverviewPage.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.GallerySample</Namespace>
+			<ClassName>OverviewPage</ClassName>
+			<PageCss>$(MSBuildThisFileDirectory)Views/Pages/OverviewPage.mxcss</PageCss>
+		</MxuiXaml>
+		<MxuiXaml Include="Views/Pages/ButtonPage.mxaml">
+			<OutputFile>$(IntermediateOutputPath)ButtonPage.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.GallerySample</Namespace>
+			<ClassName>ButtonPage</ClassName>
+			<PageCss>$(MSBuildThisFileDirectory)Views/Pages/ButtonPage.mxcss</PageCss>
+		</MxuiXaml>
+		<MxuiXaml Include="Views/Pages/PlaceholderPage.mxaml">
+			<OutputFile>$(IntermediateOutputPath)PlaceholderPage.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.GallerySample</Namespace>
+			<ClassName>PlaceholderPage</ClassName>
+		</MxuiXaml>
+		<MxuiXaml Include="Views/Pages/CssColorPage.mxaml">
+			<OutputFile>$(IntermediateOutputPath)CssColorPage.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.GallerySample</Namespace>
+			<ClassName>CssColorPage</ClassName>
+			<PageCss>$(MSBuildThisFileDirectory)../../Shared/CssColors/CssColors.mxcss</PageCss>
+		</MxuiXaml>
+		<ProjectReference Include="../../../Core/Controls/Controls.csproj" />
+		<MxuiXaml Include="Views/Pages/BindingPathsPage.mxaml">
+			<OutputFile>$(IntermediateOutputPath)BindingPathsPage.g.cs</OutputFile>
+			<Namespace>MicroSugar.Mxui.GallerySample</Namespace>
+			<ClassName>BindingPathsPage</ClassName>
+		</MxuiXaml>
+		<ProjectReference Include="../../../Core/Mxui.Markups/Mxui.Markups.csproj" />
+		<ProjectReference Include="../../../Core/DrawControls/DrawControls.csproj" />
+		<ProjectReference Include="../../../Core/DrawControls.Styles/DrawControls.Styles.csproj" />
+		<ProjectReference Include="../../../Core/Render/Render.csproj" />
+        <!-- 构建期编译器：Private=false 阻断 apphost/runtimeconfig 流入 iOS/macOS 包 -->
+		<ProjectReference Include="../../../Tools/Mxui.Drawing.Css.Compiler/Mxui.Drawing.Css.Compiler.csproj" ReferenceOutputAssembly="false" Private="false" />
+	</ItemGroup>
+	<Import Project="../../../Tools/Mxui.Sdk/Sdk/BuildExternalProjectReferences.targets" />
+	<Import Project="../../../../Build/Mxui.Drawing.Style.targets" />
+	<Import Project="../../../../Build/Mxui.HotReload.targets" />
+</Project>

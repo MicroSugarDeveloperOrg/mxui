@@ -1,0 +1,19 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingSpin}" TargetType="{x:Type d:DrawingSpin}">
+    <Setter Property="Foreground" Value="{DynamicResource antd.primary}" /><Setter Property="FontSize" Value="{DynamicResource antd.font-size}" />
+    <Setter Property="HorizontalAlignment" Value="Left" /><Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="Template"><ControlTemplate>
+      <a:AntDesignSpinLayout MaskBrush="#73000000">
+        <d:DrawingBorder>
+          <d:DrawingBorder.Transitions><d:Transitions><d:DoubleTransition Property="Opacity" Duration="0:0:0.2" /></d:Transitions></d:DrawingBorder.Transitions>
+          <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Foreground="{DynamicResource antd.text}" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+        </d:DrawingBorder>
+        <d:DrawingStack x:Name="PART_Loading" Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <a:AntDesignSpinIndicator x:Name="PART_DefaultIndicator" Foreground="{TemplateBinding Foreground}" Size="{TemplateBinding a:SpinAssist.Size}" IsActive="{TemplateBinding IsActive}" Percent="{TemplateBinding Percent}" IsIndeterminate="{TemplateBinding IsIndeterminate}" HorizontalAlignment="Center" IsHitTestVisible="False" />
+          <d:DrawingSpinPresenter x:Name="PART_IndicatorPresenter" HorizontalAlignment="Center" Foreground="{TemplateBinding Foreground}" />
+          <d:DrawingSpinPresenter x:Name="PART_DescriptionPresenter" HorizontalAlignment="Center" Foreground="{TemplateBinding Foreground}" />
+        </d:DrawingStack>
+      </a:AntDesignSpinLayout>
+    </ControlTemplate></Setter>
+  </ControlTheme>
+</ResourceDictionary>

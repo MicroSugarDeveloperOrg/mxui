@@ -1,0 +1,32 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="MicroSugar.Mxui.RenderSample.RenderSampleTransitionContent">
+ <DrawingStack x:Name="ContentLayout" Spacing="12">
+  <DrawingTextBlock Text="TransitionContentControl · 共用页面切换控件" FontSize="22" />
+  <DrawingTextBlock Text="WinUI 风格：入场、左右 / 底部滑入、深入 / 返回、淡入与无动画。替换 Content 即可切换；各平台共用这一个控件和页面。" Wrapping="Wrap" />
+  <DrawingWrapPanel ItemSpacing="8" LineSpacing="8">
+    <DrawingButton x:Name="EntranceMode" Content="入场" />
+    <DrawingButton x:Name="LeftSlideMode" Content="从左滑入" />
+    <DrawingButton x:Name="RightSlideMode" Content="从右滑入" />
+    <DrawingButton x:Name="BottomSlideMode" Content="从底部滑入" />
+    <DrawingButton x:Name="DrillMode" Content="深入 / 返回" />
+    <DrawingButton x:Name="FadeMode" Content="淡入" />
+    <DrawingButton x:Name="SuppressMode" Content="无动画" />
+  </DrawingWrapPanel>
+  <DrawingWrapPanel ItemSpacing="8" LineSpacing="8">
+    <DrawingButton x:Name="Previous" Content="返回上一页" />
+    <DrawingButton x:Name="Next" Content="下一页" />
+    <DrawingButton x:Name="ChangeMode" Content="切换模式" />
+  </DrawingWrapPanel>
+  <DrawingWrapPanel ItemSpacing="8" LineSpacing="8">
+    <DrawingButton x:Name="PreviewForward" Content="预览前进" />
+    <DrawingButton x:Name="PreviewBack" Content="预览返回" />
+    <DrawingButton x:Name="ChangeDuration" Content="时长：320ms" />
+  </DrawingWrapPanel>
+  <DrawingWrapPanel ItemSpacing="8" LineSpacing="8">
+    <DrawingButton x:Name="Pause" Content="暂停 / 继续" />
+    <DrawingButton x:Name="Finish" Content="完成切换" />
+    <DrawingButton x:Name="ReduceMotion" Content="减少动效：关" />
+  </DrawingWrapPanel>
+  <DrawingTransitionContentControl x:Name="PageHost" Height="300" Padding="16" PageTransition="Entrance" SlideEffect="FromRight" TransitionDuration="00:00:00.320" />
+  <DrawingTextBlock x:Name="Status" Text="首页 · Entrance" Wrapping="Wrap" />
+ </DrawingStack>
+</DrawingUserControl>

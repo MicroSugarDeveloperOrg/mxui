@@ -1,0 +1,38 @@
+<!doctype html>
+<link rel="icon" href="data:,">
+<body>
+<script type="module">
+import { dotnet } from "./_framework/dotnet.js";
+if (new URLSearchParams(location.search).has("theme")) {
+    dotnet.withEnvironmentVariable("MXUI_THEME", "1");
+    globalThis.checkScopedTheme = (el, mode) => {
+        const style = getComputedStyle(el);
+        const rgb = style.color.match(/\d+/g).map(Number);
+        console.log(el.tagName, mode, style.colorScheme, style.color, style.backgroundColor,
+            getComputedStyle(el, "::placeholder").color);
+        if (mode === "default" ? el.style.colorScheme :
+            mode === "red" ? style.color !== "rgb(255, 0, 0)" :
+            style.colorScheme !== mode || (mode === "dark" ? rgb[1] < 160 : rgb[1] > 110))
+            throw new Error("Incorrect " + mode + " colors on " + el.tagName);
+    };
+}
+globalThis.focusEditor = el => el.focus();
+if (new URLSearchParams(location.search).has("firstMeasure")) dotnet.withEnvironmentVariable("MXUI_FIRST_MEASURE", "1");
+if (new URLSearchParams(location.search).has("pixels")) dotnet.withEnvironmentVariable("MXUI_PIXELS", "1");
+if (new URLSearchParams(location.search).has("lineEnd")) dotnet.withEnvironmentVariable("MXUI_LINE_END", "1");
+const backend = new URLSearchParams(location.search).get("text");
+if (backend) dotnet.withEnvironmentVariable("MXUI_TEXT_CONTRACT", backend);
+const lifetime = new URLSearchParams(location.search).has("lifetime");
+if (lifetime && (!globalThis.gc || !globalThis.WeakRef)) {
+    console.log("MXUI_LIFETIME_SKIP requires WeakRef and --js-flags=--expose-gc");
+} else {
+    if (lifetime) {
+        const refs = [];
+        globalThis.watchView = el => refs.push(new WeakRef(el)) - 1;
+        globalThis.viewAlive = id => refs[id].deref() !== undefined;
+        dotnet.withEnvironmentVariable("MXUI_LIFETIME", "1");
+    }
+    await dotnet.run();
+}
+</script>
+</body>

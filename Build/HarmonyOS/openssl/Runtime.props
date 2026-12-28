@@ -1,0 +1,6 @@
+<Project>
+  <!-- Build/Mxui.HarmonyOS.Aot.targets links the libraries of this folder. -->
+  <PropertyGroup>
+    <MxuiHarmonyOSOpenSslDirectory Condition="'$(MxuiHarmonyOSOpenSslDirectory)' == ''">$(MSBuildThisFileDirectory)../native/</MxuiHarmonyOSOpenSslDirectory>
+  </PropertyGroup>
+</Project>

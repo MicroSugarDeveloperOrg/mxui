@@ -1,0 +1,29 @@
+<Project>
+  <!-- Runtime selection is an early SDK input, independent of presentation. -->
+  <PropertyGroup Condition="'$(MxuiPlatform)' == 'Wasm'">
+    <MxuiWasmCompilation Condition="'$(MxuiWasmCompilation)' == '' and '$(RunAOTCompilation)' == 'true'">MonoAot</MxuiWasmCompilation>
+    <MxuiWasmCompilation Condition="'$(MxuiWasmCompilation)' == ''">Interpreter</MxuiWasmCompilation>
+    <_MxuiSelectedWasmCompilation>$(MxuiWasmCompilation)</_MxuiSelectedWasmCompilation>
+    <_MxuiWasmCompilationDirectory Condition="'$(MxuiWasmCompilation)' != 'Interpreter'">$(MxuiWasmCompilation)/</_MxuiWasmCompilationDirectory>
+    <RunAOTCompilation Condition="'$(MxuiWasmCompilation)' == 'MonoAot'">true</RunAOTCompilation>
+    <!-- CPU Skia and HarfBuzz require the browser's native link even in Interpreter mode. -->
+    <WasmBuildNative Condition="'$(MxuiRenderMode)' == 'SkiaSoftware' and '$(MxuiWasmCompilation)' != 'NativeAotLlvm'">true</WasmBuildNative>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiWasmCompilation)' == 'NativeAotLlvm'">
+    <!-- The experimental compiler is not the SDK's PublishAot or Mono AOT toolchain. -->
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <PublishTrimmed>true</PublishTrimmed>
+    <SelfContained>true</SelfContained>
+    <UseAppHost>false</UseAppHost>
+    <!-- Mono's workload manifest can run before Emscripten evaluates the opt-out. -->
+    <BrowserWorkloadDisabled>true</BrowserWorkloadDisabled>
+    <UsingBrowserRuntimeWorkload>false</UsingBrowserRuntimeWorkload>
+    <DotNetJsApi>true</DotNetJsApi>
+    <MxuiEnableHotReload>false</MxuiEnableHotReload>
+    <MxuiWasmEnableDebugging>false</MxuiWasmEnableDebugging>
+    <WasmEnableHotReload>false</WasmEnableHotReload>
+    <MetadataUpdaterSupport>false</MetadataUpdaterSupport>
+    <MxuiNativeAotLlvmVersion Condition="'$(MxuiNativeAotLlvmVersion)' == '' and '$(_MxuiSelectedTargetFramework)' == 'net10.0'">10.0.0-rc.1.26357.1</MxuiNativeAotLlvmVersion>
+    <RestoreConfigFile Condition="'$(RestoreConfigFile)' == ''">$(MSBuildThisFileDirectory)NativeAotLlvm.NuGet.Config</RestoreConfigFile>
+  </PropertyGroup>
+</Project>

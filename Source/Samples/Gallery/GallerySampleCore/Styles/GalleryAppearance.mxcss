@@ -1,0 +1,257 @@
+/*
+  Gallery 全局样式。作用域由 AttachScope(scene) 限定在 Gallery 自己的绘制场景内，
+  不会影响宿主应用里其他自绘控件。
+
+  约定：
+  - 颜色一律走 resource(antd.*)，明暗主题切换由主题层负责，页面不写死色值；
+  - 结构、间距写在 mxaml 里，这里只放"外观"；
+  - 卡片、角标、标题的字号与圆角对齐 antd 默认 token（8px 圆角、#f0f0f0 描边）。
+*/
+
+DrawingUserControl.gallery-root {
+  background: resource(antd.surface);
+}
+
+/* ---------- 顶栏 ---------- */
+DrawingBorder.gallery-header {
+  background: resource(antd.surface);
+}
+
+/* 1px 规则线放在独立节点上：BorderThickness 是统一宽度，做不到只画一边。 */
+DrawingBorder.header-rule {
+  background: resource(antd.border);
+}
+
+DrawingTextBlock.header-wordmark {
+  text-foreground: resource(antd.text);
+}
+
+DrawingTextBlock.header-wordmark-sub {
+  text-foreground: resource(antd.placeholder);
+}
+
+DrawingTextBlock.nav-text {
+  text-foreground: resource(antd.text);
+}
+
+DrawingTextBlock.nav-text-active {
+  text-foreground: resource(gallery.nav-selected-text);
+}
+
+DrawingBorder.nav-underline {
+  background: resource(antd.primary);
+}
+
+DrawingTextBox.header-search {
+  background: resource(antd.fill-tertiary);
+  border-thickness: 0;
+  corner-radius: 16;
+  placeholder-brush: resource(antd.placeholder);
+}
+
+/* ---------- 侧栏 ---------- */
+DrawingBorder.gallery-sider {
+  background: resource(antd.surface);
+}
+
+DrawingBorder.sider-rule {
+  background: resource(antd.border);
+}
+
+/* ---------- 内容区 ---------- */
+DrawingScrollViewer.gallery-content {
+  background: resource(antd.surface);
+}
+
+DrawingTextBlock.page-title {
+  text-foreground: resource(antd.text);
+}
+
+DrawingTextBlock.page-description {
+  text-foreground: resource(gallery.text-secondary);
+}
+
+/* ---------- 总览分组 ---------- */
+DrawingTextBlock.group-title {
+  text-foreground: resource(antd.text);
+}
+
+DrawingBorder.count-tag {
+  background: resource(antd.fill-tertiary);
+}
+
+DrawingTextBlock.count-tag-text {
+  text-foreground: resource(gallery.text-secondary);
+}
+
+/* ---------- 组件卡片 ---------- */
+DrawingBorder.component-card {
+  background: resource(antd.surface);
+  border-brush: resource(antd.border);
+}
+
+DrawingBorder.card-rule {
+  background: resource(antd.border);
+}
+
+DrawingTextBlock.card-title {
+  text-foreground: resource(antd.text);
+}
+
+DrawingBorder.card-status {
+  background: resource(gallery.success-surface);
+}
+
+DrawingTextBlock.card-status-text {
+  text-foreground: resource(antd.success);
+}
+
+DrawingBorder.card-body {
+  background: resource(antd.surface-elevated);
+}
+
+DrawingTextBlock.card-summary {
+  text-foreground: resource(gallery.text-secondary);
+}
+
+DrawingTextBlock.card-variants {
+  text-foreground: resource(antd.placeholder);
+}
+
+/* ---------- 组件页（Button 等） ---------- */
+
+DrawingTextBlock.section-title {
+  text-foreground: resource(antd.text);
+}
+
+DrawingTextBlock.section-hint {
+  text-foreground: resource(gallery.text-secondary);
+}
+
+DrawingBorder.demo-section {
+  background: resource(antd.surface-elevated);
+  border-brush: resource(antd.border);
+  border-thickness: 1;
+  corner-radius: 8;
+}
+
+DrawingTextBlock.page-status {
+  text-foreground: resource(gallery.text-secondary);
+}
+
+/* ---------- 规划中控件的占位页 ---------- */
+DrawingBorder.placeholder-panel {
+  background: resource(antd.surface-elevated);
+  border-brush: resource(antd.border);
+}
+
+DrawingTextBlock.placeholder-title {
+  text-foreground: resource(antd.text);
+}
+
+DrawingTextBlock.placeholder-text {
+  text-foreground: resource(gallery.text-secondary);
+}
+
+DrawingBorder.css-relative-transform-shadow {
+  background: #1677ff;
+  padding: .5em;
+  border-radius: .5em;
+  transform: translate(calc(25% + 1em), .25em);
+  box-shadow: 0 .3rem calc(.4em + 2px) -.1em rgb(0 0 0 / 25%), inset 0 0 .2em rgb(255 255 255 / 30%);
+}
+DrawingBorder.css-relative-length-motion {
+  width: 40%; height: 56px; padding: .5em;
+  background: #722ed1;
+  border-radius: .5em;
+  box-shadow: 0 .2em .5em rgb(0 0 0 / 20%);
+  animation: gallery-relative-sweep 3s ease-in-out infinite alternate;
+}
+@keyframes gallery-relative-sweep {
+  from { transform: translateX(.25em); box-shadow: 0 .2em .5em rgb(0 0 0 / 20%); border-radius: .5em; }
+  to { transform: translateX(calc(80% + 1rem)); box-shadow: .25em .5rem 1.2em rgb(22 119 255 / 40%); border-radius: 1em / .6em; }
+}
+
+DrawingBorder.css-background-placement {
+  transition: background-position 600ms ease-in-out, background-size 600ms ease-in-out;
+  background: linear-gradient(135deg, #1677ff, #722ed1) right 1em bottom 1rem / calc(50% - 1em) 3em no-repeat,
+              radial-gradient(circle, #91caff 35%, transparent 40%) left top / 3em 3em space round #e6f4ff;
+  border-radius: .5em;
+}
+DrawingBorder.css-background-placement:pointerover {
+  background-position: center;
+  background-size: 8em 3em;
+  background-repeat: no-repeat;
+}
+DrawingBorder.css-origin-motion {
+  background: #1677ff;
+  border-radius: .5em;
+  transform: rotate(-12deg);
+  transform-origin: left center;
+  animation: gallery-origin-shift 3s ease-in-out infinite alternate;
+}
+@keyframes gallery-origin-shift {
+  from { transform-origin: 0% 50%; }
+  to { transform-origin: calc(100% + .5em) calc(100% - .5rem); }
+}
+DrawingBorder.css-background-areas {
+  border-thickness: 8px;
+  border-color: rgb(114 46 209 / 40%);
+  padding: calc(.5em + 6px);
+  border-radius: 32px / 24px;
+  background: linear-gradient(135deg, #1677ff, #722ed1) 0 0 / 24px 24px repeat content-box padding-box,
+              linear-gradient(#e6f4ff, #e6f4ff) border-box;
+}
+
+DrawingBorder.css-background-list-motion {
+  background: linear-gradient(135deg,#1677ff,#69b1ff), linear-gradient(135deg,#722ed1,#b37feb), linear-gradient(135deg,#eb2f96,#ffadd2);
+  background-repeat: no-repeat;
+  animation: gallery-background-lists 4s ease-in-out infinite alternate;
+}
+DrawingBorder.css-background-list-motion:pointerover { animation-play-state: paused; }
+@keyframes gallery-background-lists {
+  from { background-position: 0% 0%,100% 100%; background-size: 3em 2em,5em 3em; }
+  to { background-position: calc(100% - 1em) 0%,0% calc(100% - 1rem),50% 50%; background-size: 6em 3em,3em 4em,4em 2em; }
+}
+DrawingBorder.css-background-list-transition {
+  background: linear-gradient(135deg,#1677ff,#69b1ff), linear-gradient(135deg,#722ed1,#b37feb), linear-gradient(135deg,#eb2f96,#ffadd2);
+  background-repeat: no-repeat; background-position: left top,right bottom; background-size: 3em 2em;
+  transition: background-position 1s ease-in-out, background-size 1500ms ease-in-out;
+}
+DrawingBorder.css-background-list-transition:pointerover {
+  background-position: right top,left bottom,center; background-size: 5em 3em,3em 4em;
+}
+DrawingBorder.css-background-list-discrete {
+  background: linear-gradient(135deg,#1677ff,#69b1ff),linear-gradient(135deg,#722ed1,#b37feb);
+  background-position: left top,right bottom; background-repeat: no-repeat;
+  animation: gallery-background-discrete 4s linear infinite alternate;
+}
+@keyframes gallery-background-discrete {
+  from { background-size: auto 24px,40px 30px; }
+  to { background-size: 80px 60px,100px 80px; }
+}
+
+DrawingBorder.css-size-closure {
+  --gap: .5em;
+  width: clamp(160px,calc(60vw - var(--gap)),560px); height: 100px;
+  padding: min(1em,20px); border-radius: clamp(4px,5%,24px);
+  background: linear-gradient(135deg,#1677ff,#722ed1);
+  box-shadow: 0 min(1vh,8px) min(.5em,12px) #00000033;
+}
+DrawingBorder.css-axis-closure {
+  background: linear-gradient(135deg,#1677ff,#69b1ff) 0% 10% / 80px 60px no-repeat;
+  background-position-y: bottom 8px;
+  transition: background-position-x 1s ease-in-out;
+}
+DrawingBorder.css-axis-closure:pointerover { background-position-x: right 8px; }
+DrawingBorder.css-color-motion-closure {
+  --accent: #13c2c2; border-thickness: 6px; border-radius: 16px;
+  animation: gallery-live-ink 3s linear infinite alternate;
+}
+DrawingBorder.css-color-motion-closure:pointerover { --accent: #eb2f96; animation-play-state: paused; }
+@keyframes gallery-live-ink { from { border-color: currentColor; } to { border-color: var(--accent); } }
+DrawingBorder.css-discrete-closure {
+  background: linear-gradient(135deg,#1677ff,#722ed1) center / 80px 50px no-repeat;
+  transition: background-size 1s linear allow-discrete;
+}
+DrawingBorder.css-discrete-closure:pointerover { background-size: cover; }

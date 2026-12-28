@@ -1,0 +1,6 @@
+<ResourceDictionary xmlns="urn:mxui:drawing" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Brush x:Key="library.accent">#1677FF</Brush>
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Dark"><Brush x:Key="library.accent">#1668DC</Brush></ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

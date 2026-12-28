@@ -1,0 +1,28 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Standard RefreshContainer: the visualizer sits at the pull edge; the container moves it with the pull. -->
+  <ControlTheme x:Key="{x:Type d:DrawingRefreshContainer}" TargetType="{x:Type d:DrawingRefreshContainer}">
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingGrid ClipToBounds="True">
+        <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"
+                                   HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+        <d:DrawingRefreshVisualizer x:Name="PART_RefreshVisualizer" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,8,0,0" />
+      </d:DrawingGrid>
+    </ControlTemplate></Setter>
+    <Setter Property="Background" Value="Transparent" />
+  </ControlTheme>
+
+  <!-- Visualizer: a raised circle with a spinner; hidden at rest, spinning while refreshing. -->
+  <ControlTheme x:Key="{x:Type d:DrawingRefreshVisualizer}" TargetType="{x:Type d:DrawingRefreshVisualizer}">
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingBorder x:Name="PART_Root" ClipToBounds="False" Width="36" Height="36" CornerRadius="18" Background="{DynamicResource antd.surface-elevated}"
+                       BoxShadow="{DynamicResource antd.box-shadow}">
+        <d:DrawingSpin x:Name="PART_Spin" IsSpinning="False" HorizontalAlignment="Center" VerticalAlignment="Center" />
+      </d:DrawingBorder>
+    </ControlTemplate></Setter>
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Style Selector="^:idle"><Setter Property="Opacity" Value="0" /></Style>
+    <Style Selector="^:peeking"><Setter Property="Opacity" Value="0.6" /></Style>
+    <Style Selector="^:refreshing /template/ d|DrawingSpin#PART_Spin"><Setter Property="IsSpinning" Value="True" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

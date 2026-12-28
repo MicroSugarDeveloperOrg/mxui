@@ -1,0 +1,12 @@
+using System.Numerics;
+using MicroSugar.Mxui.Rendering.ThreeD;
+
+internal static class ProbeScene
+{
+    public static Scene3DContent Create() => new(new[]
+    {
+        // Rotate the red (-Z) face toward the camera. The default blue face absorbs the red tint.
+        Mesh3DContent.CreateCube(Matrix4x4.CreateRotationY(MathF.PI + .45f),
+            color: new Vector4(1, .02f, .04f, 1), ambient: 1)
+    });
+}

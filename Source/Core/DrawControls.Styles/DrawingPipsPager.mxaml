@@ -1,0 +1,15 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.MergedDictionaries><ResourceInclude Source="DrawingButton.mxaml" /><ResourceInclude Source="DrawingListBox.mxaml" /></ResourceDictionary.MergedDictionaries>
+  <!-- Standard PipsPager: previous / pips / next; the core control drives the parts. -->
+  <ControlTheme x:Key="{x:Type d:DrawingPipsPager}" TargetType="{x:Type d:DrawingPipsPager}">
+    <Setter Property="Template"><ControlTemplate>
+        <d:DrawingStack Orientation="{TemplateBinding Orientation}" Spacing="4">
+          <d:DrawingButton x:Name="PART_PreviousButton" Content="&#x2039;" Classes="text" Padding="0" MinWidth="24" IsVisible="{TemplateBinding IsPreviousButtonVisible}" IsEnabled="{TemplateBinding CanGoPrevious}" d:DrawingControlText.AutomationNameKey="Pagination.Previous" />
+          <d:DrawingListBox x:Name="PART_PipsPagerList" ItemTemplate="{x:Static a:AntDesignPipsPagerTemplates.Pip}" VerticalAlignment="Center">
+            <d:DrawingListBox.ItemsPanel><ItemsPanelTemplate><d:DrawingStack Orientation="Horizontal" /></ItemsPanelTemplate></d:DrawingListBox.ItemsPanel>
+          </d:DrawingListBox>
+          <d:DrawingButton x:Name="PART_NextButton" Content="&#x203A;" Classes="text" Padding="0" MinWidth="24" IsVisible="{TemplateBinding IsNextButtonVisible}" IsEnabled="{TemplateBinding CanGoNext}" d:DrawingControlText.AutomationNameKey="Pagination.Next" />
+        </d:DrawingStack>
+      </ControlTemplate></Setter>
+  </ControlTheme>
+</ResourceDictionary>

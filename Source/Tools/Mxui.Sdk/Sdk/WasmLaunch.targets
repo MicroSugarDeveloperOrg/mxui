@@ -1,0 +1,44 @@
+<Project>
+  <!-- Resolve the launch command in the SDK itself. CPS may query RunArguments
+       with NuGet imports excluded, even after a successful browser build. -->
+  <PropertyGroup Condition="'$(MxuiPlatform)' == 'Wasm'">
+    <MxuiUseWasmLauncher Condition="'$(MxuiUseWasmLauncher)' == '' and '$(Configuration)' == 'Debug' and '$(PublishAot)' != 'true' and '$(RunAOTCompilation)' != 'true'">true</MxuiUseWasmLauncher>
+    <MxuiWasmLaunchBrowser Condition="'$(MxuiWasmLaunchBrowser)' == ''">true</MxuiWasmLaunchBrowser>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiUseWasmLauncher)' == 'true'">
+    <_MxuiWasmHostCommand>$(RunCommand)</_MxuiWasmHostCommand>
+    <_MxuiWasmHostArguments>$(RunArguments)</_MxuiWasmHostArguments>
+    <_MxuiWasmHostWorkingDirectory>$(RunWorkingDirectory)</_MxuiWasmHostWorkingDirectory>
+    <_MxuiWasmLaunchFile>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(MSBuildProjectExtensionsPath)', '$(AssemblyName).wasm.launch.xml'))</_MxuiWasmLaunchFile>
+    <!-- The source launcher is always built in Debug; the lookup below must match that build. -->
+    <_MxuiWasmLauncherConfiguration>Debug</_MxuiWasmLauncherConfiguration>
+    <_MxuiWasmLauncher Condition="'$(MxuiSourceRoot)' != ''">$([MSBuild]::NormalizePath('$(MxuiSourceRoot)', 'Binary/tools/Mxui.Wasm.Launcher/$(_MxuiWasmLauncherConfiguration)/net10.0/Mxui.Wasm.Launcher.dll'))</_MxuiWasmLauncher>
+    <_MxuiWasmLauncher Condition="'$(_MxuiWasmLauncher)' == ''">$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)', '../tools/net10.0/Mxui.Wasm.Launcher.dll'))</_MxuiWasmLauncher>
+    <RunCommand Condition="'$(DOTNET_HOST_PATH)' != ''">$(DOTNET_HOST_PATH)</RunCommand>
+    <RunCommand Condition="'$(RunCommand)' == ''">dotnet</RunCommand>
+    <RunArguments>exec &quot;$(_MxuiWasmLauncher)&quot; &quot;$(_MxuiWasmLaunchFile)&quot;</RunArguments>
+    <RunWorkingDirectory>$(MSBuildProjectDirectory)</RunWorkingDirectory>
+  </PropertyGroup>
+  <!-- A fresh, fully restored build supplies the official host command. An
+       outer VS instance missing host imports must never overwrite this file.
+       Without them the SDK falls back to running the application assembly itself;
+       WasmAppHostDir is no evidence, since an installed workload also defines it. -->
+  <Target Name="MxuiPrepareWasmLaunch" AfterTargets="Build"
+          Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiUseWasmLauncher)' == 'true' and '$(DesignTimeBuild)' != 'true' and !$(_MxuiWasmHostArguments.Contains('$(TargetPath)'))">
+    <MSBuild Condition="'$(MxuiSourceRoot)' != ''"
+             Projects="$(MxuiSourceRoot)/Source/Tools/Mxui.Wasm.Launcher/Mxui.Wasm.Launcher.csproj" Targets="Restore;Build"
+             RemoveProperties="Platform;PlatformTarget;TargetFramework;TargetFrameworks;RuntimeIdentifier;RuntimeIdentifiers;MSBuildProjectExtensionsPath;BaseIntermediateOutputPath;IntermediateOutputPath;OutputPath;ExcludeRestorePackageImports;PublishAot;RunAOTCompilation;SelfContained;IsPublishing"
+             Properties="Configuration=$(_MxuiWasmLauncherConfiguration);BuildingInsideVisualStudio=false;NuGetAudit=false" />
+    <Error Code="MXUISDK010" Condition="!Exists('$(_MxuiWasmLauncher)')" Text="Missing Wasm development launcher '$(_MxuiWasmLauncher)'. Rebuild/reinstall Mxui.Sdk, or explicitly set MxuiUseWasmLauncher=false to use the standard SDK host." />
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <PropertyGroup>
+      <_MxuiOpenBrowser>$(MxuiWasmLaunchBrowser)</_MxuiOpenBrowser>
+      <_MxuiOpenBrowser Condition="'$(BuildingInsideVisualStudio)' == 'true' and '$(MxuiWasmEnableDebugging)' == 'true'">false</_MxuiOpenBrowser>
+      <_MxuiEscapedHostCommand>$([System.String]::Copy('$(_MxuiWasmHostCommand)').Replace('&amp;', '&amp;amp;').Replace('&lt;', '&amp;lt;').Replace('&gt;', '&amp;gt;'))</_MxuiEscapedHostCommand>
+      <_MxuiEscapedHostArguments>$([System.String]::Copy('$(_MxuiWasmHostArguments)').Replace('&amp;', '&amp;amp;').Replace('&lt;', '&amp;lt;').Replace('&gt;', '&amp;gt;'))</_MxuiEscapedHostArguments>
+      <_MxuiEscapedHostDirectory>$([System.String]::Copy('$(_MxuiWasmHostWorkingDirectory)').Replace('&amp;', '&amp;amp;').Replace('&lt;', '&amp;lt;').Replace('&gt;', '&amp;gt;'))</_MxuiEscapedHostDirectory>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(_MxuiWasmLaunchFile)" Overwrite="true" WriteOnlyWhenDifferent="true"
+      Lines="$([MSBuild]::Escape('&lt;WasmLaunch&gt;&lt;Command&gt;$(_MxuiEscapedHostCommand)&lt;/Command&gt;&lt;Arguments&gt;$(_MxuiEscapedHostArguments)&lt;/Arguments&gt;&lt;WorkingDirectory&gt;$(_MxuiEscapedHostDirectory)&lt;/WorkingDirectory&gt;&lt;LaunchBrowser&gt;$(_MxuiOpenBrowser)&lt;/LaunchBrowser&gt;&lt;/WasmLaunch&gt;'))" />
+  </Target>
+</Project>

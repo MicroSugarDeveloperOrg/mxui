@@ -1,0 +1,15 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingThumb}" TargetType="{x:Type d:DrawingThumb}">
+    <Setter Property="Cursor" Value="SizeAll" />
+    <Style Selector="^:disabled"><Setter Property="Cursor" Value="No" /></Style>
+    <Setter Property="Template"><ControlTemplate>
+        <d:DrawingGrid>
+          <d:DrawingBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False" />
+          <d:DrawingFocusAdorner x:Name="PART_FocusAdorner" Opacity="0" IsInset="True" Offset="1" BorderThickness="1" BorderBrush="{DynamicResource antd.focus}" CornerRadius="{TemplateBinding CornerRadius}" />
+        </d:DrawingGrid>
+      </ControlTemplate></Setter>
+    <Setter Property="Background" Value="{DynamicResource antd.fill}" /><Setter Property="CornerRadius" Value="4" /><Setter Property="Width" Value="24" /><Setter Property="Height" Value="24" />
+    <Style Selector="^:dragging"><Setter Property="Background" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^:focus-visible /template/ d|DrawingFocusAdorner#PART_FocusAdorner"><Setter Property="Opacity" Value="1" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

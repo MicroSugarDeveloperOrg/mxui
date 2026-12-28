@@ -1,0 +1,37 @@
+package Mxui.Android.Render.OpenGLES
+assembly lib/net10.0-android36.0/Mxui.Android.Render.OpenGLES.dll
+public MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.AndroidOpenGlesRenderSurfaceHost(Android.Content.Context! context, MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! colorSpace, [bool transparentOverlay = false], [long maximumTextureBytes = 268435456])
+public MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.AndroidOpenGlesRenderSurfaceHost(Android.Content.Context! context, System.Func<long, MicroSugar.Mxui.Rendering.IGlDrawingBackend!>? backendFactory, [bool transparentOverlay = false], [long maximumTextureBytes = 67108864])
+public MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.AndroidOpenGlesRenderSurfaceHost(Android.Content.Context! context, System.Func<long, MicroSugar.Mxui.Rendering.IGlDrawingBackend!>? backendFactory, bool transparentOverlay, long maximumTextureBytes, MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! colorSpace)
+public MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.AndroidOpenGlesRenderSurfaceHost(Android.Content.Context! context, [bool transparentOverlay = false], [long maximumTextureBytes = 67108864])
+public MicroSugar.Mxui.Android.Rendering.OpenGLES.Resource.Resource()
+public MicroSugar.Mxui.IPlatformView! MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.PlatformView { get; }
+public MicroSugar.Mxui.Rendering.IDrawingSession! MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.BeginGpuDraw(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info, MicroSugar.Mxui.Rendering.RenderFrame! frame)
+public MicroSugar.Mxui.Rendering.IRenderSurface! MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.Surface { get; }
+public MicroSugar.Mxui.Rendering.RenderSurfaceInfo! MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.Info { get; }
+public MicroSugar.Mxui.Rendering.TextLayout! MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.CreateTextLayout(MicroSugar.Mxui.Rendering.TextLayoutRequest! request)
+public System.Exception? MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.LastError { get; }
+public TFeature? MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.GetFeature<TFeature>() where TFeature : class!, MicroSugar.Mxui.Rendering.IRenderSurfaceFeature!
+public bool MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.IsAvailable { get; }
+public bool MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.IsVisible { get; }
+public bool MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.PreservesContents { get; }
+public class MicroSugar.Mxui.Android.Rendering.OpenGLES.Resource base _Microsoft.Android.Resource.Designer.Resource
+public event System.Action<System.Exception!>? MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.RenderFailed
+public event System.EventHandler<MicroSugar.Mxui.Rendering.RenderSurfaceExposeEventArgs!>? MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.Exposed
+public event System.EventHandler? MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.Frame
+public event System.EventHandler? MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.StateChanged
+public long MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.SubmittedFrames { get; }
+public long MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.TextureBytes { get; }
+public sealed class MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost implements MicroSugar.Mxui.Rendering.IDeferredGpuSurfaceInteropFeature implements MicroSugar.Mxui.Rendering.IRenderSurface implements MicroSugar.Mxui.Rendering.IRenderSurfaceExposeHost implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceGpuDrawingFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceHost implements MicroSugar.Mxui.Rendering.IRenderSurfacePopupAlphaFeature implements MicroSugar.Mxui.Rendering.IRenderSurfacePreShowTextLayoutFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceTextLayoutFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceTransientPreShowTextLayoutFeature implements MicroSugar.Mxui.Rendering.ITextLayoutProvider implements MicroSugar.Mxui.Typography.IFontCoverageSource implements System.IDisposable
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidNativeGpuRenderBuilderExtensions.UseNativeGPURender(this MicroSugar.Mxui.ApplicationBuilder! builder)
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidNativeGpuRenderBuilderExtensions.UseNativeGPURender(this MicroSugar.Mxui.ApplicationBuilder! builder, MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! colorSpace)
+public static class MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidNativeGpuRenderBuilderExtensions
+public string! MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.BackendName { get; }
+public string? MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.Renderer { get; }
+public void MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.CancelFrame()
+public void MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.Dispose()
+public void MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.EnablePopupAlpha()
+public void MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.RequestFrame()
+public void MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.ResizeGpuDrawing(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
+public void MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.RetryGpuDrawing()
+public void MicroSugar.Mxui.Android.Rendering.OpenGLES.AndroidOpenGlesRenderSurfaceHost.SetFrame(MicroSugar.Mxui.Rect! rect)

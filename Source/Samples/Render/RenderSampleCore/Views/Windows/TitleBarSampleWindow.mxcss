@@ -1,0 +1,22 @@
+DrawingBorder.titlebar-readout {
+  background: resource(antd.fill-tertiary);
+  border-brush: resource(antd.border);
+  border-thickness: 1;
+  corner-radius: 8;
+  padding: 12;
+}
+DrawingBorder.chrome-resize-n, DrawingBorder.chrome-resize-s { cursor: cursor-shape(SizeUpDown); }
+DrawingBorder.chrome-resize-e, DrawingBorder.chrome-resize-w { cursor: cursor-shape(SizeLeftRight); }
+DrawingBorder.chrome-resize-ne, DrawingBorder.chrome-resize-sw { cursor: cursor-shape(SizeNorthEastSouthWest); }
+DrawingBorder.chrome-resize-nw, DrawingBorder.chrome-resize-se { cursor: cursor-shape(SizeNorthWestSouthEast); }
+TitleBarCaptionButtons[Alternate=true] /template/ DrawingButton {
+  width: 38;
+  corner-radius: 6;
+  margin: 2;
+  background: resource(antd.primary-bg);
+  foreground: resource(antd.primary);
+}
+TitleBarCaptionButtons[Alternate=true] /template/ DrawingButton:pointerover {
+  background: resource(antd.primary-hover);
+  foreground: white;
+}

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0</TargetFramework>
+		<InvariantGlobalization>true</InvariantGlobalization>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\GallerySampleCore\GallerySampleCore.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.GTK4/Mxui.GTK4.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.GTK4.Render/Mxui.GTK4.Render.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.GTK4.Render.OpenGL/Mxui.GTK4.Render.OpenGL.csproj" />
+	</ItemGroup>
+	<Import Project="$(BuildToolsDirectory)Directory.Publish.aot.targets" Condition="'$(Configuration)' == 'Release'" />
+	<Import Project="$(BuildToolsDirectory)Mxui.HotReload.targets" />
+</Project>

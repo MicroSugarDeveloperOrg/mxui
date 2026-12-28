@@ -1,0 +1,147 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:media="using:MicroSugar.Mxui.Media"
+                    xmlns:vm="using:MicroSugar.Mxui.GallerySample.ViewModels.Pages"
+                    x:Class="MicroSugar.Mxui.GallerySample.CssColorPage"
+                    x:DataType="vm:CssColorPageViewModel">
+  <DrawingStack Classes="page" Spacing="20">
+    <DrawingStack Spacing="10">
+      <DrawingTextBlock Classes="page-title" Text="{Binding Title}" FontSize="30" FontWeight="Bold"/>
+      <DrawingTextBlock Classes="page-description" Text="{Binding Description}" Wrapping="Wrap"/>
+    </DrawingStack>
+    <DrawingTextBlock Text="静态 CSS 色板：HSL、HWB、Lab、OKLCH、Display P3 与透明度"/>
+    <DrawingWrapPanel>
+      <DrawingBorder Classes="css-color-swatch css-color-hsl"><DrawingTextBlock Text="HSL" Foreground="White"/></DrawingBorder>
+      <DrawingBorder Classes="css-color-swatch css-color-hwb"><DrawingTextBlock Text="HWB" Foreground="Black"/></DrawingBorder>
+      <DrawingBorder Classes="css-color-swatch css-color-lab"><DrawingTextBlock Text="Lab D50" Foreground="Black"/></DrawingBorder>
+      <DrawingBorder Classes="css-color-swatch css-color-ok"><DrawingTextBlock Text="OKLCH" Foreground="Black"/></DrawingBorder>
+      <DrawingBorder Classes="css-color-swatch css-color-p3"><DrawingTextBlock Text="P3 → sRGB" Foreground="Black"/></DrawingBorder>
+      <DrawingBorder Classes="css-color-swatch css-color-alpha"><DrawingTextBlock Text="RGB / 50% alpha" Foreground="White"/></DrawingBorder>
+    </DrawingWrapPanel>
+    <DrawingStack Spacing="10">
+      <DrawingTextBlock Text="输入 CSS 颜色，背景、边框和阴影会跟随当前前景色更新：" Wrapping="Wrap"/>
+      <DrawingTextBox x:Name="ColorEditor" AutomationName="CSS 颜色输入" Text="{Binding Colors.Text}" Placeholder="例如 rebeccapurple、rgb(100% 0 0 / 50%)、oklch(65% .15 270)"/>
+      <DrawingTextBlock x:Name="ColorStatus" Text="{Binding Colors.Status}"/>
+      <DrawingBorder x:Name="LiveColor" Classes="css-color-swatch css-color-live" Foreground="{Binding Colors.Ink}" Width="300" Height="64" Margin="12">
+        <DrawingTextBlock Text="currentColor 动态预览" Foreground="White"/>
+      </DrawingBorder>
+      <DrawingTextBlock Text="CSS 使用 #RRGGBBAA；既有 XAML / FromHtml 保持 #AARRGGBB。无效输入保留上一有效颜色；P3 等输入映射到现有 sRGB 输出。" Wrapping="Wrap" MaxWidth="820"/>
+    </DrawingStack>
+    <DrawingTextBlock Text="CSS 渐变：拖动宽度，45deg 方向与 to right bottom 的角点规则会分别保持。" Wrapping="Wrap"/>
+    <DrawingSlider x:Name="GradientWidth" Minimum="220" Maximum="660" Value="{Binding PreviewWidth, Mode=TwoWay}" Width="420"/>
+    <DrawingTextBlock Text="扩展渐变：重复周期、顺时针锥形、过渡提示与插值空间；宽度变化自动重新解析。" Wrapping="Wrap"/>
+    <DrawingWrapPanel>
+      <DrawingBorder x:Name="RepeatingGradient" Classes="css-gradient-repeat" Width="300" Height="120" Margin="6"><DrawingTextBlock Text="repeating-linear-gradient" Foreground="White"/></DrawingBorder>
+      <DrawingBorder x:Name="ConicGradient" Classes="css-gradient-conic" Width="300" Height="120" Margin="6"><DrawingTextBlock Text="conic-gradient · 角度与硬边" Foreground="White"/></DrawingBorder>
+      <DrawingBorder x:Name="HintGradient" Classes="css-gradient-hint" Width="300" Height="120" Margin="6"><DrawingTextBlock Text="25% 处过渡到一半 · linear sRGB" Foreground="White"/></DrawingBorder>
+      <DrawingBorder x:Name="EdgeGradient" Classes="css-gradient-edge" Width="300" Height="120" Margin="6"><DrawingTextBlock Text="重复径向 · right 20px bottom 10px" Foreground="White"/></DrawingBorder>
+    </DrawingWrapPanel>
+    <DrawingBorder x:Name="AngleGradient" Classes="css-gradient-angle" Width="{Binding PreviewWidth}" Height="80" HorizontalAlignment="Left">
+      <DrawingTextBlock Text="linear-gradient(45deg, …)" Foreground="White"/>
+    </DrawingBorder>
+    <DrawingBorder x:Name="CornerGradient" Classes="css-gradient-corner" Width="{Binding PreviewWidth}" Height="80" HorizontalAlignment="Left">
+      <DrawingTextBlock Text="to right bottom · 双位置色标" Foreground="White"/>
+    </DrawingBorder>
+    <DrawingBorder x:Name="RadialGradient" Classes="css-gradient-radial" Width="{Binding PreviewWidth}" Height="100" HorizontalAlignment="Left">
+      <DrawingTextBlock Text="ellipse farthest-corner at 25% 30%" Foreground="White"/>
+    </DrawingBorder>
+    <DrawingBorder x:Name="MixedGradient" Classes="css-gradient-live" Foreground="{Binding Colors.Ink}" Width="{Binding PreviewWidth}" Height="80" HorizontalAlignment="Left">
+      <DrawingTextBlock Text="var() + currentColor + color-mix()：跟随上面的颜色输入" Foreground="Black" Wrapping="Wrap"/>
+    </DrawingBorder>
+    <DrawingTextBlock Text="同样的红蓝各 50%：不同插值空间产生不同混合结果。" Wrapping="Wrap"/>
+    <DrawingWrapPanel>
+      <DrawingBorder Classes="css-color-swatch css-mix-srgb"><DrawingTextBlock Text="sRGB" Foreground="White"/></DrawingBorder>
+      <DrawingBorder Classes="css-color-swatch css-mix-linear"><DrawingTextBlock Text="Linear sRGB" Foreground="White"/></DrawingBorder>
+      <DrawingBorder Classes="css-color-swatch css-mix-oklab"><DrawingTextBlock Text="OKLab" Foreground="White"/></DrawingBorder>
+      <DrawingBorder Classes="css-color-swatch css-mix-shorter"><DrawingTextBlock Text="HSL shorter" Foreground="White"/></DrawingBorder>
+      <DrawingBorder Classes="css-color-swatch css-mix-longer"><DrawingTextBlock Text="HSL longer" Foreground="Black"/></DrawingBorder>
+    </DrawingWrapPanel>
+    <DrawingTextBlock Text="多层背景：前层渐变覆盖底色，圆角统一裁剪；修改上面的颜色观察 currentColor。" Wrapping="Wrap"/>
+    <DrawingBorder x:Name="LayeredGradient" Classes="css-gradient-layers" Foreground="{Binding Colors.Ink}" Width="{Binding PreviewWidth}" Height="100" HorizontalAlignment="Left">
+      <DrawingTextBlock Text="linear-gradient + radial-gradient + white" Foreground="Black" Wrapping="Wrap"/>
+    </DrawingBorder>
+    <DrawingTextBlock Text="长度计算：预览字体从 10 调到 20，calc(12em + 1rem + 4px) 与渐变色标自动跟随；em 使用当前字体，rem 使用根字体。" Wrapping="Wrap"/>
+    <DrawingSlider Minimum="10" Maximum="20" Value="{Binding LengthFontSize, Mode=TwoWay}" Width="420"/>
+    <DrawingBorder x:Name="RelativeLengthGradient" Classes="css-gradient-length" FontSize="{Binding LengthFontSize}" Height="90" HorizontalAlignment="Left">
+      <DrawingTextBlock Text="calc + em / rem" Foreground="White"/>
+    </DrawingBorder>
+    <DrawingTextBlock Text="盒长度与约束：拖动上方宽度和字号，内部卡片使用 calc(70% - 1em) 宽、60% 高，以及 em/rem 的内边距和圆角。" Wrapping="Wrap"/>
+    <DrawingBorder Width="{Binding PreviewWidth}" Height="180" FontSize="{Binding LengthFontSize}" HorizontalAlignment="Left">
+      <DrawingBorder x:Name="ConstraintGradient" Classes="css-constraint-box"><DrawingTextBlock Text="background-image + background-color" Foreground="Black" Wrapping="Wrap"/></DrawingBorder>
+    </DrawingBorder>
+    <DrawingTextBlock Text="百分比盒边距与椭圆圆角：拖动宽度，上下边距同样按包含块宽度计算，圆角分别按自身宽高计算。" Wrapping="Wrap"/>
+    <DrawingBorder Width="{Binding PreviewWidth}" Height="190" HorizontalAlignment="Left">
+      <DrawingBorder x:Name="PercentageEllipse" Classes="css-percentage-ellipse"><DrawingTextBlock Text="margin / padding 百分比 · border-radius: 30% 15% / 20% 40%" Foreground="White" Wrapping="Wrap"/></DrawingBorder>
+    </DrawingBorder>
+    <DrawingTextBlock Text="变换与阴影：继续拖动上方宽度和字号。translate 的百分比使用自身宽高，em 使用当前字号，rem 使用根字号；阴影长度支持 em/rem/calc，但不接受百分比。" Wrapping="Wrap"/>
+    <DrawingBorder Width="{Binding PreviewWidth}" Height="100" ClipToBounds="False" HorizontalAlignment="Left">
+      <DrawingBorder x:Name="RelativeTransformShadow" Classes="css-relative-transform-shadow" FontSize="{Binding LengthFontSize}" Width="150" Height="56" ClipToBounds="False">
+        <DrawingTextBlock Text="相对变换与多层阴影" Foreground="White" VerticalAlignment="Center"/>
+      </DrawingBorder>
+    </DrawingBorder>
+    <DrawingTextBlock Text="相对长度动画：移动、阴影和椭圆圆角共同插值；改变字号或宽度后继续当前进度。全局关闭动效时恢复普通样式。" Wrapping="Wrap"/>
+    <DrawingBorder Width="{Binding PreviewWidth}" Height="120" ClipToBounds="False" HorizontalAlignment="Left">
+      <DrawingBorder x:Name="RelativeLengthMotion" Classes="css-relative-length-motion" FontSize="{Binding LengthFontSize}" ClipToBounds="False">
+        <DrawingTextBlock Text="CSS 关键帧 · em / rem / %" Foreground="White" VerticalAlignment="Center"/>
+      </DrawingBorder>
+    </DrawingBorder>
+    <DrawingTextBlock Text="背景定位与平铺：每层可独立设置 position / size / repeat；移动鼠标到预览上，仅用长属性覆盖为居中单图。拖动上方字号和宽度观察 em、百分比和 round / space。" Wrapping="Wrap"/>
+    <DrawingBorder x:Name="BackgroundPlacement" Classes="css-background-placement" Width="{Binding PreviewWidth}" Height="130" FontSize="{Binding LengthFontSize}" HorizontalAlignment="Left">
+      <DrawingTextBlock Text="悬浮查看居中效果" Foreground="#003a8c" Margin="12"/>
+    </DrawingBorder>
+    <DrawingTextBlock Text="变换原点：transform-origin 的 em/rem/calc 与百分比参与动画；字号、宽度变化保留当前进度，也遵守统一动效开关。" Wrapping="Wrap"/>
+    <DrawingBorder Width="{Binding PreviewWidth}" Height="170" ClipToBounds="False" HorizontalAlignment="Left">
+      <DrawingBorder x:Name="OriginMotion" Classes="css-origin-motion" Width="180" Height="60" FontSize="{Binding LengthFontSize}" HorizontalAlignment="Left" VerticalAlignment="Center" ClipToBounds="False">
+        <DrawingTextBlock Text="围绕动态原点旋转" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </DrawingBorder>
+    </DrawingBorder>
+    <DrawingTextBlock Text="客户端方式：以下三个卡片统一使用 Background，Brush 描述绘制范围，不需要 CSS 样式；半透明边框便于比较 border-box / padding-box / content-box。" Wrapping="Wrap"/>
+    <DrawingTextBlock Text="共用 Brush：保留 SolidColorBrush、LinearGradientBrush 等通用类型；DrawingLayoutBrush 是可选的定位、尺寸与平铺画笔。Background、Foreground 和 BorderBrush 复用相同画笔。" Wrapping="Wrap"/>
+    <DrawingWrapPanel>
+      <DrawingBorder x:Name="ClientBorderClip" Width="220" Height="100" BorderBrush="#66722ed1" BorderThickness="6" Padding="14" CornerRadius="22" Margin="6">
+        <DrawingBorder.Background><DrawingLayoutBrush Paint="#1677ff" Clip="BorderBox"/></DrawingBorder.Background>
+        <DrawingTextBlock Text="MXAML · border-box" Foreground="White" Wrapping="Wrap"/>
+      </DrawingBorder>
+      <DrawingBorder x:Name="ClientPaddingClip" Width="220" Height="100" BorderBrush="#66722ed1" BorderThickness="6" Padding="14" CornerRadius="22" Margin="6">
+        <DrawingBorder.Background><DrawingLayoutBrush Paint="#1677ff" Clip="PaddingBox"/></DrawingBorder.Background>
+        <DrawingTextBlock Text="MXAML · padding-box" Foreground="White" Wrapping="Wrap"/>
+      </DrawingBorder>
+      <DrawingBorder x:Name="ClientContentClip" Width="220" Height="100" BorderBrush="#66722ed1" BorderThickness="6" Padding="14" CornerRadius="22" Margin="6">
+        <DrawingBorder.Background><DrawingLayoutBrush Paint="#1677ff" Clip="ContentBox"/></DrawingBorder.Background>
+        <DrawingTextBlock Text="MXAML · content-box" Foreground="White" Wrapping="Wrap"/>
+      </DrawingBorder>
+    </DrawingWrapPanel>
+    <DrawingTextBlock Text="CSS 扩展方式：图片按 content-box 定位并平铺，裁剪到 padding-box；下层填充 border-box。拖动字号改变内边距，观察图案原点和内圆角。" Wrapping="Wrap"/>
+    <DrawingBorder x:Name="CssAreaLayers" Classes="css-background-areas" Width="{Binding PreviewWidth}" Height="150" FontSize="{Binding LengthFontSize}" HorizontalAlignment="Left"/>
+    <DrawingTextBlock Text="完整画笔文字与描边：渐变、图片纹理和平铺参数通过同一套 Brush 呈现，纯色用法保持不变。" Wrapping="Wrap"/>
+    <DrawingTextBlock x:Name="BrushGradientText" Width="{Binding PreviewWidth}" Height="64" FontSize="32" Text="渐变文字 · Mxui Brush">
+      <DrawingTextBlock.Foreground><media:LinearGradientBrush><media:GradientStop Offset="0" Color="#1677ff"/><media:GradientStop Offset="0.5" Color="#722ed1"/><media:GradientStop Offset="1" Color="#eb2f96"/></media:LinearGradientBrush></DrawingTextBlock.Foreground>
+    </DrawingTextBlock>
+    <DrawingTextBlock x:Name="BrushImageText" Width="{Binding PreviewWidth}" Height="64" FontSize="32" Text="纹理文字 · Image Brush" Foreground="{Binding ImageInk}"/>
+    <DrawingTextBlock x:Name="BrushTiledText" Width="{Binding PreviewWidth}" Height="64" FontSize="{Binding LengthFontSize}" Text="平铺文字 · 修改上方字号观察画笔单元">
+      <DrawingTextBlock.Foreground><DrawingLayoutBrush>
+        <DrawingLayoutBrush.Paint><media:LinearGradientBrush><media:GradientStop Offset="0" Color="#1677ff"/><media:GradientStop Offset="1" Color="#eb2f96"/></media:LinearGradientBrush></DrawingLayoutBrush.Paint>
+        <DrawingLayoutBrush.Options><DrawingBrushOptions Size="2em 1rem" Repeat="Repeat"/></DrawingLayoutBrush.Options>
+      </DrawingLayoutBrush></DrawingTextBlock.Foreground>
+    </DrawingTextBlock>
+    <DrawingBorder x:Name="BrushGradientBorder" Width="{Binding PreviewWidth}" Height="100" BorderThickness="6" CornerRadius="22" Padding="18" HorizontalAlignment="Left">
+      <DrawingBorder.BorderBrush><media:LinearGradientBrush><media:GradientStop Offset="0" Color="#1677ff"/><media:GradientStop Offset="0.5" Color="#722ed1"/><media:GradientStop Offset="1" Color="#eb2f96"/></media:LinearGradientBrush></DrawingBorder.BorderBrush>
+      <DrawingTextBlock Text="同一渐变能力用于边框，内部仍为空白。" Wrapping="Wrap"/>
+    </DrawingBorder>
+    <DrawingTextBlock Text="背景列表动效：2 项与 3 项按最小公倍数循环配对；移动鼠标到第一个预览可暂停。上方字号与宽度仍会实时影响相对单位。" Wrapping="Wrap"/>
+    <DrawingBorder x:Name="BackgroundListMotion" Classes="css-background-list-motion" Width="{Binding PreviewWidth}" Height="130" FontSize="{Binding LengthFontSize}" HorizontalAlignment="Left"><DrawingTextBlock Text="悬停暂停" HorizontalAlignment="Center" VerticalAlignment="Center"/></DrawingBorder>
+    <DrawingTextBlock Text="悬停下方预览，位置与尺寸按各自时长转场；中途移开会从当前位置反向过渡。" Wrapping="Wrap"/>
+    <DrawingBorder x:Name="BackgroundListTransition" Classes="css-background-list-transition" Width="{Binding PreviewWidth}" Height="130" FontSize="{Binding LengthFontSize}" HorizontalAlignment="Left"><DrawingTextBlock Text="悬停切换" HorizontalAlignment="Center" VerticalAlignment="Center"/></DrawingBorder>
+    <DrawingTextBlock Text="不兼容尺寸：auto 与长度不能连续插值，关键帧在段进度 50% 时整项切换；普通 transition 直接采用新值。cover / contain 之间同样如此。" Wrapping="Wrap"/>
+    <DrawingBorder x:Name="BackgroundListDiscrete" Classes="css-background-list-discrete" Width="{Binding PreviewWidth}" Height="100" HorizontalAlignment="Left"/>
+    <DrawingTextBlock Text="计算尺寸：min / max / clamp 与 calc 中的变量；下方宽度以场景视口 vw 为基准，边距和圆角随字号及尺寸更新。" Wrapping="Wrap"/>
+    <DrawingBorder x:Name="ClosureSize" Classes="css-size-closure" FontSize="{Binding LengthFontSize}" HorizontalAlignment="Left"><DrawingTextBlock Text="clamp + var + vw / vh" Foreground="White"/></DrawingBorder>
+    <DrawingTextBlock Text="背景分轴：悬停只改变 X 轴，Y 轴保持底部偏移。" Wrapping="Wrap"/>
+    <DrawingBorder x:Name="ClosureAxes" Classes="css-axis-closure" Width="{Binding PreviewWidth}" Height="100" HorizontalAlignment="Left"><DrawingTextBlock Text="悬停移动图案" HorizontalAlignment="Center" VerticalAlignment="Center"/></DrawingBorder>
+    <DrawingTextBlock Text="动态颜色关键帧：修改上方颜色输入可更新起点；悬停暂停并替换终点，保持当前进度。" Wrapping="Wrap"/>
+    <DrawingBorder x:Name="ClosureColor" Classes="css-color-motion-closure" Width="{Binding PreviewWidth}" Height="100" Foreground="{Binding Colors.Ink}" HorizontalAlignment="Left"><DrawingTextBlock Text="动态边框 · 悬停暂停" HorizontalAlignment="Center" VerticalAlignment="Center"/></DrawingBorder>
+    <DrawingTextBlock Text="可选离散转场：悬停后，固定尺寸到 cover 在 1 秒转场中点切换；全局关闭动效时立即应用终值。" Wrapping="Wrap"/>
+    <DrawingBorder x:Name="ClosureDiscrete" Classes="css-discrete-closure" Width="{Binding PreviewWidth}" Height="100" HorizontalAlignment="Left"><DrawingTextBlock Text="allow-discrete" HorizontalAlignment="Center" VerticalAlignment="Center"/></DrawingBorder>
+    <DrawingTextBlock Text="范围：CSS 是可选声明入口，C# / MXAML 继续可独立配置同一套属性。本阶段收尾限定颜色、尺寸和动画；背景长属性独立级联，background 简写重置图像、颜色、位置、尺寸、平铺和区域；不解析 URL 图像。变换保持二维。" Wrapping="Wrap"/>
+  </DrawingStack>
+</DrawingUserControl>

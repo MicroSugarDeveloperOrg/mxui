@@ -1,0 +1,24 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingAvatar}" TargetType="{x:Type d:DrawingAvatar}">
+    <Setter Property="Background" Value="{DynamicResource antd.text-disabled}" /><Setter Property="Foreground" Value="White" /><Setter Property="FontSize" Value="{DynamicResource antd.font-size}" />
+    <Setter Property="HorizontalAlignment" Value="Left" /><Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Template"><ControlTemplate>
+      <a:AntDesignAvatarLayout>
+        <d:DrawingBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" ClipToBounds="True">
+          <d:DrawingGrid>
+            <d:DrawingAvatarImagePresenter x:Name="PART_ImagePresenter" IsHitTestVisible="False" />
+            <a:AntDesignAvatarContentLayout x:Name="PART_Fallback" Gap="{TemplateBinding a:AvatarAssist.Gap}">
+              <d:DrawingViewbox Stretch="Uniform" StretchDirection="DownOnly"><d:DrawingContentPresenter x:Name="PART_ContentPresenter" Foreground="{TemplateBinding Foreground}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" /></d:DrawingViewbox>
+            </a:AntDesignAvatarContentLayout>
+            <a:AntDesignAvatarGlyph x:Name="PART_DefaultIcon" Foreground="{TemplateBinding Foreground}" Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+          </d:DrawingGrid>
+        </d:DrawingBorder>
+      </a:AntDesignAvatarLayout>
+    </ControlTemplate></Setter>
+    <Style Selector="^[HasImage=True] /template/ a|AntDesignAvatarContentLayout#PART_Fallback"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^[HasImage=True] /template/ a|AntDesignAvatarGlyph#PART_DefaultIcon"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^[HasFallback=True] /template/ a|AntDesignAvatarGlyph#PART_DefaultIcon"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^[AvatarAssist.Size=Small] /template/ a|AntDesignAvatarGlyph#PART_DefaultIcon"><Setter Property="Width" Value="14" /><Setter Property="Height" Value="14" /></Style>
+    <Style Selector="^[AvatarAssist.Size=Large] /template/ a|AntDesignAvatarGlyph#PART_DefaultIcon"><Setter Property="Width" Value="24" /><Setter Property="Height" Value="24" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

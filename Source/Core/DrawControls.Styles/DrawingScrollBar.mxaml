@@ -1,0 +1,32 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTemplate x:Key="ScrollBarDecreaseArrowTemplate" TargetType="{x:Type d:DrawingRepeatButton}"><d:DrawingScrollBarArrowPresenter IsDecrease="True" /></ControlTemplate>
+  <ControlTemplate x:Key="ScrollBarIncreaseArrowTemplate" TargetType="{x:Type d:DrawingRepeatButton}"><d:DrawingScrollBarArrowPresenter /></ControlTemplate>
+  <ControlTheme x:Key="{x:Type d:DrawingScrollBar}" TargetType="{x:Type d:DrawingScrollBar}">
+    <Setter Property="AutoHide" Value="True" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <d:DrawingScrollBarPresenter x:Name="PART_Chrome" AutoHide="{TemplateBinding AutoHide}">
+          <d:DrawingRepeatButton x:Name="PART_DecreaseButton" d:DrawingControlText.AutomationNameKey="Scroll.Backward" Template="{StaticResource ScrollBarDecreaseArrowTemplate}" Width="Auto" Height="Auto" MinWidth="0" MinHeight="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Padding="0" BorderThickness="0" Background="Transparent" Foreground="{DynamicResource antd.text-secondary}" />
+          <d:DrawingRangePresenter x:Name="PART_Track" Background="{TemplateBinding Background}" CornerRadius="4" />
+          <d:DrawingRepeatButton x:Name="PART_IncreaseButton" d:DrawingControlText.AutomationNameKey="Scroll.Forward" Template="{StaticResource ScrollBarIncreaseArrowTemplate}" Width="Auto" Height="Auto" MinWidth="0" MinHeight="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Padding="0" BorderThickness="0" Background="Transparent" Foreground="{DynamicResource antd.text-secondary}" />
+        </d:DrawingScrollBarPresenter>
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="Height" Value="12" /><Setter Property="MinWidth" Value="80" /><Setter Property="Background" Value="Transparent" />
+    <Style Selector="^:vertical"><Setter Property="Width" Value="12" /><Setter Property="Height" Value="160" /><Setter Property="MinWidth" Value="0" /></Style>
+    <Style Selector="^ /template/ d|DrawingRangePresenter#PART_Track">
+      <Setter Property="ThumbThickness" Value="2" /><Setter Property="ThumbBrush" Value="{DynamicResource antd.placeholder}" />
+      <Setter Property="Transitions"><d:Transitions><d:DoubleTransition Property="ThumbThickness" Duration="0:0:0.15" /></d:Transitions></Setter>
+    </Style>
+    <Style Selector="^ /template/ d|DrawingScrollBarPresenter">
+      <Setter Property="Opacity" Value="0" />
+      <Setter Property="Transitions"><d:Transitions><d:DoubleTransition Property="Opacity" Duration="0:0:0.15" /></d:Transitions></Setter>
+    </Style>
+    <Style Selector="^ /template/ d|DrawingScrollBarPresenter:indicator"><Setter Property="Opacity" Value="1" /></Style>
+    <Style Selector="^ /template/ d|DrawingScrollBarPresenter:expanded"><Setter Property="Opacity" Value="1" /><Setter Property="Background" Value="{DynamicResource antd.fill-tertiary}" /></Style>
+    <Style Selector="^ /template/ d|DrawingRepeatButton"><Setter Property="Opacity" Value="0" /><Setter Property="IsHitTestVisible" Value="False" /></Style>
+    <Style Selector="^ /template/ d|DrawingScrollBarPresenter:expanded > d|DrawingRangePresenter#PART_Track"><Setter Property="ThumbThickness" Value="8" /></Style>
+    <Style Selector="^ /template/ d|DrawingScrollBarPresenter:expanded > d|DrawingRepeatButton"><Setter Property="Opacity" Value="1" /><Setter Property="IsHitTestVisible" Value="True" /></Style>
+    <Style Selector="^:dragging /template/ d|DrawingRangePresenter#PART_Track"><Setter Property="ThumbBrush" Value="{DynamicResource antd.primary}" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

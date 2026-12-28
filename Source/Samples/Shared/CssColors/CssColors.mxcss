@@ -1,0 +1,25 @@
+DrawingBorder.css-color-swatch { width: 130; height: 64; margin: 6; padding: 8; corner-radius: 6; }
+DrawingBorder.css-color-hsl { background-color: hsl(215 85% 55%); }
+DrawingBorder.css-color-hwb { background-color: hwb(140 20% 20%); }
+DrawingBorder.css-color-lab { background-color: lab(70% 35 50); }
+DrawingBorder.css-color-ok { background-color: oklch(70% .18 330); }
+DrawingBorder.css-color-p3 { background-color: color(display-p3 1 .5 .1); }
+DrawingBorder.css-color-alpha { background-color: rgb(100% 0 0 / 50%); }
+DrawingBorder.css-color-live { --edge: currentColor; background-color: currentColor; border-color: var(--edge); border-thickness: 2; box-shadow: 0 3px 8px currentColor; }
+DrawingBorder.css-gradient-angle { background: linear-gradient(45deg, #1677ff, #722ed1); corner-radius: 8; padding: 12; }
+DrawingBorder.css-gradient-corner { background: linear-gradient(to right bottom, #13c2c2 0% 30%, #1677ff 70%, #722ed1); corner-radius: 8; padding: 12; }
+DrawingBorder.css-gradient-radial { background: radial-gradient(ellipse farthest-corner at 25% 30%, white, #1677ff 70%, #391085); corner-radius: 8; padding: 12; }
+DrawingBorder.css-gradient-live { --tint: color-mix(in oklab, currentColor 65%, white); background: linear-gradient(to right, var(--tint), color-mix(in srgb, currentColor 30%, white)); corner-radius: 8; padding: 12; }
+DrawingBorder.css-mix-srgb { background: color-mix(in srgb, red, blue); }
+DrawingBorder.css-mix-linear { background: color-mix(in srgb-linear, red, blue); }
+DrawingBorder.css-mix-oklab { background: color-mix(in oklab, red, blue); }
+DrawingBorder.css-mix-shorter { background: color-mix(in hsl shorter hue, red, blue); }
+DrawingBorder.css-mix-longer { background: color-mix(in hsl longer hue, red, blue); }
+DrawingBorder.css-gradient-layers { background: linear-gradient(to right, currentColor, transparent), radial-gradient(circle at right, #ffd666, transparent), white; corner-radius: 12; padding: 12; }
+DrawingBorder.css-gradient-length { width: calc(12em + 1rem + 4px); background: linear-gradient(to right in oklch longer hue, #1677ff calc(50% - 2em), #eb2f96 calc(50% + 1em)); corner-radius: 8; padding: 12; }
+DrawingBorder.css-constraint-box { width: calc(70% - 1em); height: 60%; padding: .5em 1rem; corner-radius: .5em 1rem; background-image: linear-gradient(to right, #1677ff66, transparent); background-color: #fff1b8; }
+DrawingBorder.css-gradient-repeat { background: repeating-linear-gradient(135deg, #1677ff 0px 14px, #722ed1 14px 28px); corner-radius: 8; padding: 12; }
+DrawingBorder.css-gradient-conic { background: conic-gradient(from 30deg, #1677ff 0deg 90deg, #13c2c2 90deg 180deg, #722ed1 180deg 270deg, #eb2f96 270deg 360deg); corner-radius: 8; padding: 12; }
+DrawingBorder.css-gradient-hint { background: linear-gradient(to right in srgb-linear, #1677ff 0%, 25%, #722ed1 100%); corner-radius: 8; padding: 12; }
+DrawingBorder.css-gradient-edge { background: repeating-radial-gradient(circle 32px at right 20px bottom 10px, #1677ff 0% 45%, #391085 45% 100%); corner-radius: 8; padding: 12; }
+DrawingBorder.css-percentage-ellipse { width: 90%; height: 130px; margin: 2%; padding: 4% 6%; border-radius: 30% 15% / 20% 40%; background: linear-gradient(to right, #1677ff, #722ed1); }

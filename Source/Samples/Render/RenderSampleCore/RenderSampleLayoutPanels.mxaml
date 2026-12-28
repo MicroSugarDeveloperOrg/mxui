@@ -1,0 +1,89 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="MicroSugar.Mxui.RenderSample.RenderSampleLayoutPanels">
+  <DrawingStack x:Name="ControlLayout" Spacing="12">
+    <DrawingTextBlock Text="RTL：布局从右侧开始，文字和图片自身不镜像" />
+    <DrawingStack FlowDirection="RightToLeft" Orientation="Horizontal" Spacing="8" Height="40">
+      <DrawingButton Content="1 / الأول" Width="130" />
+      <DrawingButton Content="2 / الثاني" Width="130" />
+      <DrawingButton Content="3 / ABC" Width="130" />
+    </DrawingStack>
+    <DrawingTextBlock Text="WrapPanel：随宽度换行，纵向时按高度换列" />
+    <DrawingStack Orientation="Horizontal" Spacing="8">
+      <DrawingButton x:Name="ChangeWrapAxis" Content="切换流式排列轴" />
+      <DrawingButton x:Name="ChangeWrapAlignment" Content="切换行内对齐" />
+      <DrawingButton x:Name="ReverseWrap" Content="切换流式阅读方向" />
+      <DrawingButton x:Name="ToggleWrapItem" Content="切换第二项可见性" Focusable="False" />
+    </DrawingStack>
+    <DrawingWrapPanel x:Name="WrapLayout" ItemWidth="200" ItemHeight="36" ItemSpacing="8" LineSpacing="10">
+      <DrawingButton Content="One" />
+      <DrawingButton x:Name="SecondWrapItem" Content="Two" />
+      <DrawingTextBox AutomationName="流式输入" Placeholder="输入文字后调整窗口" />
+      <DrawingButton Content="Three" /><DrawingButton Content="Four" />
+      <DrawingButton Content="Five" /><DrawingButton Content="Six" /><DrawingButton Content="Seven" />
+    </DrawingWrapPanel>
+    <DrawingTextBlock Text="DockPanel：依序占据边缘，最后一个子元素填充剩余区域" />
+    <DrawingStack Orientation="Horizontal" Spacing="8">
+      <DrawingButton x:Name="ReverseDock" Content="切换停靠方向" />
+      <DrawingButton x:Name="ToggleDockFill" Content="切换末项填充" />
+    </DrawingStack>
+    <DrawingDockPanel x:Name="DockLayout" Height="140" HorizontalSpacing="8" VerticalSpacing="6">
+      <DrawingButton DrawingDockPanel.Dock="Top" Content="Top" Height="32" />
+      <DrawingButton DrawingDockPanel.Dock="Left" Content="Left" Width="70" />
+      <DrawingButton DrawingDockPanel.Dock="Right" Content="Right" Width="70" />
+      <DrawingButton DrawingDockPanel.Dock="Bottom" Content="Bottom" Height="28" />
+      <DrawingButton DrawingDockPanel.Dock="Bottom" Content="Fill" Height="24" />
+    </DrawingDockPanel>
+    <DrawingTextBlock Text="UniformGrid：相同单元格尺寸，自动行数与 FirstColumn" />
+    <DrawingStack Orientation="Horizontal" Spacing="8">
+      <DrawingButton x:Name="ChangeUniformColumns" Content="切换均分网格列数" Focusable="False" />
+      <DrawingButton x:Name="ReverseUniform" Content="切换均分网格方向" Focusable="False" />
+      <DrawingButton x:Name="ToggleUniformItem" Content="切换网格首项可见性" Focusable="False" />
+    </DrawingStack>
+    <DrawingUniformGrid x:Name="UniformLayout" Columns="3" FirstColumn="1" Height="120" ColumnSpacing="10" RowSpacing="8">
+      <DrawingButton x:Name="FirstUniformItem" Content="网格一" />
+      <DrawingTextBox AutomationName="均分网格输入" Placeholder="改变列数后继续输入" />
+      <DrawingButton Content="网格三" />
+      <DrawingButton Content="网格四" />
+    </DrawingUniformGrid>
+    <DrawingTextBlock Text="Viewbox：等比缩放下的文本编辑与下拉选择" />
+    <DrawingViewbox Height="112" Stretch="Uniform" StretchDirection="Both">
+      <DrawingStack Orientation="Horizontal" Spacing="12" Width="620" Height="48">
+        <DrawingTextBox AutomationName="缩放文本输入" Width="300" Height="36" Text="0123456789 abcdef" />
+        <DrawingComboBox x:Name="ScaledChoice" AutomationName="缩放下拉选择" Width="240" Height="36"
+          IsEditable="True" PlaceholderText="打开缩放下拉列表" />
+      </DrawingStack>
+    </DrawingViewbox>
+    <DrawingStack Orientation="Horizontal" Spacing="8">
+      <DrawingBorder Width="170" Height="48" ClipToBounds="True">
+        <DrawingTextBox x:Name="ClippedTextInput" AutomationName="裁剪缩放输入" Height="34" Text="0123456789 clipped input" />
+      </DrawingBorder>
+      <DrawingButton Content="裁剪区外按钮" Height="35" />
+    </DrawingStack>
+    <DrawingTextBlock Text="Viewbox：带模板滚动视口的富文本" />
+    <DrawingViewbox Height="224" Stretch="Uniform" StretchDirection="Both">
+      <DrawingStack Orientation="Horizontal" Spacing="12" Width="620" Height="112">
+        <DrawingTextBox x:Name="ScaledRichText" AutomationName="缩放滚动富文本" Width="365" Height="106" AcceptsReturn="True" />
+        <DrawingStack Width="240" Spacing="8">
+          <DrawingComboBox x:Name="RichTextChoice" AutomationName="富文本旁的下拉选择" Height="36"
+            IsEditable="True" PlaceholderText="打开富文本旁的下拉列表" />
+          <DrawingButton x:Name="ResetRichScroll" Content="富文本滚动到开头" Height="32" Focusable="False" />
+        </DrawingStack>
+      </DrawingStack>
+    </DrawingViewbox>
+    <DrawingTextBlock Text="RelativePanel：按面板边缘和兄弟节点约束排列" />
+    <DrawingStack Orientation="Horizontal" Spacing="8">
+      <DrawingButton x:Name="ResizeRelativeAnchor" Content="改变相对锚点宽度" Focusable="False" />
+      <DrawingButton x:Name="ReverseRelative" Content="切换相对布局方向" Focusable="False" />
+    </DrawingStack>
+    <DrawingRelativePanel x:Name="RelativeLayout" Height="100">
+      <DrawingButton x:Name="RelativeLeading" Content="相对首端" Width="120" Height="36"
+        DrawingRelativePanel.AlignLeftWithPanel="True" DrawingRelativePanel.AlignTopWithPanel="True" />
+      <DrawingButton x:Name="RelativeTrailing" Content="相对末端" Width="120" Height="36"
+        DrawingRelativePanel.AlignRightWithPanel="True" DrawingRelativePanel.AlignTopWithPanel="True" />
+      <DrawingTextBox AutomationName="相对布局输入" Height="36" Placeholder="改变左侧锚点后继续输入"
+        DrawingRelativePanel.RightOf="RelativeLeading" DrawingRelativePanel.LeftOf="RelativeTrailing"
+        DrawingRelativePanel.AlignTopWith="RelativeLeading" />
+      <DrawingButton Content="相对下方居中" Width="150" Height="36"
+        DrawingRelativePanel.Below="RelativeLeading" DrawingRelativePanel.AlignHorizontalCenterWithPanel="True" />
+    </DrawingRelativePanel>
+  </DrawingStack>
+</DrawingUserControl>

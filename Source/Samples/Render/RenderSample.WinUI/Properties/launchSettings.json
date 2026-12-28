@@ -1,0 +1,16 @@
+{
+  "profiles": {
+    "Win2D Gallery (Unpackaged)": {
+      "commandLineArgs": "--mode=default",
+      "commandName": "Project"
+    },
+    "GPU 2D Gallery (Unpackaged)": {
+      "commandLineArgs": "--mode=native-gpu",
+      "commandName": "Project"
+    },
+    "Host Default Win2D (Unpackaged)": {
+      "commandLineArgs": "--host-default-win2d",
+      "commandName": "Project"
+    }
+  }
+}

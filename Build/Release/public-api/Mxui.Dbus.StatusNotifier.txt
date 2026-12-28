@@ -1,0 +1,14 @@
+package Mxui.Dbus.StatusNotifier
+assembly lib/netstandard2.0/Mxui.Dbus.StatusNotifier.dll
+public MicroSugar.Mxui.StatusNotifier.StatusNotifierHost.StatusNotifierHost(MicroSugar.Mxui.ITrayIcon! tray, [MicroSugar.Mxui.IMxuiDispatcher? dispatcher = null])
+public MicroSugar.Mxui.StatusNotifier.StatusNotifierHost? MicroSugar.Mxui.StatusNotifier.StatusNotifierPlatform.Host { get; }
+public MicroSugar.Mxui.StatusNotifier.StatusNotifierPlatform.StatusNotifierPlatform()
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.StatusNotifier.StatusNotifierHost.EnsureWatcherRegistrationAsync()
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.StatusNotifier.StatusNotifierHost.StartAsync()
+public sealed class MicroSugar.Mxui.StatusNotifier.StatusNotifierHost implements System.IDisposable
+public sealed class MicroSugar.Mxui.StatusNotifier.StatusNotifierPlatform implements System.IDisposable
+public void MicroSugar.Mxui.StatusNotifier.StatusNotifierHost.Dispose()
+public void MicroSugar.Mxui.StatusNotifier.StatusNotifierHost.RefreshMenu()
+public void MicroSugar.Mxui.StatusNotifier.StatusNotifierHost.RefreshProperties()
+public void MicroSugar.Mxui.StatusNotifier.StatusNotifierPlatform.Connect(MicroSugar.Mxui.ITrayIcon! tray)
+public void MicroSugar.Mxui.StatusNotifier.StatusNotifierPlatform.Dispose()

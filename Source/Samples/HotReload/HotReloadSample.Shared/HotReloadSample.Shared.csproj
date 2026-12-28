@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsAotCompatible>true</IsAotCompatible>
+    <RootNamespace>MicroSugar.Mxui.HotReloadSample</RootNamespace>
+    <AssemblyName>Mxui.HotReloadSample.Shared</AssemblyName>
+    <MxuiGenerateHotReloadHandler>false</MxuiGenerateHotReloadHandler>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../Core/DrawControls/DrawControls.csproj" />
+    <ProjectReference Include="../../../Core/Controls/Controls.csproj" />
+    <ProjectReference Include="../../../Core/DrawControls.Styles/DrawControls.Styles.csproj" />
+    <ProjectReference Include="../../../Core/Mxui.HotReload/Mxui.HotReload.csproj" Condition="'$(Configuration)' == 'Debug' and '$(PublishAot)' != 'true' and '$(RunAOTCompilation)' != 'true' and '$(MxuiEnableHotReload)' != 'false'" />
+    <MxuiCss Update="Views/Pages/EditorPage.mxcss" ClassName="EditorStyles" />
+  </ItemGroup>
+  <Import Project="../../../../Build/Mxui.Drawing.Style.targets" />
+  <Import Project="../../../../Build/Mxui.HotReload.targets" />
+</Project>

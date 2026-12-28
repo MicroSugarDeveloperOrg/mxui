@@ -1,0 +1,17 @@
+<ControlTemplate xmlns="urn:mxui:drawing-template" xmlns:d="urn:mxui:drawing"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 TargetType="DrawingContentControl">
+  <d:DrawingPanel>
+    <d:DrawingPanel.Resources>
+      <d:DrawingContentControl x:Key="wrapper" x:Shared="False">
+        <d:DrawingContentControl.Decorations>{BorrowedObject blueprintDecoration}</d:DrawingContentControl.Decorations>
+      </d:DrawingContentControl>
+    </d:DrawingPanel.Resources>
+    <d:DrawingContentControl>
+      <d:DrawingContentControl.Content>{StaticResource wrapper}</d:DrawingContentControl.Content>
+    </d:DrawingContentControl>
+    <d:DrawingContentControl>
+      <d:DrawingContentControl.Content>{StaticResource wrapper}</d:DrawingContentControl.Content>
+    </d:DrawingContentControl>
+  </d:DrawingPanel>
+</ControlTemplate>

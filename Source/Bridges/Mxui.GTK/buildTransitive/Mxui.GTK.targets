@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <MxuiGtk3NativeAotTargetsImported>true</MxuiGtk3NativeAotTargetsImported>
+  </PropertyGroup>
+  <Target Name="MxuiPreserveGtk3NativeAotBindings" AfterTargets="ResolveAssemblyReferences"
+          Condition="'$(PublishAot)' == 'true' and '@(ReferencePath->WithMetadataValue('Filename', 'Mxui.GTK'))' != ''">
+    <ItemGroup>
+      <TrimmerRootAssembly Include="Mxui.GTK" />
+      <TrimmerRootAssembly Include="Mxui.GTK.Render"
+                           Condition="'@(ReferencePath->WithMetadataValue('Filename', 'Mxui.GTK.Render'))' != ''" />
+    </ItemGroup>
+  </Target>
+</Project>

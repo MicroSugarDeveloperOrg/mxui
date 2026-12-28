@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <title>Mxui Gallery</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <script type="module" src="./main.js"></script>
+</head>
+<body>
+    <div id="error-display" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;padding:20px;background:Canvas;color:red;font-family:monospace;font-size:14px;white-space:pre-wrap;z-index:99999;overflow:auto;"></div>
+    <script>
+        window.addEventListener('error', function (e) {
+            var div = document.getElementById('error-display');
+            div.textContent = (e.error && e.error.stack) ? e.error.stack : (e.message || String(e));
+            div.style.display = 'block';
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+            var div = document.getElementById('error-display');
+            var msg = e.reason;
+            if (msg && typeof msg === 'object') msg = msg.stack || msg.message || JSON.stringify(msg);
+            div.textContent = 'Unhandled rejection: ' + msg;
+            div.style.display = 'block';
+        });
+    </script>
+</body>
+</html>

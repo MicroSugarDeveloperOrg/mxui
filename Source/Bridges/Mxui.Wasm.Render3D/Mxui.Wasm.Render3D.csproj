@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.StaticWebAssets">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<IsTrimmable>true</IsTrimmable>
+		<StaticWebAssetBasePath>Mxui.Wasm.Render3D</StaticWebAssetBasePath>
+		<RootNamespace>MicroSugar.Mxui.Wasm.Rendering.ThreeD</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../../Core/Render3D/Render3D.csproj" />
+		<ProjectReference Include="../Mxui.Wasm.Render/Mxui.Wasm.Render.csproj" />
+		<Compile Include="../../Shared/ProjectRenderShared/DrawingSessionCleanup.cs" Link="DrawingSessionCleanup.cs" />
+	</ItemGroup>
+</Project>

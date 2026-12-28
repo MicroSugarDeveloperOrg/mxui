@@ -1,0 +1,26 @@
+<Application xmlns="urn:mxui:application"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:themes="using:MicroSugar.Mxui.DrawControls.Styles"
+             xmlns:d="using:MicroSugar.Mxui.DrawControls"
+             xmlns:sample="using:MicroSugar.Mxui.RenderSample"
+             x:Class="MicroSugar.Mxui.RenderSample.RenderSampleApp"
+             RequestedThemeVariant="Default">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="/Assets/SharedPalette.mxaml" />
+        <ResourceInclude Source="/RenderSampleAppResources.mxaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+  <Application.DataTemplates>
+    <d:DataTemplate DataType="sample:CompatibilityApplicationCaption">
+      <d:DrawingTextBlock Text="{Binding Text}" Foreground="{StaticResource library.accent}" />
+    </d:DataTemplate>
+  </Application.DataTemplates>
+  <Application.Styles>
+    <themes:AntDesignTheme />
+    <StyleInclude Source="/RenderSampleAppStyles.mxaml" />
+    <StyleInclude Source="/RenderSampleStyleCompatibilityStyles.mxaml" />
+  </Application.Styles>
+</Application>

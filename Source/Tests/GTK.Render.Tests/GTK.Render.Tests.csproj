@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<IsPackable>false</IsPackable>
+		<!-- The default suite also runs on Xvfb. On a GPU display, select HardwareGpu explicitly. -->
+		<VSTestTestCaseFilter Condition="'$(VSTestTestCaseFilter)' == ''">TestCategory!=HardwareGpu</VSTestTestCaseFilter>
+	</PropertyGroup>
+	<Import Project="$(BuildToolsDirectory)Directory.build.common.test.props" />
+	<PropertyGroup>
+		<!-- Other test projects must not overwrite this process's loaded dependencies. -->
+	</PropertyGroup>
+	<ItemGroup>
+    <Compile Include="../Shared/ScopedThemeChecks.cs" Link="Shared/ScopedThemeChecks.cs" />
+    <Compile Include="../Shared/ViewLifetimeChecks.cs" Link="ViewLifetimeChecks.cs" />
+		<Compile Include="../Shared/ColorFilterPixelContract.cs" Link="Shared/ColorFilterPixelContract.cs" />
+		<Compile Include="../Shared/PixelEffectPixelContract.cs" Link="Shared/PixelEffectPixelContract.cs" />
+		<Compile Include="../Shared/TextLineEndContract.cs" Link="Shared/TextLineEndContract.cs" />
+		<PackageReference Include="Microsoft.NET.Test.Sdk" />
+		<PackageReference Include="MSTest.TestAdapter" />
+		<PackageReference Include="MSTest.TestFramework" />
+		<ProjectReference Include="../../Bridges/Mxui.GTK.Render/Mxui.GTK.Render.csproj" />
+		<ProjectReference Include="../../Bridges/Mxui.GTK.Render.OpenGL/Mxui.GTK.Render.OpenGL.csproj" />
+		<ProjectReference Include="../../Core/DrawControls/DrawControls.csproj" />
+		<ProjectReference Include="../../Core/DrawControls.Styles/DrawControls.Styles.csproj" />
+		<ProjectReference Include="../../Samples/Render/RenderSampleCore/RenderSampleCore.csproj" />
+		<ProjectReference Include="../../Core/Controls/Controls.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<Compile Include="../Shared/DrawingContextAssertions.cs" Link="DrawingContextAssertions.cs" />
+		<Compile Include="../Shared/GtkRasterFrameTests.cs" Link="GtkRasterFrameTests.cs" />
+		<Compile Include="../Shared/GtkHanFallbackTests.cs" Link="GtkHanFallbackTests.cs" />
+		<Compile Include="../Shared/GtkGridBackgroundTests.cs" Link="GtkGridBackgroundTests.cs" />
+		<Compile Include="../Shared/GtkWindowDialogTests.cs" Link="GtkWindowDialogTests.cs" />
+	</ItemGroup>
+	<Import Project="../Shared/ProjectGtkGpuInteractionTestShared/ProjectGtkGpuInteractionTestShared.projitems" Label="Shared" />
+	<Import Project="../Shared/ProjectGpuCapabilityTestShared/ProjectGpuCapabilityTestShared.projitems" Label="Shared" />
+	<ItemGroup>
+		<Compile Include="../Shared/MountedTextSnapshot.cs" Link="MountedTextSnapshot.cs" />
+	</ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/TextLayoutAccessContract.cs" Link="TestSupport/TextLayoutAccessContract.cs" />
+    <ProjectReference Include="../../Core/DrawControls/DrawControls.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/GTK.Render.Tests/GdkInspection.Shared.cs" Link="Shared/GdkInspection.Shared.cs" />
+    <Compile Include="../Shared/GTK.Render.Tests/GtkCloseResourceTests.Shared.cs" Link="Shared/GtkCloseResourceTests.Shared.cs" />
+    <Compile Include="../Shared/GTK.Render.Tests/GtkGpuInteractionTests.cs" Link="Shared/GtkGpuInteractionTests.cs" />
+    <Compile Include="../Shared/GTK.Render.Tests/GtkLogCapture.Shared.cs" Link="Shared/GtkLogCapture.Shared.cs" />
+    <Compile Include="../Shared/GTK.Render.Tests/GtkSoftwareApplicationStartupTests.Shared.cs" Link="Shared/GtkSoftwareApplicationStartupTests.Shared.cs" />
+    <Compile Include="../Shared/GTK.Render.Tests/GtkTestAccessibility.Shared.cs" Link="Shared/GtkTestAccessibility.Shared.cs" />
+    <Compile Include="../Shared/GTK.Render.Tests/GtkTestBindings.cs" Link="Shared/GtkTestBindings.cs" />
+    <Compile Include="../Shared/GTK.Render.Tests/GtkTestWindows.Shared.cs" Link="Shared/GtkTestWindows.Shared.cs" />
+    <Compile Include="../Shared/GTK.Render.Tests/NativeInspection.cs" Link="Shared/NativeInspection.cs" />
+    <Compile Include="../Shared/ProjectGtkGpuInteractionTestShared/GtkGpuInteractionTests.Shared.cs" Link="Shared/GtkGpuInteractionTests.Shared.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/GTK.Render.Tests/GtkHostWidgets.cs" Link="Shared/GtkHostWidgets.cs" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+    <Import Project="../Shared/ProjectImageCodecTestShared/ProjectImageCodecTestShared.projitems" Label="Shared" />
+</Project>

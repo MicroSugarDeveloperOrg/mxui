@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+	<Import Project="$(BuildToolsDirectory)Directory.build.common.test.props" />
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NET.Test.Sdk" />
+		<PackageReference Include="MSTest.TestAdapter" />
+		<PackageReference Include="MSTest.TestFramework" />
+		<!-- 被测类型要用的 Core 类型（IMessageBox / MessageBoxButtons / MessageBoxResult）。 -->
+		<ProjectReference Include="../../Core/Core/Core.csproj" />
+	</ItemGroup>
+
+	<!--
+    ★ 刻意**不**引用 Mxui.Wasm，而是把纯逻辑文件"源码链接"进来（清单见下面的 Compile 项）。
+
+    为什么不能引用工程：Mxui.Wasm 带 [assembly: SupportedOSPlatform("browser")]
+    （见 Properties/_globalusing.cs），那条标注会**传染给引用方** ——
+    实测在引用它的测试工程里，每一次触碰被链接进来的文件都会报 CA1416
+    「is only supported on: 'browser'」，本工程下 41 条（当时含 MessageBoxText，
+    它后来合并进了 Core）。Debug 只是警告，而 Release 的 TreatWarningsAsErrors
+    会把它们全变成错误，于是这个测试工程**根本进不了 CI**。
+
+    为什么源码链接是对的（而不是"绕过警告"）：被链接的这几个文件刻意只碰 BCL 与 Core 的类型、
+    **一个 JS / DOM 类型都不碰** —— 这正是"能在没有浏览器的机器上验"这条性质本身。
+    把它们编译进本工程，等于把那条性质<b>变成一个可执行的事实</b>：
+    哪天有人往里面加了一个 JSObject 参数，这里立刻编译不过。
+    （PendingJsCallbacks 就是照这条规矩从 FileDialogHandler 里抽出来的：它只碰
+    Action / Task，于是"并发两次会不会互相覆盖"能在开发机上钉住 —— 否则那个 bug
+    只能靠一台真浏览器才验得到，而它的症状是挂死、不报错。）
+
+    代价（如实记下）：本工程测的是**同一份源码**，不是 Mxui.Wasm 程序集里那一份；
+    也就是说它证明"这段逻辑对"，但不证明"Handler 真的在用它"。
+    后者与 GTK3 / GTK4 两桥的处境相同（那两桥的单元测试也不覆盖 Handler 接线），
+    由人工验收兜底。
+
+    与 GTK.Render.Tests 引 ../Shared/DrawingContextAssertions.cs 是同一个手法。
+  -->
+	<ItemGroup>
+		<Compile Include="../../Bridges/Mxui.Wasm/DroppedFilesPayload.cs" Link="Bridge/DroppedFilesPayload.cs" />
+		<Compile Include="../../Bridges/Mxui.Wasm/MessageBoxCallPlan.cs" Link="Bridge/MessageBoxCallPlan.cs" />
+		<Compile Include="../../Bridges/Mxui.Wasm/PendingJsCallbacks.cs" Link="Bridge/PendingJsCallbacks.cs" />
+		<Compile Include="../../Bridges/Mxui.Wasm/PickStatus.cs" Link="Bridge/PickStatus.cs" />
+		<Compile Include="../../Bridges/Mxui.Wasm/DownloadContentWriter.cs" Link="Bridge/DownloadContentWriter.cs" />
+	</ItemGroup>
+</Project>

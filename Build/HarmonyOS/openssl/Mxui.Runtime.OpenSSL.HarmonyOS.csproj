@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="Version.props" />
+  <PropertyGroup>
+    <!-- Standalone dotnet pack must use the same metadata as the preview producer. -->
+    <MxuiPreviewValidation>true</MxuiPreviewValidation>
+    <_OpenSslMetadata>$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)', '..', '..', 'Release', 'PackageMetadata.targets'))</_OpenSslMetadata>
+    <TargetFramework>net10.0</TargetFramework>
+    <PackageId>Mxui.Runtime.OpenSSL.HarmonyOS</PackageId>
+    <PackageVersion>$(MxuiHarmonyOSOpenSslVersion)</PackageVersion>
+    <Description>Static OpenSSL libraries for .NET cryptography and HTTPS in Mxui apps on HarmonyOS, built by Mxui from the unmodified OpenSSL sources.</Description>
+    <PackageLicenseFile>licenses/OpenSSL/LICENSE.txt</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <NoPackageAnalysis>true</NoPackageAnalysis>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <Import Project="$(_OpenSslMetadata)" Condition="'$(CustomAfterMicrosoftCommonTargets)' != '$(_OpenSslMetadata)'" />
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="LICENSE.txt" Pack="true" PackagePath="licenses/OpenSSL/" />
+    <None Include="Runtime.props" Pack="true" PackagePath="buildTransitive/$(PackageId).props" />
+    <None Include="arm64-v8a/*.a" Pack="true" PackagePath="native/arm64-v8a/" />
+    <None Include="x86_64/*.a" Pack="true" PackagePath="native/x86_64/" />
+  </ItemGroup>
+</Project>

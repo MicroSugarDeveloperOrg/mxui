@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Mxui GTK4 Sample
+Exec=Sample.GTK4
+Icon=mxui-app
+Terminal=false
+Categories=Development;

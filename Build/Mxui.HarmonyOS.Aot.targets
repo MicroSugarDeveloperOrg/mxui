@@ -1,0 +1,197 @@
+<Project>
+  <!--
+    Cross-OS .NET 10 NativeAOT targets for HarmonyOS 5.0 (API 12+).
+    Supports Windows, Linux, and macOS build hosts targeting linux-musl-arm64 (arm64-v8a)
+    or linux-musl-x64 (x86_64) via the OHOS NDK clang/lld toolchain and sysroot.
+
+    Opt-in only: activates when MxuiHarmonyOSAot=true and PublishAot=true,
+    leaving regular managed builds unaffected when OHOS NDK is not installed.
+
+    Swap this single targets file and remove ohos_runtime_shim.c once official
+    dotnet/runtime linux-ohos NativeAOT packs become available.
+  -->
+  <PropertyGroup Condition="'$(MxuiHarmonyOSAot)' == 'true'">
+    <OhosAbi Condition="'$(OhosAbi)' == ''">arm64-v8a</OhosAbi>
+    <OhosMinApiVersion Condition="'$(OhosMinApiVersion)' == ''">12</OhosMinApiVersion>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' and '$(OhosAbi)' == 'arm64-v8a'">linux-musl-arm64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' and '$(OhosAbi)' == 'x86_64'">linux-musl-x64</RuntimeIdentifier>
+
+    <PublishAot Condition="'$(PublishAot)' == ''">true</PublishAot>
+    <SelfContained Condition="'$(SelfContained)' == ''">true</SelfContained>
+    <NativeLib Condition="'$(NativeLib)' == ''">Shared</NativeLib>
+    <_UseNativeLibPrefix>true</_UseNativeLibPrefix>
+    <DisableUnsupportedError>true</DisableUnsupportedError>
+
+    <!-- Avoid build-local.sh on Windows/non-matching hosts. OpenSSL is linked below instead. -->
+    <StaticICULinking Condition="'$(StaticICULinking)' == ''">false</StaticICULinking>
+    <StaticOpenSslLinking Condition="'$(StaticOpenSslLinking)' == ''">false</StaticOpenSslLinking>
+    <InvariantGlobalization Condition="'$(InvariantGlobalization)' == ''">true</InvariantGlobalization>
+
+    <StripSymbols Condition="'$(StripSymbols)' == ''">false</StripSymbols>
+    <CompressSymbols>false</CompressSymbols>
+    <IlcExportUnmanagedEntrypoints Condition="'$(IlcExportUnmanagedEntrypoints)' == ''">true</IlcExportUnmanagedEntrypoints>
+    <EventSourceSupport Condition="'$(EventSourceSupport)' == ''">false</EventSourceSupport>
+
+    <_OhosHostIsWindows>$([MSBuild]::IsOSPlatform('Windows'))</_OhosHostIsWindows>
+    <_OhosExeSuffix Condition="'$(_OhosHostIsWindows)' == 'true'">.exe</_OhosExeSuffix>
+    <_OhosNdkRoot>$(OHOS_NDK_HOME)</_OhosNdkRoot>
+    <_OhosNdkRoot Condition="'$(_OhosNdkRoot)' != ''">$([MSBuild]::EnsureTrailingSlash('$(_OhosNdkRoot)').Replace('\', '/'))</_OhosNdkRoot>
+    <!-- Accept either .../native or the parent SDK directory that contains native/. -->
+    <_OhosNativeDir Condition="'$(_OhosNdkRoot)' != '' and Exists('$(_OhosNdkRoot)llvm/bin/clang$(_OhosExeSuffix)')">$(_OhosNdkRoot)</_OhosNativeDir>
+    <_OhosNativeDir Condition="'$(_OhosNativeDir)' == '' and '$(_OhosNdkRoot)' != '' and Exists('$(_OhosNdkRoot)native/llvm/bin/clang$(_OhosExeSuffix)')">$(_OhosNdkRoot)native/</_OhosNativeDir>
+
+    <OhosTargetTriple Condition="'$(OhosTargetTriple)' == '' and '$(OhosAbi)' == 'arm64-v8a'">aarch64-linux-ohos</OhosTargetTriple>
+    <OhosTargetTriple Condition="'$(OhosTargetTriple)' == '' and '$(OhosAbi)' == 'x86_64'">x86_64-linux-ohos</OhosTargetTriple>
+    <TargetTriple Condition="'$(TargetTriple)' == ''">$(OhosTargetTriple)</TargetTriple>
+    <LinkerFlavor>lld</LinkerFlavor>
+
+    <_OhosClangPath Condition="'$(_OhosNativeDir)' != ''">$(_OhosNativeDir)llvm/bin/clang$(_OhosExeSuffix)</_OhosClangPath>
+    <_OhosReadObjPath Condition="'$(_OhosNativeDir)' != ''">$(_OhosNativeDir)llvm/bin/llvm-readobj$(_OhosExeSuffix)</_OhosReadObjPath>
+    <_OhosObjCopyPath Condition="'$(_OhosNativeDir)' != ''">$(_OhosNativeDir)llvm/bin/llvm-objcopy$(_OhosExeSuffix)</_OhosObjCopyPath>
+    <_OhosSysRoot Condition="'$(_OhosNativeDir)' != ''">$(_OhosNativeDir)sysroot</_OhosSysRoot>
+
+    <!-- Use bare clang name on Windows because Microsoft.NETCore.Native.Unix.targets probes it via `where /Q`.
+         build-ohos.ps1 prepends $(_OhosNativeDir)llvm/bin to PATH so OHOS NDK clang is always selected. -->
+    <CppCompilerAndLinker Condition="'$(_OhosClangPath)' != '' and '$(_OhosHostIsWindows)' == 'true'">clang$(_OhosExeSuffix)</CppCompilerAndLinker>
+    <CppLinker Condition="'$(_OhosClangPath)' != '' and '$(_OhosHostIsWindows)' == 'true'">clang$(_OhosExeSuffix)</CppLinker>
+    <CppCompilerAndLinker Condition="'$(_OhosClangPath)' != '' and '$(_OhosHostIsWindows)' != 'true'">$(_OhosClangPath)</CppCompilerAndLinker>
+    <CppLinker Condition="'$(_OhosClangPath)' != '' and '$(_OhosHostIsWindows)' != 'true'">$(_OhosClangPath)</CppLinker>
+    <SysRoot Condition="'$(_OhosSysRoot)' != ''">$(_OhosSysRoot)</SysRoot>
+    <ObjCopyName Condition="'$(_OhosObjCopyPath)' != ''">$(_OhosObjCopyPath)</ObjCopyName>
+
+    <_OhosShimSource>$(MSBuildThisFileDirectory)../Scripts/harmonyos/native/ohos_runtime_shim.c</_OhosShimSource>
+    <!-- HarmonyOS has no OpenSSL for apps, and .NET cryptography and HTTPS need one: see ohos_openssl.c. -->
+    <_OhosOpenSslSource>$(MSBuildThisFileDirectory)../Scripts/harmonyos/native/ohos_openssl.c</_OhosOpenSslSource>
+    <!-- Source builds use the libraries in the repository, others the package Mxui.Runtime.OpenSSL.HarmonyOS, which sets this folder. -->
+    <MxuiHarmonyOSOpenSslDirectory Condition="'$(MxuiHarmonyOSOpenSslDirectory)' == ''">$(MSBuildThisFileDirectory)HarmonyOS/openssl/</MxuiHarmonyOSOpenSslDirectory>
+    <_OhosOpenSslDir>$([MSBuild]::EnsureTrailingSlash('$(MxuiHarmonyOSOpenSslDirectory)'))$(OhosAbi)/</_OhosOpenSslDir>
+    <OhosVerifyElf Condition="'$(OhosVerifyElf)' == ''">true</OhosVerifyElf>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(MxuiHarmonyOSAot)' == 'true'">
+    <!-- Resolve [DllImport("__Internal")] statically against symbols linked into the shared .so
+         instead of calling dlopen("__Internal"). -->
+    <DirectPInvoke Include="__Internal" />
+  </ItemGroup>
+
+  <Target Name="MxuiValidateHarmonyOSToolchain"
+          BeforeTargets="SetupOSSpecificProps;MxuiCompileHarmonyOSShim"
+          Condition="'$(MxuiHarmonyOSAot)' == 'true' and '$(PublishAot)' == 'true'">
+    <Error Condition="'$(OhosAbi)' != 'arm64-v8a' and '$(OhosAbi)' != 'x86_64'"
+           Code="MXUIOHOS001"
+           Text="Unsupported OhosAbi '$(OhosAbi)'. Supported values: arm64-v8a, x86_64." />
+    <Error Condition="'$(OHOS_NDK_HOME)' == '' or '$(_OhosNativeDir)' == ''"
+           Code="MXUIOHOS002"
+           Text="OHOS_NDK_HOME is not set or does not contain llvm/bin/clang$(_OhosExeSuffix). Install HarmonyOS 5.0 (API 12+) NDK under &lt;project-root&gt;/mxenv/ohos-ndk-5.0 and set OHOS_NDK_HOME." />
+    <Error Condition="!Exists('$(_OhosSysRoot)')"
+           Code="MXUIOHOS003"
+           Text="OHOS NDK sysroot not found at '$(_OhosSysRoot)'." />
+    <Error Condition="!Exists('$(_OhosShimSource)')"
+           Code="MXUIOHOS004"
+           Text="HarmonyOS runtime shim source not found at '$(_OhosShimSource)'." />
+    <Error Condition="!Exists('$(_OhosOpenSslSource)') or !Exists('$(_OhosOpenSslDir)libssl.a') or !Exists('$(_OhosOpenSslDir)libcrypto.a')"
+           Code="MXUIOHOS007"
+           Text="OpenSSL for HarmonyOS not found at '$(_OhosOpenSslDir)' or '$(_OhosOpenSslSource)'. Restore the package Mxui.Runtime.OpenSSL.HarmonyOS or set MxuiHarmonyOSOpenSslDirectory." />
+  </Target>
+
+  <Target Name="MxuiResolveHarmonyOSShimPath"
+          BeforeTargets="MxuiCompileHarmonyOSShim;MxuiAttachHarmonyOSShim">
+    <PropertyGroup>
+      <_OhosShimObject>$(NativeIntermediateOutputPath)ohos-$(OhosAbi)/ohos_runtime_shim.o</_OhosShimObject>
+      <_OhosOpenSslObject>$(NativeIntermediateOutputPath)ohos-$(OhosAbi)/ohos_openssl.o</_OhosOpenSslObject>
+    </PropertyGroup>
+  </Target>
+
+  <Target Name="MxuiCompileHarmonyOSShim"
+          BeforeTargets="LinkNative"
+          DependsOnTargets="MxuiValidateHarmonyOSToolchain;MxuiResolveHarmonyOSShimPath"
+          Condition="'$(MxuiHarmonyOSAot)' == 'true' and '$(PublishAot)' == 'true'">
+    <MakeDir Directories="$([System.IO.Path]::GetDirectoryName('$(_OhosShimObject)'))" />
+    <Exec Command="&quot;$(_OhosClangPath)&quot; --target=$(OhosTargetTriple) --sysroot=&quot;$(_OhosSysRoot)&quot; -fPIC -O2 -Wall -Wextra -c &quot;$(_OhosShimSource)&quot; -o &quot;$(_OhosShimObject)&quot;" />
+    <Exec Command="&quot;$(_OhosClangPath)&quot; --target=$(OhosTargetTriple) --sysroot=&quot;$(_OhosSysRoot)&quot; -fPIC -O2 -Wall -Wextra -c &quot;$(_OhosOpenSslSource)&quot; -o &quot;$(_OhosOpenSslObject)&quot;" />
+  </Target>
+
+  <!-- Always attach the shim object, OHOS target triple, and linker wrap flags after SetupOSSpecificProps
+       (which unconditionally resets TargetTriple to *-linux-musl and snapshots @(NativeLibrary) into @(LinkerArg)). -->
+  <Target Name="MxuiAttachHarmonyOSShim"
+          AfterTargets="SetupOSSpecificProps"
+          BeforeTargets="LinkNative"
+          DependsOnTargets="MxuiCompileHarmonyOSShim"
+          Condition="'$(MxuiHarmonyOSAot)' == 'true' and '$(PublishAot)' == 'true'">
+    <PropertyGroup>
+      <TargetTriple>$(OhosTargetTriple)</TargetTriple>
+    </PropertyGroup>
+    <ItemGroup>
+      <NativeLibrary Remove="$(_OhosShimObject)" />
+      <NativeLibrary Include="$(_OhosShimObject)" />
+      <LinkerArg Remove="--target=$(CrossCompileArch)-linux-$(CrossCompileAbi)" />
+      <LinkerArg Remove="--target=$(CrossCompileArch)-alpine-linux-$(CrossCompileAbi)" />
+      <LinkerArg Remove="--target=x86_64-linux-musl" />
+      <LinkerArg Remove="--target=aarch64-linux-musl" />
+      <LinkerArg Include="--target=$(OhosTargetTriple)" />
+      <LinkerArg Include="$(_OhosShimObject)" />
+      <LinkerArg Remove="-Wl,--wrap=syscall" />
+      <LinkerArg Include="-Wl,--wrap=syscall" />
+      <LinkerArg Include="$(_OhosOpenSslObject);$(_OhosOpenSslDir)libssl.a;$(_OhosOpenSslDir)libcrypto.a" />
+      <LinkerArg Include="-Wl,--wrap=dlopen;-Wl,--wrap=dlsym" />
+      <LinkerArg Include="-Wl,-soname,$(NativeBinaryPrefix)$(TargetName)$(NativeBinaryExt)" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Microsoft.NETCore.Native.Unix.targets passes library paths unquoted. A NuGet folder below a user
+       name with a space would otherwise split them. Keep the argument order. -->
+  <Target Name="MxuiQuoteHarmonyOSLinkerPaths"
+          AfterTargets="MxuiAttachHarmonyOSShim"
+          Condition="'$(MxuiHarmonyOSAot)' == 'true' and '$(PublishAot)' == 'true'">
+    <ItemGroup>
+      <LinkerArg><OhosText>%(Identity)</OhosText></LinkerArg>
+      <LinkerArg Condition="$([System.String]::Copy('%(Identity)').Contains(' ')) and Exists('%(Identity)')"><OhosText>&quot;%(Identity)&quot;</OhosText></LinkerArg>
+      <_OhosLinkerArg Include="@(LinkerArg->'%(OhosText)')" />
+      <LinkerArg Remove="@(LinkerArg)" />
+      <LinkerArg Include="@(_OhosLinkerArg)" />
+    </ItemGroup>
+  </Target>
+
+  <!--
+    Gate 2 automated check: verify the produced ELF .so only references allowed
+    HarmonyOS system libraries (must not depend on desktop ld-musl-*.so.1).
+  -->
+  <Target Name="MxuiVerifyHarmonyOSElf"
+          AfterTargets="CopyNativeBinary"
+          Condition="'$(MxuiHarmonyOSAot)' == 'true' and '$(PublishAot)' == 'true' and '$(OhosVerifyElf)' == 'true' and Exists('$(_OhosReadObjPath)')">
+    <PropertyGroup>
+      <_OhosPublishedSo>$(PublishDir)$(NativeBinaryPrefix)$(TargetName)$(NativeBinaryExt)</_OhosPublishedSo>
+      <_OhosNeededReport>$(NativeIntermediateOutputPath)ohos-needed-libs.txt</_OhosNeededReport>
+      <_OhosSymbolsReport>$(NativeIntermediateOutputPath)ohos-symbols.txt</_OhosSymbolsReport>
+    </PropertyGroup>
+    <Exec Command="&quot;$(_OhosReadObjPath)&quot; --needed-libs &quot;$(_OhosPublishedSo)&quot; &gt; &quot;$(_OhosNeededReport)&quot;" />
+    <Exec Command="&quot;$(_OhosReadObjPath)&quot; --symbols &quot;$(_OhosPublishedSo)&quot; &gt; &quot;$(_OhosSymbolsReport)&quot;" />
+    <PropertyGroup>
+      <_OhosNeededText>$([System.IO.File]::ReadAllText('$(_OhosNeededReport)'))</_OhosNeededText>
+      <_OhosSymbolsText>$([System.IO.File]::ReadAllText('$(_OhosSymbolsReport)'))</_OhosSymbolsText>
+    </PropertyGroup>
+    <Message Importance="high" Text="[Mxui.HarmonyOS] Verified ELF dependencies for $(_OhosPublishedSo):$([System.Environment]::NewLine)$(_OhosNeededText)" />
+    <Error Condition="$(_OhosNeededText.Contains('ld-musl-'))"
+           Code="MXUIOHOS005"
+           Text="ELF output '$(_OhosPublishedSo)' links desktop musl loader (ld-musl-*), which does not exist on HarmonyOS 5.0." />
+    <Error Condition="!$(_OhosSymbolsText.Contains('__wrap_syscall'))"
+           Code="MXUIOHOS006"
+           Text="ELF output '$(_OhosPublishedSo)' is missing __wrap_syscall seccomp shim symbol." />
+    <Error Condition="!$(_OhosSymbolsText.Contains('__wrap_dlopen')) or !$(_OhosSymbolsText.Contains('EVP_DigestInit_ex'))"
+           Code="MXUIOHOS008"
+           Text="ELF output '$(_OhosPublishedSo)' has no OpenSSL. .NET cryptography would end the process." />
+  </Target>
+
+  <!-- Optional HAP sync when OhosHapProjectDir is supplied. -->
+  <Target Name="MxuiSyncHarmonyOSNativeLib"
+          AfterTargets="MxuiVerifyHarmonyOSElf;CopyNativeBinary"
+          Condition="'$(MxuiHarmonyOSAot)' == 'true' and '$(PublishAot)' == 'true' and '$(OhosHapProjectDir)' != ''">
+    <PropertyGroup>
+      <_OhosHapLibDir>$(OhosHapProjectDir)/entry/libs/$(OhosAbi)</_OhosHapLibDir>
+      <_OhosPublishedSo>$(PublishDir)$(NativeBinaryPrefix)$(TargetName)$(NativeBinaryExt)</_OhosPublishedSo>
+    </PropertyGroup>
+    <MakeDir Directories="$(_OhosHapLibDir)" />
+    <Copy SourceFiles="$(_OhosPublishedSo)" DestinationFolder="$(_OhosHapLibDir)" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="[Mxui.HarmonyOS] Synced $(_OhosPublishedSo) -> $(_OhosHapLibDir)" />
+  </Target>
+</Project>

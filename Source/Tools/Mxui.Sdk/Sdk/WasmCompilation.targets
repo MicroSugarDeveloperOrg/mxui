@@ -1,0 +1,75 @@
+<Project>
+  <ItemGroup Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiWasmCompilation)' == 'NativeAotLlvm' and '$(MxuiNativeAotLlvmVersion)' != ''">
+    <PackageReference Include="Microsoft.DotNet.ILCompiler.LLVM;runtime.$(NETCoreSdkPortableRuntimeIdentifier).Microsoft.DotNet.ILCompiler.LLVM"
+                      Version="$(MxuiNativeAotLlvmVersion)" PrivateAssets="all" Condition="'$(ManagePackageVersionsCentrally)' != 'true'" />
+    <PackageReference Include="Microsoft.DotNet.ILCompiler.LLVM;runtime.$(NETCoreSdkPortableRuntimeIdentifier).Microsoft.DotNet.ILCompiler.LLVM"
+                      VersionOverride="$(MxuiNativeAotLlvmVersion)" PrivateAssets="all" Condition="'$(ManagePackageVersionsCentrally)' == 'true'" />
+  </ItemGroup>
+  <!-- SkiaSharp 4.153.1 selects the legacy archive for net9+, although the package
+       also contains the archive for the .NET 11 browser toolchain. -->
+  <Target Name="MxuiSelectWasmSkiaNet11Archive" BeforeTargets="_PrepareForBrowserWasmBuildNative"
+          Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiRenderMode)' == 'SkiaSoftware' and '$(_MxuiSelectedTargetFramework)' == 'net11.0' and '$(WasmBuildNative)' == 'true'">
+    <ItemGroup>
+      <_MxuiLegacySkiaArchive Include="@(NativeFileReference)"
+          Condition="'%(NativeFileReference.Filename)' == 'libSkiaSharp' and $([System.String]::Copy('%(NativeFileReference.FullPath)').Replace('\','/').Contains('/libSkiaSharp.a/3.1.56/'))">
+        <Replacement>$([System.String]::Copy('%(NativeFileReference.FullPath)').Replace('\','/').Replace('/libSkiaSharp.a/3.1.56/','/libSkiaSharp.a/5.0.6/'))</Replacement>
+      </_MxuiLegacySkiaArchive>
+      <_MxuiReplaceableSkiaArchive Include="@(_MxuiLegacySkiaArchive)" Condition="Exists('%(_MxuiLegacySkiaArchive.Replacement)')" />
+      <NativeFileReference Remove="@(_MxuiReplaceableSkiaArchive)" />
+      <NativeFileReference Include="@(_MxuiReplaceableSkiaArchive->'%(Replacement)')" />
+    </ItemGroup>
+  </Target>
+  <Target Name="MxuiValidateWasmCompilation" BeforeTargets="PrepareForBuild;CollectPackageReferences">
+    <Error Code="MXUISDK033" Condition="'$(MxuiNativeAotLlvmCoreLibPath)' != '' and ('$(MxuiPlatform)' != 'Wasm' or '$(MxuiWasmCompilation)' != 'NativeAotLlvm')" Text="MxuiNativeAotLlvmCoreLibPath is an explicit NativeAotLlvm-only option; Interpreter and Mono AOT never consume this override." />
+    <Error Code="MXUISDK020" Condition="'$(MxuiWasmCompilation)' != '' and '$(MxuiPlatform)' != 'Wasm'" Text="MxuiWasmCompilation selects a browser runtime and is only valid for MxuiPlatform=Wasm." />
+    <Error Code="MXUISDK021" Condition="'$(MxuiPlatform)' == 'Wasm' and !$([System.Text.RegularExpressions.Regex]::IsMatch('$(MxuiWasmCompilation)', '^(Interpreter|MonoAot|NativeAotLlvm)$'))" Text="Unknown MxuiWasmCompilation '$(MxuiWasmCompilation)'. Select Interpreter, MonoAot or NativeAotLlvm." />
+    <Error Code="MXUISDK022" Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiWasmCompilation)' != '$(_MxuiSelectedWasmCompilation)'" Text="Set MxuiWasmCompilation before SDK imports, using -p:MxuiWasmCompilation or Mxui.Platform.props." />
+    <Error Code="MXUISDK023" Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiWasmCompilation)' == 'Interpreter' and '$(RunAOTCompilation)' == 'true'" Text="Interpreter conflicts with RunAOTCompilation=true. Select MonoAot explicitly." />
+    <Error Code="MXUISDK028" Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiWasmCompilation)' == 'MonoAot' and '$(RunAOTCompilation)' != 'true'" Text="MonoAot requires RunAOTCompilation=true; remove the conflicting explicit value." />
+    <Error Code="MXUISDK024" Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiWasmCompilation)' == 'NativeAotLlvm' and ('$(PublishAot)' == 'true' or '$(RunAOTCompilation)' == 'true')" Text="NativeAotLlvm cannot be combined with SDK PublishAot or Mono RunAOTCompilation. It uses its own pinned compiler/runtime packages." />
+    <Error Code="MXUISDK025" Condition="'$(MxuiWasmCompilation)' == 'NativeAotLlvm' and ('$(Configuration)' != 'Release' or '$(MxuiEnableHotReload)' == 'true' or '$(WasmEnableHotReload)' == 'true' or '$(MxuiWasmEnableDebugging)' == 'true')" Text="NativeAotLlvm is an experimental Release publish path. Use Interpreter for C# debugging and Hot Reload; existing MXAML/MXCSS scripts remain available on the development path." />
+    <Error Code="MXUISDK026" Condition="'$(MxuiWasmCompilation)' == 'NativeAotLlvm' and '$(NETCoreSdkPortableRuntimeIdentifier)' != 'win-x64' and '$(NETCoreSdkPortableRuntimeIdentifier)' != 'linux-x64'" Text="The pinned NativeAOT-LLVM compiler supports Windows x64 and Linux x64 build hosts. This does not restrict browser targets of the normal Mxui Wasm path." />
+    <Error Code="MXUISDK027" Condition="'$(MxuiWasmCompilation)' == 'NativeAotLlvm' and '$(_MxuiSelectedTargetFramework)' == 'net11.0' and !$([System.String]::Copy('$(MxuiNativeAotLlvmVersion)').StartsWith('11.'))"
+           Text="NativeAotLlvm on net11.0 requires a matching .NET 11 compiler/runtime package version supplied through MxuiNativeAotLlvmVersion." />
+    <Error Code="MXUISDK027" Condition="'$(MxuiWasmCompilation)' == 'NativeAotLlvm' and !$([System.Text.RegularExpressions.Regex]::IsMatch('$(MxuiNativeAotLlvmVersion)', '^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$'))" Text="MxuiNativeAotLlvmVersion must be an exact matching compiler/runtime package version." />
+    <Error Code="MXUISDK029" Condition="'$(MxuiWasmCompilation)' == 'NativeAotLlvm' and '$(RuntimeIdentifier)' != 'browser-wasm'" Text="NativeAotLlvm requires RuntimeIdentifier=browser-wasm; remove the conflicting explicit value." />
+  </Target>
+  <UsingTask TaskName="MxuiValidateNativeAotLlvmCoreLib" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll"
+             Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiWasmCompilation)' == 'NativeAotLlvm' and '$(MxuiNativeAotLlvmCoreLibPath)' != ''">
+    <Task><Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)Tasks/MxuiValidateNativeAotLlvmCoreLib.cs" /></Task>
+  </UsingTask>
+  <Target Name="MxuiSelectNativeAotLlvmCoreLib" AfterTargets="SetupProperties"
+          Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiWasmCompilation)' == 'NativeAotLlvm' and '$(MxuiNativeAotLlvmCoreLibPath)' != ''">
+    <ItemGroup>
+      <_MxuiOriginalLlvmCoreLib Include="@(DefaultFrameworkAssemblies)" Condition="'%(Filename)' == 'System.Private.CoreLib'" />
+    </ItemGroup>
+    <Error Code="MXUISDK036" Condition="'@(_MxuiOriginalLlvmCoreLib->Count())' != '1'"
+           Text="The explicit CoreLib option requires exactly one CoreLib from the resolved NativeAOT-LLVM runtime pack." />
+    <MxuiValidateNativeAotLlvmCoreLib CandidatePath="$(MxuiNativeAotLlvmCoreLibPath)" OriginalPath="@(_MxuiOriginalLlvmCoreLib)"
+                                    ProjectDirectory="$(MSBuildProjectDirectory)">
+      <Output TaskParameter="ResolvedPath" PropertyName="_MxuiVerifiedLlvmCoreLibPath" />
+      <Output TaskParameter="Sha256" PropertyName="_MxuiLlvmCoreLibSha256" />
+    </MxuiValidateNativeAotLlvmCoreLib>
+    <ItemGroup>
+      <DefaultFrameworkAssemblies Remove="@(_MxuiOriginalLlvmCoreLib)" />
+      <DefaultFrameworkAssemblies Include="$(_MxuiVerifiedLlvmCoreLibPath)" />
+      <PrivateSdkAssemblies Remove="@(_MxuiOriginalLlvmCoreLib)" />
+      <PrivateSdkAssemblies Include="$(_MxuiVerifiedLlvmCoreLibPath)" />
+    </ItemGroup>
+  </Target>
+  <UsingTask TaskName="MxuiPrepareNativeAotLlvm" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll"
+             Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiWasmCompilation)' == 'NativeAotLlvm'">
+    <Task><Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)Tasks/MxuiPrepareNativeAotLlvm.cs" /></Task>
+  </UsingTask>
+  <Target Name="MxuiPrepareNativeAotLlvmPublish" AfterTargets="Publish"
+          Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiWasmCompilation)' == 'NativeAotLlvm'">
+    <MxuiPrepareNativeAotLlvm NativeDirectory="$(NativeOutputPath)" WebRoot="$(PublishDir)wwwroot/"
+                            AssemblyName="$(AssemblyName)" CompilerVersion="$(MxuiNativeAotLlvmVersion)" CoreLibSha256="$(_MxuiLlvmCoreLibSha256)" />
+  </Target>
+  <Target Name="MxuiNativeAotLlvmRunBoundary" BeforeTargets="Run"
+          Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiWasmCompilation)' == 'NativeAotLlvm'">
+    <Error Code="MXUISDK030" Text="Publish NativeAotLlvm in Release, then serve the published wwwroot with a static HTTP server. Mono WasmAppHost, F5 C# debugging and Hot Reload are not used for this experimental runtime." />
+  </Target>
+</Project>

@@ -1,0 +1,41 @@
+<Project>
+  <!-- Resolve direct references during project evaluation, before NuGet collects its graph.
+       Keep older versions, version ranges and ambiguous input on the compatibility path. -->
+  <ItemGroup>
+    <_RaTeXEntry Include="@(PackageReference->WithMetadataValue('Identity', 'Mxui.DrawingDocuments.RaTeX'))" />
+    <_RaTeXCentral Include="@(PackageVersion->WithMetadataValue('Identity', 'Mxui.DrawingDocuments.RaTeX'))" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' != ''">
+    <_RaTeXPlatform>$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)'))</_RaTeXPlatform>
+  </PropertyGroup>
+  <ItemGroup Condition="'@(_RaTeXEntry->Count())' == '1' and '$(TargetFramework)' != ''">
+    <_RaTeXRids Include="$(RuntimeIdentifier);$(RuntimeIdentifiers)" />
+    <_RaTeXRids Remove="@(_RaTeXRids)" Condition="'$(MxuiPlatform)' == 'Wasm' or '$(_RaTeXPlatform)' == 'browser' or '$(_RaTeXPlatform)' == 'ios'" />
+    <_RaTeXRids Include="browser-wasm" Condition="'$(MxuiPlatform)' == 'Wasm' or '$(_RaTeXPlatform)' == 'browser'" />
+    <_RaTeXRids Include="ios" Condition="'$(_RaTeXPlatform)' == 'ios'" />
+    <_RaTeXUnknown Include="@(_RaTeXRids)" Exclude="linux-arm64;linux-x64;win-arm64;win-x64;osx-arm64;osx-x64;android-arm;android-arm64;android-x64;browser-wasm;ios" />
+    <_RaTeXIds Include="Mxui.DrawingDocuments.RaTeX.Core;@(_RaTeXRids->'Mxui.DrawingDocuments.RaTeX.Runtime.%(Identity)')" />
+  </ItemGroup>
+  <ItemGroup Condition="'@(_RaTeXRids)' != '' and '@(_RaTeXUnknown)' == ''">
+    <_RaTeXVersion Include="@(_RaTeXEntry->'%(Version)')" />
+    <_RaTeXVersion Include="@(_RaTeXCentral->'%(Version)')" Condition="'$(ManagePackageVersionsCentrally)' == 'true'" />
+    <_RaTeXDirect Include="@(_RaTeXIds)" />
+    <_RaTeXDirect Remove="@(PackageReference);@(PackageVersion)" />
+  </ItemGroup>
+  <ItemGroup Condition="'@(_RaTeXVersion->Count())' == '1' and '@(_RaTeXDirect->Count())' == '@(_RaTeXIds->Count())'
+             and '@(_RaTeXEntry->Metadata('VersionOverride'))' == ''
+             and '@(_RaTeXEntry->Metadata('Aliases'))' == ''
+             and '@(_RaTeXEntry->Metadata('GeneratePathProperty'))' != 'true'">
+    <!-- Align with the first release carrying the new package identities. Older feeds have only the monolith. -->
+    <_RaTeXSupported Include="@(_RaTeXVersion->WithMetadataValue('Identity','0.1.0-preview.5'))" />
+  </ItemGroup>
+  <ItemGroup Condition="'@(_RaTeXSupported)' != ''">
+    <PackageReference Remove="@(_RaTeXEntry)" />
+    <PackageReference Include="@(_RaTeXIds->Distinct())"
+                      Version="@(_RaTeXEntry->'%(Version)')"
+                      PrivateAssets="@(_RaTeXEntry->'%(PrivateAssets)')"
+                      IncludeAssets="@(_RaTeXEntry->'%(IncludeAssets)')"
+                      ExcludeAssets="@(_RaTeXEntry->'%(ExcludeAssets)')" />
+    <PackageVersion Include="@(_RaTeXIds->Distinct())" Version="@(_RaTeXCentral->'%(Version)')" Condition="'$(ManagePackageVersionsCentrally)' == 'true'" />
+  </ItemGroup>
+</Project>

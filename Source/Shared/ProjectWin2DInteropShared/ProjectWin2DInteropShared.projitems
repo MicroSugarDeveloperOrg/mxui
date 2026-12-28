@@ -1,0 +1,4 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup><HasSharedItems>true</HasSharedItems><SharedGUID>6defbc50-a460-4108-bc17-8ccb9fde6226</SharedGUID></PropertyGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)CanvasNativeTexture.cs" /></ItemGroup>
+</Project>

@@ -1,0 +1,153 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="using:MicroSugar.Mxui.GallerySample.ViewModels.Pages"
+                    x:Class="MicroSugar.Mxui.GallerySample.ButtonPage"
+                    x:DataType="vm:ButtonPageViewModel">
+  <DrawingUserControl.Resources>
+    <ControlTheme x:Key="PassiveButton" TargetType="DrawingButton">
+      <Setter Property="Background" Value="{DynamicResource antd.surface}" />
+      <Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource antd.border}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <DrawingBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                         BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+            <DrawingGrid RowDefinitions="Auto,Auto" RowSpacing="2">
+              <DrawingTextBlock Text="{TemplateBinding Content, StringFormat='{0}'}" Foreground="{TemplateBinding Foreground}"
+                                FontSize="{TemplateBinding FontSize}" TextAlignment="Center" />
+              <DrawingTextBlock DrawingGrid.Row="1" Text="被动控件模板" Foreground="{TemplateBinding Foreground}"
+                                FontSize="{TemplateBinding FontSize}" TextAlignment="Center" />
+            </DrawingGrid>
+          </DrawingBorder>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover"><Setter Property="Foreground" Value="{DynamicResource antd.primary-hover}" /></Style>
+      <Style Selector="^:focus-visible"><Setter Property="BorderBrush" Value="{DynamicResource antd.primary}" /></Style>
+      <Style Selector="^:disabled"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /></Style>
+    </ControlTheme>
+  </DrawingUserControl.Resources>
+  <!--
+    每个 demo 是一张 antd 式的演示卡：20 的內边距 + 1px 描边 + 8 圆角。
+    盒子只能是 DrawingBorder（BorderThickness/Padding/CornerRadius 在它身上），
+    所以样式类写在 Border 上，内容 Stack 嵌在里面。
+  -->
+  <DrawingStack Classes="page" Spacing="20">
+    <DrawingStack Spacing="8">
+      <DrawingTextBlock Classes="page-title" Text="{Binding Title}" FontSize="28" />
+      <DrawingTextBlock Classes="page-description" Text="{Binding Description}" Wrapping="Wrap" />
+    </DrawingStack>
+
+    <!-- 类型 -->
+    <DrawingBorder Classes="demo-section" Padding="20">
+      <DrawingStack Spacing="10">
+        <DrawingTextBlock Classes="section-title" Text="按钮类型" FontSize="16" />
+        <DrawingTextBlock Classes="section-hint" Text="主按钮用于主要操作；次级操作用默认按钮；不需要边框时用文字或链接按钮。" Wrapping="Wrap" />
+        <DrawingWrapPanel ItemSpacing="12" LineSpacing="10">
+          <DrawingButton Classes="primary" Content="主按钮" Command="{Binding ClickCommand}" CommandParameter="主按钮" />
+          <DrawingButton Content="默认按钮" Command="{Binding ClickCommand}" CommandParameter="默认按钮" />
+          <DrawingButton Classes="dashed" Content="虚线按钮" Command="{Binding ClickCommand}" CommandParameter="虚线按钮" />
+          <DrawingButton Classes="text" Content="文字按钮" Command="{Binding ClickCommand}" CommandParameter="文字按钮" />
+        </DrawingWrapPanel>
+        <DrawingWrapPanel ItemSpacing="12" LineSpacing="10">
+          <DrawingButton Classes="link" Content="链接按钮" Command="{Binding ClickCommand}" CommandParameter="链接按钮" />
+          <DrawingButton Classes="error" Content="危险按钮" Command="{Binding ClickCommand}" CommandParameter="危险按钮" />
+          <DrawingHyperlinkButton Content="打开示例网站" NavigateUri="https://example.com/"
+                                  Command="{Binding ClickCommand}" CommandParameter="打开示例网站" />
+          <DrawingHyperlinkButton Content="禁用的链接" NavigateUri="https://example.com/" IsEnabled="False" />
+        </DrawingWrapPanel>
+      </DrawingStack>
+    </DrawingBorder>
+
+    <!-- 尺寸 -->
+    <DrawingBorder Classes="demo-section" Padding="20">
+      <DrawingStack Spacing="10">
+        <DrawingTextBlock Classes="section-title" Text="尺寸" FontSize="16" />
+        <DrawingTextBlock Classes="section-hint" Text="大号用于强调，小号用于表格行内等紧凑场景。" Wrapping="Wrap" />
+        <DrawingWrapPanel ItemSpacing="12" LineSpacing="10">
+          <DrawingButton Classes="primary large" Content="大号按钮" Command="{Binding ClickCommand}" CommandParameter="大号按钮" />
+          <DrawingButton Classes="primary" Content="中号按钮" Command="{Binding ClickCommand}" CommandParameter="中号按钮" />
+          <DrawingButton Classes="primary small" Content="小号按钮" Command="{Binding ClickCommand}" CommandParameter="小号按钮" />
+        </DrawingWrapPanel>
+      </DrawingStack>
+    </DrawingBorder>
+
+    <!-- 状态 -->
+    <DrawingBorder Classes="demo-section" Padding="20">
+      <DrawingStack Spacing="10">
+        <DrawingTextBlock Classes="section-title" Text="状态" FontSize="16" />
+        <DrawingTextBlock Classes="section-hint" Text="禁用态不可点；幽灵按钮用于有色背景。" Wrapping="Wrap" />
+        <DrawingWrapPanel ItemSpacing="12" LineSpacing="10">
+          <DrawingButton Classes="ghost" Content="幽灵按钮" Command="{Binding ClickCommand}" CommandParameter="幽灵按钮" />
+          <DrawingButton Classes="primary" Content="禁用主按钮" IsEnabled="False" />
+          <DrawingButton Content="禁用按钮" IsEnabled="False" />
+        </DrawingWrapPanel>
+      </DrawingStack>
+    </DrawingBorder>
+
+    <!-- 块级 -->
+    <DrawingBorder Classes="demo-section" Padding="20">
+      <DrawingStack Spacing="10">
+        <DrawingTextBlock Classes="section-title" Text="块级按钮" FontSize="16" />
+        <DrawingTextBlock Classes="section-hint" Text="宽度铺满父容器，常用于移动端表单。" Wrapping="Wrap" />
+        <DrawingButton Classes="primary block" Content="块级按钮" Height="40"
+                       Command="{Binding ClickCommand}" CommandParameter="块级按钮" />
+      </DrawingStack>
+    </DrawingBorder>
+
+    <!-- 标准 XAML 属性：IsDefault / IsCancel / ClickMode / TabIndex / 缓动过渡 -->
+    <DrawingBorder Classes="demo-section" Padding="20">
+      <DrawingStack Spacing="10">
+        <DrawingTextBlock Classes="section-title" Text="标准 XAML 属性" FontSize="16" />
+        <DrawingTextBlock Classes="section-hint" Wrapping="Wrap"
+                          Text="在输入框中按 Enter 触发「确定」（IsDefault），按 Esc 触发「取消」（IsCancel）；「按下即触发」使用 ClickMode=Press；下方三个按钮从右到左排列为「第一、第二、第三」，Tab 顺序由 TabIndex 0 → 1 → 2 指定。" />
+        <DrawingWrapPanel ItemSpacing="12" LineSpacing="10">
+          <DrawingTextBox Width="220" Height="32" />
+          <DrawingButton Classes="primary" Content="确定" IsDefault="True" Command="{Binding ClickCommand}" CommandParameter="确定（IsDefault）" />
+          <DrawingButton Content="取消" IsCancel="True" Command="{Binding ClickCommand}" CommandParameter="取消（IsCancel）" />
+          <DrawingButton Content="按下即触发" ClickMode="Press" Command="{Binding ClickCommand}" CommandParameter="按下即触发（ClickMode=Press）" />
+        </DrawingWrapPanel>
+        <DrawingWrapPanel ItemSpacing="12" LineSpacing="10">
+          <DrawingButton Content="Tab 第三" TabIndex="2" Command="{Binding ClickCommand}" CommandParameter="TabIndex=2" />
+          <DrawingButton Content="Tab 第二" TabIndex="1" Command="{Binding ClickCommand}" CommandParameter="TabIndex=1" />
+          <DrawingButton Content="Tab 第一" TabIndex="0" Command="{Binding ClickCommand}" CommandParameter="TabIndex=0" />
+        </DrawingWrapPanel>
+        <DrawingWrapPanel ItemSpacing="12" LineSpacing="10">
+          <DrawingButton Content="切换透明度（BounceEaseOut）" Command="{Binding ToggleFadeCommand}" />
+          <DrawingBorder Width="160" Height="36" Background="#1677FF" CornerRadius="6" Opacity="{Binding FadeOpacity}">
+            <DrawingBorder.Transitions>
+              <Transitions>
+                <DoubleTransition Property="Opacity" Duration="0:0:0.6" Easing="BounceEaseOut" />
+              </Transitions>
+            </DrawingBorder.Transitions>
+          </DrawingBorder>
+        </DrawingWrapPanel>
+      </DrawingStack>
+    </DrawingBorder>
+
+    <DrawingBorder Classes="demo-section" Padding="20">
+      <DrawingStack Spacing="10">
+        <DrawingTextBlock Classes="section-title" Text="被动控件模板布局" FontSize="16" />
+        <DrawingTextBlock Classes="section-hint" Text="同一控件模板、普通绑定与命令；兼容的 DOM 宿主可让浏览器消费内部布局，其他后端使用原模板。" Wrapping="Wrap" />
+        <DrawingButton Content="切换模板尺寸与文字" Command="{Binding ToggleTemplateCommand}" />
+        <DrawingGrid ColumnDefinitions="*,*,*,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="8" ColumnSpacing="8" FlowDirection="{Binding TemplateFlowDirection}">
+          <DrawingButton DrawingGrid.Row="0" DrawingGrid.Column="0" Theme="{StaticResource PassiveButton}" Content="{Binding TemplateCaption}" AutomationName="模板按钮 1" Height="72" Padding="{Binding TemplatePadding}" FontSize="{Binding TemplateFontSize}" Command="{Binding ClickCommand}" CommandParameter="模板按钮 1" />
+          <DrawingButton DrawingGrid.Row="0" DrawingGrid.Column="1" Theme="{StaticResource PassiveButton}" Content="{Binding TemplateCaption}" AutomationName="模板按钮 2" Height="72" Padding="{Binding TemplatePadding}" FontSize="{Binding TemplateFontSize}" Command="{Binding ClickCommand}" CommandParameter="模板按钮 2" />
+          <DrawingButton DrawingGrid.Row="0" DrawingGrid.Column="2" Theme="{StaticResource PassiveButton}" Content="{Binding TemplateCaption}" AutomationName="模板按钮 3" Height="72" Padding="{Binding TemplatePadding}" FontSize="{Binding TemplateFontSize}" Command="{Binding ClickCommand}" CommandParameter="模板按钮 3" />
+          <DrawingButton DrawingGrid.Row="0" DrawingGrid.Column="3" Theme="{StaticResource PassiveButton}" Content="{Binding TemplateCaption}" AutomationName="模板按钮 4" Height="72" Padding="{Binding TemplatePadding}" FontSize="{Binding TemplateFontSize}" Command="{Binding ClickCommand}" CommandParameter="模板按钮 4" />
+          <DrawingButton DrawingGrid.Row="1" DrawingGrid.Column="0" Theme="{StaticResource PassiveButton}" Content="{Binding TemplateCaption}" AutomationName="模板按钮 5" Height="72" Padding="{Binding TemplatePadding}" FontSize="{Binding TemplateFontSize}" Command="{Binding ClickCommand}" CommandParameter="模板按钮 5" />
+          <DrawingButton DrawingGrid.Row="1" DrawingGrid.Column="1" Theme="{StaticResource PassiveButton}" Content="{Binding TemplateCaption}" AutomationName="模板按钮 6" Height="72" Padding="{Binding TemplatePadding}" FontSize="{Binding TemplateFontSize}" Command="{Binding ClickCommand}" CommandParameter="模板按钮 6" />
+          <DrawingButton DrawingGrid.Row="1" DrawingGrid.Column="2" Theme="{StaticResource PassiveButton}" Content="{Binding TemplateCaption}" AutomationName="模板按钮 7" Height="72" Padding="{Binding TemplatePadding}" FontSize="{Binding TemplateFontSize}" Command="{Binding ClickCommand}" CommandParameter="模板按钮 7" />
+          <DrawingButton DrawingGrid.Row="1" DrawingGrid.Column="3" Theme="{StaticResource PassiveButton}" Content="{Binding TemplateCaption}" AutomationName="模板按钮 8" Height="72" Padding="{Binding TemplatePadding}" FontSize="{Binding TemplateFontSize}" Command="{Binding ClickCommand}" CommandParameter="模板按钮 8" />
+          <DrawingButton DrawingGrid.Row="2" DrawingGrid.Column="0" Theme="{StaticResource PassiveButton}" Content="{Binding TemplateCaption}" AutomationName="模板按钮 9" Height="72" Padding="{Binding TemplatePadding}" FontSize="{Binding TemplateFontSize}" Command="{Binding ClickCommand}" CommandParameter="模板按钮 9" />
+          <DrawingButton DrawingGrid.Row="2" DrawingGrid.Column="1" Theme="{StaticResource PassiveButton}" Content="{Binding TemplateCaption}" AutomationName="模板按钮 10" Height="72" Padding="{Binding TemplatePadding}" FontSize="{Binding TemplateFontSize}" Command="{Binding ClickCommand}" CommandParameter="模板按钮 10" />
+          <DrawingButton DrawingGrid.Row="2" DrawingGrid.Column="2" Theme="{StaticResource PassiveButton}" Content="{Binding TemplateCaption}" AutomationName="模板按钮 11" Height="72" Padding="{Binding TemplatePadding}" FontSize="{Binding TemplateFontSize}" Command="{Binding ClickCommand}" CommandParameter="模板按钮 11" />
+          <DrawingButton DrawingGrid.Row="2" DrawingGrid.Column="3" Theme="{StaticResource PassiveButton}" Content="{Binding TemplateCaption}" AutomationName="模板按钮 12" IsEnabled="False" Height="72" Padding="{Binding TemplatePadding}" FontSize="{Binding TemplateFontSize}" Command="{Binding ClickCommand}" CommandParameter="模板按钮 12" />
+        </DrawingGrid>
+      </DrawingStack>
+    </DrawingBorder>
+
+    <DrawingTextBlock Classes="page-status" Text="{Binding Status}" Wrapping="Wrap" />
+  </DrawingStack>
+</DrawingUserControl>

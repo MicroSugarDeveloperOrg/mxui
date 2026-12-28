@@ -1,0 +1,12 @@
+<!-- Standard TextBox template shape: PART_ScrollViewer hosting PART_TextPresenter. The scroll viewer's bars,
+     visibility and auto-hide drive the editor's own scroll offsets; the editor keeps layout and caret reveal. -->
+<ControlTemplate xmlns="urn:mxui:drawing-template" xmlns:d="urn:mxui:drawing"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 TargetType="DrawingTextBox">
+  <d:DrawingBorder BorderThickness="1" BorderBrush="#8C8C8C" CornerRadius="6" ClipToBounds="True" Padding="8,6,2,2">
+    <d:DrawingScrollViewer x:Name="PART_ScrollViewer" VerticalScrollBarVisibility="Visible" AutoHideScrollBars="False"
+                           HorizontalScrollBarVisibility="Auto" ScrollBarThickness="10">
+      <d:DrawingTextBoxPresenter x:Name="PART_TextPresenter" />
+    </d:DrawingScrollViewer>
+  </d:DrawingBorder>
+</ControlTemplate>

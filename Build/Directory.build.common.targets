@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Project>
+	<!-- WebView2 buildTransitive injects both desktop UI wrappers into every managed
+	     consumer. Non-WPF hosts need Core/WinForms, not the WPF wrapper whose
+	     WindowsBase dependency conflicts with the .NET reference assembly.
+	     Run after package evaluation and before assembly resolution, including in
+	     downstream consumers. Genuine WPF projects retain their wrapper. -->
+	<Target Name="MxuiRemoveUnusedWebView2WpfReference"
+	        BeforeTargets="ResolveAssemblyReferences"
+	        Condition="'$(UseWPF)' != 'true'">
+		<ItemGroup>
+			<Reference Remove="@(Reference->WithMetadataValue('Filename', 'Microsoft.Web.WebView2.Wpf'))" />
+		</ItemGroup>
+	</Target>
+	<!--Configure polysharp for projects on .NENTSTANDARD2.0 or .NENTSTANDARD2.1-->
+	<PropertyGroup Condition="'$(TargetFramework)' == 'netstandard2.0' OR '$(TargetFramework)' == 'netstandard2.1'">
+		<IsPolySharp>true</IsPolySharp>
+
+		<!--
+		  ==================== 必须定义这个符号，否则抑制特性会被静默丢弃 ====================
+
+		  背景（2026-09-19 踩到，症状是"写了 [UnconditionalSuppressMessage] 但警告还在"）：
+
+		  PolySharp 给 netstandard2.0/2.1 生成的这批 "runtime supported" 特性，
+		  类型定义上都带着一句：
+
+		    [global::System.Diagnostics.Conditional("MULTI_TARGETING_SUPPORT_ATTRIBUTES")]
+
+		  而 [Conditional] 标在**特性类**上时的语义是：除非编译期定义了该符号，
+		  **所有对它的应用都会被编译器丢掉**（不报错、不警告，元数据里什么都不留）。
+		  于是 netstandard2.0 的工程里写 `[UnconditionalSuppressMessage("Trimming","IL2075",…)]`
+		  能编过，却对 linker / 分析器完全无效 —— 查起来很贵。
+
+		  实测证据（Core.csproj，未定义该符号时）：
+		    · 反编译 Core.dll：抑制特性数 = 0，且元数据里搜不到 "IL2075" 字面量
+		    · 定义该符号后：FindProperty 上出现 1 个抑制特性，IL2075 字面量进入元数据
+
+		  这里统一为"会编进 PolySharp 的那批工程"打开该开关（这些工程只有 netstandard 一个目标，
+		  不存在多目标的重复定义问题）。关掉它只会让抑制特性重新变成哑弹，故不要顺手删。
+		  PolySharp 1.16.0，生成物见 -p:EmitCompilerGeneratedFiles=true 的输出（共 23 个文件带此特性）。
+		-->
+		<DefineConstants>$(DefineConstants);MULTI_TARGETING_SUPPORT_ATTRIBUTES</DefineConstants>
+	</PropertyGroup>
+	
+	<!-- Define NETSTANDARD2_1_OR_GREATER for .NET Standard 2.1 targets and above -->
+	<PropertyGroup Condition="'$(TargetFramework)' == 'net6.0' OR '$(TargetFramework)' == 'net7.0' OR '$(TargetFramework)' == 'net8.0' OR '$(TargetFramework)' == 'net9.0' OR '$(TargetFramework)' == 'net10.0' OR '$(TargetFramework)' == 'net11.0'">
+		<DefineConstants>$(DefineConstants);NETSTANDARD2_1_OR_GREATER</DefineConstants>
+	</PropertyGroup>
+
+	<!-- Configure trimming for projects on .NET 6 and above -->
+	<PropertyGroup Condition="'$(TargetFramework)' == 'net6.0' OR '$(TargetFramework)' == 'net7.0' OR '$(TargetFramework)' == 'net8.0'">
+		<EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+		<IsTrimmable>true</IsTrimmable>
+	</PropertyGroup>
+
+	<ItemGroup Condition="'$(IsPolySharp)'=='true' AND '$(IsPolySharpCustomRemove)'!='true'">
+		<PackageReference Include="PolySharp">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>build; analyzers</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<!--
+	  ==================== SourceLink 注入（2026-10-01 从 Directory.Build.props 迁入）====================
+
+	  为什么放这里（targets，工程体之后求值）而不是原来的 Build.props（工程体之前求值）：
+
+	  ① CPM 配对原子化 —— 修 "PackageReference items do not define a corresponding
+	     PackageVersion item: Microsoft.SourceLink.GitHub"。该 PackageVersion 在
+	     Directory.Packages.props（NuGet 沿工程目录向上发现），PackageReference 原先在
+	     Directory.Build.props（MSBuild 沿工程目录向上发现）—— 两条发现链在"仓库外工程
+	     import 本仓库 props / 复制注入片段"的上下文里会分叉，得到"有引用、无版本"，
+	     NuGet 的 CPM 校验直接报错。放这里后：不进本仓库 common 链的工程两个都没有
+	     （CPM 未开，无孤儿引用），进了的两个都有（版本同在 Packages.props）—— 报错
+	     在任何上下文都不可能出现。
+
+	  ② SourceLinkEnabled 开关复活 —— 本文件在工程体**之后**导入，工程里写的
+	     <SourceLinkEnabled>false</SourceLinkEnabled>（如 Mxui.Drawing.Css.Compiler.csproj）
+	     在这里求值时已经生效；原先在 Build.props（工程体**之前**）求值时该属性还不存在，
+	     那个开关从未生效过（只有命令行 -p:SourceLinkEnabled=false 全局属性有效，
+	     见 DrawingCompilerDiagnosticsContractTests 的 pack 调用 —— 该用法继续兼容）。
+	     命令行全局属性优先级最高，两种写法互不冲突。
+
+	  ⚠️ 版本由 Directory.Packages.props 的 PackageVersion 提供（CPM），此处不得写 Version。
+	-->
+	<PropertyGroup Condition="'$(SourceLinkEnabled)' != 'false'">
+		<!-- Declare that the Repository URL can be published to NuSpec -->
+		<PublishRepositoryUrl>true</PublishRepositoryUrl>
+		<!-- Embed source files that are not tracked by the source control manager to the PDB -->
+		<EmbedUntrackedSources>true</EmbedUntrackedSources>
+		<!-- Include PDB in the built .nupkg -->
+		<AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb</AllowedOutputExtensionsInPackageBuildOutputFolder>
+	</PropertyGroup>
+
+	<ItemGroup Condition="'$(SourceLinkEnabled)' != 'false'">
+		<PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" />
+	</ItemGroup>
+
+	<PropertyGroup Condition="'$(IsPolySharp)'=='true' AND '$(IsPolySharpCustomRemove)'!='true'">
+		<!--启用所有语法支持-->
+		<PolySharpIncludeRuntimeSupportedAttributes>true</PolySharpIncludeRuntimeSupportedAttributes>
+		<!--启用指定支持语法-->
+		<!--<PolySharpIncludeGeneratedTypes>
+			System.Diagnostics.CodeAnalysis.DoesNotReturnAttribute;
+			System.Diagnostics.CodeAnalysis.MaybeNullWhenAttribute;
+			System.Diagnostics.CodeAnalysis.MemberNotNullAttribute;
+			System.Diagnostics.CodeAnalysis.NotNullAttribute;
+			System.Diagnostics.CodeAnalysis.NotNullIfNotNullAttribute;
+			System.Diagnostics.CodeAnalysis.NotNullWhenAttribute;
+			System.Diagnostics.CodeAnalysis.RequiresUnreferencedCodeAttribute;
+			System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessageAttribute;
+			System.Runtime.CompilerServices.CallerArgumentExpressionAttribute;
+			System.Runtime.CompilerServices.IsExternalInit;
+			System.Runtime.CompilerServices.SkipLocalsInitAttribute;
+			System.Runtime.CompilerServices.RequiredMemberAttribute;
+			System.Runtime.CompilerServices.CompilerFeatureRequiredAttribute;
+		</PolySharpIncludeGeneratedTypes>-->
+	</PropertyGroup>
+
+	<!--
+	  ==================== CoreCLR 目标上抹掉 Mono 专属开关 ====================
+
+	  症状（只在 net10.0-macos 上出现）：
+
+	    warning : The property 'UseInterpreter' has no effect when not using the Mono runtime
+	              (for instance when using CoreCLR).
+
+	  来源不是我们的代码，而是 Apple SDK 的一致性检查 —— Microsoft.{macOS,iOS}.Sdk 的
+	  targets/Xamarin.Shared.Sdk.targets，目标 _VerifyValidProperties：
+
+	    (1) '$(UseMonoRuntime)' == 'false' And '$(UseInterpreter)' == 'true'
+	        -> "The property 'UseInterpreter' has no effect when not using the Mono runtime ..."
+	    (2) '$(UseMonoRuntime)' == 'false' And '$(MtouchInterpreter)' != '' And '$(UseInterpreter)' != 'true'
+	        -> "The property 'MtouchInterpreter' has no effect ..."
+
+	  而 Apple 的 macOS 目标**只有 CoreCLR** —— 同一个文件里的 _VerifyValidRuntime 是硬错误：
+
+	    "Only CoreCLR is supported on macOS. Set 'UseMonoRuntime=false' to use CoreCLR."
+
+	  于是每个 net10.0-macos 工程都**必须**写 UseMonoRuntime=false；再叠加
+	  Directory.build.common.props 里为 Hot Reload 全局开的 <UseInterpreter>，
+	  就必然命中 (1)：我们在一个"官方要求这么写"的形态上挨警告。
+
+	  为什么不在 common.props 里按平台判断：那里做不到 —— Directory.Build.props 由
+	  Microsoft.Common.props 导入，早于工程体，$(TargetFramework) 与 $(UseMonoRuntime)
+	  都还是空的；而 UseMonoRuntime=false 恰恰写在 macOS 工程自己的 PropertyGroup 里。
+	  所以只能在**求值末尾**（本文件）处理。
+
+	  清掉这两个开关对 CoreCLR **零行为变化**（它们对 CoreCLR 本就是空转，Apple SDK 自己
+	  也是这么判定的），唯一效果是那两条警告不再出现。
+
+	  ⚠️ MtouchInterpreter 必须一起清：Apple SDK 在 tools/msbuild/Xamarin.Shared.props 里
+	     <MtouchInterpreter Condition="'$(MtouchInterpreter)' == '' And '$(UseInterpreter)' == 'True'">all</MtouchInterpreter>
+	  把 UseInterpreter 当作 MtouchInterpreter 的别名（该行上方原话："Accept 'UseInterpreter' as an
+	  alternative for 'MtouchInterpreter', so that we have the same variable name as Android"）。
+	  只清 UseInterpreter 会把警告 (1) 换成警告 (2) —— 换一条而已，仍不干净。
+	  两个都清则两条条件都不成立，且与 Xamarin.Shared.props 的求值先后无关。
+
+	  ⚠️ 也不要"反过来做成只在 Mono 时才设置"：那等于把赋值从 common.props 挪到本文件
+	  （求值末尾），而 iOS 系还有一处求值期读取会跟着变 —— Xamarin.Shared.Sdk.targets 里
+
+	    <DynamicCodeSupport Condition="'$(DynamicCodeSupport)' == '' And
+	        ( '$(MtouchInterpreter)' == '' And '$(UseInterpreter)' != 'true' ) And
+	        ('$(_PlatformName)' == 'iOS' Or ... 'MacCatalyst')">false</DynamicCodeSupport>
+
+	  它靠上面那对属性判断"要不要关掉动态代码支持"。保持"早期赋值、末期清理"，
+	  Mono 路径上的一切与今天逐位相同（这条只对 UseMonoRuntime=false 生效）。
+	-->
+	<PropertyGroup Condition="'$(UseMonoRuntime)' == 'false'">
+		<UseInterpreter></UseInterpreter>
+		<MtouchInterpreter></MtouchInterpreter>
+	</PropertyGroup>
+</Project>

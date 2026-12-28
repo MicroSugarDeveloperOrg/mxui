@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<RootNamespace>MicroSugar.Mxui.Rendering.IndependentGpu</RootNamespace>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../Render/Render.csproj" />
+		<None Update="WaylandColorProtocol.NOTICE" Pack="true" PackagePath="licenses/WaylandColorProtocol.NOTICE" />
+	</ItemGroup>
+	<Target Name="RequireWaylandColorNotice" BeforeTargets="GenerateNuspec">
+		<Error Condition="!Exists('$(MSBuildProjectDirectory)/WaylandColorProtocol.NOTICE')" Text="WaylandColorProtocol.NOTICE must accompany the Wayland color protocol bindings." />
+	</Target>
+</Project>

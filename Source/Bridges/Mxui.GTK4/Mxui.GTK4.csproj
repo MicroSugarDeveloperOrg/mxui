@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<!--
+      原值为 MicroSugar.Mxui.GTK（与 GTK3 桥接同名），是从 Mxui.GTK.csproj 复制时带过来的。
+      两个桥接的公开类型重名（ViewHandlerProvider / WindowHandler / ButtonHandler /
+      ApplicationLifeCycle / MxuiDispatcher），若同时被引用会产生二义性，
+      故按本仓库"项目名即命名空间"的约定（Mxui.WinForms -> MicroSugar.Mxui.WinForms、
+      Mxui.WinUI -> MicroSugar.Mxui.WinUI）改为 MicroSugar.Mxui.GTK4。
+    -->
+		<RootNamespace>MicroSugar.Mxui.GTK4</RootNamespace>
+		<IsAotCompatible>true</IsAotCompatible>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<InternalsVisibleTo Include="Mxui.GTK4.Render" />
+		<InternalsVisibleTo Include="Mxui.GTK4.Render.OpenGL" />
+		<InternalsVisibleTo Include="Mxui.GTK4.Render3D" />
+		<PackageReference Include="GirCore.Gtk-4.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Core\Core\Core.csproj" />
+		<ProjectReference Include="..\Mxui.Dbus.StatusNotifier\Mxui.Dbus.StatusNotifier.csproj" />
+        <!-- SystemThemeProvider routes Windows to the framework Windows shared provider,
+             Linux to Portal. The portal dependency is only invoked on Linux. -->
+		<ProjectReference Include="..\Mxui.Dbus.SystemTheme\Mxui.Dbus.SystemTheme.csproj" />
+	</ItemGroup>
+
+	<!--
+      GTK4 桥的行为没法在无人值守环境里跑（需要真实 GTK 主循环 + 窗口），
+      但 IGtkFrameHost 与 GtkFrameHosts 是纯数据结构，
+      可以脱离原生 GTK 单独验证。为此对验证项目开放 internal。
+    -->
+	<ItemGroup>
+		<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+			<_Parameter1>FrameHostVerify</_Parameter1>
+		</AssemblyAttribute>
+
+		<!--
+      给 GTK4 的测试工程开放 internal —— 目前只有 MessageBoxButtonLayout
+      （"按钮组合 → 文案数组 / 取消索引 / 默认索引"那段纯函数）。
+
+      为什么它需要 internal 才能测：那段逻辑是本桥最容易错、且**错了不报错**的地方
+      （索引错一位，GTK 只会返回另一个按钮的索引），所以它是
+      本平台唯一"能自动验"的部分。它刻意只碰 BCL 类型，于是能在**没有 GTK 原生库**的
+      机器上跑 —— 而这类逻辑不值得为它单独开一个测试工程，
+      GTK4.Render.Tests 本来就（经 Mxui.GTK4.Render）引用了本工程。
+    -->
+		<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+			<_Parameter1>GTK4.Render.Tests</_Parameter1>
+		</AssemblyAttribute>
+	</ItemGroup>
+
+	<Import Project="..\..\Shared\ProjectGeneralShared\ProjectGeneralShared.projitems" Label="Shared" />
+  <Import Project="../../Shared/ProjectWindowsUiPreferencesShared/ProjectWindowsUiPreferencesShared.projitems" Label="Shared" />
+  <Import Project="../../Shared/ProjectGTKPlatformServicesShared/ProjectGTKPlatformServicesShared.projitems" Label="Shared" />
+
+	<Import Project="..\..\Shared\ProjectGTKTypograhyShared\ProjectGTKTypograhyShared.projitems" Label="Shared" />
+
+</Project>

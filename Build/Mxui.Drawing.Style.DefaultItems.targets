@@ -1,0 +1,79 @@
+<Project>
+  <!-- Compatibility for projects that historically imported only the targets.
+       New source consumers import the props before their items; NuGet does it automatically. -->
+  <Import Project="Mxui.Drawing.Style.props" Condition="'$(_MxuiDefaultItemsImported)' != 'true'" />
+  <PropertyGroup>
+    <_MxuiFinalExcludes>$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)</_MxuiFinalExcludes>
+    <_MxuiFinalExcludes Condition="'$(OutputPath)' != ''">$(_MxuiFinalExcludes);$(OutputPath)**</_MxuiFinalExcludes>
+    <_MxuiFinalExcludes Condition="'$(BaseIntermediateOutputPath)' != ''">$(_MxuiFinalExcludes);$(BaseIntermediateOutputPath)**</_MxuiFinalExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <_MxuiDefaultsXaml Include="@(MxuiXaml->WithMetadataValue('_MxuiDefaultItem', 'true'))" />
+    <_MxuiDefaultsCss Include="@(MxuiCss->WithMetadataValue('_MxuiDefaultItem', 'true'))" />
+    <_MxuiExplicitXaml Include="@(MxuiXaml->WithoutMetadataValue('_MxuiDefaultItem', 'true'))" />
+    <_MxuiExplicitCss Include="@(MxuiCss->WithoutMetadataValue('_MxuiDefaultItem', 'true'))" />
+    <!-- An old explicit Include wins over the implicit entry, including its metadata. -->
+    <_MxuiImplicitXaml Include="@(_MxuiDefaultsXaml)" Exclude="@(_MxuiExplicitXaml);@(DrawingStyleSource);@(MxuiResource);$(_MxuiFinalExcludes)"
+                       Condition="'$(EnableDefaultItems)' != 'false' and '$(EnableDefaultMxuiItems)' != 'false'" />
+    <_MxuiImplicitCss Include="@(_MxuiDefaultsCss)" Exclude="@(_MxuiExplicitCss);@(DrawingStyleSource);@(MxuiResource);@(MxuiXaml->'%(PageCss)');@(DrawingStyleSource->'%(PageCss)');$(_MxuiFinalExcludes)"
+                      Condition="'$(EnableDefaultItems)' != 'false' and '$(EnableDefaultMxuiItems)' != 'false'" />
+    <MxuiXaml Remove="@(MxuiXaml)" />
+    <MxuiCss Remove="@(MxuiCss)" />
+    <MxuiXaml Include="@(_MxuiExplicitXaml);@(_MxuiImplicitXaml)" />
+    <MxuiCss Include="@(_MxuiExplicitCss);@(_MxuiImplicitCss)" />
+    <DrawingStyleSource Update="@(DrawingStyleSource)"><SourceItemName>DrawingStyleSource</SourceItemName></DrawingStyleSource>
+    <DrawingStyleSource Include="@(MxuiXaml)"><SourceItemName>MxuiXaml</SourceItemName></DrawingStyleSource>
+    <DrawingStyleSource Include="@(MxuiCss)"><SourceItemName>MxuiCss</SourceItemName></DrawingStyleSource>
+    <DrawingStyleSource Update="@(DrawingStyleSource)">
+      <_MxuiSourceLink Condition="'%(Link)' != ''">%(Link)</_MxuiSourceLink>
+      <_MxuiSourceLink Condition="'%(_MxuiSourceLink)' == ''">$([MSBuild]::MakeRelative('$(MSBuildProjectDirectory)', '%(FullPath)'))</_MxuiSourceLink>
+      <_MxuiSourceLink>$([System.String]::Copy('%(_MxuiSourceLink)').Replace('\', '/'))</_MxuiSourceLink>
+      <_MxuiExternalLink Condition="$([System.String]::Copy('%(_MxuiSourceLink)').StartsWith('..'))">true</_MxuiExternalLink>
+      <_MxuiSourceLink Condition="'%(_MxuiExternalLink)' == 'true'">External/$([MSBuild]::StableStringHash('%(FullPath)'))/%(Filename)%(Extension)</_MxuiSourceLink>
+      <OutputFile Condition="'%(OutputFile)' == ''">$(IntermediateOutputPath)Mxui/%(_MxuiSourceLink).g.cs</OutputFile>
+      <_MxuiDefaultNamespace Condition="'%(Namespace)' == ''">true</_MxuiDefaultNamespace>
+      <_MxuiDefaultClass Condition="'%(ClassName)' == ''">true</_MxuiDefaultClass>
+      <_MxuiNamespaceRoot>$(RootNamespace)</_MxuiNamespaceRoot>
+      <_MxuiNamespaceRoot Condition="'%(_MxuiNamespaceRoot)' == ''">$(MSBuildProjectName)</_MxuiNamespaceRoot>
+      <Namespace Condition="'%(_MxuiDefaultNamespace)' == 'true'">%(_MxuiNamespaceRoot).$([System.IO.Path]::GetDirectoryName('%(_MxuiSourceLink)'))</Namespace>
+      <Namespace Condition="'%(_MxuiDefaultNamespace)' == 'true'">$([System.Text.RegularExpressions.Regex]::Replace('%(Namespace)', '[/\\]', '.').TrimEnd('.'))</Namespace>
+      <Namespace Condition="'%(_MxuiDefaultNamespace)' == 'true'">$([System.Text.RegularExpressions.Regex]::Replace('%(Namespace)', '[^a-zA-Z0-9_.]', '_'))</Namespace>
+      <Namespace Condition="'%(_MxuiDefaultNamespace)' == 'true'">$([System.Text.RegularExpressions.Regex]::Replace('%(Namespace)', '(^|\.)(?=[0-9])', '$1_'))</Namespace>
+      <ClassName Condition="'%(_MxuiDefaultClass)' == 'true'">$([System.Text.RegularExpressions.Regex]::Replace('$([System.IO.Path]::GetFileNameWithoutExtension('%(_MxuiSourceLink)'))', '[^a-zA-Z0-9_]', '_'))</ClassName>
+      <ClassName Condition="'%(_MxuiDefaultClass)' == 'true'">$([System.Text.RegularExpressions.Regex]::Replace('%(ClassName)', '^(?=[0-9])', '_'))</ClassName>
+      <ClassName Condition="'%(_MxuiDefaultClass)' == 'true' and '%(Extension)' == '.mxcss'">%(ClassName)Styles</ClassName>
+      <_MxuiGeneratedLink>%(_MxuiSourceLink).g.cs</_MxuiGeneratedLink>
+      <_MxuiGeneratedParent Condition="'$(MxuiGeneratedCodeLayout)' == 'Nested' and '%(_MxuiExternalLink)' != 'true'">$([System.IO.Path]::GetFileName('%(_MxuiSourceLink)'))</_MxuiGeneratedParent>
+      <_MxuiGeneratedLink Condition="'$(MxuiGeneratedCodeLayout)' == 'Folder' or '%(_MxuiExternalLink)' == 'true'">$(MxuiGeneratedCodeFolder)/%(_MxuiSourceLink).g.cs</_MxuiGeneratedLink>
+    </DrawingStyleSource>
+    <MxuiXaml Remove="@(MxuiXaml)" />
+    <MxuiCss Remove="@(MxuiCss)" />
+    <MxuiXaml Include="@(DrawingStyleSource->WithMetadataValue('SourceItemName', 'MxuiXaml'))" />
+    <MxuiCss Include="@(DrawingStyleSource->WithMetadataValue('SourceItemName', 'MxuiCss'))" />
+  </ItemGroup>
+  <UsingTask TaskName="MxuiReadMarkupClasses" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <Task>
+      <Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)Tasks/MxuiReadMarkupClasses.cs" />
+    </Task>
+  </UsingTask>
+  <Target Name="ResolveMxuiMarkupClassNames" BeforeTargets="ValidateDrawingStyleSources;PrepareMxuiTypeDiscovery"
+          Condition="'@(DrawingStyleSource)' != ''">
+    <MxuiReadMarkupClasses Sources="@(DrawingStyleSource)"><Output TaskParameter="Resolved" ItemName="_MxuiResolvedMarkup" /></MxuiReadMarkupClasses>
+    <ItemGroup>
+      <DrawingStyleSource Remove="@(DrawingStyleSource)" />
+      <DrawingStyleSource Include="@(_MxuiResolvedMarkup)" />
+      <MxuiXaml Remove="@(MxuiXaml)" />
+      <MxuiCss Remove="@(MxuiCss)" />
+      <MxuiXaml Include="@(_MxuiResolvedMarkup->WithMetadataValue('SourceItemName', 'MxuiXaml'))" />
+      <MxuiCss Include="@(_MxuiResolvedMarkup->WithMetadataValue('SourceItemName', 'MxuiCss'))" />
+    </ItemGroup>
+    <!-- Metadata changes (including removal or command-line RootNamespace) must
+         invalidate generation even when all surviving sources kept their timestamps. -->
+    <PropertyGroup><_MxuiMarkupMetadataStamp>$(IntermediateOutputPath)$(MSBuildProjectName).mxui-markup.txt</_MxuiMarkupMetadataStamp></PropertyGroup>
+    <MakeDir Directories="$([System.IO.Path]::GetDirectoryName('$(_MxuiMarkupMetadataStamp)'))" />
+    <WriteLinesToFile File="$(_MxuiMarkupMetadataStamp)" Overwrite="true" WriteOnlyWhenDifferent="true"
+                     Lines="@(DrawingStyleSource->'%(FullPath)|%(OutputFile)|%(Namespace)|%(ClassName)|%(Symbols)|%(PageCss)')" />
+    <ItemGroup><FileWrites Include="$(_MxuiMarkupMetadataStamp)" /></ItemGroup>
+  </Target>
+</Project>

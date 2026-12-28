@@ -1,0 +1,1 @@
+{"name":"mxui-wasm-pixel-tests","private":true,"version":"1.0.0","description":"Build/test-only browser driver; never shipped with Mxui.","devDependencies":{"playwright":"1.56.1"}}

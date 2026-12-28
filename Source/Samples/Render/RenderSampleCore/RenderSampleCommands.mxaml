@@ -1,0 +1,70 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:input="using:MicroSugar.Mxui.Input" xmlns:sample="using:MicroSugar.Mxui.RenderSample" x:Class="MicroSugar.Mxui.RenderSample.RenderSampleCommands" x:DataType="sample:RenderSampleCommandModel">
+  <DrawingUserControl.InputBindings>
+    <input:KeyBinding Gesture="Ctrl+K" Command="{Binding RunCommand}" CommandParameter="page shortcut" />
+  </DrawingUserControl.InputBindings>
+  <DrawingUserControl.Resources>
+    <ResourceDictionary>
+      <DataTemplate x:Key="ToolCommandTemplate" DataType="sample:RenderSampleToolCommand">
+        <DrawingButton Content="{Binding Caption}" Command="{Binding Command}" CommandParameter="{Binding Caption}"
+                       DrawingToolBar.OverflowMode="{Binding OverflowMode}" Width="96" Height="40" />
+      </DataTemplate>
+      <ControlTemplate x:Key="CustomToolBarTemplate" TargetType="DrawingToolBar">
+        <sample:RenderSampleToolBarPresenter x:Name="PART_ItemsPresenter">
+          <DrawingButton x:Name="PART_OverflowButton" Content="⋯" AutomationName="更多命令" IsVisible="{TemplateBinding HasOverflowItems}" Width="{TemplateBinding OverflowButtonExtent}" Height="{TemplateBinding OverflowButtonExtent}" />
+          <sample:RenderSampleToolBarPresenter.OverflowPopup>
+            <DrawingFlyout x:Name="PART_OverflowPopup" MinWidth="160" MaxPopupHeight="320">
+              <DrawingScrollViewer MaxHeight="320"><sample:RenderSampleBorrowedStack x:Name="PART_OverflowPresenter" Spacing="8" /></DrawingScrollViewer>
+            </DrawingFlyout>
+          </sample:RenderSampleToolBarPresenter.OverflowPopup>
+        </sample:RenderSampleToolBarPresenter>
+      </ControlTemplate>
+    </ResourceDictionary>
+  </DrawingUserControl.Resources>
+  <DrawingStack Spacing="12">
+    <DrawingTextBlock Text="输入面板避让：在有界区域使用 DrawingInputPaneAvoidance 包裹 DrawingScrollViewer，会自动跟随窗口及宿主位置；无需填写窗口／原点或手动刷新。系统已缩小的内容区不会再次扣减；浮动面板只在遮挡光标时寻找可行的最小滚动。分体空隙以平台提供的实际区域为准。" Wrapping="Wrap" />
+    <DrawingTextBlock Text="IME 组合输入：在下方输入框输入中文，组合期间滚动页面；候选窗应跟随光标，已选文字和未提交的组合文本应保留。宿主位置／DPI 变化由框架同步。" Wrapping="Wrap" />
+    <DrawingTextBox Text="软键盘／IME：先聚焦此输入框，再输入或使用下方按钮" Height="40" />
+    <DrawingWrapPanel ItemSpacing="8" LineSpacing="8">
+      <DrawingButton x:Name="ShowSoftKeyboard" Content="显示软键盘" Focusable="False" />
+      <DrawingButton x:Name="HideSoftKeyboard" Content="隐藏软键盘并保留焦点" Focusable="False" />
+      <DrawingButton x:Name="QuerySoftKeyboard" Content="读取键盘状态" Focusable="False" />
+    </DrawingWrapPanel>
+    <DrawingTextBlock x:Name="KeyboardStatus" Text="先聚焦输入框；按钮保留编辑焦点。能力、请求结果与系统可见性分别报告，系统可以拒绝请求。" Wrapping="Wrap" />
+    <DrawingTextBlock Text="工具栏：方向键与 Home／End 导航，F4 或 Alt+Down 打开更多命令，Escape 关闭返回；组合按钮的主命令与下拉操作独立，编辑器保留键优先。" Wrapping="Wrap" />
+    <DrawingTextBlock Text="命令：Ctrl+K 仅在当前页面执行。窗口 Ctrl+Shift+F6/F7/F8 切换目录/前后页；编辑框保留编辑键，IME 组合期间不执行窗口命令。Native/Skia 共用同一窗口路由。" Wrapping="Wrap" />
+    <DrawingToolBar x:Name="Commands" AutomationName="窗口自适应工具栏" Height="{OnWidth Breakpoint=600, Default=44, Below=52}">
+      <DrawingButton Content="_Run" Command="{Binding RunCommand}" CommandParameter="toolbar" Width="110" Height="40" />
+      <DrawingButton Content="Disabled" IsEnabled="False" Width="110" Height="40" />
+      <DrawingSplitButton x:Name="Split" Content="Run / menu" Command="{Binding RunCommand}" CommandParameter="split primary" Width="160" Height="40" />
+      <DrawingButton Content="导出" Command="{Binding RunCommand}" CommandParameter="export" Width="195" Height="40" />
+      <DrawingButton Content="打印" Command="{Binding RunCommand}" CommandParameter="print" Width="195" Height="40" />
+      <DrawingButton Content="归档" Command="{Binding RunCommand}" CommandParameter="archive" Width="195" Height="40" />
+      <DrawingButton Content="发布" Command="{Binding RunCommand}" CommandParameter="publish" Width="195" Height="40" />
+      <DrawingButton Content="审阅" Command="{Binding RunCommand}" CommandParameter="review" Width="195" Height="40" />
+    </DrawingToolBar>
+    <DrawingTextBox Placeholder="输入文字或 Ctrl+K；ToolBar 支持方向键/Home/End" Height="44" />
+    <DrawingTextBlock x:Name="Status" Text="Ready" Wrapping="Wrap" />
+    <DrawingCommandBar AutomationName="自适应命令栏" Height="44" DefaultLabelPosition="Right">
+      <DrawingCommandBar.Content><DrawingTextBlock Text="文件操作" Width="100" /></DrawingCommandBar.Content>
+      <DrawingCommandBarButton Label="保存文件" Command="{Binding RunCommand}" CommandParameter="save file" Width="190" Height="40" />
+      <DrawingCommandBarToggleButton Label="固定文件" IsChecked="{Binding IsCommandPinned, Mode=TwoWay}" Width="195" Height="40" />
+      <DrawingCommandBarButton Label="发布文件" Command="{Binding RunCommand}" CommandParameter="publish" Width="195" Height="40" />
+      <DrawingCommandBarButton Label="比较文件" Command="{Binding RunCommand}" CommandParameter="compare file" Width="195" Height="40" />
+      <DrawingCommandBarButton Label="审阅文件" Command="{Binding RunCommand}" CommandParameter="review file" Width="195" Height="40" />
+      <DrawingCommandBar.SecondaryCommands>
+        <DrawingCommandBarButton Label="版本历史" Command="{Binding RunCommand}" CommandParameter="file history" Height="36" />
+      </DrawingCommandBar.SecondaryCommands>
+    </DrawingCommandBar>
+    <DrawingButton Content="从模型切换文件固定" Command="{Binding ToggleCommandPinned}" Height="40" HorizontalAlignment="Left" />
+    <DrawingTextBlock Text="数据 ToolBar：改变宽度查看自动溢出；固定项保留在栏内，更多项始终进入菜单。增删/移动复用已有控件，溢出沿用当前 Scene。" Wrapping="Wrap" />
+    <DrawingToolBar x:Name="DataCommands" AutomationName="数据工具栏" ItemsSource="{Binding ToolCommands}" ItemTemplate="{StaticResource ToolCommandTemplate}" Height="44" MaxWidth="360" />
+    <DrawingWrapPanel ItemSpacing="8" LineSpacing="8">
+      <DrawingButton x:Name="AddTool" Content="添加" Width="64" Height="36" />
+      <DrawingButton x:Name="RemoveTool" Content="删除" Width="64" Height="36" />
+      <DrawingButton x:Name="MoveTool" Content="移动" Width="64" Height="36" />
+      <DrawingButton x:Name="ResizeTool" Content="切换宽度" Width="96" Height="36" />
+    </DrawingWrapPanel>
+    <DrawingTextBlock Text="第三方 Presenter：最多两个 Auto 项在栏内，其他项进入溢出；无需继承内置 Presenter，按钮命令与导航仍由 ToolBar 管理。" Wrapping="Wrap" />
+    <DrawingToolBar x:Name="CustomCommands" AutomationName="自定义工具栏" ItemsSource="{Binding ToolCommands}" ItemTemplate="{StaticResource ToolCommandTemplate}" Template="{StaticResource CustomToolBarTemplate}" Height="44" MaxWidth="460" />
+  </DrawingStack>
+</DrawingUserControl>

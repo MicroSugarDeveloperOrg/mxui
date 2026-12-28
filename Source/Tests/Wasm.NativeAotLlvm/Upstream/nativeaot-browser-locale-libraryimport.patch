@@ -1,0 +1,16 @@
+diff --git a/src/libraries/Common/src/Interop/Browser/Interop.Locale.cs b/src/libraries/Common/src/Interop/Browser/Interop.Locale.cs
+--- a/src/libraries/Common/src/Interop/Browser/Interop.Locale.cs
++++ b/src/libraries/Common/src/Interop/Browser/Interop.Locale.cs
+@@ -7,7 +7,12 @@ internal static partial class Interop
+ {
+     internal static unsafe partial class JsGlobalization
+     {
++#if NATIVEAOT
++        [System.Runtime.InteropServices.LibraryImport("System.Runtime.InteropServices.JavaScript", EntryPoint = "SystemJS_GetLocaleInfo")]
++        internal static partial nint GetLocaleInfo(char* locale, int localeLength, char* culture, int cultureLength, char* buffer, int bufferLength, out int resultLength);
++#else
+         [MethodImplAttribute(MethodImplOptions.InternalCall)]
+         internal static extern unsafe nint GetLocaleInfo(char* locale, int localeLength, char* culture, int cultureLength, char* buffer, int bufferLength, out int resultLength);
++#endif
+     }
+ }

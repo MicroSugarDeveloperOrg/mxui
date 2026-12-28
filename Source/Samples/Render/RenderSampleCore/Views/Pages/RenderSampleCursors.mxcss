@@ -1,0 +1,5 @@
+DrawingButton.custom-cursor { cursor: cursor-shape(Cross); }
+DrawingButton.custom-cursor:loading { cursor: cursor-shape(Wait); }
+DrawingButton.custom-cursor:disabled { cursor: cursor-shape(Help); }
+DrawingThumb.cursor-drag { cursor: cursor-shape(Hand); background: resource(antd.fill); }
+DrawingThumb.cursor-drag:dragging { cursor: cursor-shape(SizeAll); background: resource(antd.primary); }

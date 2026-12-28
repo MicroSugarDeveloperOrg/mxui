@@ -1,0 +1,13 @@
+﻿<Project>
+	<ItemGroup>
+		<Compile Update="@(MxuiXaml->'%(RootDir)%(Directory)%(Filename).cs')">
+			<DependentUpon>%(Filename).mxaml</DependentUpon>
+		</Compile>
+		<ProjectReference Update="@(ProjectReference)" GlobalPropertiesToRemove="%(ProjectReference.GlobalPropertiesToRemove);Platform" />
+	</ItemGroup>
+	<Target Name="MxuiIsolateReferencePlatform" BeforeTargets="AssignProjectConfiguration">
+		<ItemGroup>
+			<ProjectReference Update="@(ProjectReference)" GlobalPropertiesToRemove="%(ProjectReference.GlobalPropertiesToRemove);Platform" />
+		</ItemGroup>
+	</Target>
+</Project>

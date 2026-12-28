@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <ApplicationId>com.microsugar.mxui.nativeediting</ApplicationId>
+    <ApplicationTitle>Mxui Native Editing Probe</ApplicationTitle>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <AndroidFastDeployment>false</AndroidFastDeployment>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/ScopedThemeChecks.cs" Link="Shared/ScopedThemeChecks.cs" />
+    <Compile Include="../Shared/ViewLifetimeChecks.cs" Link="ViewLifetimeChecks.cs" />
+    <ProjectReference Include="../../Bridges/Mxui.Android.Render.OpenGLES/Mxui.Android.Render.OpenGLES.csproj" />
+    <ProjectReference Include="../../Core/DrawControls/DrawControls.csproj" />
+    <ProjectReference Include="../../Core/Controls/Controls.csproj" />
+    <Compile Include="../Shared/NativeEditing/NativeEditingChecks.cs" Link="NativeEditingChecks.cs" />
+    <ProjectReference Include="../../Bridges/Mxui.Android/Mxui.Android.csproj" />
+  </ItemGroup>
+</Project>

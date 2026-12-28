@@ -1,0 +1,38 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTemplate x:Key="AntDesignSelectEditor" TargetType="{x:Type d:DrawingTextBox}"><d:DrawingTextBoxPresenter ClipToBounds="False" /></ControlTemplate>
+  <ControlTemplate x:Key="AntDesignSelectClear" TargetType="{x:Type d:DrawingButton}"><a:AntDesignInputGlyph Kind="Clear" Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" /></ControlTemplate>
+  <ControlTemplate x:Key="AntDesignSelectDropDown" TargetType="{x:Type d:DrawingButton}"><a:AntDesignInputGlyph Kind="Decrease" Width="12" Height="12" Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" /></ControlTemplate>
+  <ControlTheme x:Key="{x:Type d:DrawingComboBox}" TargetType="{x:Type d:DrawingComboBox}">
+    <Setter Property="MinHeight" Value="{OnPlatform Default=0, Android={DynamicResource antd.touch-target.android}, IOS={DynamicResource antd.touch-target.ios}}" />
+    <Setter Property="d:DrawingPopup.DockToViewportBottom" Value="{OnWidth Breakpoint=600, Default=False, Below=True}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Style Selector="^:disabled"><Setter Property="Cursor" Value="No" /></Style>
+    <Setter Property="Template"><ControlTemplate>
+      <a:AntDesignSelectLayout x:Name="PART_SelectLayout" ClipToBounds="False">
+        <a:AntDesignInteractionBorder x:Name="PART_SelectChrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" WaveEnabled="False" HaloEnabled="False" ClipToBounds="False" IsHitTestVisible="False">
+          <a:AntDesignInteractionBorder.Transitions><d:Transitions><d:BrushTransition Property="Background" Duration="0:0:0.2" /><d:BrushTransition Property="BorderBrush" Duration="0:0:0.2" /></d:Transitions></a:AntDesignInteractionBorder.Transitions>
+        </a:AntDesignInteractionBorder>
+        <d:DrawingDataContentPresenter x:Name="PART_SelectionBox" Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" VerticalContentAlignment="Center" ClipToBounds="True" />
+        <d:DrawingTextBlock x:Name="PART_Placeholder" Text="{TemplateBinding PlaceholderText}" IsHitTestVisible="False" VerticalAlignment="Center" Trimming="CharacterEllipsis" />
+        <d:DrawingTextBox x:Name="PART_EditableTextBox" Theme="{x:Null}" Template="{StaticResource AntDesignSelectEditor}" IsVisible="{TemplateBinding IsEditable}" Height="Auto" Background="Transparent" BorderThickness="0" Padding="0" CornerRadius="0" Foreground="{TemplateBinding Foreground}" CaretBrush="{DynamicResource antd.caret}" SelectionBrush="{DynamicResource antd.selection}" ClipToBounds="True" />
+        <d:DrawingContentPresenter x:Name="PART_Prefix" Content="{TemplateBinding a:SelectAssist.Prefix}" Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" />
+        <d:DrawingContentPresenter x:Name="PART_Suffix" Content="{TemplateBinding a:SelectAssist.Suffix}" Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" />
+        <a:AntDesignInputGlyph x:Name="PART_Arrow" Kind="Decrease" Width="12" Height="12" IsHitTestVisible="False" />
+        <a:AntDesignButtonLoading x:Name="PART_Loading" Width="14" Height="14" IsVisible="False" IsHitTestVisible="False" />
+        <d:DrawingButton x:Name="PART_ClearButton" Theme="{x:Null}" Template="{StaticResource AntDesignSelectClear}" Focusable="False" Width="14" Height="14" Padding="0" BorderThickness="0" Background="Transparent" Cursor="Hand" IsVisible="False" AutomationName="清除选择" />
+        <d:DrawingButton x:Name="PART_DropDownButton" Theme="{x:Null}" Template="{StaticResource AntDesignSelectDropDown}" Focusable="False" Width="16" Height="16" Padding="0" BorderThickness="0" Background="Transparent" Cursor="Hand" IsVisible="False" d:DrawingControlText.AutomationNameKey="AutoComplete.ShowAll" />
+      </a:AntDesignSelectLayout>
+    </ControlTemplate></Setter>
+    <Setter Property="Background" Value="{DynamicResource antd.surface}" /><Setter Property="Foreground" Value="{DynamicResource antd.text}" /><Setter Property="BorderBrush" Value="{DynamicResource antd.border}" /><Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Height" Value="{OnInteraction Default={DynamicResource antd.control-height}, Touch={DynamicResource antd.touch-target.coarse}}" /><Setter Property="MinWidth" Value="120" /><Setter Property="FontSize" Value="{DynamicResource antd.font-size}" /><Setter Property="CornerRadius" Value="{DynamicResource antd.corner-radius}" /><Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="MaxDropDownHeight" Value="256" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" /><Setter Property="VerticalContentAlignment" Value="Center" />
+    <Style Selector="^.small"><Setter Property="a:SelectAssist.Size" Value="Small" /></Style>
+    <Style Selector="^.large"><Setter Property="a:SelectAssist.Size" Value="Large" /></Style>
+    <Style Selector="^.filled"><Setter Property="a:SelectAssist.Variant" Value="Filled" /></Style>
+    <Style Selector="^.borderless"><Setter Property="a:SelectAssist.Variant" Value="Borderless" /></Style>
+    <Style Selector="^.underlined"><Setter Property="a:SelectAssist.Variant" Value="Underlined" /></Style>
+    <Style Selector="^.error"><Setter Property="a:SelectAssist.Status" Value="Error" /></Style>
+    <Style Selector="^.warning"><Setter Property="a:SelectAssist.Status" Value="Warning" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

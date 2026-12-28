@@ -1,0 +1,57 @@
+<DrawingPanel xmlns="urn:mxui:drawing" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" width="200" x:Name="root">
+  <DrawingPanel.Resources>
+    <x:Include Source="Includes/GeneratedObjectResources.mxaml" />
+    <x:String x:Key="fallbackText">Missing</x:String>
+    <x:String x:Key="emptyText">Empty</x:String>
+    <x:Double x:Key="fallbackWidth">5</x:Double>
+    <x:Double x:Key="nullWidth">0</x:Double>
+    <x:Double x:Key="converterOffset">2</x:Double>
+    <Brush x:Key="textBrush">White</Brush>
+    <DrawingBrush x:Key="tileBrush" TileMode="FlipX" Stretch="Fill" DestinationRect="0,0,20,20" Opacity="0.5">
+      <DrawingGroup Opacity="0.8">
+        <GeometryDrawing Brush="Red" Geometry="M0,0 L10,0 L10,10 Z">
+          <GeometryDrawing.Pen><Pen Brush="Blue" Thickness="2" LineJoin="Round" /></GeometryDrawing.Pen>
+        </GeometryDrawing>
+        <GeometryDrawing Brush="Lime"><GeometryDrawing.Geometry><EllipseGeometry Rect="0,0,10,10" /></GeometryDrawing.Geometry></GeometryDrawing>
+      </DrawingGroup>
+    </DrawingBrush>
+    <DrawingButton x:Key="collectionAction" content="Decoration" />
+  </DrawingPanel.Resources>
+  <DrawingPanel.Children>
+  <DrawingButton width="{StaticResource buttonWidth}" Smoke.Tag="7" x:Name="first" foreground="{StaticResource textBrush}">
+    <DrawingButton.content>{StaticResource buttonText}</DrawingButton.content>
+    <DrawingButton.background>
+      <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="#1677ff" />
+        <GradientStop Offset="1" Color="Navy" />
+      </LinearGradientBrush>
+    </DrawingButton.background>
+    <DrawingButton.StyleClasses><x:String>object-generated</x:String></DrawingButton.StyleClasses>
+  </DrawingButton>
+  <DrawingContentControl>
+    <DrawingContentControl.Resources>
+      <x:Double x:Key="buttonWidth">47</x:Double>
+    </DrawingContentControl.Resources>
+    <DrawingContentControl.Decorations>{StaticResource collectionAction}</DrawingContentControl.Decorations>
+    <DrawingContentControl.Content>
+      <DrawingButton content="Nested" width="{StaticResource buttonWidth}" x:Name="nested">
+        <Smoke.Tag>9</Smoke.Tag>
+      </DrawingButton>
+    </DrawingContentControl.Content>
+  </DrawingContentControl>
+  <DrawingContentControl x:Name="resourceHost">
+    <DrawingContentControl.Content>{StaticResource sharedAction}</DrawingContentControl.Content>
+  </DrawingContentControl>
+  <DrawingButton content="{DynamicResource liveCaption}" x:Name="dynamic" />
+  <DrawingButton content="{Binding Caption}" x:Name="bound" />
+  <DrawingButton content="{Binding Profile.Caption, FallbackValue={StaticResource fallbackText}, TargetNullValue={StaticResource emptyText}}" x:Name="pathBound" />
+  <DrawingButton width="{Binding Profile.Caption, Converter=TextLength, ConverterParameter={DynamicResource converterOffset}, FallbackValue={DynamicResource fallbackWidth}, TargetNullValue={DynamicResource nullWidth}}" x:Name="converted" />
+  <DrawingScrollViewer x:Name="scrollHost">
+    <DrawingScrollViewer.Items><DrawingVirtualizingItemsControl /></DrawingScrollViewer.Items>
+  </DrawingScrollViewer>
+  <DrawingButton x:Name="elementTarget" width="{Binding content, ElementName=elementSource, Converter=TextLength, ConverterParameter={DynamicResource converterOffset}, FallbackValue={StaticResource fallbackWidth}, TargetNullValue={DynamicResource nullWidth}}" />
+  <DrawingButton x:Name="elementSource" content="Hello">
+    <DrawingButton.background><DrawingVisualBrush Visual="{Binding ElementName=first}" Stretch="Fill" TileMode="Tile" /></DrawingButton.background>
+  </DrawingButton>
+  </DrawingPanel.Children>
+</DrawingPanel>

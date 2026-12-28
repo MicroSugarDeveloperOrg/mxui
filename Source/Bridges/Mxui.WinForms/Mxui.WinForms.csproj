@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<UseWindowsForms>true</UseWindowsForms>
+		<RootNamespace>MicroSugar.Mxui.WinForms</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Core\Core\Core.csproj" />
+		<ProjectReference Include="..\..\Core\Render.Gdi\Render.Gdi.csproj" />
+		<InternalsVisibleTo Include="WinForms.Render.Tests" />
+		<InternalsVisibleTo Include="Mxui.WinForms.Render" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Include="..\..\Shared\ProjectGeneralShared\PickedFileStorage.cs" Link="Shared\PickedFileStorage.cs" />
+		<Compile Include="..\..\Shared\ProjectGeneralShared\NativeFileImports.cs" Link="Shared\NativeFileImports.cs" />
+	</ItemGroup>
+	<Import Project="../../Shared/ProjectWindowsUiPreferencesShared/ProjectWindowsUiPreferencesShared.projitems" Label="Shared" />
+	<Import Project="../../Shared/ProjectWindowsInputShared/ProjectWindowsInputShared.projitems" Label="Shared" />
+	<Import Project="../../Shared/ProjectWindowsImagingShared/ProjectWindowsImagingShared.projitems" Label="Shared" />
+</Project>

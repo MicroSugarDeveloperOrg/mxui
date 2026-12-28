@@ -1,0 +1,53 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingSwitch}" TargetType="{x:Type d:DrawingSwitch}">
+    <Setter Property="Cursor" Value="Hand" />
+    <Style Selector="^:disabled"><Setter Property="Cursor" Value="No" /></Style>
+    <Style Selector="^:loading"><Setter Property="Cursor" Value="Default" /></Style>
+    <Style Selector="^:loading:disabled"><Setter Property="Cursor" Value="No" /></Style>
+    <!-- Track plus an optional label docked right (Content, as in the standard XAML ToggleSwitch). The track keeps the
+         switch MinWidth; without Content the label collapses and the control is exactly the track, as before. -->
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingDockPanel>
+      <d:DrawingContentPresenter x:Name="PART_Content" d:DrawingDockPanel.Dock="Right" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                                 Foreground="{TemplateBinding Foreground}" Margin="8,0,0,0" VerticalContentAlignment="Center" />
+      <!-- Center the rail and thumb independently of the control's minimum touch height. -->
+      <a:AntDesignInlineLayout x:Name="PART_Track" MinWidth="{TemplateBinding MinWidth}" Height="{TemplateBinding Height}" VerticalAlignment="Center">
+        <d:DrawingBorder x:Name="PART_Rail" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False">
+          <d:DrawingBorder.Transitions><d:Transitions>
+            <d:BrushTransition Property="Background" Duration="0:0:0.2" DurationResourceKey="antd.switch.motion-duration" Easing="EaseOut" />
+          </d:Transitions></d:DrawingBorder.Transitions>
+        </d:DrawingBorder>
+        <d:DrawingContentPresenter x:Name="PART_CheckedContent" Content="{TemplateBinding CheckedContent}" ContentTemplate="{TemplateBinding CheckedContentTemplate}" Foreground="{DynamicResource antd.text-light}" FontSize="12" Margin="7,0,25,0" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" IsHitTestVisible="False" Opacity="0">
+          <d:DrawingContentPresenter.Transitions><d:Transitions><d:DoubleTransition Property="Opacity" Duration="0:0:0.2" DurationResourceKey="antd.switch.motion-duration" Easing="EaseOut" /></d:Transitions></d:DrawingContentPresenter.Transitions>
+        </d:DrawingContentPresenter>
+        <d:DrawingContentPresenter x:Name="PART_UncheckedContent" Content="{TemplateBinding UncheckedContent}" ContentTemplate="{TemplateBinding UncheckedContentTemplate}" Foreground="{DynamicResource antd.text-light}" FontSize="12" Margin="25,0,7,0" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" IsHitTestVisible="False">
+          <d:DrawingContentPresenter.Transitions><d:Transitions><d:DoubleTransition Property="Opacity" Duration="0:0:0.2" DurationResourceKey="antd.switch.motion-duration" Easing="EaseOut" /></d:Transitions></d:DrawingContentPresenter.Transitions>
+        </d:DrawingContentPresenter>
+        <!-- The moving thumb covers the outgoing/incoming icons, as on the rail. -->
+        <a:AntDesignSwitchPresenter x:Name="PART_Switch" DragPosition="{TemplateBinding KnobDragPosition}" ThumbBrush="{DynamicResource antd.text-light}" LoadingBrush="{DynamicResource antd.primary}" IsLoading="{TemplateBinding IsLoading}" IsChecked="{TemplateBinding IsChecked}" CornerRadius="{TemplateBinding CornerRadius}">
+          <a:AntDesignSwitchPresenter.Transitions><d:Transitions>
+            <d:BrushTransition Property="ThumbBrush" Duration="0:0:0.2" DurationResourceKey="antd.switch.motion-duration" Easing="EaseOut" />
+          </d:Transitions></a:AntDesignSwitchPresenter.Transitions>
+        </a:AntDesignSwitchPresenter>
+        <d:DrawingFocusAdorner x:Name="PART_FocusAdorner" Opacity="0" IsInset="False" Offset="2" BorderThickness="2" BorderBrush="{DynamicResource antd.focus}" CornerRadius="{TemplateBinding CornerRadius}" />
+      </a:AntDesignInlineLayout>
+      </d:DrawingDockPanel>
+    </ControlTemplate></Setter>
+    <Setter Property="MinHeight" Value="{OnPlatform Default=0, Android={DynamicResource antd.touch-target.android}, IOS={DynamicResource antd.touch-target.ios}}" />
+    <Setter Property="MinWidth" Value="{DynamicResource antd.switch.width}" /><Setter Property="Height" Value="{DynamicResource antd.switch.height}" /><Setter Property="HorizontalAlignment" Value="Left" /><Setter Property="CornerRadius" Value="{DynamicResource antd.switch.radius}" />
+    <Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="Background" Value="{DynamicResource antd.placeholder}" />
+    <Style Selector="^:pointerover"><Setter Property="Background" Value="{DynamicResource antd.text-disabled}" /></Style>
+    <Style Selector="^:checked"><Setter Property="Background" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^:checked:pointerover"><Setter Property="Background" Value="{DynamicResource antd.primary-hover}" /></Style>
+    <Style Selector="^:checked /template/ d|DrawingContentPresenter#PART_CheckedContent"><Setter Property="Opacity" Value="1" /></Style>
+    <Style Selector="^:checked /template/ d|DrawingContentPresenter#PART_UncheckedContent"><Setter Property="Opacity" Value="0" /></Style>
+    <Style Selector="^:focus-visible /template/ d|DrawingFocusAdorner#PART_FocusAdorner"><Setter Property="Opacity" Value="1" /></Style>
+    <Style Selector="^:empty /template/ d|DrawingContentPresenter#PART_Content"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.65" /></Style>
+    <Style Selector="^:loading"><Setter Property="Opacity" Value="0.65" /></Style>
+    <Style Selector="^.small"><Setter Property="MinWidth" Value="{DynamicResource antd.switch.small-width}" /><Setter Property="Height" Value="{DynamicResource antd.switch.small-height}" /><Setter Property="CornerRadius" Value="{DynamicResource antd.switch.small-radius}" /></Style>
+    <Style Selector="^.small /template/ d|DrawingContentPresenter#PART_CheckedContent"><Setter Property="Margin" Value="5,0,19,0" /></Style>
+    <Style Selector="^.small /template/ d|DrawingContentPresenter#PART_UncheckedContent"><Setter Property="Margin" Value="19,0,5,0" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

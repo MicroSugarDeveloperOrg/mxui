@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "ignored": [
+    "docs/",
+    "Source/Tools/Mxui.Templates/content/"
+  ],
+  "groups": {
+    "foundation": {
+      "dependsOn": [],
+      "projects": [
+        "Build/HarmonyOS/openssl/Mxui.Runtime.OpenSSL.HarmonyOS.csproj",
+        "Scripts/verification/PreviewAdvisoryMatcher/PreviewAdvisoryMatcher.csproj",
+        "Source/Bridges/Mxui.Android.Render.OpenGLES/Mxui.Android.Render.OpenGLES.csproj",
+        "Source/Bridges/Mxui.Android.Render/Mxui.Android.Render.csproj",
+        "Source/Bridges/Mxui.Android.Render3D/Mxui.Android.Render3D.csproj",
+        "Source/Bridges/Mxui.Android/Mxui.Android.csproj",
+        "Source/Bridges/Mxui.Dbus.StatusNotifier/Mxui.Dbus.StatusNotifier.csproj",
+        "Source/Bridges/Mxui.Dbus.SystemTheme/Mxui.Dbus.SystemTheme.csproj",
+        "Source/Bridges/Mxui.GTK.Native/Mxui.GTK.Native.csproj",
+        "Source/Bridges/Mxui.GTK.Render.OpenGL/Mxui.GTK.Render.OpenGL.csproj",
+        "Source/Bridges/Mxui.GTK.Render/Mxui.GTK.Render.csproj",
+        "Source/Bridges/Mxui.GTK.Render3D/Mxui.GTK.Render3D.csproj",
+        "Source/Bridges/Mxui.GTK/Mxui.GTK.csproj",
+        "Source/Bridges/Mxui.GTK4.Render.OpenGL/Mxui.GTK4.Render.OpenGL.csproj",
+        "Source/Bridges/Mxui.GTK4.Render/Mxui.GTK4.Render.csproj",
+        "Source/Bridges/Mxui.GTK4.Render3D/Mxui.GTK4.Render3D.csproj",
+        "Source/Bridges/Mxui.GTK4/Mxui.GTK4.csproj",
+        "Source/Bridges/Mxui.HarmonyOS.Native/Mxui.HarmonyOS.Native.csproj",
+        "Source/Bridges/Mxui.HarmonyOS.Render.OpenGLES/Mxui.HarmonyOS.Render.OpenGLES.csproj",
+        "Source/Bridges/Mxui.HarmonyOS.Render/Mxui.HarmonyOS.Render.csproj",
+        "Source/Bridges/Mxui.HarmonyOS/Mxui.HarmonyOS.csproj",
+        "Source/Bridges/Mxui.Wasm.Render.Dom/Mxui.Wasm.Render.Dom.csproj",
+        "Source/Bridges/Mxui.Wasm.Render.Skia/Mxui.Wasm.Render.Skia.csproj",
+        "Source/Bridges/Mxui.Wasm.Render.WebGL2/Mxui.Wasm.Render.WebGL2.csproj",
+        "Source/Bridges/Mxui.Wasm.Render/Mxui.Wasm.Render.csproj",
+        "Source/Bridges/Mxui.Wasm.Render3D/Mxui.Wasm.Render3D.csproj",
+        "Source/Bridges/Mxui.Wasm/Mxui.Wasm.csproj",
+        "Source/Bridges/Mxui.WinForms.Render.Direct2D/Mxui.WinForms.Render.Direct2D.csproj",
+        "Source/Bridges/Mxui.WinForms.Render.Win2D/Mxui.WinForms.Render.Win2D.csproj",
+        "Source/Bridges/Mxui.WinForms.Render/Mxui.WinForms.Render.csproj",
+        "Source/Bridges/Mxui.WinForms.Render3D/Mxui.WinForms.Render3D.csproj",
+        "Source/Bridges/Mxui.WinForms/Mxui.WinForms.csproj",
+        "Source/Bridges/Mxui.WinUI.Render.Win2D/Mxui.WinUI.Render.Win2D.csproj",
+        "Source/Bridges/Mxui.WinUI.Render/Mxui.WinUI.Render.csproj",
+        "Source/Bridges/Mxui.WinUI.Render3D/Mxui.WinUI.Render3D.csproj",
+        "Source/Bridges/Mxui.WinUI/Mxui.WinUI.csproj",
+        "Source/Bridges/Mxui.iOS.Render.Metal/Mxui.iOS.Render.Metal.csproj",
+        "Source/Bridges/Mxui.iOS.Render/Mxui.iOS.Render.csproj",
+        "Source/Bridges/Mxui.iOS.Render3D/Mxui.iOS.Render3D.csproj",
+        "Source/Bridges/Mxui.iOS/Mxui.iOS.csproj",
+        "Source/Bridges/Mxui.macOS.Render.Metal/Mxui.macOS.Render.Metal.csproj",
+        "Source/Bridges/Mxui.macOS.Render/Mxui.macOS.Render.csproj",
+        "Source/Bridges/Mxui.macOS.Render3D/Mxui.macOS.Render3D.csproj",
+        "Source/Bridges/Mxui.macOS/Mxui.macOS.csproj",
+        "Source/Core/Controls/Controls.csproj",
+        "Source/Core/Core/Core.csproj",
+        "Source/Core/DrawControls.Styles/DrawControls.Styles.csproj",
+        "Source/Core/DrawControls.TreeDataGrid.Styles/DrawControls.TreeDataGrid.Styles.csproj",
+        "Source/Core/DrawControls.TreeDataGrid/DrawControls.TreeDataGrid.csproj",
+        "Source/Core/DrawControls/DrawControls.csproj",
+        "Source/Core/Mxui.Headless.MSTest/Mxui.Headless.MSTest.csproj",
+        "Source/Core/Mxui.Headless.XUnit/Mxui.Headless.XUnit.csproj",
+        "Source/Core/Mxui.Headless/Mxui.Headless.csproj",
+        "Source/Core/Mxui.HotReload/Mxui.HotReload.csproj",
+        "Source/Core/Mxui.Imaging/Mxui.Imaging.csproj",
+        "Source/Core/Mxui.Markups/Mxui.Markups.csproj",
+        "Source/Core/Render.Composition.Gpu/Render.Composition.Gpu.csproj",
+        "Source/Core/Render.Composition.Windows/Render.Composition.Windows.csproj",
+        "Source/Core/Render.Direct2D/Render.Direct2D.csproj",
+        "Source/Core/Render.Direct3D11/Render.Direct3D11.csproj",
+        "Source/Core/Render.Gdi/Render.Gdi.csproj",
+        "Source/Core/Render.OpenGL/Render.OpenGL.csproj",
+        "Source/Core/Render.OpenGLES/Render.OpenGLES.csproj",
+        "Source/Core/Render.Shaders/Render.Shaders.csproj",
+        "Source/Core/Render.Win2D/Render.Win2D.csproj",
+        "Source/Core/Render/Render.csproj",
+        "Source/Core/Render3D.Direct3D11/Render3D.Direct3D11.csproj",
+        "Source/Core/Render3D.OpenGL/Render3D.OpenGL.csproj",
+        "Source/Core/Render3D/Render3D.csproj",
+        "Source/Samples/ExternalUsage/ExternalUsage.csproj",
+        "Source/Samples/Gallery/GallerySample.Android/GallerySample.Android.csproj",
+        "Source/Samples/Gallery/GallerySample.GTK/GallerySample.GTK.csproj",
+        "Source/Samples/Gallery/GallerySample.GTK4/GallerySample.GTK4.csproj",
+        "Source/Samples/Gallery/GallerySample.HarmonyOS/GallerySample.HarmonyOS.csproj",
+        "Source/Samples/Gallery/GallerySample.Wasm/GallerySample.Wasm.csproj",
+        "Source/Samples/Gallery/GallerySample.WinForms/GallerySample.WinForms.csproj",
+        "Source/Samples/Gallery/GallerySample.WinUI/GallerySample.WinUI.csproj",
+        "Source/Samples/Gallery/GallerySample.iOS/GallerySample.iOS.csproj",
+        "Source/Samples/Gallery/GallerySample.macOS/GallerySample.macOS.csproj",
+        "Source/Samples/Gallery/GallerySampleCore/GallerySampleCore.csproj",
+        "Source/Samples/HotReload/HotReloadSample.Shared/HotReloadSample.Shared.csproj",
+        "Source/Samples/HotReload/HotReloadSample.WinForms/HotReloadSample.WinForms.csproj",
+        "Source/Samples/Render/RenderSample.Android/RenderSample.Android.csproj",
+        "Source/Samples/Render/RenderSample.GTK/RenderSample.GTK.csproj",
+        "Source/Samples/Render/RenderSample.GTK4/RenderSample.GTK4.csproj",
+        "Source/Samples/Render/RenderSample.HarmonyOS/RenderSample.HarmonyOS.csproj",
+        "Source/Samples/Render/RenderSample.Skia.Wasm/RenderSample.Skia.Wasm.csproj",
+        "Source/Samples/Render/RenderSample.Wasm/RenderSample.Wasm.csproj",
+        "Source/Samples/Render/RenderSample.WinForms/RenderSample.WinForms.csproj",
+        "Source/Samples/Render/RenderSample.WinUI/RenderSample.WinUI.csproj",
+        "Source/Samples/Render/RenderSample.iOS/RenderSample.iOS.csproj",
+        "Source/Samples/Render/RenderSample.macOS/RenderSample.macOS.csproj",
+        "Source/Samples/Render/RenderSampleCore/RenderSampleCore.csproj",
+        "Source/Samples/Sample/Sample.Android/Sample.Android.csproj",
+        "Source/Samples/Sample/Sample.GTK/Sample.GTK.csproj",
+        "Source/Samples/Sample/Sample.GTK4/Sample.GTK4.csproj",
+        "Source/Samples/Sample/Sample.HarmonyOS/Sample.HarmonyOS.csproj",
+        "Source/Samples/Sample/Sample.Wasm/Sample.Wasm.csproj",
+        "Source/Samples/Sample/Sample.WinForms/Sample.WinForms.csproj",
+        "Source/Samples/Sample/Sample.WinUI/Sample.WinUI.csproj",
+        "Source/Samples/Sample/Sample.iOS/Sample.iOS.csproj",
+        "Source/Samples/Sample/Sample.macOS/Sample.macOS.csproj",
+        "Source/Samples/Sample/SampleCore/SampleCore.csproj",
+        "Source/Samples/SingleProject/SingleProjectSample/SingleProjectSample.csproj",
+        "Source/Tests/Android.ContractTests/Android.ContractTests.csproj",
+        "Source/Tests/Android.NativeEditing.Tests/Android.NativeEditing.Tests.csproj",
+        "Source/Tests/Android.PointerInput.Tests/Android.PointerInput.Tests.csproj",
+        "Source/Tests/Android.Render.Tests/Android.Render.Tests.csproj",
+        "Source/Tests/Android.SoftwareDamage.Tests/Android.SoftwareDamage.Tests.csproj",
+        "Source/Tests/Apple.Image.Tests/Apple.Image.Tests.csproj",
+        "Source/Tests/ApplicationServices.Tests/ApplicationServices.Tests.csproj",
+        "Source/Tests/Badge.Tests/Badge.Tests.csproj",
+        "Source/Tests/Core.ContractTests/Core.ContractTests.csproj",
+        "Source/Tests/DataGrid.Spans.Tests/DataGrid.Spans.Tests.csproj",
+        "Source/Tests/GTK.Native.Tests/GTK.Native.Tests.csproj",
+        "Source/Tests/GTK.Render.Tests/GTK.Render.Tests.csproj",
+        "Source/Tests/GTK4.Render.Tests/GTK4.Render.Tests.csproj",
+        "Source/Tests/Graphics.Direct2D.Tests/Graphics.Direct2D.Tests.csproj",
+        "Source/Tests/Graphics.Direct3D11.Tests/Graphics.Direct3D11.Tests.csproj",
+        "Source/Tests/Graphics.Win2D.Tests/Graphics.Win2D.Tests.csproj",
+        "Source/Tests/HarmonyOS.ContractTests/HarmonyOS.ContractTests.csproj",
+        "Source/Tests/HarmonyOS.Device.Tests/HarmonyOS.Device.Tests.csproj",
+        "Source/Tests/HarmonyOS.Native.Tests/HarmonyOS.Native.Tests.csproj",
+        "Source/Tests/HarmonyOS.Render.Tests/HarmonyOS.Render.Tests.csproj",
+        "Source/Tests/HotReload.Tests/HotReload.Tests.csproj",
+        "Source/Tests/HotReload.Watch.IntegrationTests/HotReload.Watch.IntegrationTests.csproj",
+        "Source/Tests/HotReload.Watch.Tests/HotReload.Watch.Tests.csproj",
+        "Source/Tests/IndependentTemplates/IndependentTemplates.csproj",
+        "Source/Tests/Render.Metal.PlatformProbes/AppleSoftwareBridgeProbe.csproj",
+        "Source/Tests/Render.Metal.PlatformProbes/Render.Metal.PlatformProbes.csproj",
+        "Source/Tests/Render.Metal.Tests/Render.Metal.Tests.csproj",
+        "Source/Tests/Render.OpenGL.Tests/Render.OpenGL.Tests.csproj",
+        "Source/Tests/Render.OpenGLES.Tests/Render.OpenGLES.Tests.csproj",
+        "Source/Tests/Render.Registration.Tests/Render.Registration.Tests.csproj",
+        "Source/Tests/StatusNotifier.ContractTests/StatusNotifier.ContractTests.csproj",
+        "Source/Tests/TreeDataGrid.Tests/TreeDataGrid.Tests.csproj",
+        "Source/Tests/Wasm.ContractTests/Wasm.ContractTests.csproj",
+        "Source/Tests/Wasm.Launcher.Tests/Wasm.Launcher.Tests.csproj",
+        "Source/Tests/Wasm.NativeAotLlvm/Interop.Tests/Interop.Tests.csproj",
+        "Source/Tests/Wasm.NativeAotLlvm/InteropLibrary/InteropLibrary.csproj",
+        "Source/Tests/Wasm.NativeEditing.Tests/Wasm.NativeEditing.Tests.csproj",
+        "Source/Tests/Wasm.Render.ContractTests/Wasm.Render.ContractTests.csproj",
+        "Source/Tests/WinForms.ContractTests/WinForms.ContractTests.csproj",
+        "Source/Tests/WinForms.Render.Tests/WinForms.Render.Tests.csproj",
+        "Source/Tests/WinUI.Platform.Tests/WinUI.Platform.Tests.csproj",
+        "Source/Tests/WindowActivation.WinUI.Tests/WindowActivation.WinUI.Tests.csproj",
+        "Source/Tests/iOS.ContractTests/iOS.ContractTests.csproj",
+        "Source/Tests/iOS.NativeInput.Tests/iOS.NativeInput.Tests.csproj",
+        "Source/Tests/iOS.Render.Tests/iOS.Render.Tests.csproj",
+        "Source/Tests/macOS.ContractTests/macOS.ContractTests.csproj",
+        "Source/Tests/macOS.NativeInput.Tests/macOS.NativeInput.Tests.csproj",
+        "Source/Tests/macOS.Render.Tests/macOS.Render.Tests.csproj",
+        "Source/Tests/macOS.WindowLifecycle.Tests/macOS.WindowLifecycle.Tests.csproj",
+        "Source/Tools/Mxui.DataGrid.Generator/Mxui.DataGrid.Generator.csproj",
+        "Source/Tools/Mxui.Drawing.Css.Compiler/Mxui.Drawing.Css.Compiler.csproj",
+        "Source/Tools/Mxui.HotReload.Watch/Mxui.HotReload.Watch.csproj",
+        "Source/Tools/Mxui.LanguageServer/Mxui.LanguageServer.csproj",
+        "Source/Tools/Mxui.SampleBoundary.Check/Mxui.SampleBoundary.Check.csproj",
+        "Source/Tools/Mxui.Sdk/Mxui.Sdk.csproj",
+        "Source/Tools/Mxui.Shader.Compiler/Mxui.Shader.Compiler.csproj",
+        "Source/Tools/Mxui.Templates/Mxui.Templates.csproj",
+        "Source/Tools/Mxui.Wasm.Launcher/Mxui.Wasm.Launcher.csproj",
+        "Tasks/BuildTasks/BuildTasks.csproj",
+        "Source/Tests/NativeAot.Tests/NativeAot.Tests.csproj",
+        "Source/Tools/Mxui.Avalonia.Converter/Mxui.Avalonia.Converter.csproj",
+        "Source/Tools/Mxui.Avalonia.Inventory/Mxui.Avalonia.Inventory.csproj",
+        "Source/Tools/Mxui.Mcp/Mxui.Mcp.csproj"
+      ]
+    },
+    "history": {
+      "dependsOn": [
+        "foundation"
+      ],
+      "projects": []
+    },
+    "csharp-markup": {
+      "dependsOn": [
+        "foundation"
+      ],
+      "projects": [
+        "Source/Core/Mxui.CSharpMarkup/Mxui.CSharpMarkup.csproj",
+        "Source/Tests/CSharpMarkup.Tests/CSharpMarkup.Tests.csproj",
+        "Source/Tools/Mxui.CSharpMarkup.Generator/Mxui.CSharpMarkup.Generator.csproj"
+      ]
+    },
+    "skia": {
+      "dependsOn": [
+        "foundation"
+      ],
+      "projects": []
+    },
+    "devtools": {
+      "dependsOn": [
+        "foundation",
+        "history"
+      ],
+      "projects": []
+    },
+    "localization": {
+      "dependsOn": [
+        "foundation"
+      ],
+      "projects": []
+    },
+    "webview": {
+      "dependsOn": [
+        "foundation"
+      ],
+      "projects": []
+    },
+    "graphics2d-ext": {
+      "dependsOn": [
+        "foundation"
+      ],
+      "projects": []
+    },
+    "printing": {
+      "dependsOn": [
+        "foundation",
+        "graphics2d-ext"
+      ],
+      "projects": []
+    },
+    "documents": {
+      "dependsOn": [
+        "foundation",
+        "graphics2d-ext",
+        "localization",
+        "printing",
+        "history"
+      ],
+      "projects": []
+    },
+    "graphics3d": {
+      "dependsOn": [
+        "foundation",
+        "history",
+        "skia"
+      ],
+      "projects": [
+        "Source/Tests/Native3D.Desktop.Tests/Native3D.Desktop.Tests.csproj",
+        "Source/Tests/Render3D.Tests/Render3D.Tests.csproj"
+      ]
+    },
+    "media": {
+      "dependsOn": [
+        "foundation",
+        "skia"
+      ],
+      "projects": []
+    },
+    "capture": {
+      "dependsOn": [
+        "foundation",
+        "graphics2d-ext"
+      ],
+      "projects": []
+    },
+    "designer": {
+      "dependsOn": [
+        "foundation",
+        "skia",
+        "graphics2d-ext",
+        "localization",
+        "documents",
+        "history",
+        "devtools"
+      ],
+      "projects": []
+    },
+    "ide": {
+      "dependsOn": [
+        "foundation",
+        "designer",
+        "devtools"
+      ],
+      "projects": []
+    },
+    "extension-samples": {
+      "dependsOn": [
+        "foundation",
+        "history",
+        "csharp-markup",
+        "skia",
+        "devtools",
+        "localization",
+        "webview",
+        "graphics2d-ext",
+        "printing",
+        "documents",
+        "graphics3d",
+        "media",
+        "capture",
+        "designer",
+        "ide"
+      ],
+      "projects": []
+    }
+  },
+  "exceptions": []
+}

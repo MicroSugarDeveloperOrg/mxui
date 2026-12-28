@@ -1,0 +1,148 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    x:Class="MicroSugar.Mxui.RenderSample.RenderSampleTransitions">
+  <DrawingUserControl.Resources>
+    <ResourceDictionary>
+      <Transitions x:Key="SharedMotion">
+        <DoubleTransition Property="Opacity" Duration="0:0:0.4" />
+        <BrushTransition Property="Background" Duration="0:0:0.4" />
+      </Transitions>
+    </ResourceDictionary>
+  </DrawingUserControl.Resources>
+  <DrawingUserControl.Styles>
+    <Style Selector="DrawingBorder.timeline-enabled">
+      <Style.Animations>
+        <Animation Duration="0:0:1" IterationCount="Forever" PlaybackDirection="Alternate" FillMode="Both" Easing="cubic-bezier(0.42,0,0.58,1)">
+          <KeyFrame Cue="0%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+          <KeyFrame Cue="100%"><Setter Property="Opacity" Value="0.35" /></KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+    <!-- 3D flip declared in XAML: keyframes on the card's Rotate3DTransform angle (published to the platform compositor when
+         DrawingComposition.AnimationMode allows it). -->
+    <Style Selector="DrawingBorder.xaml-flip">
+      <Style.Animations>
+        <Animation Duration="0:0:1.2" Easing="EaseInOut" FillMode="None">
+          <KeyFrame Cue="0%"><Setter Property="Rotate3DTransform.AngleX" Value="0" /></KeyFrame>
+          <KeyFrame Cue="100%"><Setter Property="Rotate3DTransform.AngleX" Value="360" /></KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+    <Style Selector="DrawingBorder.xaml-motion">
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.4" />
+          <CornerRadiusTransition Property="CornerRadius" Duration="0:0:0.4" />
+        </Transitions>
+      </Setter>
+      <Setter Property="Background" Value="#1677ff" />
+      <Setter Property="Opacity" Value="0.6" />
+      <Setter Property="CornerRadius" Value="2" />
+    </Style>
+    <Style Selector="DrawingBorder.xaml-motion:pointerover">
+      <Setter Property="Opacity" Value="1" />
+      <Setter Property="CornerRadius" Value="16" />
+    </Style>
+  </DrawingUserControl.Styles>
+  <DrawingStack x:Name="MotionLayout" Spacing="8">
+    <DrawingTextBlock Text="Transitions: hover XAML / CSS; click local values; rapid clicks retarget" />
+    <DrawingStack Orientation="Horizontal" Spacing="12">
+      <DrawingBorder Width="184" Height="40" Classes="xaml-motion">
+        <DrawingTextBlock Text="XAML style hover" Foreground="White" IsHitTestVisible="False" />
+      </DrawingBorder>
+      <DrawingBorder Width="184" Height="40" Classes="css-motion">
+        <DrawingTextBlock Text="CSS transition + keyframes" Foreground="White" IsHitTestVisible="False" />
+      </DrawingBorder>
+      <DrawingBorder x:Name="LocalMotion" Width="220" Height="40" Background="#1677ff" CornerRadius="4">
+        <DrawingBorder.Transitions>
+          <Transitions>
+            <BrushTransition Property="Background" Duration="0:0:0.5" Easing="QuadraticEaseInOut" />
+            <ThicknessTransition Property="Margin" Duration="0:0:0.5" />
+          </Transitions>
+        </DrawingBorder.Transitions>
+        <DrawingTextBlock Text="Local / binding changes animate" Foreground="White" />
+      </DrawingBorder>
+    </DrawingStack>
+    <DrawingStack Orientation="Horizontal" Spacing="8">
+      <DrawingButton x:Name="ChangeMotion" Content="Change local values" Width="180" />
+      <DrawingButton x:Name="EnableMotion" Content="Disable / enable motion" Width="196" />
+      <DrawingTextBlock x:Name="MotionStatus" Text="Enabled; bound text opacity animates."
+                        Opacity="{Binding Opacity, ElementName=LocalMotion}">
+        <DrawingTextBlock.Transitions>
+          <Transitions><DoubleTransition Property="Opacity" Duration="0:0:0.5" /></Transitions>
+        </DrawingTextBlock.Transitions>
+      </DrawingTextBlock>
+    </DrawingStack>
+    <DrawingTextBlock Text="Shared 2D: start / pause / seek / speed / cancel; no platform-specific backend required." />
+    <DrawingStack Orientation="Horizontal" Spacing="24" Height="90">
+      <DrawingBorder x:Name="PlaybackTarget" Width="150" Height="44" Background="#1677ff" CornerRadius="8" RenderTransformOrigin="50%,50%">
+        <DrawingTextBlock Text="Angle + opacity" Foreground="White" IsHitTestVisible="False" />
+      </DrawingBorder>
+      <DrawingBorder x:Name="XamlTimelineTarget" Width="150" Height="44" Background="#52c41a" RenderTransformOrigin="50%,50%">
+        <DrawingBorder.RenderTransformSource>
+          <TransformGroup><RotateTransform Angle="8" /><TranslateTransform X="4" /></TransformGroup>
+        </DrawingBorder.RenderTransformSource>
+        <DrawingTextBlock Text="XAML keyframes" Foreground="White" />
+      </DrawingBorder>
+      <DrawingLayoutTransformControl Transform="rotate(12deg)" Width="180" Height="70">
+        <DrawingBorder Width="140" Height="32" Background="#faad14"><DrawingTextBlock Text="Layout transform" /></DrawingBorder>
+      </DrawingLayoutTransformControl>
+    </DrawingStack>
+    <DrawingStack Orientation="Horizontal" Spacing="8">
+      <DrawingButton x:Name="StartPlayback" Content="Start group" Width="120" />
+      <DrawingButton x:Name="PausePlayback" Content="Pause / resume" Width="150" />
+      <DrawingButton x:Name="SeekPlayback" Content="Seek 50%" Width="120" />
+      <DrawingButton x:Name="SpeedPlayback" Content="1x / 2x" Width="100" />
+      <DrawingButton x:Name="CancelPlayback" Content="Cancel" Width="100" />
+      <DrawingButton x:Name="ToggleXamlTimeline" Content="XAML loop on/off" Width="160" />
+    </DrawingStack>
+    <DrawingTextBlock x:Name="PlaybackStatus" Text="Animations are opt-in; leaving the page cancels the group." />
+    <DrawingTextBlock Text="3D: Rotate3DTransform with perspective; drawing and hit testing follow the projected plane." />
+    <DrawingStack Orientation="Horizontal" Spacing="24" Height="130">
+      <DrawingBorder x:Name="FlipTarget" Width="200" Height="110" Background="#722ed1" CornerRadius="8" RenderTransformOrigin="50%,50%" DrawingComposition.AnimationMode="Auto">
+        <DrawingBorder.CacheMode><BitmapCache RenderAtScale="1" /></DrawingBorder.CacheMode>
+        <DrawingBorder.RenderTransformSource>
+          <Rotate3DTransform AngleY="35" Depth="400" />
+        </DrawingBorder.RenderTransformSource>
+        <DrawingButton x:Name="FlipButton" Content="Click the tilted button" Width="170" />
+      </DrawingBorder>
+      <DrawingStack Spacing="6">
+        <DrawingSlider x:Name="FlipAngleY" Minimum="-85" Maximum="85" Value="35" Width="240" />
+        <DrawingSlider x:Name="FlipAngleX" Minimum="-85" Maximum="85" Value="0" Width="240" />
+        <DrawingTextBlock x:Name="FlipStatus" Text="AngleY 35, AngleX 0" />
+        <DrawingButton x:Name="FlipPlay" Content="Flip (platform compositor)" Width="240" />
+        <DrawingButton x:Name="XamlFlip" Content="XAML flip on/off" Width="240" />
+      </DrawingStack>
+    </DrawingStack>
+    <DrawingTextBlock Text="Visual and brush: blend mode, opacity mask, tiled DrawingBrush, and a VisualBrush mirroring the 3D card." />
+    <DrawingStack Orientation="Horizontal" Spacing="16" Height="110">
+      <DrawingBorder Width="110" Height="100" Background="#fadb14" CornerRadius="8">
+        <DrawingBorder x:Name="BlendSquare" Width="70" Height="70" Background="#13c2c2" BlendMode="Multiply" />
+      </DrawingBorder>
+      <DrawingBorder Width="110" Height="100" Background="#fadb14" CornerRadius="8">
+        <DrawingBorder Width="90" Height="80" Background="#f5222d">
+          <DrawingBorder.OpacityMask>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Offset="0" Color="Black" /><GradientStop Offset="1" Color="Transparent" /></LinearGradientBrush>
+          </DrawingBorder.OpacityMask>
+        </DrawingBorder>
+      </DrawingBorder>
+      <DrawingBorder Width="110" Height="100" CornerRadius="8">
+        <DrawingBorder.Background>
+          <DrawingBrush TileMode="FlipX" Stretch="Fill" DestinationRect="0,0,20,20">
+            <DrawingGroup>
+              <GeometryDrawing Brush="#1677ff" Geometry="M0,0 L10,0 L0,10 Z" />
+              <GeometryDrawing Brush="#91caff" Geometry="M10,0 L10,10 L0,10 Z" />
+            </DrawingGroup>
+          </DrawingBrush>
+        </DrawingBorder.Background>
+      </DrawingBorder>
+      <DrawingBorder Width="160" Height="100" CornerRadius="8" BorderThickness="1" BorderBrush="#d9d9d9">
+        <DrawingBorder.Background><VisualBrush Visual="{Binding ElementName=FlipTarget}" Stretch="Uniform" /></DrawingBorder.Background>
+      </DrawingBorder>
+      <DrawingStack Spacing="6">
+        <DrawingButton x:Name="NextBlendMode" Content="Next blend mode" Width="160" />
+        <DrawingTextBlock x:Name="BlendStatus" Text="Multiply" />
+      </DrawingStack>
+    </DrawingStack>
+  </DrawingStack>
+</DrawingUserControl>

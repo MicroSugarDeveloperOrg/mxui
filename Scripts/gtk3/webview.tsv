@@ -1,0 +1,113 @@
+managed:bridge	Mxui.GTK.WebView	call	!0 MicroSugar.Mxui.PlatformView`1<WebKit.WebView>::get_View()
+managed:bridge	Mxui.GTK.WebView	call	!0 MicroSugar.Mxui.ViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>::get_VirtualView()
+managed:bridge	Mxui.GTK.WebView	call	!1 MicroSugar.Mxui.IViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>::get_PlatformView()
+managed:bridge	Mxui.GTK.WebView	call	!1 MicroSugar.Mxui.ViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>::get_PlatformView()
+webkit_web_view_get_snapshot_finish	Mxui.GTK.WebView	call	Cairo.Surface WebKit.WebView::GetSnapshotFinish(GLib.IAsyncResult)
+webkit_web_view_get_background_color	Mxui.GTK.WebView	call	Gdk.RGBA WebKit.WebView::get_BackgroundColor()
+gtk_widget_get_parent	Mxui.GTK.WebView	call	Gtk.Widget Gtk.Widget::get_Parent()
+managed:bridge	Mxui.GTK.WebView	call	System.Boolean Gdk.RGBA::Equals(Gdk.RGBA)
+webkit_web_view_can_go_back	Mxui.GTK.WebView	call	System.Boolean WebKit.WebView::CanGoBack()
+webkit_web_view_can_go_forward	Mxui.GTK.WebView	call	System.Boolean WebKit.WebView::CanGoForward()
+webkit_web_view_is_loading	Mxui.GTK.WebView	call	System.Boolean WebKit.WebView::get_IsLoading()
+webkit_web_view_get_estimated_load_progress	Mxui.GTK.WebView	call	System.Double WebKit.WebView::get_EstimatedLoadProgress()
+gtk_widget_get_size_request	Mxui.GTK.WebView	call	System.Int32 Gtk.Widget::get_HeightRequest()
+gtk_widget_get_size_request	Mxui.GTK.WebView	call	System.Int32 Gtk.Widget::get_WidthRequest()
+webkit_network_error_quark	Mxui.GTK.WebView	call	System.Int32 WebKit.Global::NetworkErrorQuark()
+managed:handle	Mxui.GTK.WebView	call	System.IntPtr GLib.Object::get_Handle()
+webkit_uri_request_get_uri	Mxui.GTK.WebView	call	System.String WebKit.URIRequest::get_Uri()
+webkit_web_view_get_title	Mxui.GTK.WebView	call	System.String WebKit.WebView::get_Title()
+webkit_web_view_get_uri	Mxui.GTK.WebView	call	System.String WebKit.WebView::get_Uri()
+cairo_surface_write_to_png	Mxui.GTK.WebView	call	System.Void Cairo.Surface::WriteToPng(System.String)
+managed:async	Mxui.GTK.WebView	call	System.Void GLib.AsyncReadyCallback::.ctor(System.Object,System.IntPtr)
+managed:exception-boundary	Mxui.GTK.WebView	call	System.Void GLib.ExceptionManager::RaiseUnhandledException(System.Exception,System.Boolean)
+managed:signal	Mxui.GTK.WebView	call	System.Void GLib.NotifyHandler::.ctor(System.Object,System.IntPtr)
+g_signal_connect_data	Mxui.GTK.WebView	call	System.Void GLib.Object::AddNotification(GLib.NotifyHandler)
+g_object_unref	Mxui.GTK.WebView	call	System.Void GLib.Object::Dispose()
+g_signal_handler_disconnect	Mxui.GTK.WebView	call	System.Void GLib.Object::RemoveNotification(GLib.NotifyHandler)
+managed:signal	Mxui.GTK.WebView	call	System.Void GLib.SignalArgs::set_RetVal(System.Object)
+gtk_widget_set_halign	Mxui.GTK.WebView	call	System.Void Gtk.Widget::set_Halign(Gtk.Align)
+gtk_widget_set_size_request	Mxui.GTK.WebView	call	System.Void Gtk.Widget::set_HeightRequest(System.Int32)
+gtk_widget_set_hexpand	Mxui.GTK.WebView	call	System.Void Gtk.Widget::set_Hexpand(System.Boolean)
+gtk_widget_set_valign	Mxui.GTK.WebView	call	System.Void Gtk.Widget::set_Valign(Gtk.Align)
+gtk_widget_set_vexpand	Mxui.GTK.WebView	call	System.Void Gtk.Widget::set_Vexpand(System.Boolean)
+gtk_widget_set_size_request	Mxui.GTK.WebView	call	System.Void Gtk.Widget::set_WidthRequest(System.Int32)
+gtk_widget_set_size_request	Mxui.GTK.WebView	call	System.Void Gtk.Widget::SetSizeRequest(System.Int32,System.Int32)
+managed:bridge	Mxui.GTK.WebView	call	System.Void MicroSugar.Mxui.CommandMapper`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.IViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>>::.ctor(MicroSugar.Mxui.ICommandMapper)
+managed:bridge	Mxui.GTK.WebView	call	System.Void MicroSugar.Mxui.CommandMapper`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.IViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>>::set_Item(System.String,System.Action`3<!1,!0,System.Object>)
+managed:bridge	Mxui.GTK.WebView	call	System.Void MicroSugar.Mxui.GTK.IGtkFrameHost`1<Gtk.Widget>::SetChildFrame(!0,MicroSugar.Mxui.Rect)
+managed:bridge	Mxui.GTK.WebView	call	System.Void MicroSugar.Mxui.PlatformView`1<WebKit.WebView>::.ctor(!0,System.IntPtr,System.Action)
+managed:bridge	Mxui.GTK.WebView	call	System.Void MicroSugar.Mxui.PropertyMapper`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.IViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>>::.ctor(MicroSugar.Mxui.IPropertyMapper[])
+managed:bridge	Mxui.GTK.WebView	call	System.Void MicroSugar.Mxui.PropertyMapper`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.IViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>>::set_Item(System.String,System.Action`2<!1,!0>)
+managed:bridge	Mxui.GTK.WebView	call	System.Void MicroSugar.Mxui.ViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>::.ctor(MicroSugar.Mxui.IPropertyMapper,MicroSugar.Mxui.ICommandMapper)
+managed:bridge	Mxui.GTK.WebView	call	System.Void System.Action`2<MicroSugar.Mxui.IViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>,MicroSugar.Mxui.IWebView>::.ctor(System.Object,System.IntPtr)
+managed:bridge	Mxui.GTK.WebView	call	System.Void System.Action`3<MicroSugar.Mxui.IViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>,MicroSugar.Mxui.IWebView,System.Object>::.ctor(System.Object,System.IntPtr)
+managed:signal	Mxui.GTK.WebView	call	System.Void WebKit.DecidePolicyHandler::.ctor(System.Object,System.IntPtr)
+managed:signal	Mxui.GTK.WebView	call	System.Void WebKit.LoadChangedHandler::.ctor(System.Object,System.IntPtr)
+webkit_policy_decision_ignore	Mxui.GTK.WebView	call	System.Void WebKit.PolicyDecision::Ignore()
+webkit_web_view_new	Mxui.GTK.WebView	call	System.Void WebKit.WebView::.ctor()
+webkit_web_view_get_snapshot	Mxui.GTK.WebView	call	System.Void WebKit.WebView::GetSnapshot(WebKit.SnapshotRegion,WebKit.SnapshotOptions,GLib.Cancellable,GLib.AsyncReadyCallback)
+webkit_web_view_go_back	Mxui.GTK.WebView	call	System.Void WebKit.WebView::GoBack()
+webkit_web_view_go_forward	Mxui.GTK.WebView	call	System.Void WebKit.WebView::GoForward()
+webkit_web_view_load_html	Mxui.GTK.WebView	call	System.Void WebKit.WebView::LoadHtml(System.String,System.String)
+webkit_web_view_load_html	Mxui.GTK.WebView	call	System.Void WebKit.WebView::LoadHtml(System.String)
+webkit_web_view_load_uri	Mxui.GTK.WebView	call	System.Void WebKit.WebView::LoadUri(System.String)
+webkit_web_view_reload	Mxui.GTK.WebView	call	System.Void WebKit.WebView::Reload()
+webkit_web_view_set_background_color	Mxui.GTK.WebView	call	System.Void WebKit.WebView::SetBackgroundColor(Gdk.RGBA)
+webkit_web_view_stop_loading	Mxui.GTK.WebView	call	System.Void WebKit.WebView::StopLoading()
+managed:signal	Mxui.GTK.WebView	call	WebKit.LoadEvent WebKit.LoadChangedArgs::get_LoadEvent()
+webkit_navigation_policy_decision_get_navigation_action	Mxui.GTK.WebView	call	WebKit.NavigationAction WebKit.NavigationPolicyDecision::get_NavigationAction()
+managed:signal	Mxui.GTK.WebView	call	WebKit.PolicyDecision WebKit.DecidePolicyArgs::get_Decision()
+managed:signal	Mxui.GTK.WebView	call	WebKit.PolicyDecisionType WebKit.DecidePolicyArgs::get_DecisionType()
+webkit_navigation_action_get_request	Mxui.GTK.WebView	call	WebKit.URIRequest WebKit.NavigationAction::get_Request()
+managed:field	Mxui.GTK.WebView	field	Gdk.RGBA MicroSugar.Mxui.GTK.WebViewHandler::_currentBackground
+managed:field	Mxui.GTK.WebView	field	Gdk.RGBA MicroSugar.Mxui.GTK.WebViewHandler::_platformDefaultBackground
+managed:field	Mxui.GTK.WebView	field	WebKit.WebView MicroSugar.Mxui.GTK.WebViewHandler/<>c__DisplayClass23_0::webView
+managed:marshalling	Mxui.GTK.WebView	marshal	System.Int32 System.Runtime.InteropServices.Marshal::ReadInt32(System.IntPtr,System.Int32)
+managed:marshalling	Mxui.GTK.WebView	marshal	System.IntPtr System.Runtime.InteropServices.Marshal::GetFunctionPointerForDelegate<MicroSugar.Mxui.GTK.NativeWebKitSignal/DecidePolicyCallback>(!!0)
+managed:marshalling	Mxui.GTK.WebView	marshal	System.IntPtr System.Runtime.InteropServices.Marshal::GetFunctionPointerForDelegate<MicroSugar.Mxui.GTK.NativeWebKitSignal/LoadFailedCallback>(!!0)
+managed:marshalling	Mxui.GTK.WebView	marshal	System.IntPtr System.Runtime.InteropServices.Marshal::ReadIntPtr(System.IntPtr,System.Int32)
+managed:marshalling	Mxui.GTK.WebView	marshal	System.String System.Runtime.InteropServices.Marshal::PtrToStringAnsi(System.IntPtr)
+g_signal_connect_data	Mxui.GTK.WebView	native	libgobject-2.0-0.dll!g_signal_connect_data System.UInt32 MicroSugar.Mxui.GTK.NativeWebKitSignal::ConnectWindows(System.IntPtr,System.String,System.IntPtr,System.IntPtr,MicroSugar.Mxui.GTK.NativeWebKitSignal/Destroy,System.Int32) CallConvCdecl
+g_signal_handler_disconnect	Mxui.GTK.WebView	native	libgobject-2.0-0.dll!g_signal_handler_disconnect System.Void MicroSugar.Mxui.GTK.NativeWebKitSignal::DisconnectWindows(System.IntPtr,System.UInt32) CallConvCdecl
+g_signal_connect_data	Mxui.GTK.WebView	native	libgobject-2.0.0.dylib!g_signal_connect_data System.UIntPtr MicroSugar.Mxui.GTK.NativeWebKitSignal::ConnectMac(System.IntPtr,System.String,System.IntPtr,System.IntPtr,MicroSugar.Mxui.GTK.NativeWebKitSignal/Destroy,System.Int32) CallConvCdecl
+g_signal_handler_disconnect	Mxui.GTK.WebView	native	libgobject-2.0.0.dylib!g_signal_handler_disconnect System.Void MicroSugar.Mxui.GTK.NativeWebKitSignal::DisconnectMac(System.IntPtr,System.UIntPtr) CallConvCdecl
+g_signal_connect_data	Mxui.GTK.WebView	native	libgobject-2.0.so.0!g_signal_connect_data System.UIntPtr MicroSugar.Mxui.GTK.NativeWebKitSignal::ConnectLinux(System.IntPtr,System.String,System.IntPtr,System.IntPtr,MicroSugar.Mxui.GTK.NativeWebKitSignal/Destroy,System.Int32) CallConvCdecl
+g_signal_handler_disconnect	Mxui.GTK.WebView	native	libgobject-2.0.so.0!g_signal_handler_disconnect System.Void MicroSugar.Mxui.GTK.NativeWebKitSignal::DisconnectLinux(System.IntPtr,System.UIntPtr) CallConvCdecl
+webkit_navigation_action_get_request	Mxui.GTK.WebView	native	libwebkit2gtk-4.0.so.37!webkit_navigation_action_get_request System.IntPtr MicroSugar.Mxui.GTK.WebKitNative::GetRequest(System.IntPtr) CallConvCdecl
+webkit_navigation_policy_decision_get_navigation_action	Mxui.GTK.WebView	native	libwebkit2gtk-4.0.so.37!webkit_navigation_policy_decision_get_navigation_action System.IntPtr MicroSugar.Mxui.GTK.WebKitNative::GetNavigationAction(System.IntPtr) CallConvCdecl
+webkit_policy_decision_ignore	Mxui.GTK.WebView	native	libwebkit2gtk-4.0.so.37!webkit_policy_decision_ignore System.Void MicroSugar.Mxui.GTK.WebKitNative::Ignore(System.IntPtr) CallConvCdecl
+webkit_uri_request_get_uri	Mxui.GTK.WebView	native	libwebkit2gtk-4.0.so.37!webkit_uri_request_get_uri System.IntPtr MicroSugar.Mxui.GTK.WebKitNative::GetUri(System.IntPtr) CallConvCdecl
+managed:public-map	Mxui.GTK.WebView	public-base	MicroSugar.Mxui.GTK.WebViewHandler : MicroSugar.Mxui.ViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>
+managed:public-map	Mxui.GTK.WebView	public-field	MicroSugar.Mxui.ICommandMapper`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.IViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>> MicroSugar.Mxui.GTK.WebViewHandler::WebViewCommandMapper
+managed:public-map	Mxui.GTK.WebView	public-field	MicroSugar.Mxui.IPropertyMapper`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.IViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>> MicroSugar.Mxui.GTK.WebViewHandler::WebViewMapper
+managed:public-map	Mxui.GTK.WebView	public-signature	MicroSugar.Mxui.PlatformView`1<WebKit.WebView> MicroSugar.Mxui.GTK.WebViewHandler::CreatePlatformElement()
+managed:public-map	Mxui.GTK.WebView	public-signature	System.Void MicroSugar.Mxui.GTK.WebViewHandler::ConnectHandler(MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>)
+managed:public-map	Mxui.GTK.WebView	public-signature	System.Void MicroSugar.Mxui.GTK.WebViewHandler::DisconnectHandler(MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>)
+g_signal_connect_data	Mxui.GTK.WebView	signal	System.Void WebKit.WebView::add_DecidePolicy(WebKit.DecidePolicyHandler)
+g_signal_connect_data	Mxui.GTK.WebView	signal	System.Void WebKit.WebView::add_LoadChanged(WebKit.LoadChangedHandler)
+g_signal_handler_disconnect	Mxui.GTK.WebView	signal	System.Void WebKit.WebView::remove_DecidePolicy(WebKit.DecidePolicyHandler)
+g_signal_handler_disconnect	Mxui.GTK.WebView	signal	System.Void WebKit.WebView::remove_LoadChanged(WebKit.LoadChangedHandler)
+managed:signature	Mxui.GTK.WebView	signature	System.Boolean MicroSugar.Mxui.GTK.WebViewHandler::HandleDecidePolicy(System.String,WebKit.PolicyDecision,System.IntPtr,System.Object)
+managed:signature	Mxui.GTK.WebView	signature	System.Byte[] MicroSugar.Mxui.GTK.WebViewHandler::ToPng(Cairo.Surface)
+managed:signature	Mxui.GTK.WebView	signature	System.String MicroSugar.Mxui.GTK.WebViewHandler::ReadRequestUri(WebKit.PolicyDecision)
+managed:signature	Mxui.GTK.WebView	signature	System.Void MicroSugar.Mxui.GTK.WebViewHandler::MapBaseUrl(MicroSugar.Mxui.IViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>,MicroSugar.Mxui.IWebView)
+managed:signature	Mxui.GTK.WebView	signature	System.Void MicroSugar.Mxui.GTK.WebViewHandler::MapGoBack(MicroSugar.Mxui.IViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>,MicroSugar.Mxui.IWebView,System.Object)
+managed:signature	Mxui.GTK.WebView	signature	System.Void MicroSugar.Mxui.GTK.WebViewHandler::MapGoForward(MicroSugar.Mxui.IViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>,MicroSugar.Mxui.IWebView,System.Object)
+managed:signature	Mxui.GTK.WebView	signature	System.Void MicroSugar.Mxui.GTK.WebViewHandler::MapHeight(MicroSugar.Mxui.IViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>,MicroSugar.Mxui.IWebView)
+managed:signature	Mxui.GTK.WebView	signature	System.Void MicroSugar.Mxui.GTK.WebViewHandler::MapHtml(MicroSugar.Mxui.IViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>,MicroSugar.Mxui.IWebView)
+managed:signature	Mxui.GTK.WebView	signature	System.Void MicroSugar.Mxui.GTK.WebViewHandler::MapReload(MicroSugar.Mxui.IViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>,MicroSugar.Mxui.IWebView,System.Object)
+managed:signature	Mxui.GTK.WebView	signature	System.Void MicroSugar.Mxui.GTK.WebViewHandler::MapSetFrame(MicroSugar.Mxui.IViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>,MicroSugar.Mxui.IWebView,System.Object)
+managed:signature	Mxui.GTK.WebView	signature	System.Void MicroSugar.Mxui.GTK.WebViewHandler::MapSource(MicroSugar.Mxui.IViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>,MicroSugar.Mxui.IWebView)
+managed:signature	Mxui.GTK.WebView	signature	System.Void MicroSugar.Mxui.GTK.WebViewHandler::MapStop(MicroSugar.Mxui.IViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>,MicroSugar.Mxui.IWebView,System.Object)
+managed:signature	Mxui.GTK.WebView	signature	System.Void MicroSugar.Mxui.GTK.WebViewHandler::MapWidth(MicroSugar.Mxui.IViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>,MicroSugar.Mxui.IWebView)
+managed:signature	Mxui.GTK.WebView	signature	System.Void MicroSugar.Mxui.GTK.WebViewHandler::OnDecidePolicy(System.Object,WebKit.DecidePolicyArgs)
+managed:signature	Mxui.GTK.WebView	signature	System.Void MicroSugar.Mxui.GTK.WebViewHandler::OnLoadChanged(System.Object,WebKit.LoadChangedArgs)
+managed:signature	Mxui.GTK.WebView	signature	System.Void MicroSugar.Mxui.GTK.WebViewHandler::OnNotify(System.Object,GLib.NotifyArgs)
+managed:signature	Mxui.GTK.WebView	signature	System.Void MicroSugar.Mxui.GTK.WebViewHandler/<>c__DisplayClass23_0::<MicroSugar.Mxui.IWebViewSnapshotProvider.CapturePreviewAsync>b__0(GLib.Object,GLib.IAsyncResult)
+managed:signature	Mxui.GTK.WebView	signature	WebKit.WebView MicroSugar.Mxui.GTK.WebViewHandler::GetWebView(MicroSugar.Mxui.IViewHandler`2<MicroSugar.Mxui.IWebView,MicroSugar.Mxui.PlatformView`1<WebKit.WebView>>)
+managed:type/field	Mxui.GTK.WebView	type/field	Gdk.RGBA
+managed:type/field	Mxui.GTK.WebView	type/field	System.Double Gdk.RGBA::Alpha
+managed:type/field	Mxui.GTK.WebView	type/field	System.Double Gdk.RGBA::Blue
+managed:type/field	Mxui.GTK.WebView	type/field	System.Double Gdk.RGBA::Green
+managed:type/field	Mxui.GTK.WebView	type/field	System.Double Gdk.RGBA::Red
+managed:type/field	Mxui.GTK.WebView	type/field	WebKit.NavigationPolicyDecision

@@ -1,0 +1,24 @@
+<Project>
+  <!-- Build-only Roslyn task; never enters framework/runtime/AOT assemblies. -->
+  <UsingTask TaskName="MxuiRestoreCanvasKitAssets" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <Task>
+      <Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)Tasks/MxuiRestoreCanvasKitAssets.cs" />
+    </Task>
+  </UsingTask>
+  <PropertyGroup>
+    <CanvasKitAssetDirectory Condition="'$(CanvasKitAssetDirectory)' == ''">$(MSBuildProjectDirectory)/wwwroot/canvaskit</CanvasKitAssetDirectory>
+  </PropertyGroup>
+  <Target Name="RestoreCanvasKit" BeforeTargets="PrepareForBuild;ResolveProjectStaticWebAssets"
+          Condition="'$(DesignTimeBuild)' != 'true'"
+          Inputs="$(MSBuildProjectDirectory)/package-lock.json;$(MSBuildThisFileDirectory)Tasks/MxuiRestoreCanvasKitAssets.cs;$(CanvasKitPackageArchive)"
+          Outputs="$(CanvasKitAssetDirectory)/.mxui-canvaskit-restored;$(CanvasKitAssetDirectory)/canvaskit.js;$(CanvasKitAssetDirectory)/canvaskit.wasm;$(CanvasKitAssetDirectory)/LICENSE">
+    <PropertyGroup>
+      <!-- Resolve late, after SDK targets establish IntermediateOutputPath. -->
+      <CanvasKitCacheDirectory Condition="'$(CanvasKitCacheDirectory)' == ''">$(IntermediateOutputPath)canvaskit</CanvasKitCacheDirectory>
+    </PropertyGroup>
+    <MxuiRestoreCanvasKitAssets PackageLockFile="$(MSBuildProjectDirectory)/package-lock.json"
+                               AssetDirectory="$(CanvasKitAssetDirectory)" CacheDirectory="$(CanvasKitCacheDirectory)"
+                               PackageArchive="$(CanvasKitPackageArchive)" />
+  </Target>
+</Project>

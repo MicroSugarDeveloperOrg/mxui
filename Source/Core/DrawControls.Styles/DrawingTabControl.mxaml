@@ -1,0 +1,24 @@
+﻿<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingTabControl}" TargetType="{x:Type d:DrawingTabControl}">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <d:DrawingDisclosurePanel ExpandDirection="{TemplateBinding HeaderPlacement}">
+          <d:DrawingGrid x:Name="PART_HeaderStrip">
+            <d:DrawingBorder x:Name="PART_HeaderRule" Height="1" VerticalAlignment="Bottom" Background="{DynamicResource antd.border}" IsHitTestVisible="False" />
+            <d:DrawingTabStripPresenter x:Name="PART_TabStrip" Spacing="0" />
+          </d:DrawingGrid>
+          <d:DrawingContentPresenter x:Name="PART_SelectedContentHost" Content="{TemplateBinding SelectedContent}"
+              ContentTemplate="{TemplateBinding SelectedContentTemplate}" Foreground="{DynamicResource antd.text}"
+              Padding="{DynamicResource antd.tabs.content-padding}" Background="{TemplateBinding Background}"
+              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+        </d:DrawingDisclosurePanel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^[TabStripPlacement=Bottom] /template/ d|DrawingBorder#PART_HeaderRule"><Setter Property="VerticalAlignment" Value="Top" /></Style>
+    <Style Selector="^[TabStripPlacement=Left] /template/ d|DrawingGrid#PART_HeaderStrip"><Setter Property="Width" Value="{DynamicResource antd.tabs.vertical-width}" /></Style>
+    <Style Selector="^[TabStripPlacement=Left] /template/ d|DrawingBorder#PART_HeaderRule"><Setter Property="Width" Value="1" /><Setter Property="Height" Value="Auto" /><Setter Property="VerticalAlignment" Value="Stretch" /><Setter Property="HorizontalAlignment" Value="Right" /></Style>
+    <Style Selector="^[TabStripPlacement=Right] /template/ d|DrawingGrid#PART_HeaderStrip"><Setter Property="Width" Value="{DynamicResource antd.tabs.vertical-width}" /></Style>
+    <Style Selector="^[TabStripPlacement=Right] /template/ d|DrawingBorder#PART_HeaderRule"><Setter Property="Width" Value="1" /><Setter Property="Height" Value="Auto" /><Setter Property="VerticalAlignment" Value="Stretch" /><Setter Property="HorizontalAlignment" Value="Left" /></Style>
+    <Setter Property="Background" Value="{DynamicResource antd.surface}" />
+  </ControlTheme>
+</ResourceDictionary>

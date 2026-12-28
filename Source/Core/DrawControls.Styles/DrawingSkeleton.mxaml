@@ -1,0 +1,19 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingSkeleton}" TargetType="{x:Type d:DrawingSkeleton}">
+    <Setter Property="Foreground" Value="{DynamicResource antd.text}" /><Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="Template"><ControlTemplate>
+      <a:AntDesignSkeletonLayout>
+        <a:AntDesignSkeletonVisual x:Name="PART_Placeholder" IsVisible="{TemplateBinding IsLoading}" IsHitTestVisible="False" FillBrush="{DynamicResource antd.skeleton-from}" HighlightBrush="{DynamicResource antd.skeleton-to}" Kind="{TemplateBinding a:SkeletonAssist.Kind}" Size="{TemplateBinding a:SkeletonAssist.Size}" Shape="{TemplateBinding a:SkeletonAssist.Shape}" IsActive="{TemplateBinding a:SkeletonAssist.IsActive}" IsRound="{TemplateBinding a:SkeletonAssist.IsRound}" ShowAvatar="{TemplateBinding a:SkeletonAssist.ShowAvatar}" ShowTitle="{TemplateBinding a:SkeletonAssist.ShowTitle}" ShowParagraph="{TemplateBinding a:SkeletonAssist.ShowParagraph}" Rows="{TemplateBinding a:SkeletonAssist.Rows}" TitleWidth="{TemplateBinding a:SkeletonAssist.TitleWidth}" LastLineWidth="{TemplateBinding a:SkeletonAssist.LastLineWidth}" RowWidths="{TemplateBinding a:SkeletonAssist.RowWidths}" />
+        <d:DrawingContentPresenter x:Name="PART_ContentPresenter" IsVisible="False" Foreground="{TemplateBinding Foreground}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+      </a:AntDesignSkeletonLayout>
+    </ControlTemplate></Setter>
+    <Style Selector="^[IsLoading=False] /template/ d|DrawingContentPresenter#PART_ContentPresenter"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^[SkeletonAssist.Kind=Avatar]"><Setter Property="HorizontalAlignment" Value="Left" /></Style>
+    <Style Selector="^[SkeletonAssist.Kind=Button]"><Setter Property="HorizontalAlignment" Value="Left" /></Style>
+    <Style Selector="^[SkeletonAssist.Kind=Input]"><Setter Property="HorizontalAlignment" Value="Left" /></Style>
+    <Style Selector="^[SkeletonAssist.Kind=Image]"><Setter Property="HorizontalAlignment" Value="Left" /></Style>
+    <Style Selector="^[SkeletonAssist.Kind=Node]"><Setter Property="HorizontalAlignment" Value="Left" /></Style>
+    <Style Selector="^[SkeletonAssist.IsBlock=True]"><Setter Property="HorizontalAlignment" Value="Stretch" /></Style>
+  </ControlTheme>
+</ResourceDictionary>
+

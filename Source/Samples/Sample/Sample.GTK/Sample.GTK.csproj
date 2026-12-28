@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0</TargetFramework>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\Bridges\Mxui.GTK\Mxui.GTK.csproj" />
+		<ProjectReference Include="..\SampleCore\SampleCore.csproj" />
+	</ItemGroup>
+
+	<!--
+    示例图片。资源不会跟着 ProjectReference 自动流到各平台工程，
+    所以每个平台都要自己声明一次"复制到哪"。
+
+    这里的落点是可执行文件旁的 assets/ —— SampleAssets.Image() 就是按
+    AppContext.BaseDirectory + assets/ + 文件名 拼绝对路径去找它的。
+    GTK 侧要求 file:/// 绝对路径（裸相对路径会静默不画），所以这一份声明是必需的。
+  -->
+	<ItemGroup>
+		<None Include="..\Assets\image-demo.png" Link="assets\image-demo.png" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="../../../Core/Mxui.Imaging/Mxui.Imaging.csproj" />
+	</ItemGroup>
+  <ItemGroup>
+    <None Include="../../Shared/Branding/mxui-app.png" Link="share/icons/hicolor/256x256/apps/mxui-app.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="com.microsugar.mxui.sample.gtk3.desktop" TargetPath="share/applications/com.microsugar.mxui.sample.gtk3.desktop" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

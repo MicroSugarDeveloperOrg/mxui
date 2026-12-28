@@ -1,0 +1,20 @@
+DrawingButton.sample-custom {
+  background: resource(button-background);
+  button-foreground: resource(button-foreground);
+  focus-indicator-brush: resource(focus-indicator);
+}
+DrawingButton.sample-custom:hover { background: resource(button-hover-background); }
+DrawingButton.sample-custom:pressed { background: resource(button-pressed-background); }
+DrawingButton.sample-custom:disabled { background: resource(button-disabled-background); }
+DrawingTextBox {
+  background: resource(editor-background);
+  editor-foreground: resource(text-foreground);
+  caret-brush: resource(caret-brush);
+  selection-brush: resource(editor-selection);
+  placeholder-brush: resource(placeholder-foreground);
+  font-family: resource(body-font);
+  font-size: 14px;
+}
+DrawingTextBlock { text-foreground: resource(text-foreground); font-family: resource(body-font); }
+DrawingTextBlock.grid-label { font-weight: bold; }
+DrawingGrid.theme-island { background: resource(panel-background); }

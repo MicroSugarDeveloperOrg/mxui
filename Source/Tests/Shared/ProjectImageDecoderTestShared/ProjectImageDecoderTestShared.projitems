@@ -1,0 +1,7 @@
+<Project>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)TestImageDecoder.cs" Link="TestSupport/TestImageDecoder.cs" />
+    <!-- Tests without a platform have no system codec. The product does not use this package. -->
+    <PackageReference Include="Sdcb.SimdCodecs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<!--
+	  Development-time inventory tool for the Avalonia 12.x mapping work.
+	  Avalonia assemblies are fetched into .vs/avalonia/<version>/ and loaded into an isolated
+	  AssemblyLoadContext; they are never referenced by the build or by any framework project.
+	  Reflection here is tool-time only and does not affect framework AOT constraints.
+	-->
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net10.0</TargetFramework>
+		<RootNamespace>MicroSugar.Mxui.AvaloniaInventory</RootNamespace>
+		<OutputPath>$(RepositoryDirectory)Binary/tools/$(MSBuildProjectName)/$(Configuration)/$(NETCoreSdkVersion)/</OutputPath>
+		<IsPackable>false</IsPackable>
+		<SourceLinkEnabled>false</SourceLinkEnabled>
+		<GenerateDocumentationFile>false</GenerateDocumentationFile>
+		<JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../../Core/Core/Core.csproj" />
+		<ProjectReference Include="../../Core/Render/Render.csproj" />
+		<ProjectReference Include="../../Core/DrawControls/DrawControls.csproj" />
+        <ProjectReference Include="../../Core/DrawControls.TreeDataGrid/DrawControls.TreeDataGrid.csproj" />
+        <ProjectReference Include="../../Core/DrawControls.TreeDataGrid.Styles/DrawControls.TreeDataGrid.Styles.csproj" />
+	</ItemGroup>
+	<Import Project="../../../Build/Mxui.Roslyn.references.targets" />
+</Project>

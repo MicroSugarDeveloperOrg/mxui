@@ -1,0 +1,26 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Installed only in this template's borrowed popup scope. -->
+  <ControlTheme x:Key="{x:Type d:DrawingContentControl}" TargetType="{x:Type d:DrawingContentControl}">
+    <Setter Property="Template"><ControlTemplate><d:DrawingContentPresenter x:Name="PART_ContentPresenter" Foreground="{TemplateBinding Foreground}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" /></ControlTemplate></Setter>
+    <Setter Property="Foreground" Value="{DynamicResource antd.placeholder}" />
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingPopup}" TargetType="{x:Type d:DrawingPopup}">
+    <Setter Property="Template"><ControlTemplate><a:AntDesignSelectPopupPresenter x:Name="PART_ContentPresenter" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}" ClipToBounds="False" /></ControlTemplate></Setter>
+    <Setter Property="Background" Value="{DynamicResource antd.select-popup}" /><Setter Property="CornerRadius" Value="{DynamicResource antd.select.popup-radius}" /><Setter Property="Padding" Value="{DynamicResource antd.select.popup-padding}" /><Setter Property="BorderThickness" Value="0" /><Setter Property="ClipToBounds" Value="False" />
+    <!-- Native surfaces need room for the presenter's default shadow outside the content. -->
+    <Setter Property="NativeSurfacePadding" Value="16,12,16,20" />
+    <Style Selector="^[IsEnableTransparent=False]"><Setter Property="NativeSurfacePadding" Value="0" /></Style>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingListBox}" TargetType="{x:Type d:DrawingListBox}">
+    <Setter Property="Template"><ControlTemplate><d:DrawingListBoxPresenter x:Name="PART_ItemsPresenter" /></ControlTemplate></Setter>
+    <Setter Property="ItemsPanel"><ItemsPanelTemplate><d:DrawingVirtualizingStackPanel /></ItemsPanelTemplate></Setter>
+    <Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" /><Setter Property="CornerRadius" Value="{DynamicResource antd.select.option-radius}" />
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingListBoxItem}" TargetType="{x:Type d:DrawingListBoxItem}">
+    <Setter Property="Template"><ControlTemplate><a:AntDesignSelectOptionPresenter x:Name="PART_ContentPresenter" Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}" Padding="{TemplateBinding Padding}" CornerRadius="{TemplateBinding CornerRadius}" VerticalContentAlignment="Center" /></ControlTemplate></Setter>
+    <Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{DynamicResource antd.text}" /><Setter Property="Padding" Value="{DynamicResource antd.select.option-padding}" /><Setter Property="CornerRadius" Value="{DynamicResource antd.select.option-radius}" /><Setter Property="FontSize" Value="{DynamicResource antd.font-size}" />
+    <Style Selector="^:pointerover"><Setter Property="Background" Value="{DynamicResource antd.select-option-hover}" /></Style>
+    <Style Selector="^:selected"><Setter Property="Background" Value="{DynamicResource antd.select-option-selected}" /><Setter Property="FontWeight" Value="Bold" /></Style>
+    <Style Selector="^:disabled"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /><Setter Property="Background" Value="Transparent" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

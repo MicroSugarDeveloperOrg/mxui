@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<RootNamespace>MicroSugar.Mxui.StatusNotifier</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Tmds.DBus.Protocol" />
+		<ProjectReference Include="../../Core/Render/Render.csproj" />
+		<ProjectReference Include="..\..\Core\Core\Core.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+			<_Parameter1>StatusNotifier.ContractTests</_Parameter1>
+		</AssemblyAttribute>
+	</ItemGroup>
+</Project>

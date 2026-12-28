@@ -1,0 +1,125 @@
+﻿<Project>
+	<PropertyGroup>
+		<RepositoryDirectory>$(MSBuildThisFileDirectory)</RepositoryDirectory>
+		<BuildToolsDirectory>$(RepositoryDirectory)Build\</BuildToolsDirectory>
+		<!--
+      中间目录不再按 $(SolutionName) 分层。
+
+      $(SolutionName) 只有在"整体构建解决方案"时才有值（dotnet build X.slnx / IDE 走的就是这条路），
+      而 `dotnet build SomeProject.csproj` 时它是空的。于是同一个项目会出现两份互不可见的中间产物：
+
+        .vs\Microsugar.Mxui\Intermediate\Foo\   <- 解决方案上下文（IDE / C# Dev Kit 语言服务用这份）
+        .vs\Intermediate\Foo\                   <- 单项目上下文（命令行 build 用这份）
+
+      结果就是"命令行能编译、编辑器却全是红色波浪线"——语言服务读不到自己那份
+      project.assets.json，解析不出任何引用。去掉分层后两者共用同一份中间产物。
+    -->
+		<BaseIntermediateOutputPath>$(RepositoryDirectory).vs\Intermediate\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+		<!--<IntermediateOutputPath Condition="$([MSBuild]::IsOSPlatform('OSX'))">$(MSBuildThisFileDirectory).vs\$(SolutionName)\Intermediate\$(MSBuildProjectName)\</IntermediateOutputPath>-->
+		<!--<IntermediateOutputPath>$(SolutionDir).vs\$(SolutionName)\Intermediate\$(MSBuildProjectName)\</IntermediateOutputPath>-->
+		<!--<IntermediateOutputPath>$(MSBuildThisFileDirectory).vs\$(SolutionName)\Intermediate\$(MSBuildProjectName)\</IntermediateOutputPath>-->
+		<!-- Set the prefix before the SDK appends TargetFramework and RuntimeIdentifier. -->
+		<Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+		<_MxuiProjectFolder>$([MSBuild]::MakeRelative('$(RepositoryDirectory)', '$(MSBuildProjectDirectory)').Replace('\', '/'))/</_MxuiProjectFolder>
+		<_MxuiCategory>library</_MxuiCategory>
+		<_MxuiCategory Condition="$(_MxuiProjectFolder.StartsWith('Source/Tests/'))">test</_MxuiCategory>
+		<_MxuiCategory Condition="$(_MxuiProjectFolder.StartsWith('Source/Samples/'))">samples</_MxuiCategory>
+		<_MxuiCategory Condition="$(_MxuiProjectFolder.StartsWith('Source/Tools/')) Or $(_MxuiProjectFolder.StartsWith('Tasks/'))">tools</_MxuiCategory>
+		<_MxuiCategory Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(_MxuiProjectFolder)', '^Source/Tools/Mxui[.](Designer|LanguageServer|Preview|Ide|HotReload[.]Watch)([.]|/)'))">ide</_MxuiCategory>
+		<_MxuiCategory Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(_MxuiProjectFolder)', '^Source/Tools/(RaTeX[.]Pack|Mxui[.](Sdk|Templates))/'))">pack</_MxuiCategory>
+		<OutputPath>$(RepositoryDirectory)Binary/$(_MxuiCategory)/$(MSBuildProjectName)/$(Configuration)/</OutputPath>
+		<!-- Preserve the historical package destination even when the build tree moves.
+		     The SDK defaults PackageOutputPath to the project output prefix. -->
+		<PackageOutputPath Condition="'$(PackageOutputPath)' == '' And ('$(_MxuiCategory)' == 'library' Or '$(_MxuiCategory)' == 'pack')">$(RepositoryDirectory)Binary/library/</PackageOutputPath>
+		<CreateHardLinksForCopyAdditionalFilesIfPossible>true</CreateHardLinksForCopyAdditionalFilesIfPossible>
+		<CreateHardLinksForCopyFilesToOutputDirectoryIfPossible>true</CreateHardLinksForCopyFilesToOutputDirectoryIfPossible>
+		<CreateHardLinksForCopyLocalIfPossible>true</CreateHardLinksForCopyLocalIfPossible>
+		<!--<IsNetStandard2>$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', '$(MiniVersionTargetFramework)'))</IsNetStandard2>-->
+	</PropertyGroup>
+
+	<Import Project="$(BuildToolsDirectory)Directory.build.common.props" />
+	<Import Project="$(BuildToolsDirectory)Mxui.Drawing.Style.props" />
+
+	<!--
+    非 Windows 主机上放行 net*-windows* 目标项目的还原/构建。
+
+    本解决方案同时包含 WinForms / WinUI 平台项目。在 macOS 上还原整个解决方案时，
+    MSBuild 会对这些项目抛出 NETSDK1100 并让 `dotnet restore Microsugar.Mxui.slnx`
+    整体以退出码 1 结束——只要有一个项目还原失败，解决方案里所有项目的
+    project.assets.json 都不会被写出，于是 IDE 中每一个平台（含 macOS）的代码
+    都会因为缺少引用而显示红色波浪线。
+
+    打开该开关后可正常还原（只影响引用解析，仍然无法在 macOS 上运行 Windows 程序）。
+    Windows 主机上该属性无意义，故不加干扰。
+	非 Windows 主机（Linux / macOS）。
+  -->
+	<PropertyGroup Condition="'$(IsWindows)' != 'true'">
+		<EnableWindowsTargeting Condition="'$(EnableWindowsTargeting)' == ''">true</EnableWindowsTargeting>
+		<!--
+			清除 NuGet 还原的 fallback 包目录。
+			Windows 上 Visual Studio 会把共享包目录（如
+			C:\Program Files\Microsoft Visual Studio\Shared\NuGetPackages）作为 fallback
+			注入全局 NuGet 配置；WSL / macOS / Linux 上这些路径不存在，会导致
+			ResolvePackageAssets 报 "Unable to find fallback package folder" 而构建失败。
+			非 Windows 平台不需要也用不到这些目录，直接清空。
+		-->
+		<RestoreFallbackFolders></RestoreFallbackFolders>
+	</PropertyGroup>
+	<!--
+		WSL / Linux 下 NuGet 会把全局包目录解析成 Windows 路径（C:\Users\xxx\.nuget\packages），
+		导致 project.assets.json 记录的路径在 Linux 上不存在。
+		显式指定为本机用户的 ~/.nuget/packages，还原和编译都用这份。
+		macOS 不强制指定，使用默认的 ~/.nuget/packages（即 /Users/xxx/.nuget/packages）。
+
+		⚠️ 这里曾经写死 /root/.nuget/packages —— 只有以 root 身份跑才成立，
+		非 root 用户（CI 的普通用户、WSL 默认用户）连 restore 都过不去，
+		且与紧邻注释（"本机用户的 ~"）自相矛盾。改用 $(HOME) 后两者一致。
+
+		⚠️ 为什么**不**加 `'$(NUGET_PACKAGES)'==''` 条件（即"尊重用户配置的包目录"）：
+		上面那个 Windows 路径问题的成因**正是**从 Windows 继承进 WSL 的 NUGET_PACKAGES
+		（WSL 默认传递 Windows 环境变量）—— 加了这道守卫，恰恰会在它被写出来要修的
+		那个场景里静默跳过，把 bug 放回来。这里的"覆盖"是刻意的：跨平台构建要一份
+		两边都存在的包目录，用户显式配的包目录优先级必须让位（RestorePackagesPath
+		本来就优先于 NUGET_PACKAGES 与 globalPackagesFolder，这也正是本段能生效的原因）。
+
+		HOME 为空时不动（极端 CI 环境）：否则会拼出 /.nuget/packages 这种更糟的路径，
+		交给 NuGet 自己的解析逻辑。
+	-->
+	<PropertyGroup Condition="'$(IsLinux)'=='true' and '$(HOME)'!=''">
+		<RestorePackagesPath>$(HOME)/.nuget/packages</RestorePackagesPath>
+		<NuGetPackageRoot>$(HOME)/.nuget/packages/</NuGetPackageRoot>
+	</PropertyGroup>
+
+	<!--
+		SourceLink 的注入（PackageReference + 包元数据属性）在 Build\Directory.build.common.targets
+		（工程体之后求值），不在这里。两个原因：
+
+		① **CPM 配对原子化**：PackageVersion 在 Directory.Packages.props，而 PackageReference
+		   原先在这里注入 —— 两个文件靠两条独立的"向上发现"链各自的上下文凑齐。任何让两条链
+		   分叉的上下文（仓库外探针/下游工程 import 本文件、复制注入片段）都会得到
+		   "有引用、无版本"，NuGet 直接报
+		   "PackageReference items do not define a corresponding PackageVersion item:
+		   Microsoft.SourceLink.GitHub"。挪到 common.targets 后，不 import common 链就两个都
+		   没有（CPM 未开，无孤儿引用），import 了就两个都有 —— 报错不再可能出现。
+
+		② **SourceLinkEnabled 开关复活**：本文件在**工程体之前**导入，这里求值
+		   $(SourceLinkEnabled) 时，工程里写的 <SourceLinkEnabled>false</SourceLinkEnabled>
+		   （如 Mxui.Drawing.Css.Compiler.csproj）还不存在 —— 原位置的这个开关从未生效过
+		   （只有命令行 -p: 全局属性有效）。targets 在工程体之后求值，工程体内写的开关
+		   从此真正可用。
+
+		⚠️ 原位置还有一个 <Choose> 的 Debug When（DebugType=full 等）—— 它是死分支：
+		Choose 的 When 互斥，SourceLink When 几乎恒真，Debug When 从未被求值过。
+		其内容与 SDK 的 Debug 默认（portable PDB、DEBUG;TRACE 自动定义）重叠或冲突，
+		从未生效也就无人依赖，随本次一并删除 —— 不保留"激活后改变全仓库 PDB 格式"的风险。
+	-->
+
+  <!-- Scripts/verify-preview.ps1 gives each project the version its release list names. -->
+  <Import Project="$(_MxuiProjectVersionsFile)" Condition="'$(_MxuiProjectVersionsFile)' != ''" />
+
+  <!-- Opt in at pack/restore time for stable packages with a published rc.1 baseline. -->
+  <PropertyGroup Condition="'$(MxuiValidateStableApi)' == 'true'">
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <PackageValidationBaselineVersion>1.0.0-rc.1</PackageValidationBaselineVersion>
+  </PropertyGroup>
+</Project>

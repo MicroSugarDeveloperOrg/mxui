@@ -1,0 +1,32 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingAlert}" TargetType="{x:Type d:DrawingAlert}">
+    <Setter Property="Padding" Value="12,8"/><Setter Property="CornerRadius" Value="8"/><Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource antd.text}"/><Setter Property="Background" Value="{DynamicResource antd.alert-info-bg}"/><Setter Property="BorderBrush" Value="{DynamicResource antd.alert-info-border}"/>
+    <Setter Property="Template"><ControlTemplate>
+      <a:AntDesignAlertBorder x:Name="PART_AlertBorder" IsClosed="{TemplateBinding IsClosed}" ClipToBounds="True" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}">
+        <d:DrawingGrid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12" Margin="{TemplateBinding Padding}">
+          <d:DrawingStack DrawingGrid.Column="0" VerticalAlignment="Top" Margin="0,3,0,0">
+            <a:AntDesignFeedbackGlyph x:Name="PART_DefaultIcon" Width="16" Height="16" Status="{TemplateBinding Status}" Foreground="{DynamicResource antd.primary}" IsHitTestVisible="False"/>
+            <d:DrawingHeaderContentPresenter x:Name="PART_CoverPresenter" IsVisible="{TemplateBinding HasCover}"/>
+          </d:DrawingStack>
+          <d:DrawingStack DrawingGrid.Column="1" Spacing="4">
+            <d:DrawingHeaderContentPresenter x:Name="PART_HeaderPresenter" IsVisible="{TemplateBinding HasHeader}" Foreground="{TemplateBinding Foreground}" FontSize="14"/>
+            <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Foreground="{TemplateBinding Foreground}"/>
+          </d:DrawingStack>
+          <d:DrawingHeaderContentPresenter x:Name="PART_HeaderExtraPresenter" DrawingGrid.Column="2" IsVisible="{TemplateBinding HasHeaderExtra}" VerticalAlignment="Center"/>
+          <d:DrawingButton x:Name="PART_CloseButton" DrawingGrid.Column="3" Classes="text" Content="×" FontSize="16" Width="20" Height="20" Padding="0" IsVisible="{TemplateBinding IsClosable}" Command="{Binding CloseAction, RelativeSource={RelativeSource TemplatedParent}}" AutomationName="关闭提示" VerticalAlignment="Top"/>
+        </d:DrawingGrid>
+      </a:AntDesignAlertBorder>
+    </ControlTemplate></Setter>
+    <Style Selector="^[AlertAssist.ShowIcon=False] /template/ a|AntDesignFeedbackGlyph#PART_DefaultIcon"><Setter Property="IsVisible" Value="False"/></Style>
+    <Style Selector="^[HasCover=True] /template/ a|AntDesignFeedbackGlyph#PART_DefaultIcon"><Setter Property="IsVisible" Value="False"/></Style>
+    <Style Selector="^[IsClosed=True] /template/ a|AntDesignAlertBorder#PART_AlertBorder"><Setter Property="IsHitTestVisible" Value="False"/></Style>
+    <Style Selector="^[AlertAssist.IsBanner=True]"><Setter Property="CornerRadius" Value="0"/><Setter Property="BorderThickness" Value="0"/></Style>
+    <Style Selector="^[Status=Success]"><Setter Property="Background" Value="{DynamicResource antd.alert-success-bg}"/><Setter Property="BorderBrush" Value="{DynamicResource antd.alert-success-border}"/></Style>
+    <Style Selector="^[Status=Success] /template/ a|AntDesignFeedbackGlyph#PART_DefaultIcon"><Setter Property="Foreground" Value="{DynamicResource antd.success}"/></Style>
+    <Style Selector="^[Status=Warning]"><Setter Property="Background" Value="{DynamicResource antd.alert-warning-bg}"/><Setter Property="BorderBrush" Value="{DynamicResource antd.alert-warning-border}"/></Style>
+    <Style Selector="^[Status=Warning] /template/ a|AntDesignFeedbackGlyph#PART_DefaultIcon"><Setter Property="Foreground" Value="{DynamicResource antd.warning}"/></Style>
+    <Style Selector="^[Status=Error]"><Setter Property="Background" Value="{DynamicResource antd.alert-error-bg}"/><Setter Property="BorderBrush" Value="{DynamicResource antd.alert-error-border}"/></Style>
+    <Style Selector="^[Status=Error] /template/ a|AntDesignFeedbackGlyph#PART_DefaultIcon"><Setter Property="Foreground" Value="{DynamicResource antd.error}"/></Style>
+  </ControlTheme>
+</ResourceDictionary>

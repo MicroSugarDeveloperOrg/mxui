@@ -1,0 +1,12 @@
+{
+  "resourceFactories": {
+    "ButtonTheme": {
+      "type": "global::MicroSugar.Mxui.DrawControls.DrawingControlTheme",
+      "factory": "global::MicroSugar.Mxui.RenderSample.RenderSampleButtonTheme.Create"
+    },
+    "TextBoxTheme": {
+      "type": "global::MicroSugar.Mxui.DrawControls.DrawingControlTheme",
+      "factory": "global::MicroSugar.Mxui.RenderSample.RenderSampleTextBoxTheme.Create"
+    }
+  }
+}

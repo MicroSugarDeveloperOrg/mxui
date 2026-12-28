@@ -1,0 +1,19 @@
+{
+  "name": "Mxui Sample",
+  "short_name": "Mxui Sample",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "./mxui-app-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./mxui-app-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

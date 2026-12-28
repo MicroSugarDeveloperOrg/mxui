@@ -1,0 +1,32 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:MicroSugar.Mxui.RenderSample.ViewModels" x:DataType="vm:WidgetViewModel"
+    x:Class="MicroSugar.Mxui.RenderSample.Views.Pages.RenderSampleWidgets">
+  <DrawingStack Spacing="16">
+    <DrawingTextBlock Text="几何挂件使用真实窗口区域；PNG 与任意曲线挂件使用逐像素透明合成，内部可组合普通自绘控件。" Wrapping="Wrap" />
+    <DrawingTextBlock Text="{Binding Capabilities}" Wrapping="Wrap" />
+    <DrawingButton Content="打开圆形挂件" Command="{Binding OpenCircleCommand}" HorizontalAlignment="Left" />
+    <DrawingButton Content="打开气泡挂件（重叠轮廓并集）" Command="{Binding OpenBubbleCommand}" HorizontalAlignment="Left" />
+    <DrawingButton Content="打开切角多边形挂件" Command="{Binding OpenPolygonCommand}" HorizontalAlignment="Left" />
+    <DrawingButton Content="打开 PNG 透明挂件（普通窗口＋自绘输入框）" Command="{Binding OpenPngCommand}" HorizontalAlignment="Left" />
+    <DrawingButton Content="打开任意贝塞尔图形挂件（同样可输入）" Command="{Binding OpenVectorCommand}" HorizontalAlignment="Left" />
+    <DrawingCheckBox Content="置顶" IsChecked="{Binding IsTopMost, Mode=TwoWay}" />
+    <DrawingCheckBox Content="整窗鼠标穿透（仍可从本页关闭挂件）" IsChecked="{Binding IsClickThrough, Mode=TwoWay}" />
+    <DrawingButton Content="切换挂件大小（验证相对形状随尺寸重建）" Command="{Binding ResizeCommand}" HorizontalAlignment="Left" />
+    <DrawingButton Content="替换 PNG 图片（输入区域随新资源更新）" Command="{Binding ChangeImageCommand}" HorizontalAlignment="Left" />
+    <DrawingButton Content="循环 Fill / None / Uniform / UniformToFill" Command="{Binding ChangeStretchCommand}" HorizontalAlignment="Left" />
+    <DrawingButton Content="切换 Alpha 阈值 16 / 160" Command="{Binding ChangeThresholdCommand}" HorizontalAlignment="Left" />
+    <DrawingTextBlock Text="WinForms Software 也支持独立输入区域：透明位图与输入区域分别管理，替换图片、拉伸、Alpha 阈值和动画使用同一组操作。保持当前绘制模式，不创建 GPU。" Wrapping="Wrap" />
+    <DrawingButton Content="关闭挂件" Command="{Binding CloseCommand}" HorizontalAlignment="Left" />
+    <DrawingTextBlock Text="{Binding Recovery.Summary}" Wrapping="Wrap" IsSelectable="True" />
+    <DrawingSpace Spacing="8">
+      <DrawingButton Content="恢复挂件绘制" Command="{Binding Recovery.RetryCommand}" />
+      <DrawingButton Content="注入帧故障" Command="{Binding Recovery.InjectFrameCommand}" />
+      <DrawingButton Content="注入资源重建失败" Command="{Binding Recovery.InjectResourcesCommand}" />
+      <DrawingButton Content="注入呈现重建失败" Command="{Binding Recovery.InjectPresentationCommand}" />
+    </DrawingSpace>
+    <DrawingTextBlock Text="故障注入仅在 Debug 示例中启用，不移除真实设备。可在本页观察挂件恢复；每次点击只进行一次恢复，不自动重试或切换绘制模式。" Wrapping="Wrap" />
+    <DrawingTextBlock Text="{Binding Status}" Wrapping="Wrap" />
+    <DrawingTextBlock Text="实测建议：拖动标题区；点击轮廓外确认落到下层窗口；测试内部按钮、尺寸变化及重复开关。切换主题后，挂件使用相同 Ant Design 资源。" Wrapping="Wrap" />
+    <DrawingTextBlock Text="PNG 模式使用普通 Window 与 DrawingContentView。WinForms GPU 使用 DirectComposition，Skia WGL 需要驱动支持 DX interop；GTK GPU 使用 GLArea，macOS GPU 使用 Metal。GPU 模式全程 GPU 呈现，不回读或软件降级。逐像素透明显示不等于按 Alpha 点击穿透；GPU 模式不自动从画面生成鼠标区域。框架按保留的图片资产或曲线几何自动发布输入区域，并合入内部控件的交互区域；整窗穿透始终优先。GTK4／macOS 的 Shape 区域和移动端额外桌面窗口入口按能力禁用。" Wrapping="Wrap" />
+  </DrawingStack>
+</DrawingUserControl>

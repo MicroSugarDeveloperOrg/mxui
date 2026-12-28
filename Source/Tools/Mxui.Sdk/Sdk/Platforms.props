@@ -1,0 +1,70 @@
+<Project>
+  <PropertyGroup>
+    <MxuiTargetFramework Condition="'$(MxuiTargetFramework)' == ''">net10.0</MxuiTargetFramework>
+    <_MxuiSelectedTargetFramework>$(MxuiTargetFramework)</_MxuiSelectedTargetFramework>
+    <_MxuiFrameworkDirectory Condition="'$(_MxuiSelectedTargetFramework)' == 'net11.0'">net11.0/</_MxuiFrameworkDirectory>
+    <_MxuiExpectedFramework>$(_MxuiSelectedTargetFramework)</_MxuiExpectedFramework>
+    <_MxuiBridge>Mxui.$(MxuiPlatform)</_MxuiBridge>
+    <_MxuiGpuSuffix>OpenGL</_MxuiGpuSuffix>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(MxuiPlatform)' == 'WinForms' or '$(MxuiPlatform)' == 'WinUI'">
+    <MxuiArchitecture Condition="'$(MxuiArchitecture)' == '' and $([System.Text.RegularExpressions.Regex]::IsMatch('$(RuntimeIdentifier)', '^win-(x64|x86|arm64)$'))">$([System.String]::Copy('$(RuntimeIdentifier)').Substring(4))</MxuiArchitecture>
+    <MxuiArchitecture Condition="'$(MxuiArchitecture)' == '' and '$(PlatformTarget)' != '' and '$(PlatformTarget)' != 'AnyCPU'">$(PlatformTarget)</MxuiArchitecture>
+    <MxuiArchitecture Condition="'$(MxuiArchitecture)' == ''">x64</MxuiArchitecture>
+    <MxuiArchitecture>$([System.String]::Copy('$(MxuiArchitecture)').ToLowerInvariant())</MxuiArchitecture>
+    <PlatformTarget Condition="'$(PlatformTarget)' == '' or '$(PlatformTarget)' == 'AnyCPU'">$(MxuiArchitecture)</PlatformTarget>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-$([System.String]::Copy('$(PlatformTarget)').ToLowerInvariant())</RuntimeIdentifier>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(MxuiPlatform)' == 'WinForms'">
+    <_MxuiExpectedFramework>$(_MxuiSelectedTargetFramework)-windows</_MxuiExpectedFramework>
+    <_MxuiGpuSuffix>Direct2D</_MxuiGpuSuffix>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(MxuiPlatform)' == 'WinUI'">
+    <_MxuiExpectedFramework>$(_MxuiSelectedTargetFramework)-windows10.0.19041.0</_MxuiExpectedFramework>
+    <_MxuiGpuSuffix>Win2D</_MxuiGpuSuffix>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained Condition="'$(WindowsAppSDKSelfContained)' == ''">true</WindowsAppSDKSelfContained>
+    <UseWinUI>true</UseWinUI><WinUISDKReferences>false</WinUISDKReferences><EnableMsixTooling>false</EnableMsixTooling>
+    <ApplicationManifest Condition="'$(ApplicationManifest)' == ''">Platforms/WinUI/app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(MxuiPlatform)' == 'GTK3'"><_MxuiBridge>Mxui.GTK</_MxuiBridge></PropertyGroup>
+  <PropertyGroup Condition="'$(MxuiPlatform)' == 'Android'">
+    <!-- The Android workload selects its ABIs. Do not infer a desktop RID for trimmed Release builds. -->
+    <UseDefaultPublishRuntimeIdentifier Condition="'$(UseDefaultPublishRuntimeIdentifier)' == ''">false</UseDefaultPublishRuntimeIdentifier>
+    <_MxuiExpectedFramework>$(_MxuiSelectedTargetFramework)-android</_MxuiExpectedFramework><_MxuiGpuSuffix>OpenGLES</_MxuiGpuSuffix>
+    <SupportedOSPlatformVersion Condition="'$(SupportedOSPlatformVersion)' == ''">24</SupportedOSPlatformVersion>
+    <AndroidEnableProfiledAot Condition="'$(AndroidEnableProfiledAot)' == '' and '$(Configuration)' != 'Debug'">false</AndroidEnableProfiledAot>
+    <AndroidManifest Condition="'$(AndroidManifest)' == ''">Platforms/Android/AndroidManifest.xml</AndroidManifest>
+    <MonoAndroidResourcePrefix>Platforms/Android/Resources</MonoAndroidResourcePrefix>
+    <MonoAndroidAssetsPrefix>Platforms/Android/Assets</MonoAndroidAssetsPrefix>
+    <ApplicationId Condition="'$(ApplicationId)' == ''">com.example.mxuiapp</ApplicationId>
+    <ApplicationVersion Condition="'$(ApplicationVersion)' == ''">1</ApplicationVersion>
+    <ApplicationDisplayVersion Condition="'$(ApplicationDisplayVersion)' == ''">1.0</ApplicationDisplayVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(MxuiPlatform)' == 'iOS' or '$(MxuiPlatform)' == 'macOS'">
+    <_MxuiExpectedFramework Condition="'$(MxuiPlatform)' == 'iOS'">$(_MxuiSelectedTargetFramework)-ios</_MxuiExpectedFramework>
+    <_MxuiExpectedFramework Condition="'$(MxuiPlatform)' == 'macOS'">$(_MxuiSelectedTargetFramework)-macos</_MxuiExpectedFramework>
+    <SupportedOSPlatformVersion Condition="'$(SupportedOSPlatformVersion)' == '' and '$(MxuiPlatform)' == 'iOS'">15.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="'$(SupportedOSPlatformVersion)' == '' and '$(MxuiPlatform)' == 'macOS'">14.0</SupportedOSPlatformVersion>
+    <_MxuiGpuSuffix>Metal</_MxuiGpuSuffix>
+    <AppBundleResourcePrefix>Platforms/$(MxuiPlatform)/Resources</AppBundleResourcePrefix>
+    <ApplicationManifest Condition="'$(ApplicationManifest)' == ''">Platforms/$(MxuiPlatform)/Info.plist</ApplicationManifest>
+    <AppBundleManifest Condition="'$(AppBundleManifest)' == ''">$(ApplicationManifest)</AppBundleManifest>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(MxuiPlatform)' == 'Wasm'">
+    <_MxuiExpectedFramework>$(_MxuiSelectedTargetFramework)-browser</_MxuiExpectedFramework><_MxuiGpuSuffix>WebGL2</_MxuiGpuSuffix>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(MxuiPlatform)' == 'HarmonyOS'">
+    <_MxuiExpectedFramework>$(_MxuiSelectedTargetFramework)</_MxuiExpectedFramework>
+    <_MxuiGpuSuffix>OpenGLES</_MxuiGpuSuffix>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <OhosAbi Condition="'$(OhosAbi)' == ''">arm64-v8a</OhosAbi>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' and '$(MxuiHarmonyOSAot)' == 'true' and '$(OhosAbi)' == 'arm64-v8a'">linux-musl-arm64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' and '$(MxuiHarmonyOSAot)' == 'true' and '$(OhosAbi)' == 'x86_64'">linux-musl-x64</RuntimeIdentifier>
+    <SupportedOSPlatformVersion Condition="'$(SupportedOSPlatformVersion)' == ''">12</SupportedOSPlatformVersion>
+  </PropertyGroup>
+  <PropertyGroup><TargetFramework Condition="'$(TargetFramework)' == ''">$(_MxuiExpectedFramework)</TargetFramework></PropertyGroup>
+</Project>

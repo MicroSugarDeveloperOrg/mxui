@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0-android</TargetFramework>
+		<SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+		<IsTrimmable>true</IsTrimmable>
+		<RootNamespace>MicroSugar.Mxui.Android.Rendering.OpenGLES</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../../Core/Render.OpenGLES/Render.OpenGLES.csproj" />
+		<ProjectReference Include="../Mxui.Android.Render/Mxui.Android.Render.csproj" />
+	</ItemGroup>
+</Project>

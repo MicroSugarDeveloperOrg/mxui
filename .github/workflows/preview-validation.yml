@@ -1,0 +1,73 @@
+name: Preview package validation
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        type: choice
+        default: WinForms
+        options: [WinForms, WinUI, GTK3, GTK4, Android, macOS, iOS, Wasm]
+      mode:
+        type: choice
+        default: Software
+        options: [Software, NativeGpu, SkiaSoftware, SkiaGpu]
+      architecture:
+        type: choice
+        default: x64
+        options: [x64, x86, arm64]
+      consumer_framework:
+        type: choice
+        default: net10.0
+        options: [net10.0, net11.0]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ${{ (inputs.profile == 'macOS' || inputs.profile == 'iOS') && 'macos-latest' || (inputs.profile == 'GTK3' || inputs.profile == 'GTK4') && 'ubuntu-latest' || 'windows-latest' }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # The manifest holds minimums; the scripts select the newest installed stable SDK.
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - name: Install selected workloads
+        if: inputs.profile == 'Android' || inputs.profile == 'macOS' || inputs.profile == 'iOS' || inputs.profile == 'Wasm'
+        env:
+          PROFILE: ${{ inputs.profile }}
+          CONSUMER_FRAMEWORK: ${{ inputs.consumer_framework }}
+        run: |
+          # Packages are produced with .NET 11, so its Xcode selection comes last.
+          foreach ($framework in @($env:CONSUMER_FRAMEWORK,'net11.0') | Select-Object -Unique) {
+              ./Scripts/verification/install-preview-workload.ps1 -Profile $env:PROFILE -Framework $framework
+          }
+      - uses: actions/setup-java@v4
+        if: inputs.profile == 'Android'
+        with:
+          distribution: microsoft
+          java-version: '21'
+      - name: Validate package guard tests
+        run: ./Scripts/Test-PreviewValidation.ps1
+      - name: Build candidates and isolated package consumers
+        env:
+          PROFILE: ${{ inputs.profile }}
+          MODE: ${{ inputs.mode }}
+          ARCHITECTURE: ${{ inputs.architecture }}
+          CONSUMER_FRAMEWORK: ${{ inputs.consumer_framework }}
+        run: ./Scripts/verify-preview.ps1 -Profile $env:PROFILE -Mode $env:MODE -Architecture $env:ARCHITECTURE -ConsumerFramework $env:CONSUMER_FRAMEWORK -OutputDirectory (Join-Path $env:RUNNER_TEMP 'mxui-preview-validation')
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preview-validation-${{ inputs.profile }}-${{ inputs.mode }}-${{ inputs.architecture }}-${{ inputs.consumer_framework }}
+          path: |
+            ${{ runner.temp }}/mxui-preview-validation/summary.json
+            ${{ runner.temp }}/mxui-preview-validation/catalog.json
+            ${{ runner.temp }}/mxui-preview-validation/feed/*
+            ${{ runner.temp }}/mxui-preview-validation/logs/*
+          if-no-files-found: warn

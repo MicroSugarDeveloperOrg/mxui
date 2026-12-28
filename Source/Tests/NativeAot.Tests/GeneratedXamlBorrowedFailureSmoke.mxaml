@@ -1,0 +1,12 @@
+<DrawingContentControl xmlns="urn:mxui:drawing">
+  <DrawingContentControl.Decorations>
+    <DrawingContentControl>
+      <DrawingContentControl.Decorations>{BorrowedObject externalDecoration}</DrawingContentControl.Decorations>
+    </DrawingContentControl>
+  </DrawingContentControl.Decorations>
+  <DrawingContentControl.Content>
+    <DrawingScrollViewer>
+      <DrawingScrollViewer.Items>{BorrowedObject externalItems}</DrawingScrollViewer.Items>
+    </DrawingScrollViewer>
+  </DrawingContentControl.Content>
+</DrawingContentControl>

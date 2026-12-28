@@ -1,0 +1,53 @@
+<Project>
+  <!-- Opt-in for candidate validation only; never imported by consuming apps. -->
+  <PropertyGroup Condition="'$(MxuiPreviewValidation)' == 'true'">
+    <Description Condition="'$(MSBuildProjectName)' == 'Mxui.Imaging'">Asynchronous, cached image loading for Mxui drawing elements, decoded by the system or a decoder of your choice.</Description>
+    <Description Condition="'$(MSBuildProjectName)' == 'Mxui.Markups'">Markup extension contracts and services for compiled Mxui markup.</Description>
+    <_MxuiUseProjectPreviewReadme Condition="'$(MSBuildProjectName)' == 'Mxui.Imaging' or '$(MSBuildProjectName)' == 'Mxui.Markups'">true</_MxuiUseProjectPreviewReadme>
+    <PackageReadmeFile Condition="'$(_MxuiUseProjectPreviewReadme)' == 'true'">README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(_MxuiUseProjectPreviewReadme)' == 'true'">
+    <None Update="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(MxuiPreviewValidation)' == 'true'">
+    <Authors Condition="'$(Authors)' == '' or '$(Authors)' == '$(AssemblyName)'">MicroSugar</Authors>
+    <Company Condition="'$(Company)' == '' or '$(Company)' == '$(AssemblyName)'">MicroSugarDeveloperOrg</Company>
+    <!-- NuGet defaults PackageId to AssemblyName after this import. -->
+    <_MxuiPreviewComponentName>$(PackageId)</_MxuiPreviewComponentName>
+    <_MxuiPreviewComponentName Condition="'$(PackageId)' == ''">$(AssemblyName)</_MxuiPreviewComponentName>
+    <Description Condition="'$(Description)' == ''">$(_MxuiPreviewComponentName), a part of the Mxui cross-platform UI framework for .NET.</Description>
+    <PackageLicenseExpression Condition="'$(PackageLicenseExpression)' == '' and '$(PackageLicenseFile)' == ''">MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/MicroSugarDeveloperOrg/mxui</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/MicroSugarDeveloperOrg/mxui</PackageProjectUrl>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <!-- The SDK derives DeterministicSourcePaths from ContinuousIntegrationBuild before this file is
+         imported, so set it here too: PDB documents and SourceLink keys become /_/ with no build-host paths. -->
+    <DeterministicSourcePaths>true</DeterministicSourcePaths>
+    <PackageTags Condition="'$(PackageTags)' == ''">mxui;ui;cross-platform</PackageTags>
+    <PackageReleaseNotes Condition="'$(PackageReleaseNotes)' == ''">The readme of this package says what the release covers.</PackageReleaseNotes>
+    <_MxuiUsePreviewReadme Condition="'$(PackageReadmeFile)' == ''">true</_MxuiUsePreviewReadme>
+    <PackageReadmeFile Condition="'$(_MxuiUsePreviewReadme)' == 'true'">README.md</PackageReadmeFile>
+    <IncludeSymbols Condition="'$(IncludeBuildOutput)' != 'false' and '$(IsPackable)' != 'false'">true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MxuiPreviewValidation)' == 'true' and '$(_MxuiUsePreviewReadme)' == 'true'">
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MxuiPreviewValidation)' == 'true'">
+    <None Include="$(MSBuildThisFileDirectory)../../LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <!-- The transport URL may use a local SSH host alias. Use the release
+       repository only for this checkout, retaining Git's exact revision.
+       Leave package, generated and nested repository roots untouched. -->
+  <Target Name="MxuiNormalizePreviewSourceRoot"
+          AfterTargets="InitializeSourceControlInformation"
+          Condition="'$(MxuiPreviewValidation)' == 'true'">
+    <ItemGroup>
+      <SourceRoot Update="$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..'))"
+                  Condition="'%(SourceRoot.SourceControl)' == 'git' and '%(SourceRoot.RevisionId)' != ''"
+                  RepositoryUrl="$(RepositoryUrl)" />
+    </ItemGroup>
+  </Target>
+</Project>

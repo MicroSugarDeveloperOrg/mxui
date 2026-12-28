@@ -1,0 +1,11 @@
+﻿{
+  "wasmHostProperties": {
+    "mainAssembly": "Sample.Wasm.dll",
+    "perHostConfig": [
+      {
+        "name": "browser",
+        "host": "browser"
+      }
+    ]
+  }
+}

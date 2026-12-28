@@ -1,0 +1,42 @@
+package Mxui.Render.OpenGL
+assembly lib/net10.0/Mxui.Render.OpenGL.dll
+MicroSugar.Mxui.Rect! MicroSugar.Mxui.Rendering.OpenGL.IOpenGlTextRasterizer.GetCaretBounds(MicroSugar.Mxui.Rendering.TextLayout! layout, int position, object! owner, long generation)
+MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.OpenGL.IOpenGlColorTextRasterizer.RasterizeColor(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Rect! region, double scaleX, double scaleY, object! owner, long generation, MicroSugar.Mxui.Media.Color! foreground)
+MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.OpenGL.IOpenGlColorTextRasterizer.RasterizeTile(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Rect! region, double scaleX, double scaleY, object! owner, long generation, MicroSugar.Mxui.Media.Color! foreground, out bool hasColorInk)
+MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.OpenGL.IOpenGlTextRasterizer.Rasterize(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Rect! region, double scaleX, double scaleY, object! owner, long generation)
+MicroSugar.Mxui.Rendering.TextLayout! MicroSugar.Mxui.Rendering.OpenGL.IOpenGlTextRasterizer.Create(MicroSugar.Mxui.Rendering.TextLayoutRequest! request, object! owner, long generation)
+System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rect!>! MicroSugar.Mxui.Rendering.OpenGL.IOpenGlTextRasterizer.GetTextRangeBounds(MicroSugar.Mxui.Rendering.TextLayout! layout, int start, int length, object! owner, long generation)
+int MicroSugar.Mxui.Rendering.OpenGL.IOpenGlTextRasterizer.HitTestTextPosition(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Point! point, object! owner, long generation)
+public MicroSugar.Mxui.Rendering.Composition.GpuBackend! MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.GpuBackend { get; }
+public MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.WorkingColorSpace { get; }
+public MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease! MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.CreateGpuSurface(int width, int height)
+public MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease! MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.CreateGpuSurface(int width, int height, MicroSugar.Mxui.Rendering.Composition.GpuPixelFormat! format, MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! colorSpace)
+public MicroSugar.Mxui.Rendering.GpuMeshUploadDiagnostics! MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.MeshDiagnostics { get; }
+public MicroSugar.Mxui.Rendering.GpuScene3DCapabilities! MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.SceneCapabilities { get; }
+public MicroSugar.Mxui.Rendering.IDrawingSession! MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.BeginDraw(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info, MicroSugar.Mxui.Rendering.OpenGL.IOpenGlTextRasterizer! text, object! layoutOwner, [System.Action? onDisposed = null])
+public MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.OpenGlDrawingBackend(System.Func<string!, nint>? getProcAddress, long maximumTextureBytes, MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! workingColorSpace)
+public MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.OpenGlDrawingBackend([System.Func<string!, nint>? getProcAddress = null], [long maximumTextureBytes = 67108864])
+public System.Exception? MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.BackgroundRenderError { get; }
+public System.Guid MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.DeviceId { get; }
+public bool MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.CanImport(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceDescriptor! descriptor)
+public bool MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.TryRecordScene(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! frame, MicroSugar.Mxui.Rendering.GpuScene3DSubmission! submission, bool transparent, out System.Threading.Tasks.Task<MicroSugar.Mxui.Rendering.IGpuTriangleSubmission!>? completion)
+public bool MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.TryRecordTriangles(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! frame, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! batches, System.Numerics.Matrix4x4! matrix, bool transparent, out System.Threading.Tasks.Task<MicroSugar.Mxui.Rendering.IGpuTriangleSubmission!>? completion)
+public event System.EventHandler? MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.BackgroundCapacityAvailable
+public int MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.TextureCount { get; }
+public interface MicroSugar.Mxui.Rendering.OpenGL.IOpenGlColorTextRasterizer
+public interface MicroSugar.Mxui.Rendering.OpenGL.IOpenGlTextRasterizer implements MicroSugar.Mxui.Rendering.IDrawingGlyphRasterizer
+public long MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.DrawCalls { get; }
+public long MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.ImageUploads { get; }
+public long MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.MaximumTextureBytes { get; }
+public long MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.SubmittedFrames { get; }
+public long MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.TargetAllocations { get; }
+public long MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.TextUploads { get; }
+public long MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.TextureBytes { get; }
+public sealed class MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend implements MicroSugar.Mxui.Rendering.IAdvancedColorGpuSurfaceFeature implements MicroSugar.Mxui.Rendering.ICompositionSurfaceInteropFeature implements MicroSugar.Mxui.Rendering.IGlDrawingBackend implements MicroSugar.Mxui.Rendering.IGlSurfaceTargetFeature implements MicroSugar.Mxui.Rendering.IGpuBackgroundScene3DSurfaceFeature implements MicroSugar.Mxui.Rendering.IGpuBackgroundTriangleSurfaceFeature implements MicroSugar.Mxui.Rendering.IGpuMeshDiagnosticsFeature implements MicroSugar.Mxui.Rendering.IGpuScene3DSurfaceFeature implements MicroSugar.Mxui.Rendering.IGpuTriangleSurfaceFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceGpuFeature implements System.IDisposable
+public string! MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.BackendName { get; }
+public string! MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.Renderer { get; }
+public string! MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.TriangleBackend { get; }
+public void MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.Abandon()
+public void MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.Dispose()
+public void MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.RenderScene(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! frame, MicroSugar.Mxui.Rendering.GpuScene3DSubmission! submission, bool transparent)
+public void MicroSugar.Mxui.Rendering.OpenGL.OpenGlDrawingBackend.RenderTriangles(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! frame, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! batches, System.Numerics.Matrix4x4! viewProjection, bool transparent)

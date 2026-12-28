@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "MicroSugar",
+  "classifications": [
+    "Mxui",
+    "XAML"
+  ],
+  "name": "Mxui UserControl",
+  "identity": "MicroSugar.Mxui.usercontrol",
+  "shortName": "mxui.usercontrol",
+  "tags": {
+    "language": "C#",
+    "type": "item"
+  },
+  "sourceName": "MxuiItem",
+  "defaultName": "UserControl",
+  "preferDefaultName": true,
+  "primaryOutputs": [
+    {
+      "path": "MxuiItem.mxaml"
+    },
+    {
+      "path": "MxuiItem.cs"
+    }
+  ],
+  "symbols": {
+    "RootNamespace": {
+      "type": "bind",
+      "defaultValue": "MxuiApp",
+      "binding": "msbuild:RootNamespace"
+    },
+    "namespace": {
+      "type": "parameter",
+      "datatype": "string",
+      "description": "Namespace override. Defaults to the restored project RootNamespace, or MxuiApp if evaluation is unavailable."
+    },
+    "ResolvedNamespace": {
+      "type": "generated",
+      "parameters": {
+        "fallbackVariableName": "RootNamespace",
+        "sourceVariableName": "namespace"
+      },
+      "generator": "coalesce",
+      "replaces": "Mxui.TemplateNamespace"
+    }
+  }
+}

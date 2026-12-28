@@ -1,0 +1,56 @@
+<Project>
+  <!-- Imported before Microsoft.NET.Sdk.targets: RuntimeIdentifier and PublishAot must be known when the
+       .NET SDK selects its NativeAOT packs. The package keeps the repository layout below Sdk/HarmonyOS,
+       so source and package builds use the same host, shim and scripts through one root. -->
+  <PropertyGroup>
+    <_MxuiHarmonyOSRoot Condition="'$(MxuiSourceRoot)' != ''">$([MSBuild]::EnsureTrailingSlash('$(MxuiSourceRoot)'))</_MxuiHarmonyOSRoot>
+    <_MxuiHarmonyOSRoot Condition="'$(_MxuiHarmonyOSRoot)' == ''">$(MSBuildThisFileDirectory)HarmonyOS/</_MxuiHarmonyOSRoot>
+    <OhosHapProjectDir Condition="'$(OhosHapProjectDir)' == '' and Exists('$(MSBuildProjectDirectory)/Platforms/HarmonyOS/hap/build-profile.json5')">$(MSBuildProjectDirectory)/Platforms/HarmonyOS/hap</OhosHapProjectDir>
+  </PropertyGroup>
+  <Import Project="$(_MxuiHarmonyOSRoot)Source/Shared/ProjectHarmonyOSHostShared/ProjectHarmonyOSHostShared.projitems" Condition="'$(MxuiEnableHarmonyOSHost)' != 'false'" />
+  <Import Project="$(_MxuiHarmonyOSRoot)Build/Mxui.HarmonyOS.Aot.targets" />
+
+  <!-- Only NativeAOT builds link OpenSSL. Source builds use the libraries in the repository. -->
+  <Import Project="$(_MxuiHarmonyOSRoot)Build/HarmonyOS/openssl/Version.props" />
+  <ItemGroup Condition="'$(MxuiSourceRoot)' == '' and '$(MxuiHarmonyOSAot)' == 'true'">
+    <_MxuiOpenSslPackage Include="Mxui.Runtime.OpenSSL.HarmonyOS" Exclude="@(PackageReference)" />
+    <PackageReference Include="@(_MxuiOpenSslPackage)" Version="[$(MxuiHarmonyOSOpenSslVersion)]" Condition="'$(ManagePackageVersionsCentrally)' != 'true'" />
+    <PackageReference Include="@(_MxuiOpenSslPackage)" Condition="'$(ManagePackageVersionsCentrally)' == 'true'" />
+    <PackageVersion Include="@(_MxuiOpenSslPackage)" Exclude="@(PackageVersion)" Version="[$(MxuiHarmonyOSOpenSslVersion)]" Condition="'$(ManagePackageVersionsCentrally)' == 'true'" />
+  </ItemGroup>
+
+  <Target Name="MxuiValidateHarmonyOS" BeforeTargets="PrepareForBuild;CollectPackageReferences">
+    <Error Code="MXUISDK013" Condition="'$(MxuiRenderMode)' == 'SkiaSoftware' or '$(MxuiRenderMode)' == 'SkiaGpu'"
+           Text="HarmonyOS has no Skia backend. Set MxuiRenderMode to Software or NativeGpu." />
+  </Target>
+
+  <!-- Hvigor and CMake need fixed relative paths, while the SDK package location depends on the machine and
+       version. Copy the shared host into the HAP project and record the library name it has to load. -->
+  <Target Name="MxuiSyncHarmonyOSHost" AfterTargets="Build"
+          Condition="'$(OhosHapProjectDir)' != '' and '$(MxuiEnableHarmonyOSHost)' != 'false' and '$(DesignTimeBuild)' != 'true'">
+    <ItemGroup>
+      <_MxuiHarmonyOSHostFile Include="$(_MxuiHarmonyOSRoot)Build/HarmonyOS/*" HostDirectory="Build/HarmonyOS/" />
+      <_MxuiHarmonyOSHostFile Include="$(_MxuiHarmonyOSRoot)Source/Shared/ProjectHarmonyOSHostShared/Native/*" HostDirectory="Source/Shared/ProjectHarmonyOSHostShared/Native/" />
+      <_MxuiHarmonyOSHostFile Include="$(_MxuiHarmonyOSRoot)Source/Shared/ProjectHarmonyOSHostShared/ArkTS/*" HostDirectory="Source/Shared/ProjectHarmonyOSHostShared/ArkTS/" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_MxuiHarmonyOSHostFile)" DestinationFiles="@(_MxuiHarmonyOSHostFile->'$(OhosHapProjectDir)/mxui/%(HostDirectory)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <WriteLinesToFile File="$(OhosHapProjectDir)/mxui/App.cmake" Lines="set(MXUI_APP $(TargetName))" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+
+  <!-- dotnet build -t:MxuiHarmonyOSHap: NativeAOT library, then the HAP. The script puts the OHOS compiler on PATH. -->
+  <Target Name="MxuiHarmonyOSHap" DependsOnTargets="MxuiValidateSingleProject;MxuiValidateHarmonyOS">
+    <Error Code="MXUISDK014" Condition="'$(OhosHapProjectDir)' == ''"
+           Text="No HAP project was found at Platforms/HarmonyOS/hap. Add one or set OhosHapProjectDir." />
+    <PropertyGroup>
+      <_MxuiHapWindows>$([MSBuild]::IsOSPlatform('Windows'))</_MxuiHapWindows>
+      <_MxuiHapScript>$(_MxuiHarmonyOSRoot)Scripts/harmonyos/build-ohos</_MxuiHapScript>
+      <_MxuiHapEnvironment>MxuiPlatform=HarmonyOS;MxuiRenderMode=$(MxuiRenderMode);MxuiEnableVulkan=$(MxuiEnableVulkan);MxuiTargetFramework=$(MxuiTargetFramework);MxuiSourceRoot=$(MxuiSourceRoot);MxuiVersion=$(MxuiVersion);MxuiCompilerVersion=$(MxuiCompilerVersion)</_MxuiHapEnvironment>
+      <_MxuiHapArguments Condition="'$(_MxuiHapWindows)' == 'true'">-Project "$(MSBuildProjectFullPath)" -HapDir "$(OhosHapProjectDir)" -Abi $(OhosAbi) -Configuration $(Configuration)</_MxuiHapArguments>
+      <_MxuiHapArguments Condition="'$(_MxuiHapWindows)' != 'true'">--project "$(MSBuildProjectFullPath)" --hap-dir "$(OhosHapProjectDir)" --abi $(OhosAbi) --configuration $(Configuration)</_MxuiHapArguments>
+      <_MxuiHapCommand Condition="'$(_MxuiHapWindows)' == 'true'">powershell -NoProfile -ExecutionPolicy Bypass -File "$(_MxuiHapScript).ps1"</_MxuiHapCommand>
+      <_MxuiHapCommand Condition="'$(_MxuiHapWindows)' != 'true'">bash "$(_MxuiHapScript).sh"</_MxuiHapCommand>
+    </PropertyGroup>
+    <Exec Command="$(_MxuiHapCommand) aot $(_MxuiHapArguments)" EnvironmentVariables="$(_MxuiHapEnvironment)" />
+    <Exec Command="$(_MxuiHapCommand) hap $(_MxuiHapArguments)" EnvironmentVariables="$(_MxuiHapEnvironment)" />
+  </Target>
+</Project>

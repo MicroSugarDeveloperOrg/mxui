@@ -1,0 +1,11 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingColorGradientBar}" TargetType="{x:Type d:DrawingColorGradientBar}">
+    <Setter Property="Template"><ControlTemplate><d:DrawingGrid>
+      <a:AntDesignColorGradientPresenter BorderBrush="{DynamicResource antd.primary}" />
+      <d:DrawingFocusAdorner x:Name="PART_FocusAdorner" Opacity="0" IsInset="True" Offset="1" BorderThickness="1" BorderBrush="{DynamicResource antd.focus}" CornerRadius="4" />
+    </d:DrawingGrid></ControlTemplate></Setter>
+    <Setter Property="Height" Value="28" /><Setter Property="MinWidth" Value="120" /><Setter Property="TrackInset" Value="8" />
+    <Style Selector="^:focus-visible /template/ d|DrawingFocusAdorner#PART_FocusAdorner"><Setter Property="Opacity" Value="1" /></Style>
+    <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.5" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

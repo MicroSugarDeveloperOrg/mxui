@@ -1,0 +1,43 @@
+<Project>
+  <ItemGroup Condition="'$(MxuiEnableDefaultReferences)' != 'false'">
+    <_MxuiLibrary Include="Mxui.Controls" Source="Core/Controls/Controls.csproj" />
+    <_MxuiLibrary Include="Mxui.DrawControls.Styles" Source="Core/DrawControls.Styles/DrawControls.Styles.csproj" />
+    <_MxuiLibrary Include="Mxui.Linux.Drm" Repository="Extensions" Source="Bridges/Mxui.Linux.Drm/Mxui.Linux.Drm.csproj" Condition="'$(MxuiPlatform)' == 'LinuxDrm'" />
+    <_MxuiLibrary Include="$(_MxuiBridge)" Condition="'$(MxuiPlatform)' != 'LinuxDrm'" Source="Bridges/$(_MxuiBridge)/$(_MxuiBridge).csproj" />
+    <_MxuiLibrary Include="$(_MxuiBridge).Render" Condition="'$(MxuiPlatform)' != 'LinuxDrm'" Source="Bridges/$(_MxuiBridge).Render/$(_MxuiBridge).Render.csproj" />
+    <_MxuiLibrary Include="$(_MxuiBridge).Render.$(_MxuiGpuSuffix)" Source="Bridges/$(_MxuiBridge).Render.$(_MxuiGpuSuffix)/$(_MxuiBridge).Render.$(_MxuiGpuSuffix).csproj" Condition="'$(MxuiRenderMode)' == 'NativeGpu'" />
+    <_MxuiLibrary Include="$(_MxuiBridge).Render.Skia" Source="Bridges/$(_MxuiBridge).Render.Skia/$(_MxuiBridge).Render.Skia.csproj" Condition="'$(MxuiRenderMode)' == 'SkiaGpu' or ('$(MxuiRenderMode)' == 'SkiaSoftware' and '$(MxuiPlatform)' != 'Wasm')"><Repository Condition="'$(MxuiPlatform)' != 'Wasm'">Extensions</Repository></_MxuiLibrary>
+    <_MxuiLibrary Include="Mxui.Wasm.Render.SkiaSoftware" Repository="Extensions" Source="Bridges/Mxui.Wasm.Render.SkiaSoftware/Mxui.Wasm.Render.SkiaSoftware.csproj" Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiRenderMode)' == 'SkiaSoftware'" />
+    <_MxuiLibrary Include="Mxui.Wasm.Render.Dom" Source="Bridges/Mxui.Wasm.Render.Dom/Mxui.Wasm.Render.Dom.csproj" Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiRenderMode)' == 'Dom'" />
+    <_MxuiLibrary Include="$(_MxuiBridge).Render3D.Vulkan" Repository="Extensions" Source="Bridges/$(_MxuiBridge).Render3D.Vulkan/$(_MxuiBridge).Render3D.Vulkan.csproj" Condition="'$(MxuiEnableVulkan)' == 'true' and '$(MxuiPlatform)' != 'Wasm'" />
+    <_MxuiLibrary Include="Mxui.HotReload" Source="Core/Mxui.HotReload/Mxui.HotReload.csproj" Condition="'$(MxuiEnableHotReload)' == 'true' and '$(Configuration)' == 'Debug' and '$(PublishAot)' != 'true' and '$(RunAOTCompilation)' != 'true'" />
+    <_MxuiExtension Include="@(_MxuiLibrary->WithMetadataValue('Repository', 'Extensions'))" />
+    <_MxuiFoundation Include="@(_MxuiLibrary)" Exclude="@(_MxuiExtension)" />
+    <ProjectReference Include="@(_MxuiFoundation->'$(MxuiSourceRoot)/Source/%(Source)')" Condition="'$(MxuiSourceRoot)' != ''" />
+    <ProjectReference Include="@(_MxuiExtension->'$(MxuiExtensionsSourceRoot)/Source/%(Source)')" Condition="'$(MxuiSourceRoot)' != '' and '$(MxuiExtensionsSourceRoot)' != ''" />
+  </ItemGroup>
+  <Import Project="PublishedPackages.props" Condition="'$(MxuiSourceRoot)' == '' and Exists('$(MSBuildThisFileDirectory)PublishedPackages.props')" />
+  <PropertyGroup Condition="'$(MxuiSourceRoot)' == ''">
+    <_MxuiExplicitExtensionsVersion Condition="'$(MxuiExtensionsVersion)' != ''">true</_MxuiExplicitExtensionsVersion>
+    <MxuiExtensionsVersion Condition="'$(MxuiExtensionsVersion)' == ''">$(_MxuiDefaultExtensionsVersion)</MxuiExtensionsVersion>
+    <MxuiExtensionsVersion Condition="'$(MxuiExtensionsVersion)' == ''">$(MxuiVersion)</MxuiExtensionsVersion>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MxuiEnableDefaultReferences)' != 'false' and '$(MxuiSourceRoot)' == ''">
+    <_MxuiAutomatic Include="@(_MxuiFoundation);@(_MxuiExtension)" Exclude="@(PackageReference)">
+      <ResolvedVersion Condition="'%(Repository)' == 'Extensions'">$(MxuiExtensionsVersion)</ResolvedVersion>
+      <ResolvedVersion Condition="'%(Repository)' != 'Extensions' and '%(ResolvedVersion)' == ''">$(MxuiVersion)</ResolvedVersion>
+    </_MxuiAutomatic>
+    <PackageReference Include="@(_MxuiAutomatic)" Version="%(ResolvedVersion)" Condition="'$(ManagePackageVersionsCentrally)' != 'true'" />
+    <PackageReference Include="@(_MxuiAutomatic)" Condition="'$(ManagePackageVersionsCentrally)' == 'true'" />
+    <PackageVersion Include="@(_MxuiAutomatic)" Exclude="@(PackageVersion)" Version="%(ResolvedVersion)" Condition="'$(ManagePackageVersionsCentrally)' == 'true'" />
+    <PackageReference Update="Mxui.HotReload" PrivateAssets="all" />
+    <PackageReference Include="MicroSugar.Mxui.Drawing.Style.Compiler" Version="$(MxuiCompilerVersion)" PrivateAssets="all" Condition="'$(MxuiSourceRoot)' == '' and '$(ManagePackageVersionsCentrally)' != 'true'" />
+    <PackageReference Include="MicroSugar.Mxui.Drawing.Style.Compiler" PrivateAssets="all" Condition="'$(MxuiSourceRoot)' == '' and '$(ManagePackageVersionsCentrally)' == 'true'" />
+    <PackageVersion Include="MicroSugar.Mxui.Drawing.Style.Compiler" Exclude="@(PackageVersion)" Version="$(MxuiCompilerVersion)" Condition="'$(MxuiSourceRoot)' == '' and '$(ManagePackageVersionsCentrally)' == 'true'" />
+  </ItemGroup>
+  <!-- Skia and Vulkan live in mxui-extensions. Packages need nothing here; a build from sources needs both checkouts. -->
+  <Target Name="CheckMxuiExtensionsSourceRoot" BeforeTargets="CollectPackageReferences;PrepareForBuild" Condition="'$(MxuiSourceRoot)' != '' and '$(MxuiExtensionsSourceRoot)' == ''">
+    <Error Code="MXUISDK041" Condition="'@(_MxuiExtension)' != ''" Text="@(_MxuiExtension) is in the mxui-extensions repository. Set MxuiExtensionsSourceRoot to a checkout of it, as MxuiSourceRoot names the one of mxui." />
+  </Target>
+  <Import Project="RaTeX.targets" Condition="'$(MxuiSourceRoot)' == ''" />
+</Project>

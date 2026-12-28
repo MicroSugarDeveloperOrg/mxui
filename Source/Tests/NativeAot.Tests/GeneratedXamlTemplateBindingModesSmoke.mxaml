@@ -1,0 +1,33 @@
+<ControlTemplate xmlns="urn:mxui:drawing-template" xmlns:d="urn:mxui:drawing"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 TargetType="DrawingContentControl">
+  <d:DrawingPanel>
+    <d:DrawingPanel.Resources>
+      <d:DrawingButton x:Key="blueprintTwoWay" x:Shared="False" content="{Binding Profile.Caption, Mode=TwoWay}" />
+      <d:DrawingButton x:Key="blueprintOneTime" x:Shared="False" content="{Binding Caption, Mode=OneTime, FallbackValue=Frozen}" />
+      <d:DrawingButton x:Key="blueprintSourceOnly" x:Shared="False" content="{Binding Caption, Mode=OneWayToSource}" />
+      <d:DrawingButton x:Key="externalSnapshot" x:Shared="False"
+                       content="{Binding Caption, Source={DynamicResource vm}, Mode=OneTime, FallbackValue=Wait}" />
+    </d:DrawingPanel.Resources>
+    <d:DrawingButton x:Name="twoWay" content="{Binding Profile.Caption, Mode=TwoWay}" />
+    <d:DrawingButton x:Name="oneTime" content="{Binding Caption, Mode=OneTime}" />
+    <d:DrawingButton x:Name="source" content="Original" />
+    <d:DrawingButton x:Name="treeTwoWay" content="{Binding content, ElementName=source, Mode=TwoWay}" />
+    <d:DrawingContentControl x:Name="blueprintTwoWayHost">
+      <d:DrawingContentControl.Content>{StaticResource blueprintTwoWay}</d:DrawingContentControl.Content>
+    </d:DrawingContentControl>
+    <d:DrawingContentControl x:Name="blueprintOneTimeHost">
+      <d:DrawingContentControl.Content>{StaticResource blueprintOneTime}</d:DrawingContentControl.Content>
+    </d:DrawingContentControl>
+    <d:DrawingContentControl x:Name="blueprintSourceOnlyHost">
+      <d:DrawingContentControl.Content>{StaticResource blueprintSourceOnly}</d:DrawingContentControl.Content>
+    </d:DrawingContentControl>
+    <d:DrawingButton x:Name="convertedTwoWay" content="{Binding Profile.Caption, Mode=TwoWay, Converter=RoundTrip, ConverterParameter=Pre}" />
+    <d:DrawingButton x:Name="sourceOnly" content="{Binding Caption, Mode=OneWayToSource}" />
+    <d:DrawingButton x:Name="externalStatic" content="{Binding Caption, Source={StaticResource vm}, FallbackValue=Wait}" />
+    <d:DrawingButton x:Name="externalDynamic" content="{Binding Caption, Source={DynamicResource vm}, Mode=TwoWay, FallbackValue=Wait}" />
+    <d:DrawingContentControl x:Name="externalSnapshotHost">
+      <d:DrawingContentControl.Content>{StaticResource externalSnapshot}</d:DrawingContentControl.Content>
+    </d:DrawingContentControl>
+  </d:DrawingPanel>
+</ControlTemplate>

@@ -1,0 +1,17 @@
+﻿<Project>
+
+	<PropertyGroup>
+		<GitCommitHash>$([System.Text.Encoding]::UTF8.GetString($([System.IO.File]::ReadAllBytes('$(MSBuildProjectDirectory)\.git\HEAD'))))</GitCommitHash>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<AssemblyMetadata Include="GitCommit" Value="$(GitCommitHash)" />
+		<AssemblyMetadata Include="BuildTimestamp" Value="$([System.DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ'))" />
+	</ItemGroup>
+	
+	<Target Name="SetBuildMetadata" BeforeTargets="BeforeBuild">
+		<AssemblyMetadata Include="BuildDate" Value="$([System.DateTime]::Now.ToString('yyyy-MM-dd HH:mm:ss'))" />
+		<AssemblyMetadata Include="CommitHash" Value="$(GITHUB_SHA)" Condition="'$(GITHUB_SHA)' != ''" />
+	</Target>
+
+</Project>

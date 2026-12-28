@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>MicroSugar.Mxui.ContractTests</RootNamespace>
+    <AssemblyName>Core.ContractTests</AssemblyName>
+  </PropertyGroup>
+  <Import Project="$(BuildToolsDirectory)Directory.build.common.test.props" />
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="MSTest.TestAdapter" />
+    <PackageReference Include="MSTest.TestFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../Tools/Mxui.Drawing.Css.Compiler/*.cs" Exclude="../../Tools/Mxui.Drawing.Css.Compiler/Program.cs" Link="Compiler/%(Filename)%(Extension)" />
+    <Compile Include="../../Tools/Mxui.Avalonia.Converter/*.cs" Exclude="../../Tools/Mxui.Avalonia.Converter/Program.cs" Link="Converter/%(Filename)%(Extension)" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all" />
+  </ItemGroup>
+  <Import Project="../../Shared/ProjectDrawingMotionShared/ProjectDrawingMotionShared.projitems" Label="Shared" />
+  <ItemGroup>
+    <ProjectReference Include="../../Core/Controls/Controls.csproj" />
+    <ProjectReference Include="../../Core/DrawControls.Styles/DrawControls.Styles.csproj" />
+    <ProjectReference Include="../../Core/DrawControls.TreeDataGrid/DrawControls.TreeDataGrid.csproj" />
+    <ProjectReference Include="../../Core/DrawControls.TreeDataGrid.Styles/DrawControls.TreeDataGrid.Styles.csproj" />
+    <ProjectReference Include="../../Samples/Gallery/GallerySampleCore/GallerySampleCore.csproj" Aliases="GalleryFeature" />
+    <ProjectReference Include="../../Samples/Render/RenderSampleCore/RenderSampleCore.csproj" />
+    <Compile Include="../../Bridges/Mxui.Wasm.Render.Dom/DomColorPickerPolicy.cs" Link="Shared/DomColorPickerPolicy.cs" />
+    <Compile Include="../../Bridges/Mxui.Wasm.Render.Dom/DomNativeControlPolicy.cs" Link="Shared/DomNativeControlPolicy.cs" />
+    <Compile Include="../../Bridges/Mxui.Wasm.Render.Dom/DomPickerPolicy.cs" Link="Shared/DomPickerPolicy.cs" />
+    <Compile Include="../../Bridges/Mxui.Wasm.Render.Dom/DomTablePolicy.cs" Link="Shared/DomTablePolicy.cs" />
+    <Compile Include="../Shared/Core.ContractTests/BuiltInCompilerMetadataContractTests.Shared.cs" Link="Shared/BuiltInCompilerMetadataContractTests.Shared.cs" />
+    <Compile Include="../Shared/Core.ContractTests/CoreTestAssembly.cs" Link="Shared/CoreTestAssembly.cs" />
+    <Compile Include="../Shared/Core.ContractTests/DomDataGridContractTests.Shared.cs" Link="Shared/DomDataGridContractTests.Shared.cs" />
+    <Compile Include="../Shared/Core.ContractTests/DrawingGalleryDamageContractTests.Shared.cs" Link="Shared/DrawingGalleryDamageContractTests.Shared.cs" />
+    <Compile Include="../Shared/Core.ContractTests/GallerySearchNavigationTests.Shared.cs" Link="Shared/GallerySearchNavigationTests.Shared.cs" />
+    <Compile Include="../Shared/Core.ContractTests/TestAppContext.cs" Link="Shared/TestAppContext.cs" />
+    <Compile Include="../Shared/PerformanceThreadScope.cs" Link="Shared/PerformanceThreadScope.cs" />
+    <Compile Include="../Shared/WindowsPerformanceProcess.cs" Link="Shared/WindowsPerformanceProcess.cs" />
+  </ItemGroup>
+</Project>

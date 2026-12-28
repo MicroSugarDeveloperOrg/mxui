@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingSlider}" TargetType="{x:Type d:DrawingSlider}">
+    <Setter Property="Cursor" Value="Hand" />
+    <Style Selector="^:disabled"><Setter Property="Cursor" Value="No" /></Style>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <a:AntDesignSliderPresenter x:Name="PART_Track" Background="{TemplateBinding Background}"
+            Foreground="{TemplateBinding Foreground}" ThumbBrush="{DynamicResource antd.slider-track}" HandleFill="{DynamicResource antd.surface}"
+            TrackThickness="{DynamicResource antd.slider.track-thickness}" ThumbDiameter="{DynamicResource antd.slider.handle-diameter}" CornerRadius="{DynamicResource antd.slider.radius}" />
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="IsMoveToPointEnabled" Value="True" />
+    <Setter Property="Foreground" Value="{DynamicResource antd.slider-track}" />
+    <Setter Property="Background" Value="{DynamicResource antd.fill-tertiary}" /><Setter Property="Height" Value="{DynamicResource antd.control-height}" /><Setter Property="MinWidth" Value="120" />
+    <Style Selector="^:vertical"><Setter Property="Width" Value="32" /><Setter Property="Height" Value="160" /><Setter Property="MinWidth" Value="0" /></Style>
+    <Style Selector="^:pointerover"><Setter Property="Foreground" Value="{DynamicResource antd.slider-track-hover}" /><Setter Property="Background" Value="{DynamicResource antd.fill}" /></Style>
+    <Style Selector="^:pointerover /template/ a|AntDesignSliderPresenter#PART_Track"><Setter Property="IsActive" Value="True" /><Setter Property="ThumbBrush" Value="{DynamicResource antd.slider-track-hover}" /></Style>
+    <Style Selector="^:focus-visible /template/ a|AntDesignSliderPresenter#PART_Track"><Setter Property="IsActive" Value="True" /><Setter Property="ThumbBrush" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^:dragging /template/ a|AntDesignSliderPresenter#PART_Track"><Setter Property="IsActive" Value="True" /></Style>
+    <Style Selector="^:dragging /template/ a|AntDesignSliderPresenter#PART_Track"><Setter Property="ThumbBrush" Value="{DynamicResource antd.primary-active}" /></Style>
+    <Style Selector="^:disabled /template/ a|AntDesignSliderPresenter#PART_Track"><Setter Property="Foreground" Value="{DynamicResource antd.fill-tertiary}" /><Setter Property="ThumbBrush" Value="{DynamicResource antd.text-disabled}" /></Style>
+    <Style Selector="^:disabled"><Setter Property="Background" Value="{DynamicResource antd.fill-tertiary}" /></Style>
+    <Style Selector="^:disabled /template/ a|AntDesignSliderPresenter#PART_Track"><Setter Property="IsActive" Value="False" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

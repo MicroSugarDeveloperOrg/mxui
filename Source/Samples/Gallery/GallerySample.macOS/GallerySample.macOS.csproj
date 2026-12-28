@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<MXApplePlatform>macOS</MXApplePlatform>
+		<CodesignEntitlements>Entitlements.plist</CodesignEntitlements>
+		<TargetFramework>net10.0-macos</TargetFramework>
+		<OutputType>Exe</OutputType>
+		<SupportedOSPlatformVersion>14.0</SupportedOSPlatformVersion>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<ValidateXcodeVersion Condition="'$(ValidateXcodeVersion)' == ''">false</ValidateXcodeVersion>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\GallerySampleCore\GallerySampleCore.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.macOS/Mxui.macOS.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.macOS.Render/Mxui.macOS.Render.csproj" />
+		<ProjectReference Include="../../../Bridges/Mxui.macOS.Render.Metal/Mxui.macOS.Render.Metal.csproj" />
+	</ItemGroup>
+	<!-- The RID-specific inputs of a universal build have not been signed by the Apple SDK. -->
+	<Target Name="MxuiVerifyGalleryBundle" AfterTargets="Build"
+	        Condition="$([MSBuild]::IsOSPlatform('OSX')) and '$(DesignTimeBuild)' != 'true' and '$(_IsMultiRidBuild)' != 'true' and '$(EnableCodeSigning)' != 'false'">
+		<Message Importance="High" Text="Launch Gallery from $([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(AppBundleDir)')). In a universal build the RID subdirectories are intermediate outputs." />
+		<Exec Command="/usr/bin/codesign --verify --deep &quot;$(AppBundleDir)&quot;" />
+	</Target>
+</Project>

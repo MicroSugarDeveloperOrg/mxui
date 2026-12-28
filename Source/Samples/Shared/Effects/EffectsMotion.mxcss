@@ -1,0 +1,23 @@
+DrawingBorder.css-shadow-motion {
+    background: #1677ff;
+    opacity: .7;
+    box-shadow: 0 2px 4px #00000040;
+    transition: opacity 250ms ease, background 250ms ease, box-shadow 350ms ease;
+}
+DrawingBorder.css-shadow-motion:pointerover {
+    background: #52c41a;
+    opacity: 1;
+    box-shadow: 0 10px 20px 4px #1677ff60;
+}
+@keyframes effect-css-pulse {
+    from { opacity: .35; }
+    50% { opacity: 1; }
+    to { opacity: .35; }
+}
+DrawingBorder.css-pulse-motion {
+    background: #722ed1;
+    animation: effect-css-pulse 2s ease-in-out infinite both;
+}
+DrawingBorder.css-pulse-motion:pointerover {
+    animation-play-state: paused;
+}

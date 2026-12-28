@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>adb50140-e8ae-40f1-9c16-925c7489bfbb</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>ProjectGTKPlatformServicesShared</Import_RootNamespace>
+  </PropertyGroup>
+  <!-- GTK bridges also import ProjectWindowsUiPreferencesShared for their Windows implementation. -->
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)PixbufImageCodec.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GtkClipboardTransfer.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GtkClipboardContent.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GtkTextInputPurpose.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GtkApplicationStateSource.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GtkX11Threading.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GtkExternalOpen.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GtkSystemUiPreferencesProvider.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GtkThemeVariantPolicy.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GtkWindowsCaptionTheme.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GtkSystemThemeBaseline.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PortalUiPreferenceState.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PortalUiPreferenceClient.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GtkSystemLanguageSource.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)LinuxLanguagePreferences.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)LinuxSystemLanguageSource.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)CoreFoundationLanguageSource.cs" />
+  </ItemGroup>
+</Project>

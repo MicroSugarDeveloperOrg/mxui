@@ -1,0 +1,33 @@
+{
+  "Exclude": [
+    "Source/Tools/Mxui.Templates/content/app/MxuiProject.Android/MxuiProject.Android.csproj",
+    "Source/Tools/Mxui.Templates/content/app/MxuiProject.GTK/MxuiProject.GTK.csproj",
+    "Source/Tools/Mxui.Templates/content/app/MxuiProject.GTK4/MxuiProject.GTK4.csproj",
+    "Source/Tools/Mxui.Templates/content/app/MxuiProject.HarmonyOS/MxuiProject.HarmonyOS.csproj",
+    "Source/Tools/Mxui.Templates/content/app/MxuiProject.Shared/MxuiProject.Shared.csproj",
+    "Source/Tools/Mxui.Templates/content/app/MxuiProject.Wasm/MxuiProject.Wasm.csproj",
+    "Source/Tools/Mxui.Templates/content/app/MxuiProject.WinForms/MxuiProject.WinForms.csproj",
+    "Source/Tools/Mxui.Templates/content/app/MxuiProject.WinUI/MxuiProject.WinUI.csproj",
+    "Source/Tools/Mxui.Templates/content/app/MxuiProject.iOS/MxuiProject.iOS.csproj",
+    "Source/Tools/Mxui.Templates/content/app/MxuiProject.macOS/MxuiProject.macOS.csproj",
+    "Source/Tools/Mxui.Templates/content/singleproject/MxuiSingleProject.csproj",
+    "Source/Tools/RaTeX.Pack/Compatibility.csproj",
+    "Source/Tools/RaTeX.Pack/android-arm.csproj",
+    "Source/Tools/RaTeX.Pack/android-arm64.csproj",
+    "Source/Tools/RaTeX.Pack/android-x64.csproj",
+    "Source/Tools/RaTeX.Pack/browser-wasm.csproj",
+    "Source/Tools/RaTeX.Pack/ios.csproj",
+    "Source/Tools/RaTeX.Pack/linux-arm64.csproj",
+    "Source/Tools/RaTeX.Pack/linux-x64.csproj",
+    "Source/Tools/RaTeX.Pack/osx-arm64.csproj",
+    "Source/Tools/RaTeX.Pack/osx-x64.csproj",
+    "Source/Tools/RaTeX.Pack/win-arm64.csproj",
+    "Source/Tools/RaTeX.Pack/win-x64.csproj"
+  ],
+  "Projects": {
+    "SingleProject": "Source/Samples/SingleProject/SingleProjectSample/SingleProjectSample.csproj",
+    "AppleSoftwareBridgeProbe": "Source/Tests/Render.Metal.PlatformProbes/AppleSoftwareBridgeProbe.csproj",
+    "Render.Metal.PlatformProbes": "Source/Tests/Render.Metal.PlatformProbes/Render.Metal.PlatformProbes.csproj",
+    "Render3D.PlatformProbes": "Source/Tests/Render3D.PlatformProbes/Render3D.PlatformProbes.csproj"
+  }
+}

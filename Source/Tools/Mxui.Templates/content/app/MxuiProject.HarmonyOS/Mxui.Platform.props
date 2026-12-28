@@ -1,0 +1,10 @@
+<Project>
+	<!-- Mxui.Sdk reads this file first and settles the platform and the renderer before it imports Directory.Build.props.
+	     Import that file here, so that its MxuiRenderMode applies to this host as it does to the others. -->
+	<Import Project="../Directory.Build.props" />
+	<PropertyGroup>
+		<ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
+		<MxuiPlatforms>HarmonyOS</MxuiPlatforms>
+		<MxuiPlatform>HarmonyOS</MxuiPlatform>
+	</PropertyGroup>
+</Project>

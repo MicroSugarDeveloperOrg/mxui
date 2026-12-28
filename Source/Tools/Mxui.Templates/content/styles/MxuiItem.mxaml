@@ -1,0 +1,5 @@
+<Styles xmlns="urn:mxui:drawing-style">
+  <Style Selector="DrawingButton">
+    <Setter Property="FontSize" Value="14" />
+  </Style>
+</Styles>

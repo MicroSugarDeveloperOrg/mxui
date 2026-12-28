@@ -1,0 +1,61 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sample="using:MicroSugar.Mxui.RenderSample" x:Class="MicroSugar.Mxui.RenderSample.RenderSampleOverlayTree">
+  <DrawingStack x:Name="OverlayLayout" Spacing="12">
+    <DrawingStack x:Name="DecoratorExamples" Spacing="12">
+      <DrawingTextBlock Text="Decorator 提供单子元素布局；Border 在其上增加 Brush 外观。子元素的生命周期由调用者持有。" Wrapping="Wrap" />
+      <DrawingDecorator Padding="16">
+        <DrawingBorder Background="#e6f4ff" BorderBrush="#1677ff" BorderThickness="1" CornerRadius="6" Padding="12">
+          <DrawingTextBlock Text="Decorator → Border → TextBlock" Foreground="#1677ff" />
+        </DrawingBorder>
+      </DrawingDecorator>
+    </DrawingStack>
+    <DrawingStack x:Name="AdornerExamples" Spacing="12">
+      <DrawingTextBlock Text="装饰在独立层中跟随目标，不改变布局；默认不拦截输入。点击按钮或输入框验证。" Wrapping="Wrap" />
+      <DrawingAdornerDecorator x:Name="AdornerScope" Height="90">
+        <DrawingStack x:Name="AdornedStack" Spacing="8">
+          <DrawingButton x:Name="AdornedButton" Content="被装饰的按钮" Height="36" />
+          <DrawingTextBox Placeholder="装饰层不会阻挡输入" Height="36" />
+        </DrawingStack>
+      </DrawingAdornerDecorator>
+      <DrawingButton x:Name="ToggleAdorner" Content="显示 / 隐藏装饰" />
+      <DrawingButton x:Name="TransformAdorned" Content="旋转 / 复位目标" />
+    </DrawingStack>
+    <DrawingStack x:Name="FlyoutExamples" Spacing="12">
+      <DrawingTextBlock Text="Flyout 使用相同的场景浮层，支持边界内翻转、偏移、点击外部 / Escape 关闭和焦点恢复。" Wrapping="Wrap" />
+      <DrawingButton x:Name="FlyoutButton" Content="打开 Flyout">
+        <DrawingButton.Flyout>
+          <DrawingFlyout x:Name="ExampleFlyout" Placement="Bottom" Width="240">
+            <DrawingStack Spacing="8"><DrawingTextBlock Text="浮出面板内容" /><DrawingTextBox AutomationName="Flyout 输入" Placeholder="可编辑内容" />
+              <DrawingButton x:Name="CloseFlyout" Content="确认并关闭" /></DrawingStack>
+          </DrawingFlyout>
+        </DrawingButton.Flyout>
+      </DrawingButton>
+      <DrawingButton x:Name="AttachedFlyoutButton" Content="打开附加 Flyout" />
+      <DrawingButton x:Name="MoveFlyout" Content="切换位置（下 / 右 / 上 / 左）" />
+    </DrawingStack>
+    <DrawingStack x:Name="ToolTipExamples" Spacing="12">
+      <DrawingTextBlock Text="Tooltip：十二方位、箭头、颜色、触发策略与 MVVM。" Wrapping="Wrap" />
+      <DrawingButton Content="悬停 100ms 显示提示" DrawingToolTip.Tip="ToolTip：中文 / Unicode / native + Skia" />
+      <DrawingButton Content="即时提示" DrawingToolTip.Tip="ShowDelay=0" DrawingToolTip.ShowDelay="0" />
+    </DrawingStack>
+    <DrawingStack x:Name="TreeExamples" Spacing="12">
+      <DrawingTextBlock Text="Tree：点击 +/− 展开折叠；上下 / Home / End 导航，左右展开折叠和切换父子，Enter 切换展开。" Wrapping="Wrap" />
+      <DrawingTreeView x:Name="ExplicitTree" Height="160">
+        <DrawingTreeViewItem Header="显式 XAML 节点" IsExpanded="True">
+          <DrawingTreeViewItem Header="项目" IsExpanded="True"><DrawingTreeViewItem Header="Core" /><DrawingTreeViewItem Header="Render" /></DrawingTreeViewItem>
+          <DrawingTreeViewItem Header="Samples" />
+        </DrawingTreeViewItem>
+      </DrawingTreeView>
+      <DrawingTreeView x:Name="DataTree" Height="240">
+        <DrawingTreeView.ItemTemplate>
+          <TreeDataTemplate DataType="sample:RenderSampleTreeNode" ItemsSource="{Binding Children}">
+            <DrawingTextBlock Text="{Binding Label}" />
+          </TreeDataTemplate>
+        </DrawingTreeView.ItemTemplate>
+      </DrawingTreeView>
+      <DrawingButton x:Name="AddTreeNode" Content="向数据树增加子节点" />
+      <DrawingButton x:Name="RemoveTreeNode" Content="删除最后一个子节点" />
+    </DrawingStack>
+    <DrawingTextBlock x:Name="OverlayStatus" Text="请选择一个交互操作。" Wrapping="Wrap" />
+  </DrawingStack>
+</DrawingUserControl>

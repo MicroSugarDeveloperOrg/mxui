@@ -1,0 +1,9 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup><HasSharedItems>true</HasSharedItems><SharedGUID>e543e2f8-c7a9-44d6-985d-20c06747a442</SharedGUID></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)CssColorSyntax.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)CssColorSpaces.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)CssNamedColors.cs" />
+  </ItemGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)CssColorMix.cs" /></ItemGroup>
+</Project>

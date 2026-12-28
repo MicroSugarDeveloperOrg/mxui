@@ -1,0 +1,10 @@
+package Mxui.Dbus.SystemTheme
+assembly lib/netstandard2.0/Mxui.Dbus.SystemTheme.dll
+public MicroSugar.Mxui.PortalTheme.SystemThemeProvider.SystemThemeProvider()
+public MicroSugar.Mxui.SystemTheme!? MicroSugar.Mxui.PortalTheme.SystemThemeProvider.GetCurrentTheme()
+public bool MicroSugar.Mxui.PortalTheme.SystemThemeProvider.IsSupported { get; }
+public bool MicroSugar.Mxui.PortalTheme.SystemThemeProvider.LastSignalHasPreference { get; }
+public event System.EventHandler<MicroSugar.Mxui.ThemeChangedEventArgs!>? MicroSugar.Mxui.PortalTheme.SystemThemeProvider.Changed
+public sealed class MicroSugar.Mxui.PortalTheme.SystemThemeProvider implements MicroSugar.Mxui.ISystemThemeProvider
+public void MicroSugar.Mxui.PortalTheme.SystemThemeProvider.StartWatching()
+public void MicroSugar.Mxui.PortalTheme.SystemThemeProvider.StopWatching()

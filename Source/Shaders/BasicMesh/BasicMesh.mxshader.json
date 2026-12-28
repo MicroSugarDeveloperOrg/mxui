@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 2,
+  "program": "Mxui.BasicMesh",
+  "abiVersion": 1,
+  "vertexStride": 48,
+  "uniformBytes": 176,
+  "matrix": "row-major-row-vector",
+  "clipDepth": "zero-to-one",
+  "attributes": [
+    {
+      "semantic": "POSITION",
+      "format": "float3",
+      "offset": 0
+    },
+    {
+      "semantic": "NORMAL",
+      "format": "float3",
+      "offset": 12
+    },
+    {
+      "semantic": "COLOR",
+      "format": "float4",
+      "offset": 24
+    },
+    {
+      "semantic": "TEXCOORD",
+      "format": "float2",
+      "offset": 40
+    }
+  ],
+  "textureBinding": 0,
+  "samplerBinding": 0,
+  "uniformBinding": 0,
+  "targets": [
+    "Direct3D11",
+    "OpenGL150",
+    "GLES300",
+    "Metal",
+    "WebGL2",
+    "CanvasKit"
+  ]
+}

@@ -1,0 +1,21 @@
+<Project>
+	<Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk.StaticWebAssets" />
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<IsTrimmable>true</IsTrimmable>
+		<StaticWebAssetBasePath>Mxui.Wasm.Render.WebGL2</StaticWebAssetBasePath>
+		<RootNamespace>MicroSugar.Mxui.Wasm.Rendering.WebGL2</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../Mxui.Wasm.Render/Mxui.Wasm.Render.csproj" />
+	</ItemGroup>
+	<Import Project="../../Shared/ProjectRenderShared/ProjectRenderShared.projitems" Label="Shared" />
+	<Import Project="../../Shared/ProjectWasmRenderShared/ProjectWasmRenderShared.projitems" Label="Shared" />
+	<Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk.StaticWebAssets" />
+	<!-- Repository targets replace DefineConstants. Append after those imports so
+       both build and design-time compilation select the independent GPU backend. -->
+	<PropertyGroup>
+		<DefineConstants>$(DefineConstants);MXUI_WEBGL2</DefineConstants>
+	</PropertyGroup>
+</Project>

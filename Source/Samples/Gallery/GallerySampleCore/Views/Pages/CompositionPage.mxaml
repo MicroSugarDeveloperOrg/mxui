@@ -1,0 +1,112 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="using:MicroSugar.Mxui.GallerySample.ViewModels.Pages"
+                    x:Class="MicroSugar.Mxui.GallerySample.CompositionPage"
+                    x:DataType="vm:CompositionPageViewModel">
+  <DrawingUserControl.Styles>
+    <Style Selector="DrawingGrid.motion-fade">
+      <Style.Animations><Animation Duration="0:0:2" FillMode="Both" Easing="Linear">
+        <KeyFrame Cue="0%"><Setter Property="Opacity" Value="1"/></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="Opacity" Value="0.2"/></KeyFrame>
+      </Animation></Style.Animations>
+    </Style>
+    <Style Selector="DrawingGrid.motion-translate">
+      <Style.Animations><Animation Duration="0:0:2" FillMode="Both" Easing="Linear">
+        <KeyFrame Cue="0%"><Setter Property="RenderTransform" Value="translate(0, 0)"/></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="RenderTransform" Value="translate(120, 0)"/></KeyFrame>
+      </Animation></Style.Animations>
+    </Style>
+    <Style Selector="DrawingGrid.motion-scale">
+      <Style.Animations><Animation Duration="0:0:2" FillMode="Both" Easing="Linear">
+        <KeyFrame Cue="0%"><Setter Property="RenderTransform" Value="scale(1, 1)"/></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="RenderTransform" Value="scale(1.25, 1.25)"/></KeyFrame>
+      </Animation></Style.Animations>
+    </Style>
+    <Style Selector="DrawingBorder.composition-primary"><Setter Property="Background" Value="{DynamicResource antd.primary}"/></Style>
+    <Style Selector="DrawingBorder.composition-secondary"><Setter Property="Background" Value="{DynamicResource antd.border}"/></Style>
+    <Style Selector="DrawingBorder.composition-spring"><Setter Property="Opacity" Value="1"/></Style>
+    <Style Selector="DrawingBorder.composition-spring-dim"><Setter Property="Opacity" Value="0.25"/></Style>
+  </DrawingUserControl.Styles>
+  <DrawingStack Classes="page" Spacing="16">
+    <DrawingTextBlock Classes="page-title" FontSize="28" Text="{Binding Title}"/>
+    <DrawingTextBlock Classes="page-description" Text="{Binding Description}" Wrapping="Wrap"/>
+    <DrawingCanvas x:Name="MixedSurface" Width="300" Height="124" HorizontalAlignment="Left" ClipToBounds="True">
+      <DrawingButton x:Name="MixedTrigger" Content="混排弹层" DrawingCanvas.Left="96" DrawingCanvas.Top="14" Width="110" />
+      <DrawingTextBox x:Name="MixedEditor" AutomationName="混排输入" DrawingCanvas.Left="12" DrawingCanvas.Top="58" Width="276" />
+      <DrawingTextBlock x:Name="MixedStatus" Text="自绘命中 0 次" DrawingCanvas.Left="12" DrawingCanvas.Top="100" />
+    </DrawingCanvas>
+    <DrawingTextBlock Text="Shared：原有场景动画。Auto：完整组协商，不支持时使用当前绘制后端共享执行。IndependentRequired：仅接受独立执行，不支持时显示 Rejected，不切换软件/GPU。" Wrapping="Wrap"/>
+    <DrawingWrapPanel>
+      <DrawingButton Content="Shared" Command="{Binding SelectMode}" CommandParameter="Shared" Margin="0,0,8,8"/>
+      <DrawingButton Content="Auto" Command="{Binding SelectMode}" CommandParameter="Auto" Margin="0,0,8,8"/>
+      <DrawingButton Content="IndependentRequired" Command="{Binding SelectMode}" CommandParameter="IndependentRequired" Margin="0,0,8,8"/>
+    </DrawingWrapPanel>
+    <DrawingTextBlock Text="{Binding ModeLabel}"/>
+    <DrawingWrapPanel>
+      <DrawingButton Content="精确重绘语义（默认）" Command="{Binding SelectRasterization}" CommandParameter="Exact" Margin="0,0,8,8"/>
+      <DrawingButton Content="允许缓存像素变换" Command="{Binding SelectRasterization}" CommandParameter="CachedPixels" Margin="0,0,8,8"/>
+      <DrawingTextBlock Text="{Binding RasterizationLabel}"/>
+    </DrawingWrapPanel>
+    <DrawingWrapPanel>
+      <DrawingButton Content="透明度" Command="{Binding Play}" CommandParameter="fade" Margin="0,0,8,8"/>
+      <DrawingButton Content="位移" Command="{Binding Play}" CommandParameter="translate" Margin="0,0,8,8"/>
+      <DrawingButton Content="缩放" Command="{Binding Play}" CommandParameter="scale" Margin="0,0,8,8"/>
+      <DrawingButton Content="停止 / 恢复" Command="{Binding Stop}" Margin="0,0,8,8"/>
+      <DrawingButton Content="读取实际状态" Command="{Binding Inspect}" Margin="0,0,8,8"/>
+      <DrawingButton Content="更新两层图形内容（不重启）" Command="{Binding RefreshContent}" Margin="0,0,8,8"/>
+      <DrawingButton Content="仅移动输入框（检查 IME）" Command="{Binding PlayEditor}" Margin="0,0,8,8"/>
+    </DrawingWrapPanel>
+    <DrawingScrollViewer Height="108" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <DrawingTextBlock Text="{Binding Status}" Wrapping="Wrap" IsSelectable="True"/>
+    </DrawingScrollViewer>
+    <DrawingTextBox x:Name="StateEditor" Text="{Binding EditorText, Mode=TwoWay}"/>
+    <DrawingTextBlock Text="左侧为真实按钮；右侧为非交互图形。输入框可用于检查播放期间焦点与选区是否保留。" Wrapping="Wrap"/>
+    <DrawingWrapPanel MinHeight="180">
+      <DrawingGrid x:Name="InteractiveTarget" Classes="composition-target"
+                    Width="200" Height="72" Margin="0,0,16,16" HorizontalAlignment="Left" VerticalAlignment="Top"
+                    DrawingComposition.AnimationMode="{Binding Mode}" DrawingComposition.Rasterization="{Binding Rasterization}">
+        <DrawingButton Content="{Binding ClickCount}" Command="{Binding CountClick}"/>
+      </DrawingGrid>
+      <DrawingGrid x:Name="AnimationTarget" Classes="composition-target"
+                    Width="200" Height="72" Margin="0,0,16,16" HorizontalAlignment="Left" VerticalAlignment="Top"
+                    IsHitTestVisible="False" DrawingComposition.AnimationMode="{Binding Mode}" DrawingComposition.Rasterization="{Binding Rasterization}">
+        <DrawingBorder x:Name="ContentTarget" Classes="composition-primary" Width="160" Height="56" CornerRadius="10" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <DrawingBorder x:Name="SecondaryContentTarget" Classes="composition-secondary" Width="96" Height="40" CornerRadius="8" Opacity="0.7" Margin="80,24,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+      </DrawingGrid>
+      <DrawingGrid x:Name="EditorMotionTarget" Classes="composition-target" Width="200" Height="72" Margin="0,0,16,16" HorizontalAlignment="Left" VerticalAlignment="Top"
+                    DrawingComposition.AnimationMode="{Binding Mode}" DrawingComposition.Rasterization="{Binding Rasterization}">
+        <DrawingTextBox Text="{Binding EditorText, Mode=TwoWay}"/>
+      </DrawingGrid>
+    </DrawingWrapPanel>
+    <DrawingTextBlock Text="缓存像素：显式允许平台纹理滤波，缩放范围 0.5～2；同边界内容更新保留动画进度。支持倍率替换的后端在动画结束或暂停时按稳定倍率重捕获；运动期间仍不承诺等同逐帧重绘。DPI、捕获边界或资格改变时撤回。" Wrapping="Wrap"/>
+    <DrawingTextBlock Text="独立移动编辑器需要已提交帧几何和活动 IME 桥；交错层需要原子首次显示。专用 GPU 消费端可用准备窗口推进自由惯性，虚拟化交接时同时提交像素、偏移和速度；超出能力或预算时 Auto 保留共享执行，严格模式拒绝。读取实际路由，不将视觉效果当作性能验收。" Wrapping="Wrap"/>
+    <DrawingTextBlock Text="物理弹簧（共享执行）：反复点击更改目标，保留当前速度；遵循全局减少动态效果设置。" Wrapping="Wrap"/>
+    <DrawingButton Content="重定向弹簧" Command="{Binding RetargetSpring}" HorizontalAlignment="Left"/>
+    <DrawingBorder Classes="composition-primary" Width="{Binding SpringWidth}" Height="44" CornerRadius="8" HorizontalAlignment="Left">
+      <DrawingBorder.Transitions><Transitions>
+        <SpringTransition Property="Width" Frequency="3" DampingRatio="0.75" PositionTolerance="0.01" VelocityTolerance="0.01"/>
+      </Transitions></DrawingBorder.Transitions>
+    </DrawingBorder>
+    <DrawingButton Content="重定向样式透明度弹簧" Command="{Binding RetargetNativeSpring}" HorizontalAlignment="Left"/>
+    <DrawingBorder x:Name="NativeSpringTarget" Classes="composition-primary composition-spring" Width="180" Height="44" CornerRadius="8" HorizontalAlignment="Left" DrawingComposition.AnimationMode="{Binding Mode}">
+      <DrawingBorder.Transitions><Transitions><SpringTransition Property="Opacity" Frequency="3" DampingRatio="0.75" Duration="0:0:2"/></Transitions></DrawingBorder.Transitions>
+    </DrawingBorder>
+    <DrawingTextBlock Text="自由惯性与虚拟化交接：在触摸设备拖动下方列表后松手。策略独立选择，吸附示例继续使用原来的共享物理驱动。" Wrapping="Wrap"/>
+    <DrawingScrollViewer x:Name="IndependentScrollTarget" Width="300" Height="200" HorizontalAlignment="Left" HorizontalScrollBarVisibility="Disabled" DrawingComposition.AnimationMode="{Binding Mode}" DrawingComposition.Rasterization="{Binding Rasterization}">
+      <DrawingScrollViewer.Items><DrawingVirtualizingItemsControl ItemsSource="{Binding ScrollItems}"/></DrawingScrollViewer.Items>
+    </DrawingScrollViewer>
+    <DrawingTextBlock Text="触摸惯性与吸附（共享执行）：拖动下方列表，松手后按 56 DIP 吸附；显式滚动或再次拖动会接管运动，不进入未准备的内容区域。" Wrapping="Wrap"/>
+    <DrawingScrollViewer Height="128" SnapInterval="0,56" HorizontalScrollBarVisibility="Disabled">
+      <DrawingStack>
+        <DrawingButton Content="吸附项 1" Height="56"/>
+        <DrawingButton Content="吸附项 2" Height="56"/>
+        <DrawingButton Content="吸附项 3" Height="56"/>
+        <DrawingButton Content="吸附项 4" Height="56"/>
+        <DrawingButton Content="吸附项 5" Height="56"/>
+        <DrawingButton Content="吸附项 6" Height="56"/>
+      </DrawingStack>
+    </DrawingScrollViewer>
+    <DrawingTextBlock Text="连接动画：点一张图，它会移动到详情里；返回时移回列表。" Wrapping="Wrap"/>
+    <DrawingBorder x:Name="ConnectedHost"/>
+  </DrawingStack>
+</DrawingUserControl>

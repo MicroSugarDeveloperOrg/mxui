@@ -1,0 +1,17 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingProgressBar}" TargetType="{x:Type d:DrawingProgressBar}">
+    <Setter Property="Template"><ControlTemplate><a:AntDesignProgressPresenter Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}" /></ControlTemplate></Setter>
+    <Setter Property="Background" Value="{DynamicResource antd.fill-tertiary}" /><Setter Property="Foreground" Value="{DynamicResource antd.primary}" />
+    <Setter Property="ShowProgressText" Value="True" />
+    <Setter Property="FontSize" Value="{DynamicResource antd.font-size}" /><Setter Property="MinWidth" Value="120" />
+    <Style Selector="^:vertical"><Setter Property="Width" Value="24" /><Setter Property="Height" Value="160" /><Setter Property="MinWidth" Value="0" /></Style>
+    <Style Selector="^.small"><Setter Property="FontSize" Value="12" /></Style>
+    <Style Selector="^.success"><Setter Property="a:ProgressAssist.Status" Value="Success" /></Style>
+    <Style Selector="^.error"><Setter Property="a:ProgressAssist.Status" Value="Exception" /></Style>
+    <Style Selector="^.active"><Setter Property="a:ProgressAssist.Status" Value="Active" /></Style>
+    <Style Selector="^.circle"><Setter Property="a:ProgressAssist.Shape" Value="Circle" /><Setter Property="Width" Value="120" /><Setter Property="Height" Value="120" /><Setter Property="HorizontalAlignment" Value="Left" /></Style>
+    <Style Selector="^.dashboard"><Setter Property="a:ProgressAssist.Shape" Value="Dashboard" /><Setter Property="Width" Value="120" /><Setter Property="Height" Value="120" /><Setter Property="HorizontalAlignment" Value="Left" /></Style>
+    <Style Selector="^.circle.small"><Setter Property="Width" Value="60" /><Setter Property="Height" Value="60" /><Setter Property="MinWidth" Value="60" /></Style>
+    <Style Selector="^.dashboard.small"><Setter Property="Width" Value="60" /><Setter Property="Height" Value="60" /><Setter Property="MinWidth" Value="60" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

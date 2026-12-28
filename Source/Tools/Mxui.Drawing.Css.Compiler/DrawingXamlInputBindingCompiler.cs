@@ -1,0 +1,100 @@
+using System.Xml.Linq;
+
+namespace MicroSugar.Mxui.Drawing.Css.Compiler;
+
+/// <summary>Compiles Avalonia-shaped InputBindings sections to static nonvisual Core declarations.</summary>
+internal static class DrawingXamlInputBindingCompiler
+{
+    internal static bool TrySection(XElement section, XElement owner, string variable, HashSet<string> seen,
+        List<string> lines, IReadOnlyDictionary<string, DrawingXamlBindingSourceSymbol> sources,
+        IReadOnlyDictionary<string, DrawingXamlBindingConverterSymbol> converters, List<string>? deferred = null, bool native = false)
+    {
+        if (section.Name != owner.Name.Namespace + (owner.Name.LocalName + ".InputBindings")) return false;
+        try
+        {
+            if (!seen.Add("InputBindings") || section.Attributes().Any(a => !a.IsNamespaceDeclaration))
+                throw new FormatException("InputBindings can be declared once, without attributes.");
+            DrawingXamlStyleCompiler.RequireWhitespaceOnly(section);
+            foreach (var entry in section.Elements())
+            {
+                if (entry.Name.LocalName != "KeyBinding" || !(entry.Name.NamespaceName is "urn:mxui:drawing" or "urn:mxui:drawing-template" ||
+                    DrawingXamlGridCompiler.IsMappedNamespace(entry.Name.NamespaceName, "MicroSugar.Mxui.Input")))
+                    throw new FormatException("InputBindings requires Core KeyBinding declarations.");
+                if (entry.HasElements) throw new FormatException("KeyBinding uses Gesture, Command, CommandParameter, IsEnabled and AllowRepeat attributes.");
+                DrawingXamlStyleCompiler.RequireWhitespaceOnly(entry);
+                var declaration = variable + "_key" + lines.Count;
+                lines.Add($"var {declaration} = new global::MicroSugar.Mxui.Input.KeyBinding();");
+                lines.Add($"{variable}.InputBindings.Add({declaration});");
+                foreach (var attribute in entry.Attributes().Where(a => !a.IsNamespaceDeclaration))
+                {
+                    var name = attribute.Name.LocalName;
+                    if (attribute.Name.Namespace != XNamespace.None) throw new FormatException("KeyBinding attributes must be unqualified.");
+                    if (name == "Gesture")
+                    {
+                        // Validate at build time too, without importing runtime control assemblies.
+                        ValidateGesture(attribute.Value);
+                        lines.Add($"{declaration}.Gesture = global::MicroSugar.Mxui.Input.KeyGesture.Parse({DrawingCssCompiler.Quote(attribute.Value)});");
+                        continue;
+                    }
+                    var kind = name switch { "Command" => DrawingCssValueKind.Command, "CommandParameter" => DrawingCssValueKind.Object,
+                        "IsEnabled" or "AllowRepeat" => DrawingCssValueKind.Boolean, _ => throw new FormatException("Unknown KeyBinding property: " + name) };
+                    var field = "global::MicroSugar.Mxui.Input.InputBinding." + name + "Property";
+                    var output = deferred ?? lines;
+                    if (attribute.Value.StartsWith("{Binding ", StringComparison.Ordinal))
+                    {
+                        if (native) throw new FormatException("Native InputBindings use explicit-source TypedBinding or a markup extension; native views have no drawing DataContext.");
+                        var binding = DrawingXamlObjectCompiler.ParseBindingExpression(attribute.Value);
+                        if (binding.Mode is "TwoWay" or "OneWayToSource" || binding.HasExternalSource || binding.ElementName is not null || binding.RelativeSource is not null)
+                            throw new FormatException("KeyBinding currently accepts OneWay/OneTime DataContext bindings.");
+                        var args = DrawingXamlObjectCompiler.CompileBindingArguments(attribute.Value, kind, sources, converters, variable,
+                            new Dictionary<string, DrawingCssValueKind?>(), targetNullable: name is "Command" or "CommandParameter");
+                        output.Add($"{variable}.BindInputBinding({declaration}, {field}, {args});");
+                    }
+                    else if (attribute.Value.StartsWith("{StaticResource ", StringComparison.Ordinal) && attribute.Value.EndsWith('}'))
+                        output.Add(native
+                            ? $"{declaration}.SetValue({field}, {variable}.FindResource({DrawingXamlResourceKeys.Reference(attribute.Value, entry).Expression}));"
+                            : $"{declaration}.SetValue({field}, global::MicroSugar.Mxui.DrawControls.DrawingBindingResource.ResolveStatic({variable}, {DrawingXamlResourceKeys.Reference(attribute.Value, entry).Expression}, typeof({DrawingCssCompiler.ScalarType(kind)})));");
+                    else if (native && DrawingMarkupCompiler.TryFactory(attribute.Value, out var factory))
+                        output.Add($"{variable}.BindInputBindingValue({declaration}, {field}, {factory}.WithRoot(this));");
+                    else
+                    {
+                        var literal = DrawingXamlObjectCompiler.TryCompileScalarLiteralExtension(attribute.Value, kind, out var extension,
+                            nullable: name is "Command" or "CommandParameter") ? extension :
+                            kind == DrawingCssValueKind.Object ? DrawingCssCompiler.Quote(attribute.Value) :
+                            DrawingXamlValueCompiler.CompileLiteral(attribute.Value, kind, stringAttribute: true);
+                        lines.Add($"{declaration}.SetValue({field}, {literal});");
+                    }
+                }
+                if (entry.Attribute("Gesture") is null) throw new FormatException("KeyBinding requires Gesture.");
+            }
+            return true;
+        }
+        catch (FormatException error) { throw DrawingXamlObjectCompiler.WithLocation(section, error, "XAML", "<InputBindings>", DrawingCompilerDiagnostics.Binding); }
+    }
+    private static void ValidateGesture(string text)
+    {
+        if (string.IsNullOrWhiteSpace(text) || text.Split('+').Any(string.IsNullOrWhiteSpace))
+            throw new FormatException("KeyBinding requires a valid key gesture.");
+        var parts = text.Split('+').Select(part => part.Trim().ToUpperInvariant()).ToArray();
+        var modifiers = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var part in parts.Take(parts.Length - 1))
+        {
+            var canonical = part switch
+            {
+                "CTRL" or "CONTROL" => "CTRL", "CMD" or "META" => "CMD", "ALT" => "ALT", "SHIFT" => "SHIFT",
+                _ => throw new FormatException("Unknown key gesture modifier: " + part)
+            };
+            if (!modifiers.Add(canonical)) throw new FormatException("Duplicate key gesture modifier.");
+        }
+        var key = parts[^1];
+        if (key.Length == 1 && (key[0] is >= 'A' and <= 'Z' or >= '0' and <= '9')) return;
+        if (key.Length == 2 && key[0] == 'D' && key[1] is >= '0' and <= '9') return;
+        if (key.Length == 7 && key.StartsWith("NUMPAD", StringComparison.Ordinal) && key[6] is >= '0' and <= '9') return;
+        if (key.Length >= 2 && key[0] == 'F' && int.TryParse(key[1..], System.Globalization.NumberStyles.None,
+            System.Globalization.CultureInfo.InvariantCulture, out var number) && number is >= 1 and <= 24) return;
+        if (key is "ENTER" or "RETURN" or "SPACE" or "ESC" or "ESCAPE" or "TAB" or "BACK" or "BACKSPACE" or
+            "DELETE" or "DEL" or "INSERT" or "HOME" or "END" or "PAGEUP" or "PAGEDOWN" or "UP" or "DOWN" or
+            "LEFT" or "RIGHT" or "APPS" or "PLUS" or "OEMPLUS" or "MINUS" or "OEMMINUS") return;
+        throw new FormatException("Unknown key gesture key: " + key);
+    }
+}

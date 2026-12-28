@@ -1,0 +1,39 @@
+<Project>
+  <!-- dotnet build -t:MxuiCleanOtherTargets
+       Every platform, configuration and render mode has its own output and intermediate directory, so switching the
+       target leaves the previous ones behind, and Clean only knows the selected one. This deletes the others.
+       Only directories that this SDK names itself are deleted, and each one is listed. -->
+  <Target Name="MxuiCleanOtherTargets" DependsOnTargets="MxuiValidateSingleProject">
+    <PropertyGroup>
+      <_MxuiCleanVariant>$(_MxuiFrameworkDirectory)$(_MxuiWasmCompilationDirectory)$(_MxuiVulkanDirectory)</_MxuiCleanVariant>
+      <_MxuiCleanOutput Condition="'$(MxuiUseSdkOutputPaths)' != 'false'">true</_MxuiCleanOutput>
+    </PropertyGroup>
+    <ItemGroup>
+      <_MxuiCleanPlatform Include="WinForms;WinUI;GTK3;GTK4;Android;iOS;macOS;Wasm;HarmonyOS;LinuxDrm" />
+      <_MxuiCleanConfiguration Include="$(Configurations)" />
+      <_MxuiCleanMode Include="Software;NativeGpu;SkiaSoftware;SkiaGpu;Dom" />
+      <_MxuiCleanHost Include="@(_MxuiCleanPlatform)" Mode="%(_MxuiCleanMode.Identity)" />
+      <_MxuiCleanTarget Include="@(_MxuiCleanHost)" Configuration="%(_MxuiCleanConfiguration.Identity)" />
+      <!-- obj: platform/mode/[variant/]configuration. -->
+      <_MxuiCleanCandidate Include="$(_MxuiIntermediateRoot)%(_MxuiCleanHost.Identity)/%(_MxuiCleanHost.Mode)"
+                           Condition="'%(_MxuiCleanHost.Identity)|%(_MxuiCleanHost.Mode)' != '$(MxuiPlatform)|$(MxuiRenderMode)'" />
+      <_MxuiCleanCandidate Include="$(_MxuiIntermediateRoot)$(MxuiPlatform)/$(MxuiRenderMode)/$(_MxuiCleanVariant)%(_MxuiCleanConfiguration.Identity)"
+                           Condition="'%(_MxuiCleanConfiguration.Identity)' != '$(Configuration)'" />
+      <!-- bin: platform/configuration/mode. -->
+      <_MxuiCleanCandidate Include="$(MxuiOutputRoot)%(_MxuiCleanTarget.Identity)/%(_MxuiCleanTarget.Configuration)/%(_MxuiCleanTarget.Mode)"
+                           Condition="'$(_MxuiCleanOutput)' == 'true' and '%(_MxuiCleanTarget.Identity)|%(_MxuiCleanTarget.Configuration)|%(_MxuiCleanTarget.Mode)' != '$(MxuiPlatform)|$(Configuration)|$(MxuiRenderMode)'" />
+      <_MxuiCleanDirectory Include="@(_MxuiCleanCandidate)" Condition="Exists('%(Identity)')" />
+      <!-- The directories above them are deleted only when nothing is left, the deepest first. -->
+      <_MxuiCleanConfigurationRoot Include="$(MxuiOutputRoot)%(_MxuiCleanTarget.Identity)/%(_MxuiCleanTarget.Configuration)" Condition="'$(_MxuiCleanOutput)' == 'true'" />
+      <_MxuiCleanPlatformRoot Include="@(_MxuiCleanPlatform->'$(_MxuiIntermediateRoot)%(Identity)')" />
+      <_MxuiCleanPlatformRoot Include="@(_MxuiCleanPlatform->'$(MxuiOutputRoot)%(Identity)')" Condition="'$(_MxuiCleanOutput)' == 'true'" />
+    </ItemGroup>
+    <RemoveDir Directories="@(_MxuiCleanDirectory)" />
+    <Message Importance="high" Text="Deleted %(_MxuiCleanDirectory.Identity)" Condition="'@(_MxuiCleanDirectory)' != ''" />
+    <Message Importance="high" Text="Kept $(MxuiPlatform) $(Configuration) $(MxuiRenderMode); there was nothing else to delete." Condition="'@(_MxuiCleanDirectory)' == ''" />
+    <ItemGroup><_MxuiCleanEmpty Include="@(_MxuiCleanConfigurationRoot)" Condition="Exists('%(Identity)') and '$([System.IO.Directory]::GetDirectories(`%(Identity)`).Length)$([System.IO.Directory]::GetFiles(`%(Identity)`).Length)' == '00'" /></ItemGroup>
+    <RemoveDir Directories="@(_MxuiCleanEmpty)" />
+    <ItemGroup><_MxuiCleanEmptyPlatform Include="@(_MxuiCleanPlatformRoot)" Condition="Exists('%(Identity)') and '$([System.IO.Directory]::GetDirectories(`%(Identity)`).Length)$([System.IO.Directory]::GetFiles(`%(Identity)`).Length)' == '00'" /></ItemGroup>
+    <RemoveDir Directories="@(_MxuiCleanEmptyPlatform)" />
+  </Target>
+</Project>

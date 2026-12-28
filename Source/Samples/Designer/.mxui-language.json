@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "designer": {
+    "documents": [
+      { "theme": "DesignerThemeSampleCore/Themes/ButtonTheme.mxaml", "template": "DesignerThemeSampleCore/Themes/ButtonTemplate.mxaml", "css": "DesignerThemeSampleCore/Themes/ButtonStyles.mxcss", "selector": "DrawingButton.designed" },
+      { "theme": "DesignerThemeSampleCore/Themes/LayoutTheme.mxaml", "template": "DesignerThemeSampleCore/Themes/LayoutTemplate.mxaml", "css": "DesignerThemeSampleCore/Themes/LayoutStyles.mxcss", "selector": "DrawingButton.layout-designed" },
+      { "theme": "DesignerThemeSampleCore/Themes/BindingTheme.mxaml", "template": "DesignerThemeSampleCore/Themes/BindingTemplate.mxaml", "css": "DesignerThemeSampleCore/Themes/BindingStyles.mxcss", "selector": "DrawingButton.binding-designed" },
+      { "theme": "DesignerThemeSampleCore/Themes/DictionaryTheme.mxaml", "css": "DesignerThemeSampleCore/Themes/DictionaryStyles.mxcss", "selector": "DrawingButton.dictionary-designed" },
+      { "theme": "DesignerThemeSampleCore/Themes/AdvancedTheme.mxaml", "css": "DesignerThemeSampleCore/Themes/AdvancedStyles.mxcss", "selector": "DrawingTextBox.advanced-designed" },
+      { "theme": "DesignerThemeSampleCore/Themes/MotionTheme.mxaml", "css": "DesignerThemeSampleCore/Themes/MotionStyles.mxcss", "selector": "DrawingButton.motion-designed" }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+<DrawingUserControl xmlns="http://www.microsugar.com/mxui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    x:Class="MxuiProject.Views.MainView">
+  <DrawingStack Spacing="12" Margin="24">
+    <DrawingTextBlock Text="Welcome to MxuiProject" FontSize="28" />
+    <DrawingTextBlock Text="Edit this MXAML file to build your application." />
+  </DrawingStack>
+</DrawingUserControl>

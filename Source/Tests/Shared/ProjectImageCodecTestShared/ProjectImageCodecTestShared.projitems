@@ -1,0 +1,9 @@
+<Project>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)PlatformImageCodecContract.cs" Link="TestSupport/PlatformImageCodecContract.cs" />
+    <None Include="$(MSBuildThisFileDirectory)animation.webp" Link="assets/image-codec-animation.webp" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../../../Core/Mxui.Imaging/Mxui.Imaging.csproj" />
+    <!-- Reference results and sample files only; the product does not use this package. -->
+    <PackageReference Include="Sdcb.SimdCodecs" />
+  </ItemGroup>
+</Project>

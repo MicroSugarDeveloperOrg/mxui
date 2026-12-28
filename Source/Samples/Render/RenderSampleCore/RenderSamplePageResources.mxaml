@@ -1,0 +1,16 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources"
+                    xmlns:d="using:MicroSugar.Mxui.DrawControls"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="PageButtonBase" TargetType="d:DrawingButton">
+    <Setter Property="Background" Value="{DynamicResource sample.page-accent}" />
+    <Setter Property="Foreground" Value="White" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <d:DrawingButtonPresenter Background="{TemplateBinding Background}"
+                                  BorderBrush="{TemplateBinding BorderBrush}"
+                                  BorderThickness="{TemplateBinding BorderThickness}"
+                                  CornerRadius="{TemplateBinding CornerRadius}" />
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+</ResourceDictionary>

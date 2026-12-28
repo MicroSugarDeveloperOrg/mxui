@@ -1,0 +1,22 @@
+<Window xmlns="using:MicroSugar.Mxui" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:r="urn:mxui:render"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vm="using:MicroSugar.Mxui.RenderSample.ViewModels"
+    x:DataType="vm:WidgetContentModel" x:Class="MicroSugar.Mxui.RenderSample.Views.Windows.ShapedWidgetWindow"
+    Title="Mxui 异形挂件" Width="360" Height="300" WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="True" StartPosition="CenterScreen">
+  <r:DrawingContentView>
+    <d:DrawingScene x:Name="WidgetScene" Background="{DynamicResource antd.fill-tertiary}">
+      <d:DrawingGrid>
+      <d:DrawingPathShape Data="{Binding ShapeGeometry}" Fill="{DynamicResource antd.primary}" Stretch="Fill" DrawingWindow.InputGeometry="{Binding InputRegion}" />
+      <d:DrawingImageView Source="{Binding BackgroundImage}" Stretch="{Binding ImageStretch}" DrawingWindow.ImageAlphaThreshold="{Binding AlphaThreshold}" IsDecorative="True" />
+      <d:DrawingStack Margin="70,32,70,30" Spacing="8">
+        <d:DrawingBorder x:Name="DragHeader" DrawingWindow.ChromeRole="Drag" Classes="widget-drag" Background="{DynamicResource antd.fill}" Padding="8">
+          <d:DrawingTextBlock Text="拖动这里" HorizontalAlignment="Center" />
+        </d:DrawingBorder>
+        <d:DrawingButton Content="点击计数" Command="{Binding IncrementCommand}" />
+        <d:DrawingTextBlock Text="{Binding Counter}" HorizontalAlignment="Center" />
+        <d:DrawingTextBox Text="可输入文字" Height="36" />
+        <d:DrawingButton Content="关闭 ×" Command="{Binding CloseCommand}" Classes="text" />
+      </d:DrawingStack>
+      </d:DrawingGrid>
+    </d:DrawingScene>
+  </r:DrawingContentView>
+</Window>

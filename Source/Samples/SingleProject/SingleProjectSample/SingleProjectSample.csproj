@@ -1,0 +1,51 @@
+<Project>
+	<PropertyGroup>
+		<MxuiSourceRoot>$(MSBuildThisFileDirectory)../../../../</MxuiSourceRoot>
+	</PropertyGroup>
+	<Import Project="$(MxuiSourceRoot)/Source/Tools/Mxui.Sdk/Sdk/Sdk.props" />
+	<Import Project="../../Shared/WasmBranding/WasmBranding.targets" Condition="'$(MxuiPlatform)' == 'Wasm'" />
+	<PropertyGroup>
+		<!-- VS selects its C# project system before evaluating imports. Expose the
+         SDK-selected framework here as well when importing this SDK by path. -->
+		<TargetFramework>$(_MxuiExpectedFramework)</TargetFramework>
+		<RootNamespace>MxuiSingleApp</RootNamespace>
+		<MxuiUseSdkOutputPaths Condition="'$(MxuiOutputRoot)' == ''">false</MxuiUseSdkOutputPaths>
+		<ApplicationId>com.microsugar.singleproject</ApplicationId>
+		<MxuiEnableHotReload Condition="'$(Configuration)' == 'Debug' and '$(PublishAot)' != 'true' and '$(RunAOTCompilation)' != 'true'">true</MxuiEnableHotReload>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../../Gallery/GallerySampleCore/GallerySampleCore.csproj" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(MxuiPlatform)' == 'Wasm'">
+        <Content Include="../../Sample/SampleCore/Assets/mxui-tray.png"
+                 Link="wwwroot/assets/mxui-tray.png"
+                 ContentRoot="$(MSBuildThisFileDirectory)../../Sample/SampleCore/Assets/"
+                 CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+	<PropertyGroup Condition="'$(MxuiPlatform)' == 'macOS'"><CodesignEntitlements>Platforms/macOS/Entitlements.plist</CodesignEntitlements></PropertyGroup>
+	<ItemGroup Condition="'$(MxuiPlatform)' == 'macOS'">
+		<ImageAsset Include="../../Shared/Branding/MacAssets.xcassets/AppIcon.appiconset/*" Link="Assets.xcassets/AppIcon.appiconset/%(Filename)%(Extension)" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(MxuiPlatform)' == 'iOS'">
+		<ImageAsset Include="../../Shared/Branding/Assets.xcassets/AppIcon.appiconset/*" Link="Assets.xcassets/AppIcon.appiconset/%(Filename)%(Extension)" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(MxuiPlatform)' == 'Android'">
+		<AndroidResource Include="../../Shared/Branding/Android/**/*" Link="Platforms/Android/Resources/%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(MxuiPlatform)' == 'GTK3' or '$(MxuiPlatform)' == 'GTK4'">
+		<None Include="../../Shared/Branding/mxui-app.png" Link="share/icons/hicolor/256x256/apps/mxui-app.png" CopyToOutputDirectory="PreserveNewest" />
+		<None Update="com.microsugar.singleproject.desktop" TargetPath="share/applications/com.microsugar.singleproject.desktop" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+	<PropertyGroup Condition="'$(MxuiPlatform)' == 'WinForms' or '$(MxuiPlatform)' == 'WinUI'">
+		<ApplicationIcon>../../Shared/Branding/mxui-app.ico</ApplicationIcon>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(MxuiPlatform)' == 'WinForms' or '$(MxuiPlatform)' == 'WinUI'">
+		<None Include="../../Shared/Branding/mxui-app.ico" Link="assets/mxui-app.ico" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+	<!-- Keep PublishAot local to the executable so .NET Standard project references restore normally. -->
+	<Import Project="$(MxuiSourceRoot)/Build/Directory.Publish.aot.targets" Condition="('$(MxuiPlatform)' == 'WinUI' or '$(MxuiPlatform)' == 'GTK3' or '$(MxuiPlatform)' == 'GTK4') and '$(MxuiPublishNativeAot)' == 'true'" />
+	<PropertyGroup Condition="'$(MxuiUseSdkOutputPaths)' == 'false'">
+		<OutputPath>$(MxuiSourceRoot)/Binary/samples/$(MSBuildProjectName)/$(Configuration)/$(MxuiPlatform)/$(MxuiRenderMode)/$(_MxuiWasmCompilationDirectory)$(_MxuiVulkanDirectory)</OutputPath>
+	</PropertyGroup>
+	<Import Project="$(MxuiSourceRoot)/Source/Tools/Mxui.Sdk/Sdk/Sdk.targets" />
+</Project>

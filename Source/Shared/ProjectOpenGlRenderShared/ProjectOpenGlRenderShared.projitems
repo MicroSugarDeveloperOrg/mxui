@@ -1,0 +1,30 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>6cb1d8f1-cc3b-4c14-9341-e6b3963affbc</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>ProjectOpenGlRenderShared</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)GlApi.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GlInteropLifetimes.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GlBorrowedState.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GlScene3DShaders.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GlTrianglePipeline.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GlTriangleDevice.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)NativeGlSharedContext.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)NativeGlSharedContext.Glx.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GlBackgroundTriangleRenderer.cs" />
+    <Compile Condition="'$(GlSupportOnly)' != 'true'" Include="$(MSBuildThisFileDirectory)OpenGlDrawingBackend.Triangles.cs" />
+    <Compile Condition="'$(GlSupportOnly)' != 'true'" Include="$(MSBuildThisFileDirectory)GlShaders.cs" />
+    <Compile Condition="'$(GlSupportOnly)' != 'true'" Include="$(MSBuildThisFileDirectory)../ProjectRenderShared/TextureCache.cs" />
+    <Compile Condition="'$(GlSupportOnly)' != 'true'" Include="$(MSBuildThisFileDirectory)OpenGlDrawingBackend.cs" />
+    <Compile Condition="'$(GlSupportOnly)' != 'true'" Include="$(MSBuildThisFileDirectory)OpenGlDrawingSession.cs" />
+    <Compile Condition="'$(GlSupportOnly)' != 'true'" Include="$(MSBuildThisFileDirectory)OpenGlDrawingSession.Effects.cs" />
+    <Compile Condition="'$(GlSupportOnly)' != 'true'" Include="$(MSBuildThisFileDirectory)OpenGlDrawingSession.Projection.cs" />
+    <Compile Condition="'$(GlSupportOnly)' != 'true'" Include="$(MSBuildThisFileDirectory)OpenGlDrawingSession.BlendLayer.cs" />
+    <Compile Condition="'$(GlSupportOnly)' != 'true'" Include="$(MSBuildThisFileDirectory)OpenGlDrawingSession.CachedLayer.cs" />
+    <Compile Condition="'$(GlSupportOnly)' != 'true'" Include="$(MSBuildThisFileDirectory)IOpenGlTextRasterizer.cs" />
+  </ItemGroup>
+</Project>

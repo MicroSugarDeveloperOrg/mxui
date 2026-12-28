@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<IsPackable>false</IsPackable>
+		<AssemblyName>IndependentTemplates</AssemblyName>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../../Core/DrawControls/DrawControls.csproj" />
+	</ItemGroup>
+	<Target Name="RejectFrameworkSkinReferences" AfterTargets="ResolveReferences">
+		<ItemGroup>
+			<UnexpectedSkin Include="@(ReferencePath)" Condition="$([System.String]::Copy('%(ReferencePath.Filename)').EndsWith('.Styles'))" />
+		</ItemGroup>
+		<Error Condition="'@(UnexpectedSkin)' != ''" Text="Independent templates must not reference framework skin assemblies: @(UnexpectedSkin)" />
+	</Target>
+</Project>

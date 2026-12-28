@@ -1,0 +1,432 @@
+# HarmonyOS 5.0 (API 12+) C-ABI allowlist for Mxui.HarmonyOS.Native, the functions that the foundation uses.
+# Optional libraries keep their own abi.tsv next to their project.
+# Format: library symbol result [param ...]
+# Types: v=void, b=bool(u8), i=int32_t, u=uint32_t, l=int64_t, q=uint64_t, f=float, d=double, p=pointer/handle
+# Variadic functions (e.g. OH_NativeWindow_NativeWindowHandleOpt) and functions passing structs
+# by value (e.g. OH_NativeWindow_NativeWindowFlushBuffer with Region) are declared manually in C#.
+
+# libace_ndk.z.so — ArkUI native interface, NodeContent, XComponent, Accessibility
+ace_ndk OH_ArkUI_QueryModuleInterfaceByName p i p
+ace_ndk OH_ArkUI_NodeContent_AddNode i p p
+ace_ndk OH_ArkUI_NodeContent_RemoveNode i p p
+ace_ndk OH_ArkUI_DrawableDescriptor_CreateFromPixelMap p p
+ace_ndk OH_ArkUI_DrawableDescriptor_Dispose v p
+image_source OH_ImageSourceNative_CreateFromData i p p p
+image_source OH_ImageSourceNative_CreatePixelmap i p p p
+image_source OH_ImageSourceNative_Release i p
+image_source OH_DecodingOptions_Create i p
+image_source OH_DecodingOptions_Release i p
+image_source OH_DecodingOptions_SetPixelFormat i p i
+image_source OH_DecodingOptions_SetDesiredSize i p p
+image_source OH_DecodingOptions_SetDesiredDynamicRange i p i
+# API 20
+image_source OH_DecodingOptions_SetDesiredColorSpace i p i
+image_source OH_ImageSourceNative_GetImageInfo i p i p
+image_source OH_ImageSourceInfo_Create i p
+image_source OH_ImageSourceInfo_GetWidth i p p
+image_source OH_ImageSourceInfo_GetHeight i p p
+image_source OH_ImageSourceInfo_Release i p
+pixelmap OH_PixelmapNative_Release i p
+pixelmap OH_PixelmapNative_Destroy i p
+pixelmap OH_PixelmapNative_ReadPixels i p p p
+pixelmap OH_PixelmapNative_GetImageInfo i p p
+pixelmap OH_PixelmapImageInfo_Create i p
+pixelmap OH_PixelmapImageInfo_GetWidth i p p
+pixelmap OH_PixelmapImageInfo_GetHeight i p p
+pixelmap OH_PixelmapImageInfo_GetPixelFormat i p p
+pixelmap OH_PixelmapImageInfo_GetAlphaType i p p
+pixelmap OH_PixelmapImageInfo_Release i p
+image_packer OH_PackingOptions_Create i p
+image_packer OH_PackingOptions_SetMimeType i p p
+image_packer OH_PackingOptions_SetQuality i p u
+image_packer OH_PackingOptions_Release i p
+image_packer OH_ImagePackerNative_Create i p
+image_packer OH_ImagePackerNative_PackToDataFromPixelmap i p p p p p
+image_packer OH_ImagePackerNative_Release i p
+# Files of the HAP's rawfile folder
+rawfile OH_ResourceManager_InitNativeResourceManager p p p
+rawfile OH_ResourceManager_ReleaseNativeResourceManager v p
+rawfile OH_ResourceManager_OpenRawFile64 p p p
+rawfile OH_ResourceManager_GetRawFileSize64 l p
+rawfile OH_ResourceManager_ReadRawFile64 l p p l
+rawfile OH_ResourceManager_CloseRawFile64 v p
+ace_ndk OH_ArkUI_NodeEvent_GetEventType i p
+ace_ndk OH_ArkUI_NodeEvent_GetTargetId i p
+ace_ndk OH_ArkUI_NodeEvent_GetNodeHandle p p
+ace_ndk OH_ArkUI_NodeEvent_GetStringAsyncEvent p p
+ace_ndk OH_ArkUI_NodeEvent_GetTextChangeEvent p p
+ace_ndk OH_ArkUI_NodeEvent_SetReturnNumberValue i p p i
+ace_ndk OH_ArkUI_NodeEvent_GetUserData p p
+ace_ndk OH_NativeXComponent_GetXComponentSize i p p p p
+ace_ndk OH_NativeXComponent_GetNativeXComponent p p
+ace_ndk OH_NativeXComponent_RegisterCallback i p p
+ace_ndk OH_NativeXComponent_GetTouchEvent i p p p
+ace_ndk OH_NativeXComponent_GetMouseEvent i p p p
+deviceinfo OH_GetSdkApiVersion i
+ace_ndk OH_NativeXComponent_GetTouchEventSourceType i p i p
+ace_ndk OH_NativeXComponent_GetTouchPointToolType i p u p
+ace_ndk OH_NativeXComponent_GetTouchPointTiltX i p u p
+ace_ndk OH_NativeXComponent_GetTouchPointTiltY i p u p
+ace_ndk OH_NativeXComponent_RegisterMouseEventCallback i p p
+ace_ndk OH_NativeXComponent_RegisterUIInputEventCallback i p p i
+ace_ndk OH_NativeXComponent_RegisterKeyEventCallback i p p
+ace_ndk OH_NativeXComponent_RegisterKeyEventCallbackWithResult i p p
+ace_ndk OH_NativeXComponent_GetKeyEvent i p p
+ace_ndk OH_NativeXComponent_GetKeyEventAction i p p
+ace_ndk OH_NativeXComponent_GetKeyEventCode i p p
+ace_ndk OH_NativeXComponent_GetKeyEventModifierKeyStates i p p
+ace_ndk OH_NativeXComponent_GetExtraMouseEventInfo i p p
+ace_ndk OH_NativeXComponent_GetMouseEventModifierKeyStates i p p
+ace_ndk OH_ArkUI_NodeEvent_GetInputEvent p p
+ace_ndk OH_ArkUI_KeyEvent_GetType i p
+ace_ndk OH_ArkUI_KeyEvent_GetKeyCode i p
+ace_ndk OH_ArkUI_KeyEvent_GetUnicode u p
+ace_ndk OH_ArkUI_UIInputEvent_GetPressedKeys i p p p
+ace_ndk OH_ArkUI_KeyEvent_SetConsumed v p b
+ace_ndk OH_ArkUI_UIInputEvent_GetModifierKeyStates i p p
+ace_ndk OH_ArkUI_UIInputEvent_GetEventTime l p
+ace_ndk OH_ArkUI_PointerEvent_GetX f p
+ace_ndk OH_ArkUI_PointerEvent_GetY f p
+ace_ndk OH_ArkUI_PointerEvent_GetTiltX f p u
+ace_ndk OH_ArkUI_PointerEvent_GetTiltY f p u
+ace_ndk OH_ArkUI_AxisEvent_GetVerticalAxisValue d p
+ace_ndk OH_ArkUI_AxisEvent_GetHorizontalAxisValue d p
+ace_ndk OH_NativeXComponent_GetNativeAccessibilityProvider i p p
+ace_ndk OH_ArkUI_AccessibilityProviderRegisterCallback i p p
+ace_ndk OH_ArkUI_AccessibilityProviderRegisterCallbackWithInstance i p p p
+ace_ndk OH_ArkUI_AddAndGetAccessibilityElementInfo p p
+ace_ndk OH_ArkUI_CreateAccessibilityElementInfo p
+ace_ndk OH_ArkUI_DestoryAccessibilityElementInfo v p
+ace_ndk OH_ArkUI_CreateAccessibilityEventInfo p
+ace_ndk OH_ArkUI_DestoryAccessibilityEventInfo v p
+ace_ndk OH_ArkUI_AccessibilityEventSetEventType i p i
+ace_ndk OH_ArkUI_AccessibilityEventSetElementInfo i p p
+ace_ndk OH_ArkUI_AccessibilityEventSetTextAnnouncedForAccessibility i p p
+ace_ndk OH_ArkUI_SendAccessibilityAsyncEvent v p p p
+ace_ndk OH_ArkUI_FindAccessibilityActionArgumentByKey i p p p
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetElementId i p i
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetParentId i p i
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetSelectedTextStart i p i
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetSelectedTextEnd i p i
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetItemCount i p i
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetCurrentItemIndex i p i
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetScreenRect i p p
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetComponentType i p p
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetContents i p p
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetHintText i p p
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetAccessibilityText i p p
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetAccessibilityDescription i p p
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetRangeInfo i p p
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetGridInfo i p p
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetGridItemInfo i p p
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetCheckable i p b
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetChecked i p b
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetFocusable i p b
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetFocused i p b
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetVisible i p b
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetAccessibilityFocused i p b
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetSelected i p b
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetClickable i p b
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetEnabled i p b
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetIsPassword i p b
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetScrollable i p b
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetEditable i p b
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetChildNodeIds i p i p
+ace_ndk OH_ArkUI_AccessibilityElementInfoSetOperationActions i p i p
+
+# libnative_window.so — OHNativeWindow reference counting & buffer queue
+native_buffer OH_NativeBuffer_FromNativeWindowBuffer i p p
+native_buffer OH_NativeBuffer_GetSeqNum u p
+native_buffer OH_NativeBuffer_GetConfig v p p
+native_buffer OH_NativeBuffer_Map i p p
+native_buffer OH_NativeBuffer_Unmap i p
+native_window OH_NativeWindow_NativeObjectReference i p
+native_window OH_NativeWindow_NativeObjectUnreference i p
+native_window OH_NativeWindow_NativeWindowRequestBuffer i p p p
+native_window OH_NativeWindow_NativeWindowAbortBuffer i p p
+native_window OH_NativeWindow_GetBufferHandleFromNative p p
+
+# libnative_vsync.so — OH_NativeVSync frame clock
+native_vsync OH_NativeVSync_Create p p u
+native_vsync OH_NativeVSync_RequestFrame i p p p
+native_vsync OH_NativeVSync_GetPeriod i p p
+native_vsync OH_NativeVSync_Destroy v p
+
+# libnative_drawing.so — OH_Drawing bitmap, canvas, font collection, typography
+native_drawing OH_Drawing_BitmapCreateFromPixels p p p u
+native_drawing OH_Drawing_SetTypographyTextMaxLines v p i
+native_drawing OH_Drawing_SetTypographyTextAlign v p i
+native_drawing OH_Drawing_SetTypographyTextDirection v p i
+native_drawing OH_Drawing_SetTypographyTextEllipsis v p p
+native_drawing OH_Drawing_TypographyGetLineCount p p
+native_drawing OH_Drawing_TypographyGetLineHeight d p i
+native_drawing OH_Drawing_TypographyGetLineWidth d p i
+native_drawing OH_Drawing_TypographyGetAlphabeticBaseline d p
+native_drawing OH_Drawing_TypographyGetLineMetricsAt b p i p
+native_drawing OH_Drawing_TypographyDidExceedMaxLines b p
+native_drawing OH_Drawing_TypographyGetRectsForRange p p p p i i
+native_drawing OH_Drawing_GetLeftFromTextBox f p i
+native_drawing OH_Drawing_GetRightFromTextBox f p i
+native_drawing OH_Drawing_GetTopFromTextBox f p i
+native_drawing OH_Drawing_GetBottomFromTextBox f p i
+native_drawing OH_Drawing_GetTextDirectionFromTextBox i p i
+native_drawing OH_Drawing_GetSizeOfTextBox p p
+native_drawing OH_Drawing_TypographyDestroyTextBox v p
+native_drawing OH_Drawing_TypographyGetGlyphPositionAtCoordinate p p d d
+native_drawing OH_Drawing_GetPositionFromPositionAndAffinity p p
+native_drawing OH_Drawing_GetAffinityFromPositionAndAffinity i p
+native_drawing OH_Drawing_DestroyPositionAndAffinity v p
+native_drawing OH_Drawing_SetTextStyleFontWeight v p i
+native_drawing OH_Drawing_SetTextStyleFontFamilies v p i p
+native_drawing OH_Drawing_SetTextStyleFontStyle v p i
+native_drawing OH_Drawing_SetTextStyleLetterSpacing v p d
+native_drawing OH_Drawing_BitmapCreate p
+native_drawing OH_Drawing_BitmapDestroy v p
+native_drawing OH_Drawing_BitmapBuild v p u u p
+native_drawing OH_Drawing_BitmapGetPixels p p
+native_drawing OH_Drawing_CanvasCreate p
+native_drawing OH_Drawing_CanvasDestroy v p
+native_drawing OH_Drawing_CanvasBind v p p
+native_drawing OH_Drawing_CanvasClear v p u
+native_drawing OH_Drawing_CanvasSaveLayer v p p p
+native_drawing OH_Drawing_CanvasGetTotalMatrix v p p
+native_drawing OH_Drawing_MatrixGetAll i p p
+native_drawing OH_Drawing_CanvasGetLocalClipBounds v p p
+native_drawing OH_Drawing_CanvasDrawBitmap v p p f f
+native_drawing OH_Drawing_RectGetLeft f p
+native_drawing OH_Drawing_RectGetTop f p
+native_drawing OH_Drawing_RectGetRight f p
+native_drawing OH_Drawing_RectGetBottom f p
+native_drawing OH_Drawing_BrushSetAlpha v p b
+native_drawing OH_Drawing_BrushSetBlendMode v p i
+native_drawing OH_Drawing_FilterCreate p
+native_drawing OH_Drawing_FilterDestroy v p
+native_drawing OH_Drawing_FilterSetImageFilter v p p
+native_drawing OH_Drawing_FilterSetColorFilter v p p
+native_drawing OH_Drawing_BrushSetFilter v p p
+native_drawing OH_Drawing_ImageFilterCreateBlur p f f i p
+native_drawing OH_Drawing_ImageFilterDestroy v p
+native_drawing OH_Drawing_ColorFilterCreateBlendMode p u i
+native_drawing OH_Drawing_ColorFilterDestroy v p
+native_drawing OH_Drawing_CreateFontCollection p
+native_drawing OH_Drawing_CreateSharedFontCollection p
+native_drawing OH_Drawing_DestroyFontCollection v p
+native_drawing OH_Drawing_CreateTypographyHandler p p p
+native_drawing OH_Drawing_DestroyTypographyHandler v p
+native_drawing OH_Drawing_CreateTypography p p
+native_drawing OH_Drawing_DestroyTypography v p
+native_drawing OH_Drawing_TypographyLayout v p d
+native_drawing OH_Drawing_TypographyPaint v p p d d
+native_drawing OH_Drawing_TypographyUpdateFontColor v p u
+native_drawing OH_Drawing_CreateTypographyStyle p
+native_drawing OH_Drawing_DestroyTypographyStyle v p
+native_drawing OH_Drawing_CreateTextStyle p
+native_drawing OH_Drawing_DestroyTextStyle v p
+native_drawing OH_Drawing_SetTextStyleFontSize v p d
+native_drawing OH_Drawing_SetTextStyleColor v p u
+native_drawing OH_Drawing_TypographyHandlerPushTextStyle v p p
+native_drawing OH_Drawing_TypographyHandlerPopTextStyle v p
+native_drawing OH_Drawing_TypographyHandlerAddText v p p
+native_drawing OH_Drawing_TypographyGetHeight d p
+native_drawing OH_Drawing_TypographyGetMaxWidth d p
+native_drawing OH_Drawing_TypographyGetLongestLine d p
+
+# libnative_drawing.so — 2D canvas state, transform, clip, brush, pen, rect
+native_drawing OH_Drawing_CanvasSave v p
+native_drawing OH_Drawing_CanvasRestore v p
+native_drawing OH_Drawing_CanvasTranslate v p f f
+native_drawing OH_Drawing_CanvasScale v p f f
+native_drawing OH_Drawing_CanvasClipRect v p p i b
+native_drawing OH_Drawing_CanvasDrawRect v p p
+native_drawing OH_Drawing_CanvasAttachBrush v p p
+native_drawing OH_Drawing_CanvasDetachBrush v p
+native_drawing OH_Drawing_CanvasAttachPen v p p
+native_drawing OH_Drawing_CanvasDetachPen v p
+native_drawing OH_Drawing_BrushCreate p
+native_drawing OH_Drawing_BrushDestroy v p
+native_drawing OH_Drawing_BrushSetColor v p u
+native_drawing OH_Drawing_PenCreate p
+native_drawing OH_Drawing_PenDestroy v p
+native_drawing OH_Drawing_PenSetColor v p u
+native_drawing OH_Drawing_PenSetWidth v p f
+native_drawing OH_Drawing_PenSetCap v p i
+native_drawing OH_Drawing_PenSetJoin v p i
+native_drawing OH_Drawing_PenSetMiterLimit v p f
+native_drawing OH_Drawing_PenSetPathEffect v p p
+native_drawing OH_Drawing_CreateDashPathEffect p p i f
+native_drawing OH_Drawing_PathEffectDestroy v p
+native_drawing OH_Drawing_RectCreate p f f f f
+native_drawing OH_Drawing_RectDestroy v p
+native_drawing OH_Drawing_PointCreate p f f
+native_drawing OH_Drawing_PointDestroy v p
+native_drawing OH_Drawing_RoundRectCreate p p f f
+native_drawing OH_Drawing_RoundRectDestroy v p
+native_drawing OH_Drawing_PathCreate p
+native_drawing OH_Drawing_PathDestroy v p
+native_drawing OH_Drawing_PathMoveTo v p f f
+native_drawing OH_Drawing_PathLineTo v p f f
+native_drawing OH_Drawing_PathQuadTo v p f f f f
+native_drawing OH_Drawing_PathCubicTo v p f f f f f f
+native_drawing OH_Drawing_PathClose v p
+native_drawing OH_Drawing_PathSetFillType v p i
+native_drawing OH_Drawing_BrushSetAntiAlias v p b
+native_drawing OH_Drawing_BrushSetShaderEffect v p p
+native_drawing OH_Drawing_PenSetAntiAlias v p b
+native_drawing OH_Drawing_PenSetShaderEffect v p p
+native_drawing OH_Drawing_ShaderEffectCreateLinearGradient p p p p p u i
+native_drawing OH_Drawing_ShaderEffectCreateRadialGradient p p f p p u i
+native_drawing OH_Drawing_ShaderEffectDestroy v p
+native_drawing OH_Drawing_MatrixCreate p
+native_drawing OH_Drawing_MatrixDestroy v p
+native_drawing OH_Drawing_MatrixSetMatrix v p f f f f f f f f f
+native_drawing OH_Drawing_SamplingOptionsCreate p i i
+native_drawing OH_Drawing_SamplingOptionsDestroy v p
+native_drawing OH_Drawing_CanvasDrawLine v p f f f f
+native_drawing OH_Drawing_CanvasDrawOval v p p
+native_drawing OH_Drawing_CanvasDrawRoundRect v p p
+native_drawing OH_Drawing_CanvasClipRoundRect v p p i b
+native_drawing OH_Drawing_CanvasDrawPath v p p
+native_drawing OH_Drawing_CanvasClipPath v p p i b
+native_drawing OH_Drawing_CanvasConcatMatrix v p p
+native_drawing OH_Drawing_CanvasDrawBitmapRect v p p p p p
+# Fonts. Functions that take a font style pass a struct by value and are declared manually.
+native_drawing OH_Drawing_RegisterFontBuffer u p p p q
+native_drawing OH_Drawing_TextStyleAddFontFeature v p p i
+native_drawing OH_Drawing_FontMgrCreate p
+native_drawing OH_Drawing_FontMgrGetFamilyCount i p
+native_drawing OH_Drawing_FontMgrGetFamilyName p p i
+native_drawing OH_Drawing_FontMgrDestroyFamilyName v p
+native_drawing OH_Drawing_FontMgrMatchFamily p p p
+native_drawing OH_Drawing_FontMgrDestroyFontStyleSet v p
+native_drawing OH_Drawing_TypefaceCreateDefault p
+native_drawing OH_Drawing_TypefaceCreateFromStream p p i
+native_drawing OH_Drawing_TypefaceDestroy v p
+native_drawing OH_Drawing_MemoryStreamCreate p p q b
+native_drawing OH_Drawing_FontCreate p
+native_drawing OH_Drawing_FontDestroy v p
+native_drawing OH_Drawing_FontSetTypeface v p p
+native_drawing OH_Drawing_FontTextToGlyphs u p p u i p i
+
+# libEGL.so — EGL 1.4/1.5 context & window surface lifecycle
+egl eglGetDisplay p p
+egl eglInitialize i p p p
+egl eglChooseConfig i p p p i p
+egl eglCreateContext p p p p p
+egl eglDestroyContext i p p
+egl eglCreateWindowSurface p p p p p
+egl eglCreatePbufferSurface p p p p
+egl eglDestroySurface i p p
+egl eglMakeCurrent i p p p p
+egl eglSwapBuffers i p p
+egl eglGetError i
+egl eglQueryString p p i
+egl eglQuerySurface i p p i p
+egl eglGetConfigAttrib i p p i p
+egl eglGetCurrentDisplay p
+egl eglGetCurrentContext p
+egl eglGetCurrentSurface p i
+
+# libohinputmethod.so — HarmonyOS IME C-API (API 12+)
+inputmethod OH_InputMethodController_Attach i p p p
+inputmethod OH_InputMethodController_Detach i p
+inputmethod OH_TextEditorProxy_Create p
+inputmethod OH_TextEditorProxy_Destroy v p
+inputmethod OH_AttachOptions_Create p b
+inputmethod OH_AttachOptions_Destroy v p
+inputmethod OH_CursorInfo_Create p d d d d
+inputmethod OH_CursorInfo_Destroy v p
+inputmethod OH_TextConfig_SetInputType i p i
+inputmethod OH_TextConfig_SetEnterKeyType i p i
+inputmethod OH_TextConfig_SetPreviewTextSupport i p b
+inputmethod OH_TextConfig_SetSelection i p i i
+inputmethod OH_TextConfig_SetWindowId i p i
+inputmethod OH_TextEditorProxy_SetGetTextConfigFunc i p p
+inputmethod OH_TextEditorProxy_SetInsertTextFunc i p p
+inputmethod OH_TextEditorProxy_SetDeleteForwardFunc i p p
+inputmethod OH_TextEditorProxy_SetDeleteBackwardFunc i p p
+inputmethod OH_TextEditorProxy_SetSendKeyboardStatusFunc i p p
+inputmethod OH_TextEditorProxy_SetSendEnterKeyFunc i p p
+inputmethod OH_TextEditorProxy_SetMoveCursorFunc i p p
+inputmethod OH_TextEditorProxy_SetHandleSetSelectionFunc i p p
+inputmethod OH_TextEditorProxy_SetHandleExtendActionFunc i p p
+inputmethod OH_TextEditorProxy_SetGetLeftTextOfCursorFunc i p p
+inputmethod OH_TextEditorProxy_SetGetRightTextOfCursorFunc i p p
+inputmethod OH_TextEditorProxy_SetGetTextIndexAtCursorFunc i p p
+inputmethod OH_TextEditorProxy_SetReceivePrivateCommandFunc i p p
+inputmethod OH_TextEditorProxy_SetSetPreviewTextFunc i p p
+inputmethod OH_TextEditorProxy_SetFinishTextPreviewFunc i p p
+inputmethod OH_InputMethodProxy_ShowKeyboard i p
+inputmethod OH_InputMethodProxy_HideKeyboard i p
+inputmethod OH_InputMethodProxy_NotifySelectionChange i p p q i i
+inputmethod OH_InputMethodProxy_NotifyConfigurationChange i p i i
+inputmethod OH_InputMethodProxy_NotifyCursorUpdate i p p
+
+# libnative_display_manager.so — Display metrics, rotation, foldable mode
+display_manager OH_NativeDisplayManager_GetDefaultDisplayWidth i p
+display_manager OH_NativeDisplayManager_GetDefaultDisplayHeight i p
+display_manager OH_NativeDisplayManager_GetDefaultDisplayDensityDpi i p
+display_manager OH_NativeDisplayManager_GetDefaultDisplayDensityPixels i p
+# The filter is bool (*)(Input_KeyEvent*); returning true drops the key.
+window_manager OH_NativeWindowManager_RegisterKeyEventFilter i i p
+window_manager OH_NativeWindowManager_UnregisterKeyEventFilter i i
+display_manager OH_NativeDisplayManager_GetDefaultDisplayScaledDensity i p
+display_manager OH_NativeDisplayManager_RegisterDisplayChangeListener i p p
+display_manager OH_NativeDisplayManager_UnregisterDisplayChangeListener i u
+display_manager OH_NativeDisplayManager_IsFoldable i
+display_manager OH_NativeDisplayManager_GetFoldDisplayMode i p
+display_manager OH_NativeDisplayManager_RegisterFoldDisplayModeChangeListener i p p
+display_manager OH_NativeDisplayManager_UnregisterFoldDisplayModeChangeListener i u
+
+# Hardware keyboard and user-selected file access (API 12)
+input OH_Input_CreateKeyState p
+input OH_Input_SetKeyCode v p i
+input OH_Input_GetKeyState i p
+input OH_Input_GetKeyPressed i p
+input OH_Input_DestroyKeyState v p
+fileshare OH_FileShare_PersistPermission i p u p p
+fileshare OH_FileShare_ActivatePermission i p u p p
+fileshare OH_FileShare_ReleasePolicyErrorResult v p u
+fileuri OH_FileUri_GetPathFromUri i p u p
+fileuri OH_FileUri_GetUriFromPath i p u p
+
+# arkui/drag_and_drop.h, database/udmf — drags that leave the application
+ace_ndk OH_ArkUI_CreateDragActionWithNode p p
+ace_ndk OH_ArkUI_DragAction_Dispose v p
+ace_ndk OH_ArkUI_DragAction_SetPointerId i p i
+ace_ndk OH_ArkUI_DragAction_SetPixelMaps i p p i
+ace_ndk OH_ArkUI_DragAction_SetTouchPointX i p f
+ace_ndk OH_ArkUI_DragAction_SetTouchPointY i p f
+ace_ndk OH_ArkUI_DragAction_SetData i p p
+ace_ndk OH_ArkUI_DragAction_RegisterStatusListener i p p p
+ace_ndk OH_ArkUI_DragAction_UnregisterStatusListener v p
+ace_ndk OH_ArkUI_DragAndDropInfo_GetDragStatus i p
+ace_ndk OH_ArkUI_DragAndDropInfo_GetDragEvent p p
+ace_ndk OH_ArkUI_DragEvent_GetDragResult i p p
+ace_ndk OH_ArkUI_StartDrag i p
+udmf OH_UdmfData_Create p
+udmf OH_UdmfData_Destroy v p
+udmf OH_UdmfData_AddRecord i p p
+udmf OH_UdmfRecord_Create p
+udmf OH_UdmfRecord_Destroy v p
+udmf OH_UdmfRecord_AddPlainText i p p
+udmf OH_UdmfRecord_AddHtml i p p
+udmf OH_UdmfRecord_AddFileUri i p p
+udmf OH_UdsPlainText_Create p
+udmf OH_UdsPlainText_Destroy v p
+udmf OH_UdsPlainText_SetContent i p p
+udmf OH_UdsHtml_Create p
+udmf OH_UdsHtml_Destroy v p
+udmf OH_UdsHtml_SetContent i p p
+udmf OH_UdsHtml_SetPlainContent i p p
+udmf OH_UdsFileUri_Create p
+udmf OH_UdsFileUri_Destroy v p
+udmf OH_UdsFileUri_SetFileUri i p p
+udmf OH_UdsFileUri_SetFileType i p p
+pixelmap OH_PixelmapNative_CreatePixelmap i p q p p
+pixelmap OH_PixelmapInitializationOptions_Create i p
+pixelmap OH_PixelmapInitializationOptions_SetWidth i p u
+pixelmap OH_PixelmapInitializationOptions_SetHeight i p u
+pixelmap OH_PixelmapInitializationOptions_SetSrcPixelFormat i p i
+pixelmap OH_PixelmapInitializationOptions_SetPixelFormat i p i
+pixelmap OH_PixelmapInitializationOptions_SetAlphaType i p i
+pixelmap OH_PixelmapInitializationOptions_Release i p

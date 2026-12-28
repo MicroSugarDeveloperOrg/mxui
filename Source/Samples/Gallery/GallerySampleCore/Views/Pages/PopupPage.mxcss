@@ -1,0 +1,4 @@
+/* Hosting is configurable by third-party styles; appearance stays with the theme. */
+DrawingComboBox.scene-policy {
+  popup-presentation-mode: Scene;
+}

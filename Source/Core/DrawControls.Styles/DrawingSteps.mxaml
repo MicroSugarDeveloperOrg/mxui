@@ -1,0 +1,66 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingSteps}" TargetType="{x:Type d:DrawingSteps}">
+    <Setter Property="ClipToBounds" Value="False" /><Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="Template"><ControlTemplate><d:DrawingStepsPresenter x:Name="PART_ItemsPresenter" ResponsiveBreakpoint="532" IsUniform="False" ClipToBounds="False" /></ControlTemplate></Setter>
+    <Style Selector="^[Type=Dot] /template/ d|DrawingStepsPresenter"><Setter Property="IsUniform" Value="True" /></Style>
+    <Style Selector="^[Type=Navigation] /template/ d|DrawingStepsPresenter"><Setter Property="IsUniform" Value="True" /></Style>
+    <Style Selector="^[TitlePlacement=Vertical] /template/ d|DrawingStepsPresenter"><Setter Property="IsUniform" Value="True" /></Style>
+    <Style Selector="^:focus-visible /template/ d|DrawingStepsItem[IsCurrent=True] /template/ d|DrawingFocusAdorner#PART_FocusAdorner"><Setter Property="Opacity" Value="1" /></Style>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type d:DrawingStepsItem}" TargetType="{x:Type d:DrawingStepsItem}">
+    <Setter Property="ClipToBounds" Value="False" /><Setter Property="FontSize" Value="{DynamicResource antd.font-size}" /><Setter Property="Foreground" Value="{DynamicResource antd.text}" />
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingStepLayout x:Name="PART_Layout" Orientation="{TemplateBinding Orientation}" TitlePlacement="{TemplateBinding TitlePlacement}" IsLast="{TemplateBinding IsLast}" ClipToBounds="False">
+        <a:AntDesignStepsIndicator x:Name="PART_Indicator" d:DrawingStepLayout.Part="Indicator" Width="32" Height="32" FontSize="14" IsHitTestVisible="False" ClipToBounds="False"
+            Number="{TemplateBinding NumberText}" Icon="{TemplateBinding Icon}" IconTemplate="{TemplateBinding IconTemplate}" Status="{TemplateBinding Status}" Type="{TemplateBinding Type}" Variant="{TemplateBinding Variant}"
+            HasProgress="{TemplateBinding HasProgress}" Progress="{TemplateBinding Progress}" Foreground="{DynamicResource antd.text-disabled}" AccentBrush="{DynamicResource antd.primary}" FillBrush="{DynamicResource antd.fill-tertiary}" BorderBrush="{DynamicResource antd.border}">
+          <a:AntDesignStepsIndicator.Transitions><d:Transitions>
+            <d:BrushTransition Property="AccentBrush" Duration="0:0:0.2" Easing="QuadraticEaseInOut" />
+            <d:BrushTransition Property="Foreground" Duration="0:0:0.2" Easing="QuadraticEaseInOut" />
+            <d:DoubleTransition Property="Progress" Duration="0:0:0.3" Easing="QuadraticEaseInOut" />
+          </d:Transitions></a:AntDesignStepsIndicator.Transitions>
+        </a:AntDesignStepsIndicator>
+        <d:DrawingStack x:Name="PART_Header" d:DrawingStepLayout.Part="Header" Orientation="Horizontal" Spacing="8" IsHitTestVisible="False">
+          <d:DrawingTextBlock x:Name="PART_Title" Text="{TemplateBinding Title}" Foreground="{TemplateBinding Foreground}" FontSize="16" Trimming="CharacterEllipsis" />
+          <d:DrawingTextBlock Text="{TemplateBinding SubTitle}" IsVisible="{TemplateBinding HasSubTitle}" Foreground="{DynamicResource antd.placeholder}" FontSize="14" VerticalAlignment="Center" />
+        </d:DrawingStack>
+        <d:DrawingTextBlock x:Name="PART_Description" d:DrawingStepLayout.Part="Description" Text="{TemplateBinding Description}" IsVisible="{TemplateBinding HasDescription}" Foreground="{DynamicResource antd.placeholder}" Wrapping="Wrap" FontSize="14" IsHitTestVisible="False" />
+        <d:DrawingContentPresenter x:Name="PART_ContentPresenter" d:DrawingStepLayout.Part="Content" IsVisible="{TemplateBinding HasCustomContent}" Foreground="{TemplateBinding Foreground}" />
+        <a:AntDesignStepsConnector x:Name="PART_Connector" d:DrawingStepLayout.Part="Connector" Type="{TemplateBinding Type}" Background="{DynamicResource antd.fill}" IsHitTestVisible="False" ClipToBounds="False">
+          <a:AntDesignStepsConnector.Transitions><d:Transitions><d:BrushTransition Property="Background" Duration="0:0:0.2" Easing="QuadraticEaseInOut" /></d:Transitions></a:AntDesignStepsConnector.Transitions>
+        </a:AntDesignStepsConnector>
+        <d:DrawingBorder x:Name="PART_Underline" IsVisible="False" Height="2" VerticalAlignment="Bottom" Background="{DynamicResource antd.primary}" IsHitTestVisible="False" />
+        <d:DrawingBorder BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="4" IsHitTestVisible="False" />
+        <d:DrawingFocusAdorner x:Name="PART_FocusAdorner" Opacity="0" IsInset="True" Offset="1" BorderThickness="1" BorderBrush="{DynamicResource antd.focus}" CornerRadius="4" />
+      </d:DrawingStepLayout>
+    </ControlTemplate></Setter>
+    <Style Selector="^[Status=Wait]"><Setter Property="Foreground" Value="{DynamicResource antd.placeholder}" /></Style>
+    <Style Selector="^[Status=Error]"><Setter Property="Foreground" Value="{DynamicResource antd.error}" /></Style>
+    <Style Selector="^[Status=Process] /template/ a|AntDesignStepsIndicator"><Setter Property="Foreground" Value="{DynamicResource antd.text-light}" /></Style>
+    <Style Selector="^[Status=Finish] /template/ a|AntDesignStepsIndicator"><Setter Property="Foreground" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^[Status=Error] /template/ a|AntDesignStepsIndicator"><Setter Property="AccentBrush" Value="{DynamicResource antd.error}" /><Setter Property="Foreground" Value="{DynamicResource antd.text-light}" /></Style>
+    <Style Selector="^[Variant=Outlined][Status=Process] /template/ a|AntDesignStepsIndicator"><Setter Property="Foreground" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^[Variant=Outlined][Status=Error] /template/ a|AntDesignStepsIndicator"><Setter Property="Foreground" Value="{DynamicResource antd.error}" /></Style>
+    <Style Selector="^[HasIcon=True][Status=Process] /template/ a|AntDesignStepsIndicator"><Setter Property="Foreground" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^[HasIcon=True][Status=Error] /template/ a|AntDesignStepsIndicator"><Setter Property="Foreground" Value="{DynamicResource antd.error}" /></Style>
+    <Style Selector="^[ConnectorStatus=Finish] /template/ a|AntDesignStepsConnector"><Setter Property="Background" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^[ConnectorStatus=Error] /template/ a|AntDesignStepsConnector"><Setter Property="Background" Value="{DynamicResource antd.error}" /></Style>
+    <Style Selector="^[Size=Small] /template/ a|AntDesignStepsIndicator"><Setter Property="Width" Value="24" /><Setter Property="Height" Value="24" /><Setter Property="FontSize" Value="12" /></Style>
+    <Style Selector="^[Size=Small] /template/ d|DrawingTextBlock#PART_Title"><Setter Property="FontSize" Value="{DynamicResource antd.font-size}" /></Style>
+    <Style Selector="^[HasIcon=True] /template/ a|AntDesignStepsIndicator"><Setter Property="FontSize" Value="24" /></Style>
+    <Style Selector="^[TitlePlacement=Vertical][Orientation=Horizontal] /template/ d|DrawingStack#PART_Header"><Setter Property="HorizontalAlignment" Value="Center" /></Style>
+    <Style Selector="^[TitlePlacement=Vertical][Orientation=Horizontal] /template/ d|DrawingTextBlock#PART_Description"><Setter Property="TextAlignment" Value="Center" /></Style>
+    <Style Selector="^[HasCustomContent=True] /template/ d|DrawingStack#PART_Header"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^[HasCustomContent=True] /template/ d|DrawingTextBlock#PART_Description"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^[Type=Dot] /template/ a|AntDesignStepsIndicator"><Setter Property="Width" Value="8" /><Setter Property="Height" Value="8" /></Style>
+    <Style Selector="^[Type=Dot][IsCurrent=True] /template/ a|AntDesignStepsIndicator"><Setter Property="Width" Value="10" /><Setter Property="Height" Value="10" /></Style>
+    <Style Selector="^[Type=Navigation] /template/ d|DrawingStepLayout"><Setter Property="ConnectorExtent" Value="12" /><Setter Property="ConnectorThickness" Value="12" /><Setter Property="BottomPadding" Value="16" /></Style>
+    <Style Selector="^[Type=Navigation] /template/ a|AntDesignStepsConnector"><Setter Property="Background" Value="{DynamicResource antd.text-disabled}" /></Style>
+    <Style Selector="^[Type=Navigation][IsCurrent=True] /template/ d|DrawingBorder#PART_Underline"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:pointerover"><Setter Property="Foreground" Value="{DynamicResource antd.primary}" /></Style>
+    <Style Selector="^[IsStepEnabled=False]"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /></Style>
+    <Style Selector="^[IsStepEnabled=False] /template/ a|AntDesignStepsIndicator"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /><Setter Property="AccentBrush" Value="{DynamicResource antd.border}" /></Style>
+    <Style Selector="^:disabled"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /></Style>
+    <Style Selector="^:disabled /template/ a|AntDesignStepsIndicator"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /><Setter Property="AccentBrush" Value="{DynamicResource antd.border}" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

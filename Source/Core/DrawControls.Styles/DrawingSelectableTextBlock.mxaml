@@ -1,0 +1,4 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:assists="using:MicroSugar.Mxui.DrawControls.Styles.Assists" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.MergedDictionaries><ResourceInclude Source="DrawingTextBlock.mxaml" /></ResourceDictionary.MergedDictionaries>
+  <ControlTheme x:Key="{x:Type d:DrawingSelectableTextBlock}" TargetType="{x:Type d:DrawingSelectableTextBlock}" BasedOn="{StaticResource {x:Type d:DrawingTextBlock}}" />
+</ResourceDictionary>

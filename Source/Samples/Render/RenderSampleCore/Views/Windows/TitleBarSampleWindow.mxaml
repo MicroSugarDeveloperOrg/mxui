@@ -1,0 +1,92 @@
+<Window xmlns="using:MicroSugar.Mxui" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:r="urn:mxui:render"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vm="using:MicroSugar.Mxui.RenderSample.ViewModels" xmlns:local="using:MicroSugar.Mxui.RenderSample.Views.Windows"
+    x:DataType="vm:TitleBarViewModel" x:Class="MicroSugar.Mxui.RenderSample.Views.Windows.TitleBarSampleWindow"
+    Title="Mxui · 统一标题栏" TitleBarVisibility="Visible" Width="1040" Height="820" MinWidth="480" MinHeight="480" StartPosition="CenterScreen" ResizeMode="CanResize">
+  <Window.TitleBarContent>
+    <r:DrawingContentView>
+      <d:DrawingScene x:Name="TitleScene">
+        <local:TitleBarSampleHeader />
+      </d:DrawingScene>
+    </r:DrawingContentView>
+  </Window.TitleBarContent>
+  <r:DrawingContentView>
+    <d:DrawingScene x:Name="BodyScene">
+      <d:DrawingGrid RowDefinitions="6,*,6" ColumnDefinitions="6,*,6">
+        <d:DrawingBorder Classes="chrome-resize-nw" DrawingWindow.ChromeRole="TopLeft" />
+        <d:DrawingBorder DrawingGrid.Column="1" Classes="chrome-resize-n" DrawingWindow.ChromeRole="Top" />
+        <d:DrawingBorder DrawingGrid.Column="2" Classes="chrome-resize-ne" DrawingWindow.ChromeRole="TopRight" />
+        <d:DrawingBorder DrawingGrid.Row="1" Classes="chrome-resize-w" DrawingWindow.ChromeRole="Left" />
+        <d:DrawingBorder DrawingGrid.Row="1" DrawingGrid.Column="2" Classes="chrome-resize-e" DrawingWindow.ChromeRole="Right" />
+        <d:DrawingBorder DrawingGrid.Row="2" Classes="chrome-resize-sw" DrawingWindow.ChromeRole="BottomLeft" />
+        <d:DrawingBorder DrawingGrid.Row="2" DrawingGrid.Column="1" Classes="chrome-resize-s" DrawingWindow.ChromeRole="Bottom" />
+        <d:DrawingBorder DrawingGrid.Row="2" DrawingGrid.Column="2" Classes="chrome-resize-se" DrawingWindow.ChromeRole="BottomRight" />
+      <d:DrawingScrollViewer DrawingGrid.Row="1" DrawingGrid.Column="1">
+        <d:DrawingStack Margin="24" Spacing="16">
+          <d:DrawingTextBlock Text="统一标题栏 · 实时配置" FontSize="24" />
+          <d:DrawingCheckBox Content="显示应用标题栏（隐藏后保留内容和输入）" IsChecked="{Binding TitleBarVisible, Mode=TwoWay}" />
+          <d:DrawingTextBlock Text="正文四边与四角的 6 DIP 区域声明八向缩放角色；指针样式在 MXCSS 中定义，可由第三方主题替换。" Wrapping="Wrap" />
+          <d:DrawingTextBlock Text="拖动顶部文字区域移动窗口，双击最大化／还原，右键打开平台窗口菜单；输入框与执行按钮独立响应。标题栏由 Window.TitleBarContent 声明，无需手写指针事件。" Wrapping="Wrap" />
+          <d:DrawingSpace Spacing="12">
+            <d:DrawingButton Content="恢复默认配置" Command="{Binding ResetCommand}" />
+            <d:DrawingButton Content="切换全局明暗" Command="{Binding ThemeCommand}" />
+            <d:DrawingButton Content="关闭演示窗口" Command="{Binding CloseCommand}" />
+          </d:DrawingSpace>
+          <d:DrawingTextBlock Text="{Binding Status}" Wrapping="Wrap" />
+          <d:DrawingCheckBox Content="启用自定义标题栏（取消后恢复系统标题栏）" IsChecked="{Binding CustomContent, Mode=TwoWay}" />
+          <d:DrawingCheckBox Content="使用可模板化自绘窗口按钮组（取消后恢复原生按钮）" IsChecked="{Binding DrawingButtons, Mode=TwoWay}" />
+          <d:DrawingCheckBox Content="正文延伸到标题栏下方（覆盖布局）" IsChecked="{Binding OverlayTitleBar, Mode=TwoWay}" />
+          <d:DrawingCheckBox Content="进入全屏（Escape 退出，恢复之前的窗口状态）" IsChecked="{Binding FullScreen, Mode=TwoWay}" />
+          <d:DrawingTextBlock Text="{Binding FullScreenSummary}" Wrapping="Wrap" IsSelectable="True" />
+          <d:DrawingTextBlock Text="{Binding Recovery.Summary}" Wrapping="Wrap" IsSelectable="True" />
+          <d:DrawingButton Content="恢复标题与正文绘制" Command="{Binding Recovery.RetryCommand}" />
+          <d:DrawingTextBlock Text="可反复切换系统／自定义内容、显隐与覆盖布局。GTK 已显示窗口通过客户区标题带承载首次自定义内容。原生拒绝或超时会显示失败信息，允许再次请求。" Wrapping="Wrap" />
+          <d:DrawingCheckBox Content="通过页面 Style 自定义自绘按钮外观" IsChecked="{Binding CustomCaptionStyle, Mode=TwoWay}" />
+          <d:DrawingTextBlock Text="Windows 11：悬停最大化／还原按钮显示系统贴靠布局，拖出按钮松开可取消。按钮支持 Tab、Enter／Space 与无障碍调用。macOS 可切回原生红绿灯。" Wrapping="Wrap" />
+          <d:DrawingCheckBox Content="逐像素透明窗口（标题栏与正文保持独立自绘表面）" IsChecked="{Binding Transparent, Mode=TwoWay}" IsEnabled="{Binding CanBeTransparent}" />
+          <d:DrawingCheckBox Content="自动输入区域（根据可交互控件、拖动区和显式几何生成）" IsChecked="{Binding AutoInputRegion, Mode=TwoWay}" IsEnabled="{Binding CanUseInputRegion}" />
+          <d:DrawingTextBlock Text="透明模式下，正文留白可穿透到下层窗口；滚动区域本身支持交互，会包含在输入区内。显式 Window.InputRegion 优先于自动模式。" Wrapping="Wrap" />
+          <d:DrawingTextBox Text="{Binding Caption, Mode=TwoWay}" Placeholder="自定义标题文字" />
+          <d:DrawingTextBlock Text="请求标题高度：0–112 DIP，0 使用原生自然高度；实际高度可能受系统最小高度约束。" Wrapping="Wrap" />
+          <d:DrawingSlider Minimum="0" Maximum="112" TickFrequency="8" IsSnapToTickEnabled="True" Value="{Binding RequestedHeight, Mode=TwoWay}" />
+          <d:DrawingBorder Classes="titlebar-readout">
+            <d:DrawingTextBlock Text="{Binding LayoutSummary}" Wrapping="Wrap" IsSelectable="True" />
+          </d:DrawingBorder>
+          <d:DrawingTextBlock Text="系统按钮 · 显示与启用相互独立" FontSize="18" />
+          <d:DrawingCheckBox Content="ControlBox：显示系统按钮组" IsChecked="{Binding ControlBox, Mode=TwoWay}" />
+          <d:DrawingGrid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="10" ColumnSpacing="16">
+            <d:DrawingCheckBox Content="显示关闭" IsChecked="{Binding ShowClose, Mode=TwoWay}" IsEnabled="{Binding CanHideClose}" />
+            <d:DrawingCheckBox DrawingGrid.Column="1" Content="启用关闭" IsChecked="{Binding EnableClose, Mode=TwoWay}" />
+            <d:DrawingCheckBox DrawingGrid.Row="1" Content="显示最小化" IsChecked="{Binding ShowMinimize, Mode=TwoWay}" />
+            <d:DrawingCheckBox DrawingGrid.Row="1" DrawingGrid.Column="1" Content="启用最小化" IsChecked="{Binding EnableMinimize, Mode=TwoWay}" />
+            <d:DrawingCheckBox DrawingGrid.Row="2" Content="显示最大化" IsChecked="{Binding ShowMaximize, Mode=TwoWay}" />
+            <d:DrawingCheckBox DrawingGrid.Row="2" DrawingGrid.Column="1" Content="启用最大化" IsChecked="{Binding EnableMaximize, Mode=TwoWay}" />
+          </d:DrawingGrid>
+          <d:DrawingTextBlock Text="{Binding Capabilities}" Wrapping="Wrap" />
+          <d:DrawingTextBlock Text="禁用关闭按钮不会禁用业务关闭命令；即使隐藏全部系统按钮，仍可从本页关闭或恢复。" Wrapping="Wrap" />
+          <d:DrawingTextBlock Text="macOS · 红绿灯占位与四边边距" FontSize="18" />
+          <d:DrawingTextBlock Text="按钮保持原生尺寸、间距与操作；不足的高度会扩展，标题内容避让按钮区域。原生位置：关闭下面的自定义占位并将请求标题高度设为 0。" Wrapping="Wrap" />
+          <d:DrawingCheckBox Content="启用红绿灯自定义占位／边距（仅支持的平台可操作）" IsChecked="{Binding CustomPlacement, Mode=TwoWay}" IsEnabled="{Binding CanPlaceButtons}" />
+          <d:DrawingStack Spacing="12" IsEnabled="{Binding CanPlaceButtons}">
+            <d:DrawingTextBlock Text="占位 X / Y / 宽 / 高（DIP）" />
+            <d:DrawingGrid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="12">
+              <d:DrawingTextBlock Text="X" /><d:DrawingSlider DrawingGrid.Column="1" Minimum="0" Maximum="160" Value="{Binding SlotX, Mode=TwoWay}" />
+              <d:DrawingTextBlock DrawingGrid.Row="1" Text="Y" /><d:DrawingSlider DrawingGrid.Row="1" DrawingGrid.Column="1" Minimum="0" Maximum="32" Value="{Binding SlotY, Mode=TwoWay}" />
+              <d:DrawingTextBlock DrawingGrid.Row="2" Text="宽" /><d:DrawingSlider DrawingGrid.Row="2" DrawingGrid.Column="1" Minimum="56" Maximum="240" Value="{Binding SlotWidth, Mode=TwoWay}" />
+              <d:DrawingTextBlock DrawingGrid.Row="3" Text="高" /><d:DrawingSlider DrawingGrid.Row="3" DrawingGrid.Column="1" Minimum="16" Maximum="96" Value="{Binding SlotHeight, Mode=TwoWay}" />
+            </d:DrawingGrid>
+            <d:DrawingTextBlock Text="内部边距 Left / Top / Right / Bottom（0–32 DIP）" />
+            <d:DrawingGrid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="12">
+              <d:DrawingTextBlock Text="Left" /><d:DrawingSlider DrawingGrid.Column="1" Minimum="0" Maximum="32" Value="{Binding MarginLeft, Mode=TwoWay}" />
+              <d:DrawingTextBlock DrawingGrid.Row="1" Text="Top" /><d:DrawingSlider DrawingGrid.Row="1" DrawingGrid.Column="1" Minimum="0" Maximum="32" Value="{Binding MarginTop, Mode=TwoWay}" />
+              <d:DrawingTextBlock DrawingGrid.Row="2" Text="Right" /><d:DrawingSlider DrawingGrid.Row="2" DrawingGrid.Column="1" Minimum="0" Maximum="32" Value="{Binding MarginRight, Mode=TwoWay}" />
+              <d:DrawingTextBlock DrawingGrid.Row="3" Text="Bottom" /><d:DrawingSlider DrawingGrid.Row="3" DrawingGrid.Column="1" Minimum="0" Maximum="32" Value="{Binding MarginBottom, Mode=TwoWay}" />
+            </d:DrawingGrid>
+          </d:DrawingStack>
+          <d:DrawingTextBlock Text="{Binding PlacementSummary}" Wrapping="Wrap" IsSelectable="True" />
+          <d:DrawingTextBlock Text="普通应用只设置 Window 属性；不需要主动布局、刷新、释放页面或切换绘制模式。主题外观在同名 MXCSS 中声明。" Wrapping="Wrap" />
+        </d:DrawingStack>
+      </d:DrawingScrollViewer>
+      </d:DrawingGrid>
+    </d:DrawingScene>
+  </r:DrawingContentView>
+</Window>

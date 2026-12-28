@@ -1,0 +1,30 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="{x:Type d:DrawingMenu}" TargetType="{x:Type d:DrawingMenu}">
+    <Setter Property="SubMenuTrigger" Value="Hover" /><Setter Property="a:MenuAssist.InlineIndent" Value="{DynamicResource antd.menu.inline-indent}" /><Setter Property="a:MenuAssist.GroupIndent" Value="{DynamicResource antd.menu.group-indent}" />
+    <Setter Property="IsOverflowEnabled" Value="True" />
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}">
+        <d:DrawingGrid ColumnDefinitions="*" RowDefinitions="*">
+          <d:DrawingBorder x:Name="PART_HorizontalRule" Height="1" VerticalAlignment="Bottom" Background="{DynamicResource antd.border}" IsHitTestVisible="False" />
+          <d:DrawingBorder x:Name="PART_SideRule" Width="1" HorizontalAlignment="Right" Background="{DynamicResource antd.border}" IsVisible="False" IsHitTestVisible="False" />
+          <a:AntDesignMenuPresenter x:Name="PART_ItemsPresenter" Orientation="Horizontal" />
+        </d:DrawingGrid>
+      </d:DrawingBorder>
+    </ControlTemplate></Setter>
+    <Setter Property="Background" Value="{DynamicResource antd.surface}" />
+    <Setter Property="MinHeight" Value="{DynamicResource antd.menu.item-height}" />
+    <Style Selector="^[Mode=Inline]">
+      <Setter Property="Width" Value="{DynamicResource antd.menu.width}" />
+      <Setter Property="Transitions"><d:Transitions><d:DoubleTransition Property="Width" Duration="0:0:0.2" DurationResourceKey="antd.menu.motion-duration" Easing="EaseOut" /></d:Transitions></Setter>
+    </Style>
+    <Style Selector="^[MenuAssist.ColorScheme=Light]"><Setter Property="Background" Value="White" /></Style>
+    <Style Selector="^[MenuAssist.ColorScheme=Dark]"><Setter Property="Background" Value="#001529" /></Style>
+    <Style Selector="^[MenuAssist.ColorScheme=Dark] /template/ d|DrawingBorder#PART_HorizontalRule"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^[MenuAssist.ColorScheme=Dark] /template/ d|DrawingBorder#PART_SideRule"><Setter Property="Background" Value="Transparent" /></Style>
+    <Style Selector="^[Mode=Vertical] /template/ d|DrawingBorder#PART_HorizontalRule"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^[Mode=Inline] /template/ d|DrawingBorder#PART_HorizontalRule"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^[Mode=Vertical] /template/ d|DrawingBorder#PART_SideRule"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^[Mode=Inline] /template/ d|DrawingBorder#PART_SideRule"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^[Mode=Inline][IsInlineCollapsed=True]"><Setter Property="Width" Value="{DynamicResource antd.menu.collapsed-width}" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

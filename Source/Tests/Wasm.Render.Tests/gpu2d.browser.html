@@ -1,0 +1,103 @@
+<!doctype html><meta charset="utf-8"><title>GPU 2D acceptance</title>
+<h1>GPU 2D pixel and lifetime checks</h1><p id="renderer"></p><pre id="results">Running</pre>
+<canvas id="gpu" width="256" height="256"></canvas><canvas id="software" width="256" height="256"></canvas>
+<script type="module">
+import * as gpu from '/Mxui.Wasm.Render.WebGL2/gpu2d.js';
+import * as cpu from '/Mxui.Wasm.Render/drawing.js';
+const canvas=document.querySelector('#gpu'), software=document.querySelector('#software'), output=document.querySelector('#results');
+const results=[]; const rect=(x,y,w,h)=>new Float64Array([0,x,y,0,0,0,0,1,x+w,y,0,0,0,0,1,x+w,y+h,0,0,0,0,1,x,y+h,0,0,0,0,3,0,0,0,0,0,0]);
+function assert(value,message){if(!value)throw new Error(message);}
+function frame(draw,scale=1){const s=gpu.begin(canvas,scale,scale,256/scale,256/scale,[]);try{draw(s);}finally{gpu.end(s);} const gl=canvas.getContext('webgl2'),error=gl.getError();assert(error===gl.NO_ERROR,'WebGL error '+error);return gl;}
+function pixel(gl,x,y){const p=new Uint8Array(4);gl.readPixels(x,255-y,1,1,gl.RGBA,gl.UNSIGNED_BYTE,p);return [...p];}
+function near(p,expected,tolerance=3){assert(p.every((v,i)=>Math.abs(v-expected[i])<=tolerance),`${p} != ${expected}`);}
+async function test(name,run){try{await run();results.push('PASS '+name);}catch(e){results.push('FAIL '+name+': '+e.stack);}output.textContent=results.join('\n');}
+await test('batched geometry and Canvas2D isolation',()=>{
+ const s=cpu.begin(software,1,1,256,256,[]);cpu.fillRectangle(s,0,0,256,256,'#0000ffff');cpu.end(s);
+ const gl=frame(s=>gpu.executeCommands(s,new Float64Array([4,5,10,10,30,30,0xff0000ff,4,5,60,10,30,30,0xff00ff00])));
+ document.querySelector('#renderer').textContent='Renderer: '+gpu.getDiagnostics().renderers.join(', ');
+ near(pixel(gl,20,20),[255,0,0,255]);near(pixel(gl,70,20),[0,255,0,255]);
+ assert(software.getContext('2d').getImageData(0,0,1,1).data[2]===255,'CPU canvas changed');assert(canvas.getContext('2d')===null,'GPU canvas acquired CPU context');
+});
+await test('premultiplied opacity and restoration',()=>{const gl=frame(s=>{
+ gpu.pushOpacity(s);gpu.fillRectangle(s,10,10,40,40,'#ff000080');gpu.popOpacity(s,.5);gpu.fillRectangle(s,80,10,20,20,'#00ff00ff');
+ });near(pixel(gl,20,20),[64,0,0,64],2);near(pixel(gl,85,15),[0,255,0,255]);});
+await test('concave path, holes and nested clipping',()=>{const path=new Float64Array([...rect(10,10,100,100),...rect(30,30,40,40)]);const gl=frame(s=>{
+ gpu.drawPath(s,path,'#ff0000ff',true,0);gpu.save(s);gpu.clipPath(s,rect(130,10,80,80),false);gpu.clipPath(s,rect(150,30,80,80),false);gpu.fillRectangle(s,0,0,256,256,'#00ff00ff');gpu.restore(s);
+ });near(pixel(gl,15,15),[255,0,0,255]);near(pixel(gl,40,40),[0,0,0,0]);near(pixel(gl,160,40),[0,255,0,255]);near(pixel(gl,140,20),[0,0,0,0]);});
+await test('transform, rotated clip and high DPI',()=>{const gl=frame(s=>{gpu.save(s);gpu.transform(s,1,0,0,1,20,20);gpu.clip(s,0,0,10,10);gpu.fillRectangle(s,-20,-20,60,60,'#ff0000ff');gpu.restore(s);},2);near(pixel(gl,45,45),[255,0,0,255]);near(pixel(gl,65,45),[0,0,0,0]);
+ const rotated=frame(s=>{gpu.transform(s,.707,.707,-.707,.707,100,20);gpu.clip(s,0,0,60,60);gpu.fillRectangle(s,-100,-100,200,200,'#0000ffff');});near(pixel(rotated,100,55),[0,0,255,255]);near(pixel(rotated,40,20),[0,0,0,0]);});
+await test('gradient and image alpha',()=>{const gl=frame(s=>{
+ gpu.fillLinearGradientRectangle(s,0,0,100,50,0,0,100,0,'0,#ff0000ff;1,#0000ffff');
+ gpu.fillRadialGradientRectangle(s,150,50,100,100,200.5,100.5,190.5,100.5,40,40,'0,#ff0000ff;1,#0000ffff');
+ gpu.drawImage(s,gpu.createImageToken(),new Uint8Array([255,0,0,128]),1,1,0,0,1,1,120,0,30,30,false);
+ });const p=pixel(gl,50,20);assert(p[0]>110&&p[2]>110&&p[3]===255,'gradient');near(pixel(gl,125,10),[128,0,0,128]);
+ near(pixel(gl,190,100),[255,0,0,255]);near(pixel(gl,245,100),[0,0,255,255]);});
+await test('GPU blur, shadow and effect bounds',()=>{const gl=frame(s=>{
+ gpu.pushRasterEffect(s,'blur(2px)',true,10,10,40,40,1024*1024);gpu.fillRectangle(s,10,10,40,40,'#ff000080');gpu.popRasterEffect(s);
+ gpu.pushRasterEffect(s,'drop-shadow(8px 0px 2px #00000080)',true,100,10,30,30,1024*1024);gpu.fillRectangle(s,100,10,30,30,'#00ff00ff');gpu.popRasterEffect(s);
+ });near(pixel(gl,25,25),[128,0,0,128],3);assert(pixel(gl,9,25)[3]>5,'blur outside source missing');assert(pixel(gl,134,20)[3]>5,'shadow missing');near(pixel(gl,115,20),[0,255,0,255]);});
+await test('text cache, RTL layout and long runs',()=>{const cpuBefore=JSON.stringify(cpu.getDiagnostics());let layout;frame(s=>{layout=gpu.createTextLayout(s,'مرحبا بالعالم\nHello 中文','sans-serif',18,false,false,180,80,0,0,0,0,0,0,null);gpu.drawTextLayout(s,layout,5,5,'#ffffffff');});
+ assert(layout.lines[0].direction==='rtl'&&layout.lines[1].direction==='ltr','paragraph Auto directions');const before=gpu.getDiagnostics().textUploads;
+ frame(s=>gpu.drawTextLayout(s,layout,5,5,'#ffffffff'));assert(gpu.getDiagnostics().textUploads===before,'cache miss');gpu.disposeTextLayout(layout);
+ frame(s=>gpu.drawText(s,'long '.repeat(500),0,120,'#ffffffff','sans-serif',14,false,false));
+ frame(s=>gpu.drawText(s,'long '.repeat(500),0,60,'#ffffffff','sans-serif',14,false,false),2);
+ assert(JSON.stringify(cpu.getDiagnostics())===cpuBefore,'GPU text changed software resource counters');
+});
+await test('emoji keeps native ink across foreground and opacity changes', () => {
+ const read = gl => {
+     const pixels = new Uint8Array(256 * 256 * 4);
+     gl.readPixels(0, 0, 256, 256, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+     return pixels;
+ };
+ const hasYellowInk = (pixels, offset) => pixels[offset + 3] >= 240 &&
+     pixels[offset] > 180 && pixels[offset + 1] > 130 && pixels[offset + 2] < 110;
+ const layout = (s, value) => gpu.createTextLayout(s, value, 'sans-serif', 32, false, false,
+     238, 80, 0, 0, 0, 0, 0, 0, null);
+ let mixed, ordinary;
+ try {
+     const red = read(frame(s => {
+         mixed = layout(s, 'Tint 😀');
+         ordinary = layout(s, 'Ordinary text');
+         gpu.drawTextLayout(s, mixed, 10, 10, '#ff0000ff');
+         gpu.drawTextLayout(s, ordinary, 10, 100, '#ff0000ff');
+     }));
+     const redUploads = gpu.getDiagnostics().textUploads;
+     const blue = read(frame(s => {
+         gpu.drawTextLayout(s, mixed, 10, 10, 0xffff0000);
+         gpu.drawTextLayout(s, ordinary, 10, 100, 0xffff0000);
+     }));
+     const recolorUploads = gpu.getDiagnostics().textUploads - redUploads;
+     const half = read(frame(s => gpu.drawTextLayout(s, mixed, 10, 10, '#0000ff80')));
+     const opacityUploads = gpu.getDiagnostics().textUploads - redUploads - recolorUploads;
+     let preserved = 0, recolored = 0;
+     for (let offset = 0; offset < red.length; offset += 4) {
+         if (hasYellowInk(red, offset) && hasYellowInk(blue, offset) &&
+             Math.abs(red[offset] - blue[offset]) < 3 &&
+             Math.abs(half[offset] * 2 - blue[offset]) < 5 &&
+             Math.abs(half[offset + 3] * 2 - blue[offset + 3]) < 5) preserved++;
+         if (offset < 166 * 256 * 4 && red[offset] > 220 && red[offset + 2] === 0 &&
+             blue[offset + 2] > 220 && blue[offset] === 0) recolored++;
+     }
+     assert(preserved > 30, 'native emoji RGB or opacity was lost');
+     assert(recolored > 30, 'ordinary glyph foreground was not updated');
+     assert(recolorUploads === 1, 'recolor must upload only the mixed glyph tile');
+     assert(opacityUploads === 0, 'opacity added an atlas copy');
+ } finally {
+     if (mixed) gpu.disposeTextLayout(mixed);
+     if (ordinary) gpu.disposeTextLayout(ordinary);
+ }
+});
+await test('failed scope cleanup and resource release',()=>{let failed=false;try{frame(s=>gpu.pushRasterEffect(s,'blur(2px)',true,0,0,256,256,1));}catch{failed=true;}assert(failed,'budget not enforced');frame(s=>gpu.fillRectangle(s,0,0,10,10,'#ff0000ff'));
+ assert(gpu.getDiagnostics().activeSessions===0,'session leaked');gpu.disposeCanvas(canvas);const d=gpu.getDiagnostics();assert(d.activeDevices===0&&d.activeTextures===0&&d.textureBytes===0,'resources leaked '+JSON.stringify(d));assert(d.fullFrameCpuUploads===0,'CPU frame upload');});
+await test('context loss and recovery',async()=>{frame(s=>gpu.fillRectangle(s,0,0,10,10,'#ff0000ff'));const gl=canvas.getContext('webgl2'),ext=gl.getExtension('WEBGL_lose_context');assert(ext,'context loss extension missing');
+ const lost=new Promise(resolve=>canvas.addEventListener('webglcontextlost',resolve,{once:true}));ext.loseContext();await lost;
+ let rejected=false;try{gpu.begin(canvas,1,1,256,256,[]);}catch{rejected=true;}assert(rejected,'lost context accepted');
+ const error=gl.getError();assert(error===gl.CONTEXT_LOST_WEBGL||error===gl.NO_ERROR,'unexpected loss error '+error);
+ // Restore in a later task, after the browser finishes dispatching contextlost.
+ await new Promise(resolve=>setTimeout(resolve,100));
+ const restored=new Promise(resolve=>canvas.addEventListener('webglcontextrestored',resolve,{once:true}));ext.restoreContext();
+ await Promise.race([restored,new Promise((_,reject)=>setTimeout(()=>reject(new Error('Context restoration timed out')),5000))]);
+ near(pixel(frame(s=>gpu.fillRectangle(s,0,0,10,10,'#ff0000ff')),5,5),[255,0,0,255]);gpu.disposeCanvas(canvas);
+});
+output.textContent=results.join('\n')+'\n'+JSON.stringify(gpu.getDiagnostics());document.body.dataset.result=results.some(x=>x.startsWith('FAIL'))?'failed':'passed';
+</script>

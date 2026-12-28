@@ -1,0 +1,19 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>eb9a860c-071a-4489-ac25-dd8d84c98592</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>MicroSugar.Mxui.RenderDemo.Wasm</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Program.cs" />
+    <Content Remove="wwwroot/shared/main.js;wwwroot/shared/performance.js" />
+    <Content Include="wwwroot/shared/main.js;wwwroot/shared/performance.js" ExcludeFromSingleFile="true" CopyToPublishDirectory="PreserveNewest" />
+    <_WasmSampleAsset Include="$(MSBuildThisFileDirectory)wwwroot/main.js;$(MSBuildThisFileDirectory)wwwroot/performance.js" />
+  </ItemGroup>
+  <!-- Stage physical assets: AppHost uses the project's content root. -->
+  <Target Name="StageWasmRenderSampleAssets" BeforeTargets="PrepareForBuild;ResolveProjectStaticWebAssets">
+    <Copy SourceFiles="@(_WasmSampleAsset)" DestinationFolder="$(MSBuildProjectDirectory)/wwwroot/shared" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

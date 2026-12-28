@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Project>
+	<Import Project="$(BuildToolsDirectory)Directory.build.common.targets" />
+	<Import Project="$(BuildToolsDirectory)Mxui.SampleBoundary.targets" />
+    <!-- Keep .NET 10 WinUI libraries and their shared Win2D dependency on the .NET 10 SDK projection. -->
+    <PropertyGroup Condition="'$(WindowsSdkPackageVersion)' == '' and '$(TargetFramework)' == 'net10.0-windows10.0.19041.0' and ($([System.String]::Copy('$(MSBuildProjectName)').StartsWith('Mxui.WinUI')) or '$(MSBuildProjectName)' == 'Render.Win2D')">
+        <WindowsSdkPackageVersion>10.0.19041.57</WindowsSdkPackageVersion>
+    </PropertyGroup>
+    <Import Project="$(RepositoryDirectory)Source/Bridges/Mxui.WinUI/buildTransitive/Mxui.WinUI.targets" Condition="'$(UseWinUI)' == 'true' and '$(MxuiWinUIPublishTargetsImported)' != 'true'" />
+    <Import Project="$(RepositoryDirectory)Source/Bridges/Mxui.GTK/buildTransitive/Mxui.GTK.targets" Condition="'$(PublishAot)' == 'true' and '$(MxuiGtk3NativeAotTargetsImported)' != 'true'" />
+    <!-- Optional project-reference adapter assets; no items are added unless the resolved graph uses RaTeX. -->
+	<Import Project="$(BuildToolsDirectory)Mxui.Wasm.Startup.targets" Condition="'$(UsingMicrosoftNETSdkWebAssembly)' == 'true' and '$(MxuiWasmStartupTargetsImported)' != 'true'" />
+
+	<!--
+	  Code-behind 配对（Solution Explorer 折叠）：Foo.mxaml 的 Foo.cs 嵌套到 Foo.mxaml 下。
+
+	  为什么放在这里而不是各工程导入的 Mxui.Drawing.Style.targets：那是在 csproj 体内
+	  （早于 SDK 默认 Compile 通配求值），Update 看不到自动包含的 .cs 文件；
+	  而 Directory.Build.targets 在默认通配之后求值 —— 这是能"看见"它们的最早位置。
+	  没有同名 .cs 的源项 Update 落空，无副作用。
+	-->
+	<ItemGroup Condition="'@(MxuiXaml)' != ''">
+		<Compile Update="@(MxuiXaml->'%(RootDir)%(Directory)%(Filename).cs')">
+			<DependentUpon>%(Filename).mxaml</DependentUpon>
+		</Compile>
+	</ItemGroup>
+
+	<!--
+	  ==================== 还原缓存自愈护栏（NU1008/NU1010 复发的根治）====================
+
+	  症状（2026-10-04 实锤，换机器 / 拉取构建逻辑改动后必踩）：
+	    build（no-restore）报 NU1010（等价还原期 NU1008）：
+	      "PackageReference items do not define a corresponding PackageVersion item:
+	       Microsoft.SourceLink.GitHub / PolySharp / SkiaSharp.NativeAssets.Win32"
+	    随后 mxui XAML 编译器报 "cannot resolve System_Object"、下游报
+	    "Could not find file ...dll / Cannot resolve Assembly ..." —— 全是级联。
+
+	  根因：NuGet 还原的"是否最新"判定（dg-spec / project.assets.json 缓存复用）
+	  不感知【被导入的构建逻辑文件】的内容变化 —— 只看工程文件自身、全局属性与
+	  NuGet 配置。实测：改 Build\Directory.build.common.targets（增删 PackageReference
+	  注入）后，普通 dotnet restore 直接报"X 个项目是最新的，无法还原"，
+	  project.assets.json 原样保留 —— 旧收集结果被静默复用。凡 assets 里烘着
+	  过期收集（如修复前的 SourceLink 无版本配对），之后每次（no-restore）构建
+	  都在 ResolvePackageAssets 处死给你看。
+
+	  高发场景：换电脑（拷贝了含 .vs\Intermediate 的目录而非 git clone）、
+	  拉取了改 Build\*.targets/props 的提交、回滚/切换分支。
+
+	  修法（本 Target）：还原前对"影响还原输入的构建逻辑文件集合"算内容哈希，
+	  与 obj 内的印章比对，不一致则删除过期的 assets 与 dg-spec 缓存，
+	  迫使本次还原重新收集 —— 一次性自愈，无需任何人记得 force 参数。
+
+	    · 哈希是纯内容比对，与机器/时间无关，团队内行为一致。
+	    · 覆盖通配 Build\*.props / Build\*.targets：以后新增构建逻辑文件自动纳管。
+	    · 首次运行（无印章文件）视为变化 → 全量重收集一次，顺带清掉历史坏状态。
+	    · 每次代价：十几个 KB 级小文件的 SHA256，可忽略。
+	    · 逃生口：-p:MxuiAutoInvalidateRestoreCache=false 可关（原则上不需要）。
+	-->
+	<Target Name="MxuiInvalidateStaleNuGetRestoreCache"
+	        BeforeTargets="_GenerateRestoreGraphProjectEntry;Restore"
+	        Condition="'$(MxuiAutoInvalidateRestoreCache)' != 'false' And
+		           ('$(ExcludeRestorePackageImports)' == 'true' Or
+		            '$(MSBuildIsRestoring)' == 'true' Or
+		            '$(IsRestoring)' == 'true')">
+		<!--
+		  ⚠️ 双挂钩点缺一不可（2026-10-04 实测）：dotnet restore / 现代 SDK 走【静态图还原】，
+		  只执行 _GenerateRestoreGraphProjectEntry、从不执行 Restore target；而 msbuild -t:Restore
+		  与 VS 的还原走非静态图，执行 Restore。只挂一个必然漏掉另一条路径。
+		-->
+		<PropertyGroup>
+			<MxuiAutoInvalidateRestoreCache Condition="'$(MxuiAutoInvalidateRestoreCache)' == ''">true</MxuiAutoInvalidateRestoreCache>
+			<_MxuiRestoreStampFile>$(MSBuildProjectExtensionsPath)mxui.restore.stamp</_MxuiRestoreStampFile>
+		</PropertyGroup>
+		<ItemGroup Condition="'$(MxuiAutoInvalidateRestoreCache)' == 'true'">
+			<_MxuiRestoreStampInputs Include="$(MSBuildProjectFullPath)" />
+			<_MxuiRestoreStampInputs Include="$(MSBuildThisFileDirectory)Directory.Build.props" />
+			<_MxuiRestoreStampInputs Include="$(MSBuildThisFileFullPath)" />
+			<_MxuiRestoreStampInputs Include="$(MSBuildThisFileDirectory)Directory.Packages.props" />
+			<_MxuiRestoreStampInputs Include="$(MSBuildThisFileDirectory)NuGet.Config" />
+			<_MxuiRestoreStampInputs Include="$(MSBuildThisFileDirectory)global.json" />
+			<_MxuiRestoreStampInputs Include="$(MSBuildThisFileDirectory)Build\*.props" />
+			<_MxuiRestoreStampInputs Include="$(MSBuildThisFileDirectory)Build\*.targets" />
+		</ItemGroup>
+		<GetFileHash Files="@(_MxuiRestoreStampInputs)" Algorithm="SHA256" HashEncoding="hex" MetadataName="Hash"
+		             Condition="'$(MxuiAutoInvalidateRestoreCache)' == 'true'">
+			<Output TaskParameter="Items" ItemName="_MxuiRestoreStampHashed" />
+		</GetFileHash>
+		<PropertyGroup Condition="'$(MxuiAutoInvalidateRestoreCache)' == 'true'">
+			<!-- ⚠️ GetFileHash 的 Hash 输出仅在单文件时非空，多文件必须取 Items 的逐项 Hash 再拼接。 -->
+			<!-- 与构建侧同一处修正：仓库位置 / SDK 身份也进印章，换机器搬家必自愈。 -->
+			<_MxuiRestoreLocationStamp>RepoDir=$(RepositoryDirectory)</_MxuiRestoreLocationStamp>
+			<_MxuiRestoreSdkStamp>Sdk=$(NETCoreSdkVersion);Runtime=$(NETCoreSdkRuntimeVersion)</_MxuiRestoreSdkStamp>
+			<_MxuiRestoreLogicHash>@(_MxuiRestoreStampHashed->'%(Hash)', '')$(_MxuiRestoreLocationStamp)$(_MxuiRestoreSdkStamp)</_MxuiRestoreLogicHash>
+		</PropertyGroup>
+		<ReadLinesFromFile File="$(_MxuiRestoreStampFile)"
+		                   Condition="'$(MxuiAutoInvalidateRestoreCache)' == 'true' and Exists('$(_MxuiRestoreStampFile)')">
+			<Output TaskParameter="Lines" PropertyName="_MxuiRestoreStampStored" />
+		</ReadLinesFromFile>
+		<!-- 印章不一致（含首次运行）→ 废弃过期还原缓存。删两个都删：assets 承载
+		     收集结果与烘焙进来的延迟错误，dg-spec 是下一轮"是否最新"的比对源。 -->
+		<Delete Files="$(ProjectAssetsFile);$(MSBuildProjectExtensionsPath)$(MSBuildProjectFile).nuget.dgspec.json"
+		        Condition="'$(MxuiAutoInvalidateRestoreCache)' == 'true' and '$(_MxuiRestoreStampStored)' != '$(_MxuiRestoreLogicHash)'" />
+		<WriteLinesToFile File="$(_MxuiRestoreStampFile)" Lines="$(_MxuiRestoreLogicHash)"
+		                  Overwrite="true" WriteOnlyWhenDifferent="true"
+		                  Condition="'$(MxuiAutoInvalidateRestoreCache)' == 'true' and '$(_MxuiRestoreLogicHash)' != ''" />
+	</Target>
+
+	<!--
+	  ==================== 构建侧自愈（主力；上面的还原侧挂钩只是辅助）====================
+
+	  ⚠️ 2026-10-04 实测关键事实：dotnet restore / VS 还原在"全部最新"时会【完全跳过
+	  MSBuild 目标执行】（外层 no-op，连 _GenerateRestoreGraphProjectEntry 都不跑），
+	  所以任何还原侧 Target 挂钩对"构建逻辑变了但 NuGet 认为最新"的场景【必然失效】。
+	  唯一保证执行的时机是真实构建。故本 Target 在消费 assets 之前（ResolvePackageAssets
+	  之前）校验印章：不一致 → 删除过期还原缓存 → 内联重跑 Restore → 构建继续。
+	  一次构建内自愈完成，用户无感，无需第二次构建或手动 force 还原。
+
+	  说明：
+	    · dotnet build / VS 生成（默认带还原）与（no-restore）均适用：后者若不干预，
+	      过期 assets 会在 ResolvePackageAssets 处报 NU1010 直接失败；
+	      内联自愈严格优于报错。
+	    · 内联 MSBuild 仅 Targets="Restore"，不会重入本 Target（其挂在构建目标之前）。
+	    · 普通路径检查印章与 NuGet 小缓存；仅在逻辑变化、assets 缺失或还原失败时补还原。
+	-->
+	<Target Name="MxuiSelfHealStaleRestoreCacheOnBuild"
+	        BeforeTargets="ResolvePackageAssets"
+	        Condition="'$(MxuiAutoInvalidateRestoreCache)' != 'false' And '$(MSBuildIsRestoring)' != 'true' And '$(IsRestoring)' != 'true'">
+		<PropertyGroup>
+			<_MxuiSelfHealStampFile>$(MSBuildProjectExtensionsPath)mxui.restore.stamp</_MxuiSelfHealStampFile>
+		</PropertyGroup>
+		<ItemGroup>
+			<!-- F5 may build projects outside the solution whose NuGet graph the IDE did not refresh. -->
+			<_MxuiSelfHealInputs Include="$(MSBuildProjectFullPath)" />
+			<_MxuiSelfHealInputs Include="$(MSBuildThisFileDirectory)Directory.Build.props" />
+			<_MxuiSelfHealInputs Include="$(MSBuildThisFileFullPath)" />
+			<_MxuiSelfHealInputs Include="$(MSBuildThisFileDirectory)Directory.Packages.props" />
+			<_MxuiSelfHealInputs Include="$(MSBuildThisFileDirectory)NuGet.Config" />
+			<_MxuiSelfHealInputs Include="$(MSBuildThisFileDirectory)global.json" />
+			<_MxuiSelfHealInputs Include="$(MSBuildThisFileDirectory)Build\*.props" />
+			<_MxuiSelfHealInputs Include="$(MSBuildThisFileDirectory)Build\*.targets" />
+		</ItemGroup>
+		<GetFileHash Files="@(_MxuiSelfHealInputs)" Algorithm="SHA256" HashEncoding="hex" MetadataName="Hash">
+			<Output TaskParameter="Items" ItemName="_MxuiSelfHealHashed" />
+		</GetFileHash>
+		<PropertyGroup>
+			<_MxuiSelfHealLocationStamp>RepoDir=$(RepositoryDirectory)</_MxuiSelfHealLocationStamp>
+			<_MxuiSelfHealSdkStamp>Sdk=$(NETCoreSdkVersion);Runtime=$(NETCoreSdkRuntimeVersion)</_MxuiSelfHealSdkStamp>
+		<!--
+		  2026-10-04 追加：把【仓库绝对位置】与【实际 SDK 身份】并入印章。
+
+		  纯内容哈希有个盲区：换机器 / 换盘符 / 改目录名（mxui → mxui-manual）后，
+		  Build\*.props 等文件内容一字未变 ⇒ 纯内容哈希判定“逻辑没变” ⇒ 不重新还原。
+		  而 project.assets.json / *.nuget.dgspec.json 里烘的是**绝对路径**，旧路径已不存在，
+		  ResolvePackageAssets 就解不出真程序集 —— 实测级联为：
+		    NU1008（SourceLink 无配对）→ XAML 编译器
+		    "Incomplete XAML type-discovery references: cannot resolve System_Object" →
+		    "Unknown drawing XAML root" → "Could not find file ... .dll" / "Cannot resolve Assembly"，
+		    最后编译宿主被取消（build canceled）。换机器必现，与工程代码无关。
+
+		  位置与 SDK 版本都是“与机器相关但不影响别的机器”的因素，纳入印章后：
+		  任何一次搬家 / 换 SDK 都会自动废弃缓存并重新收集，团队内行为仍然一致。
+		-->
+		</PropertyGroup>
+		<PropertyGroup>
+			<!-- ⚠️ GetFileHash 的 Hash 输出仅在单文件时非空，多文件必须取 Items 的逐项 Hash 再拼接；
+			     并把上面两个“身份”存入哈希 —— 位置或 SDK 变了也必须重新收集一次。 -->
+			<_MxuiSelfHealHash>@(_MxuiSelfHealHashed->'%(Hash)', '')$(_MxuiSelfHealLocationStamp)$(_MxuiSelfHealSdkStamp)</_MxuiSelfHealHash>
+		</PropertyGroup>
+		<ReadLinesFromFile File="$(_MxuiSelfHealStampFile)" Condition="Exists('$(_MxuiSelfHealStampFile)')">
+			<Output TaskParameter="Lines" PropertyName="_MxuiSelfHealStored" />
+		</ReadLinesFromFile>
+		<PropertyGroup>
+			<!-- A failed restore can write a current stamp but unusable assets. The stamp
+			     certifies inputs, not restore success; inspect NuGet's small status cache. -->
+			<_MxuiCachedRestoreFailed Condition="Exists('$(MSBuildProjectExtensionsPath)project.nuget.cache')">$([System.Text.RegularExpressions.Regex]::IsMatch($([System.IO.File]::ReadAllText('$(MSBuildProjectExtensionsPath)project.nuget.cache')), '&quot;success&quot;\s*:\s*false'))</_MxuiCachedRestoreFailed>
+			<_MxuiSelfHealNeeded Condition="'$(_MxuiSelfHealStored)' != '$(_MxuiSelfHealHash)' or '$(_MxuiCachedRestoreFailed)' == 'True' or !Exists('$(ProjectAssetsFile)')">true</_MxuiSelfHealNeeded>
+		</PropertyGroup>
+		<!-- 过期：先弃缓存再补还原，最后落新印章。日志走标准警告通道，可被忽略但可见。 -->
+		<Delete Files="$(ProjectAssetsFile);$(MSBuildProjectExtensionsPath)$(MSBuildProjectFile).nuget.dgspec.json;$(MSBuildProjectExtensionsPath)project.nuget.cache"
+		        Condition="'$(_MxuiSelfHealNeeded)' == 'true'" />
+		<MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Restore" Properties="RestoreForce=true"
+		         Condition="'$(_MxuiSelfHealNeeded)' == 'true'" />
+		<Message Importance="high"
+		         Text="Mxui 自愈：还原输入变化、assets 缺失或上次还原失败，已重新还原（$(MSBuildProjectName)）。"
+		         Condition="'$(_MxuiSelfHealNeeded)' == 'true'" />
+		<WriteLinesToFile File="$(_MxuiSelfHealStampFile)" Lines="$(_MxuiSelfHealHash)"
+		                  Overwrite="true" WriteOnlyWhenDifferent="true"
+		                  Condition="'$(_MxuiSelfHealHash)' != ''" />
+	</Target>
+</Project>

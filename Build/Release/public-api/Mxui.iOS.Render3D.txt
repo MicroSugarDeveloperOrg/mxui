@@ -1,0 +1,11 @@
+package Mxui.iOS.Render3D
+assembly lib/net10.0-ios26.0/Mxui.iOS.Render3D.dll
+protected override void MicroSugar.Mxui.iOS.Rendering.ThreeD.IOSMetalSurfaceHost.DisposeNative()
+public MicroSugar.Mxui.Rendering.GpuMeshUploadDiagnostics! MicroSugar.Mxui.iOS.Rendering.ThreeD.IOSMetalSurfaceHost.MeshDiagnostics { get; }
+public MicroSugar.Mxui.iOS.Rendering.ThreeD.IOSMetalSurfaceHost.IOSMetalSurfaceHost()
+public override string! MicroSugar.Mxui.iOS.Rendering.ThreeD.IOSMetalSurfaceHost.Backend { get; }
+public override void MicroSugar.Mxui.iOS.Rendering.ThreeD.IOSMetalSurfaceHost.RequestFrame()
+public override void MicroSugar.Mxui.iOS.Rendering.ThreeD.IOSMetalSurfaceHost.SetFrame(MicroSugar.Mxui.Rect! rect)
+public sealed class MicroSugar.Mxui.iOS.Rendering.ThreeD.IOSMetalSurfaceHost base MicroSugar.Mxui.Rendering.ThreeD.NativeRender3DSurfaceHost implements MicroSugar.Mxui.Rendering.IGpuMeshDiagnosticsFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.iOS.Rendering.ThreeD.IOSRender3DBuilderExtensions.UseRender3D(this MicroSugar.Mxui.ApplicationBuilder! builder)
+public static class MicroSugar.Mxui.iOS.Rendering.ThreeD.IOSRender3DBuilderExtensions

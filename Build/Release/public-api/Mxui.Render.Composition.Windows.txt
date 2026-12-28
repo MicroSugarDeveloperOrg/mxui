@@ -1,0 +1,35 @@
+package Mxui.Render.Composition.Windows
+assembly lib/netstandard2.0/Mxui.Render.Composition.Windows.dll
+public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionCapabilities! MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.IndependentCapabilities { get; }
+public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionGroupGuarantees! MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.GroupGuarantees { get; }
+public MicroSugar.Mxui.Rendering.Composition.NativeCompositionLayerRegistry! MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.NativeLayers { get; }
+public MicroSugar.Mxui.Rendering.IIndependentCompositionLayer! MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.CreateLayer(MicroSugar.Mxui.Rect! bounds, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
+public MicroSugar.Mxui.Rendering.NativeWindows.NativeCompositionChildWindow.NativeCompositionChildWindow(nint parent)
+public MicroSugar.Mxui.Rendering.NativeWindows.WindowsDisplayFrameClock.WindowsDisplayFrameClock(System.Action<System.Action!>! post)
+public MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.WindowsIndependentCompositionFeature(MicroSugar.Mxui.Rendering.IRenderSurfaceHost! host, nint hwnd, System.Func<MicroSugar.Mxui.Rendering.RenderSurfaceInfo!, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>!, byte[]!>! paint, System.Action<System.Action!>! post)
+public MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.WindowsIndependentCompositionFeature(MicroSugar.Mxui.Rendering.IRenderSurfaceHost! host, nint hwnd, System.Func<MicroSugar.Mxui.Rendering.RenderSurfaceInfo!, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>!, byte[]!>! paint, System.Action<System.Action!>! post, System.Action<MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature!>? idle)
+public MicroSugar.Mxui.Rendering.RenderSurfaceFrameEventArgs? MicroSugar.Mxui.Rendering.NativeWindows.WindowsDisplayFrameClock.FrameTiming { get; }
+public System.Exception? MicroSugar.Mxui.Rendering.NativeWindows.WindowsDisplayFrameClock.SynchronizationError { get; }
+public System.IDisposable! MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.ObservePresentation(System.Action! changed)
+public bool MicroSugar.Mxui.Rendering.NativeWindows.WindowsDisplayFrameClock.IsDisplaySynchronized { get; }
+public bool MicroSugar.Mxui.Rendering.NativeWindows.WindowsDisplayFrameClock.IsPending { get; }
+public bool MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.IsDisposed { get; }
+public bool MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.SupportsContentUpdates { get; }
+public bool MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.SupportsPresentedProjections { get; }
+public bool MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.SupportsPresentedTransforms { get; }
+public long MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.AllocatedPixelBytes { get; }
+public nint MicroSugar.Mxui.Rendering.NativeWindows.NativeCompositionChildWindow.Handle { get; }
+public sealed class MicroSugar.Mxui.Rendering.NativeWindows.NativeCompositionChildWindow implements System.IDisposable
+public sealed class MicroSugar.Mxui.Rendering.NativeWindows.WindowsDisplayFrameClock implements System.IDisposable
+public sealed class MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature implements MicroSugar.Mxui.Rendering.Composition.IIndependentCompositionCapabilitiesProvider implements MicroSugar.Mxui.Rendering.Composition.IIndependentCompositionGroupCapabilitiesProvider implements MicroSugar.Mxui.Rendering.Composition.IIndependentCompositionPresentedInputCapabilities implements MicroSugar.Mxui.Rendering.Composition.IIndependentCompositionPresentedProjectionCapabilities implements MicroSugar.Mxui.Rendering.Composition.INativeCompositionLayerRegistryProvider implements MicroSugar.Mxui.Rendering.Composition.IRenderSurfaceIndependentCompositionActivationFeature implements MicroSugar.Mxui.Rendering.Composition.IRenderSurfaceIndependentCompositionContentFeature implements MicroSugar.Mxui.Rendering.Composition.IRenderSurfaceIndependentCompositionTreeFeature implements MicroSugar.Mxui.Rendering.Composition.IRenderSurfacePresentationObserverFeature implements MicroSugar.Mxui.Rendering.IIndependentCompositionContentCapabilitiesProvider implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceIndependentCompositionFeature implements System.IDisposable
+public static bool MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.IsAvailable { get; }
+public string! MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.Backend { get; }
+public void MicroSugar.Mxui.Rendering.NativeWindows.NativeCompositionChildWindow.Dispose()
+public void MicroSugar.Mxui.Rendering.NativeWindows.NativeCompositionChildWindow.SetClip(int x, int y, int width, int height)
+public void MicroSugar.Mxui.Rendering.NativeWindows.NativeCompositionChildWindow.SetFrame(int x, int y, int width, int height)
+public void MicroSugar.Mxui.Rendering.NativeWindows.WindowsDisplayFrameClock.CancelFrame()
+public void MicroSugar.Mxui.Rendering.NativeWindows.WindowsDisplayFrameClock.Dispose()
+public void MicroSugar.Mxui.Rendering.NativeWindows.WindowsDisplayFrameClock.RequestFrame(nint window, System.Action! frame, System.Action<System.Exception!>! failed)
+public void MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.Dispose()
+public void MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.SetTree(MicroSugar.Mxui.Rendering.Composition.IndependentCompositionTree! tree)
+public void MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.UpdateContents(System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.Composition.IndependentCompositionContentUpdate!>! updates)

@@ -1,0 +1,1 @@
+{"name":"mxui-wasm-render-skia","private":true,"version":"0.1.0","dependencies":{"canvaskit-wasm":"0.42.0"}}

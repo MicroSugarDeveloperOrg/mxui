@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<RootNamespace>MicroSugar.Mxui.HotReload</RootNamespace>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<Description>Optional development-only UI, template and style Hot Reload for Mxui.</Description>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../DrawControls/DrawControls.csproj" />
+		<None Include="../../../docs/hot-reload.md" Pack="true" PackagePath="README.md" />
+		<None Include="../../../Build/Mxui.HotReload.targets" Pack="true" PackagePath="buildTransitive/Mxui.HotReload.targets" />
+	</ItemGroup>
+</Project>

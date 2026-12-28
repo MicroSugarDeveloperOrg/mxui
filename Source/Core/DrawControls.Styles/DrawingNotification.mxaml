@@ -1,0 +1,26 @@
+<ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.MergedDictionaries><ResourceInclude Source="DrawingOverlayPopup.mxaml" /></ResourceDictionary.MergedDictionaries>
+  <ControlTheme x:Key="{x:Type d:DrawingNotification}" TargetType="{x:Type d:DrawingNotification}" BasedOn="{StaticResource {x:Type d:DrawingOverlayPopup}}">
+    <Setter Property="ContentTemplate" Value="{x:Static a:AntDesignNotificationText.Body}" /><Setter Property="TitleTemplate" Value="{x:Static a:AntDesignNotificationText.Title}" />
+    <Setter Property="IsStackingEnabled" Value="True" />
+    <Setter Property="Padding" Value="24,20" /><Setter Property="ViewportMargin" Value="24" />
+    <Setter Property="Template"><ControlTemplate>
+      <a:AntDesignNotificationStackPresenter>
+        <a:AntDesignOverlayBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" >
+          <d:DrawingGrid RowDefinitions="Auto,Auto">
+          <d:DrawingGrid Margin="{TemplateBinding Padding}" ColumnDefinitions="24,*,22" ColumnSpacing="12" RowDefinitions="Auto,Auto">
+            <a:AntDesignNotificationIndicator x:Name="PART_Icon" NotificationKind="{TemplateBinding Kind}" Width="24" Height="24" VerticalAlignment="Top" Background="{DynamicResource antd.primary}" Foreground="{DynamicResource antd.text-light}" IsHitTestVisible="False" />
+            <d:DrawingContentPresenter DrawingGrid.Column="1" Content="{TemplateBinding Title}" ContentTemplate="{TemplateBinding TitleTemplate}" Foreground="{TemplateBinding Foreground}" />
+            <d:DrawingButton x:Name="PART_CloseButton" DrawingGrid.Column="2" Content="×" FontSize="22" d:DrawingControlText.AutomationNameKey="Common.Close" Width="22" Height="22" Padding="0" BorderThickness="0" Foreground="{DynamicResource antd.placeholder}" Classes="text" IsVisible="{TemplateBinding IsCloseButtonVisible}" />
+            <d:DrawingContentPresenter DrawingGrid.Row="1" DrawingGrid.Column="1" DrawingGrid.ColumnSpan="2" Margin="0,8,0,0" x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Foreground="{TemplateBinding Foreground}" />
+          </d:DrawingGrid>
+            <a:AntDesignNotificationProgress DrawingGrid.Row="1" Height="3" IsVisible="{TemplateBinding ShowProgress}" Remaining="{TemplateBinding RemainingProgress}" Duration="{TemplateBinding Duration}" Foreground="{DynamicResource antd.primary}" IsHitTestVisible="False" />
+          </d:DrawingGrid>
+        </a:AntDesignOverlayBorder>
+      </a:AntDesignNotificationStackPresenter>
+    </ControlTemplate></Setter>
+    <Style Selector="^[Kind=Success] /template/ a|AntDesignNotificationIndicator#PART_Icon"><Setter Property="Background" Value="{DynamicResource antd.success}" /></Style>
+    <Style Selector="^[Kind=Warning] /template/ a|AntDesignNotificationIndicator#PART_Icon"><Setter Property="Background" Value="{DynamicResource antd.warning}" /></Style>
+    <Style Selector="^[Kind=Error] /template/ a|AntDesignNotificationIndicator#PART_Icon"><Setter Property="Background" Value="{DynamicResource antd.error}" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

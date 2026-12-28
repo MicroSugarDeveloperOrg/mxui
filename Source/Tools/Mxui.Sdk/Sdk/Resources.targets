@@ -1,0 +1,30 @@
+<Project>
+  <!-- Portable resources retain a stable logical name. Renderers and decoders
+       remain application-selected services; resources never select a backend. -->
+  <ItemGroup Condition="'$(EnableDefaultItems)' != 'false' and '$(MxuiEnableDefaultResources)' != 'false'">
+    <EmbeddedResource Include="Resources/Images/**/*;Resources/Fonts/**/*;Resources/Raw/**/*" Exclude="@(EmbeddedResource)">
+      <!-- Raw file names may contain language tags without being satellite resources. -->
+      <WithCulture Condition="$([System.String]::Copy('%(Identity)').Replace('\', '/').StartsWith('Resources/Raw/'))">false</WithCulture>
+      <LogicalName>$(RootNamespace).$([System.String]::Copy('%(Identity)').Replace('\', '.').Replace('/', '.'))</LogicalName>
+    </EmbeddedResource>
+    <None Remove="Resources/Images/**/*;Resources/Fonts/**/*;Resources/Raw/**/*" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MxuiPlatform)' == 'Android'">
+    <AndroidResource Include="Platforms/Android/Resources/**/*" Exclude="@(AndroidResource)" />
+    <AndroidAsset Include="Platforms/Android/Assets/**/*" Exclude="@(AndroidAsset)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MxuiPlatform)' == 'iOS' or '$(MxuiPlatform)' == 'macOS'">
+    <BundleResource Include="Platforms/$(MxuiPlatform)/Resources/**/*" Exclude="@(BundleResource)">
+      <LogicalName>%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+    </BundleResource>
+  </ItemGroup>
+  <ItemGroup Condition="'$(MxuiPlatform)' == 'WinUI'">
+    <ApplicationDefinition Include="Platforms/WinUI/App.xaml" Exclude="@(ApplicationDefinition)" Condition="Exists('Platforms/WinUI/App.xaml')" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MxuiPlatform)' == 'Wasm'">
+    <Content Include="Platforms/Wasm/wwwroot/**/*" Exclude="@(Content)" Link="wwwroot/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest">
+      <ContentRoot>$(MSBuildProjectDirectory)/Platforms/Wasm/wwwroot/</ContentRoot>
+    </Content>
+    <None Remove="Platforms/Wasm/wwwroot/**/*" />
+  </ItemGroup>
+</Project>

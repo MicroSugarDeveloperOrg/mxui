@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "RenderSample.GTK": { "commandName": "Project" },
+    "GPU 2D": { "commandName": "Project", "commandLineArgs": "--gpu2d" },
+    "Software diagnostics": {
+      "commandName": "Project",
+      "environmentVariables": { "MXUI_RENDER_TRACE": "frames", "MXUI_RENDER_TRACE_FILE": "1" }
+    }
+  }
+}

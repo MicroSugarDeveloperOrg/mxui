@@ -1,0 +1,27 @@
+.paint { --accent: blue; background: linear-gradient(45deg, color-mix(in srgb, currentColor, var(--accent)), white); }
+DrawingBorder.closure { --gap:20px; width:clamp(50px,calc(50% - var(--gap)),200px);height:max(20px,10vh);transform:translateX(min(10vw,50px));
+  background-position:0 7px;background-position-x:10px;background-size:20px 20px;transition:background-size 1s linear allow-discrete;
+  animation:closure-ink 1s linear forwards; }
+DrawingBorder.closure.changed { --gap:40px;background-size:cover; }
+@keyframes closure-ink {from{border-color:currentColor;}to{border-color:var(--accent,red);}}
+.paint.radial { background: radial-gradient(circle closest-side, red 0px, blue 40px); }
+.paint.extended { background: repeating-conic-gradient(from 90deg at right 20px bottom 10%, red 0deg, 30deg, blue 90deg); }
+.paint.hints { background: linear-gradient(to right in oklab, red, 70%, blue); }
+.paint.layers { width: calc(12em + 1rem + 4px); background: linear-gradient(to right in hsl longer hue, currentColor calc(50% - 2em), blue 100%), none, white; }
+DrawingBorder.paint.constraints { width: calc(50% - 1em); height: 25%; padding: 1em 2rem; corner-radius: .5em 1rem; background-image: linear-gradient(currentColor, transparent); background-color: white; }
+DrawingBorder.paint.boxes { margin: 2%; padding: calc(5% + 1em); border-radius: 50% / 25%; }
+DrawingBorder.context-static { transform: translate(calc(50% + 1em), calc(25% - 1rem)); box-shadow: calc(1em + 2px) .5rem 1em -.25em currentColor;
+  transform-origin:calc(50% + 1em) 1rem;
+  background:linear-gradient(to right,red,blue) right 1em bottom 1rem / calc(50% - 1em) 1rem no-repeat white; }
+DrawingBorder.context-motion { animation: relative-context 1s linear forwards; }
+DrawingBorder.background-list-motion { background:linear-gradient(red,blue); animation:background-lists 1s linear forwards; }
+DrawingBorder.background-list-transition { background:linear-gradient(red,blue) no-repeat; background-position:0 0; background-size:20px 20px; transition:background 1s linear; }
+DrawingBorder.background-list-transition.moved { background-position:1em 1rem; background-size:4em 2rem; }
+@keyframes background-lists {
+  from { background-position:0px 0px,20px 0px; background-size:20px 20px; }
+  to { background-position:calc(50% + 1em) 1rem,100% 0%,0% 100%; background-size:60px 60px,100px 100px; }
+}
+@keyframes relative-context {
+  from { transform: translateX(0em); transform-origin:0% 0%; box-shadow: 0 0 0 red; padding: 0em; border-radius: 0; min-width: 0em; }
+  to { transform: translateX(calc(100% + 1em + 1rem)); transform-origin:calc(100% + 1em) 1rem; box-shadow: 2em 1rem 1em blue; padding: 2em; border-radius: 1em / .5em; min-width: 2em; }
+}
