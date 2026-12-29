@@ -75,6 +75,7 @@ Linux 无桌面（DRM/KMS）：`-p:MxuiPlatform=LinuxDrm`，需要扩展包 `Mxu
 - **macOS 应用在后台启动**（例如登录时自动启动），窗口还没有被点过时不能退出，会挡住注销和关机；点一下窗口就恢复正常。1.0.0-rc.2 修复。
 - **WinUI 上没有指定大小的原生 `Button`** 启动时不显示，改变窗口大小后才出现。以前的版本也有，1.0.0-rc.2 修复。在那之前请同时指定 `Width` 和 `Height`（只指定一个不够），或改用 `DrawingButton`。
 - **macOS、iOS 的截图和录屏不能用**：扩展包 `Mxui.macOS.Capture`、`Mxui.iOS.Capture` 到 `0.1.0-preview.9` 为止，开始截图或录屏时应用会直接崩溃，捕获不到异常。请先不要在这两个平台上使用，下一个扩展包版本修复。其他平台不受影响。
+- **Linux 的截图和录屏**（`Mxui.Linux.Capture`）没有在真实的 Linux 桌面上验证过，需要显卡支持 DMA-BUF。
 - **WinUI 的 Skia GPU 绘制**比原生 GPU 慢，滚动长列表时能看出来；**滚动时内存会大幅增加**，实测约 6 秒增加 1.6 GB。请用默认的原生 GPU，1.0.0-rc.2 修复。
 - **Windows 自绘视频**（`DrawingMediaView`）播放时约占一个 CPU 核心，`MediaView` 没有这个开销。
 - **很大的面板加 `BoxShadow` 时画面可能整帧画不出来**：超过约 560 万个物理像素才会碰到，例如 4K 屏上铺满窗口的面板；离屏渲染时场景没有挂载，约 1440×960 就会碰到。以前的版本也有，1.0.0-rc.2 修复。在那之前，大面板不要加 `BoxShadow`，或把 `DrawingScene.LayerBudgetBytes` 调到 512 MiB；离屏渲染时在 `Measure` 之前调用一次 `scene.OnLoaded()`。
