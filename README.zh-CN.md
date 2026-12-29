@@ -58,7 +58,7 @@ dotnet run
 
 ## 更多的包
 
-[mxui-extensions](https://github.com/MicroSugarDeveloperOrg/mxui-extensions) 放的是不是每个应用都要用的功能：图表、打印、Markdown 和公式、SVG 和 Lottie、音视频、截图录屏、停靠窗口、网页视图、Skia 和 Vulkan。这些包有自己的预览版本号。
+[mxui-extensions](https://github.com/MicroSugarDeveloperOrg/mxui-extensions) 放的是不是每个应用都要用的功能：图表、打印、Markdown 和公式、SVG 和 Lottie、音视频、截图录屏、停靠窗口、网页视图、Skia 和 Vulkan。这些包有自己的预览版本号。源码仓库暂未公开，包可以从 NuGet 安装。
 
 [mxui-compositions](https://github.com/MicroSugarDeveloperOrg/mxui-compositions) 用来把应用拆成模块、区域和对话框。
 

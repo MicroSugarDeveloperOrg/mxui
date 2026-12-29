@@ -58,7 +58,7 @@ The [guide](docs/getting-started.en.md) shows how to add platforms and choose a 
 
 ## More packages
 
-[mxui-extensions](https://github.com/MicroSugarDeveloperOrg/mxui-extensions) has what not every application needs: charts, printing, Markdown and formulas, SVG and Lottie, audio and video, screen capture, docking, a web view, Skia and Vulkan. These packages have preview versions of their own.
+[mxui-extensions](https://github.com/MicroSugarDeveloperOrg/mxui-extensions) has what not every application needs: charts, printing, Markdown and formulas, SVG and Lottie, audio and video, screen capture, docking, a web view, Skia and Vulkan. These packages have preview versions of their own. Its source repository is not public yet; the packages are on NuGet.
 
 [mxui-compositions](https://github.com/MicroSugarDeveloperOrg/mxui-compositions) helps to compose applications from modules, regions and dialogs.
 
