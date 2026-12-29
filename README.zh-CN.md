@@ -62,6 +62,8 @@ dotnet run
 
 [mxui-compositions](https://github.com/MicroSugarDeveloperOrg/mxui-compositions) 用来把应用拆成模块、区域和对话框。
 
+[mxui-interactivity](https://github.com/MicroSugarDeveloperOrg/mxui-interactivity) 提供与 Microsoft.Xaml.Behaviors 同形的触发器、动作和行为，以及列表项拖动。
+
 ## 帮助和参与
 
 遇到问题请开 issue，写明版本、平台和重现的步骤。怎么编译、测试和提交改动，见 [CONTRIBUTING.md](CONTRIBUTING.md)。安全问题请[私下报告](SECURITY.md)。

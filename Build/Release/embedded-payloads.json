@@ -138,6 +138,16 @@
           "native/x86_64/libssl.a": "22f32beb26376824604ea4c9ecbd9d5b6cdc72e246e47b088b054c46d26d1759"
         }
       }
+    },
+    {
+      "name": "wayland-protocols color-management-v1",
+      "license": "MIT",
+      "notices": [],
+      "payloads": {
+        "Mxui.Render.Composition.Gpu": {
+          "licenses/WaylandColorProtocol.NOTICE": "c4cd4807b0dd7f524aefc16df2ac461b8cf2ddef200d57255980b6abea5cfe94"
+        }
+      }
     }
   ]
 }

@@ -357,12 +357,13 @@ foreach ($id in $payloadRules.Keys) {
     if (@(Get-PreviewEmbeddedPayloads $id (PayloadEntries $id) $payloadRules).Count -ne $payloadRules[$id].Count) { throw "Incomplete payload review: $id" }
 }
 if (@(Get-PreviewEmbeddedPayloads 'Mxui.Core' @([pscustomobject]@{path='lib/net10.0/Mxui.Core.dll';sha256='0' * 64}) $payloadRules).Count) { throw 'An ordinary package has no embedded payloads.' }
+if (@(Get-PreviewEmbeddedPayloads 'Mxui.Core' @([pscustomobject]@{path='.signature.p7s';sha256='0' * 64}) $payloadRules).Count) { throw 'The nuget.org signature of a retained package is no payload.' }
 $passed++; Write-Host 'PASS embedded payload rules accept reviewed packages'
 $canvas = 'Mxui.Wasm.Render.Skia'; $canvasFile = 'staticwebassets/canvaskit/canvaskit.wasm'
 Rejects 'embedded payload with other bytes' { Get-PreviewEmbeddedPayloads $canvas (PayloadEntries $canvas @{$canvasFile='1' * 64}) $payloadRules } 'differs from its reviewed source'
 Rejects 'embedded payload without its notice' { Get-PreviewEmbeddedPayloads $canvas (PayloadEntries $canvas -Without 'staticwebassets/canvaskit/LICENSE') $payloadRules } 'Missing notice'
 Rejects 'missing reviewed payload' { Get-PreviewEmbeddedPayloads $canvas (PayloadEntries $canvas -Without $canvasFile) $payloadRules } 'is missing'
-foreach ($path in 'native/x86/libother.so','native/apple/Other.a','lib/net10.0/Vendor.dll','build/tool.exe','staticwebassets/other.mjs','tools/data.bin') {
+foreach ($path in 'native/x86/libother.so','native/apple/Other.a','lib/net10.0/Vendor.dll','build/tool.exe','staticwebassets/other.mjs','tools/data.bin','lib/net10.0/.signature.p7s','licenses/Other.NOTICE') {
     Rejects "unlisted payload $path" { Get-PreviewEmbeddedPayloads 'Mxui.Core' @([pscustomobject]@{path=$path;sha256='0' * 64}) $payloadRules } 'Unreviewed embedded payload'
 }
 $wasmRules = @{ Sample = [Collections.Generic.Dictionary[string,object]]::new([StringComparer]::Ordinal) }

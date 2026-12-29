@@ -42,6 +42,8 @@ function Test-PreviewInertEntry([string]$Path) {
     # Assemblies and platform archives that this repository compiles.
     if ($Path -match '^(lib|ref)/' -and $name -match '^(Mxui|MicroSugar\.Mxui)\..*\.(dll|aar)$') { return $true }
     if ($name -in 'LICENSE','') { return $true }
+    # nuget.org signs every package that it serves. A retained runtime package comes from there.
+    if ($Path -ceq '.signature.p7s') { return $true }
     # Vendored notices such as RaTeX.LICENSE have no extension of their own.
     if ($Path -like 'licenses/*' -and $name -like '*LICENSE') { return $true }
     return $script:PreviewInertExtensions.Contains([IO.Path]::GetExtension($name)) -or $name -ceq '_._'

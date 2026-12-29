@@ -62,6 +62,8 @@ The [guide](docs/getting-started.en.md) shows how to add platforms and choose a 
 
 [mxui-compositions](https://github.com/MicroSugarDeveloperOrg/mxui-compositions) helps to compose applications from modules, regions and dialogs.
 
+[mxui-interactivity](https://github.com/MicroSugarDeveloperOrg/mxui-interactivity) adds triggers, actions and behaviors in the style of Microsoft.Xaml.Behaviors, and dragging of list items.
+
 ## Help and contributions
 
 Found a problem? Open an issue with the version, the platform and the steps to see it. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to build, test and propose changes. Please report security problems [privately](SECURITY.md).
