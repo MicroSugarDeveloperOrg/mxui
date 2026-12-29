@@ -79,6 +79,7 @@ Linux 无桌面（DRM/KMS）：`-p:MxuiPlatform=LinuxDrm`，需要扩展包 `Mxu
 - **WinUI 的 Skia GPU 绘制**比原生 GPU 慢，滚动长列表时能看出来；**滚动时内存会大幅增加**，实测约 6 秒增加 1.6 GB。请用默认的原生 GPU，1.0.0-rc.2 修复。
 - **Windows 自绘视频**（`DrawingMediaView`）播放时约占一个 CPU 核心，`MediaView` 没有这个开销。
 - **很大的面板加 `BoxShadow` 时画面可能整帧画不出来**：超过约 560 万个物理像素才会碰到，例如 4K 屏上铺满窗口的面板；离屏渲染时场景没有挂载，约 1440×960 就会碰到。以前的版本也有，1.0.0-rc.2 修复。在那之前，大面板不要加 `BoxShadow`，或把 `DrawingScene.LayerBudgetBytes` 调到 512 MiB；离屏渲染时在 `Measure` 之前调用一次 `scene.OnLoaded()`。
+- **视频播放**（`Mxui.Media` 系列）只在 Windows 和鸿蒙上验证过。macOS、iOS、安卓、Linux 和浏览器的包能编译，但还没有真正播放验证过，可能不能用；正在逐个验证，用之前请先自己试。
 - **WinForms 播放视频**：`Mxui.WinForms.Media` 要求应用的目标框架写成 `net10.0-windows10.0.19041.0`，模板默认的 `net10.0-windows` 会报 NU1202。
 - 每个进程第一次独立播放会慢约 0.2 秒，应用发布时开启预编译（`PublishReadyToRun`）后不明显。
 - **鸿蒙**：Mate XT、Pura X 没有验证。
