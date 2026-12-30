@@ -1,0 +1,10 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>{47d57e7a-336e-4b13-82cd-484b2e30baf6}</SharedGUID>
+    <DefineConstants>$(DefineConstants);MXUI_SHADER_PARSER_ONLY</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)../../Mxui.Sdk/Sdk/Tasks/MxuiCompileShader.cs" Link="Shared/MxuiCompileShader.cs" />
+  </ItemGroup>
+</Project>

@@ -1014,13 +1014,57 @@ set this property in the application project and run `dotnet restore` again.
 
 ```xml
 <PropertyGroup>
-  <MxuiExtensionsVersion>1.0.0-rc.2</MxuiExtensionsVersion>
+  <MxuiExtensionsVersion>1.0.0-rc.3</MxuiExtensionsVersion>
 </PropertyGroup>
 ```
-When upgrading from preview.9, remove an old MxuiExtensionsVersion override to follow the SDK default or update it to 1.0.0-rc.2. HarmonyOS packages remain on 0.1.0-preview.10.
+When upgrading from an earlier version, remove an old MxuiExtensionsVersion override to follow the SDK default or update it to 1.0.0-rc.3. HarmonyOS packages use 0.1.0-preview.11.
 
 
 An explicit extension version lets NuGet resolve extension names absent from
 the SDK list. MXUISDK012 still checks the foundation. Direct package references
 and existing central PackageVersion entries take precedence. Source checkouts
 use project references and ignore this setting.
+
+### Foundation dependencies of extensions
+
+At evaluation time the SDK adds references for the foundation packages reached
+through known extension packages, using the selected foundation manifest.
+This also works on a clean offline restore. Direct references and existing
+central version entries take precedence, so you can explicitly select a newer
+version. Keep explicit foundation references on the same release. For ordinary
+projects, MXUISDK042 lists mismatched references at compile time. Add direct
+references to those packages using the foundation release's versions.
+
+When updating the supported extension batch, regenerate Sdk/ExtensionDependencies.props
+with Update-ExtensionDependencies.ps1 using the extension packages.json, the
+foundation release manifest and a directory of the published nuspec files named
+by lowercase package ID. The graph covers that batch, not arbitrary third-party
+packages. Test-TransitiveVersions.ps1 -Source <local-feed> checks GTK3 SkiaGpu
+and Vulkan against actual releases.
+
+## Portable shader effects
+
+Place a uniquely named file such as Wave.mxshader under the application directory.
+The SDK generates WaveEffect in the project root namespace. Numeric inputs precede
+optional images in the constructor. Use named arguments, for example
+`new WaveEffect(amount: .3, mask: image)`. Vector inputs use System.Numerics vectors.
+
+```hlsl
+param float Amount = 0.5;
+param float4 Tint = 1;
+image Mask;
+float4 Main(float2 uv)
+{
+    float4 c = Source(uv + float2(0.035 * Amount * sin(uv.y * 25), 0));
+    return c * Tint * Mask(uv).r;
+}
+```
+
+Source samples premultiplied sRGB in element coordinates from (0,0) at the top
+left to (1,1) at the bottom right. Outside this rectangle it returns transparent
+black. Images clamp to the nearest edge. Size is in logical units and Scale is
+pixels per unit. Declare helpers before callers. Fixed loops use
+`for (int i = 0; i < 5; ++i)` with a positive literal limit up to 256. Use
+`float(i)` in floating point arithmetic. Avoid nested loops and large numbers
+of samples, especially on mobile GPUs. There is no runtime limit on shader time.
+Backends without support display the unmodified content.

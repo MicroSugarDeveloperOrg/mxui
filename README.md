@@ -10,7 +10,7 @@
 
 Mxui is a UI framework for .NET 10 and later. If you know WPF or Avalonia, its markup, bindings, styles and control templates will look familiar.
 
-> **1.0.0-rc.2 is a release candidate.** The public interface is meant to stay as it is until 1.0.0. The HarmonyOS packages are a preview.
+> **1.0.0-rc.3 is a release candidate.** Existing public interfaces are meant to stay as they are until 1.0.0. The HarmonyOS packages are a preview.
 
 ## What it offers
 
@@ -26,7 +26,7 @@ Mxui is a UI framework for .NET 10 and later. If you know WPF or Avalonia, its m
 You need the .NET SDK 10.0.4xx or 11.
 
 ```powershell
-dotnet new install MicroSugar.Mxui.Templates::1.0.0-rc.2
+dotnet new install MicroSugar.Mxui.Templates::1.0.0-rc.3
 dotnet new mxui.single -n MyApp
 cd MyApp
 dotnet run
@@ -58,7 +58,7 @@ The [guide](docs/getting-started.en.md) shows how to add platforms and choose a 
 
 ## More packages
 
-[mxui-extensions](https://github.com/MicroSugarDeveloperOrg/mxui-extensions) has what not every application needs: charts, printing, Markdown and formulas, SVG and Lottie, audio and video, screen capture, docking, a web view, Skia and Vulkan. These packages have preview versions of their own. Its source repository is not public yet; the packages are on NuGet.
+[mxui-extensions](https://github.com/MicroSugarDeveloperOrg/mxui-extensions) has what not every application needs: charts, printing, Markdown and formulas, SVG and Lottie, audio and video, camera, microphone and barcode scanning, screen capture, docking, a web view, Skia and Vulkan. They have the same version number as Mxui. Its source repository is not public yet; the packages are on NuGet.
 
 [mxui-compositions](https://github.com/MicroSugarDeveloperOrg/mxui-compositions) helps to compose applications from modules, regions and dialogs.
 

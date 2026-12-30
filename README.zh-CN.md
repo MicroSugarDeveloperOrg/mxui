@@ -10,7 +10,7 @@
 
 Mxui 是 .NET 10 及以上版本的界面框架。用过 WPF 或 Avalonia 的话，它的标记、绑定、样式和控件模板都会很熟悉。
 
-> **1.0.0-rc.2 是候选版。** 到 1.0.0 之前公开接口不再变化。鸿蒙的包是预览版。
+> **1.0.0-rc.3 是候选版。** 到 1.0.0 之前，已有的公开接口不再变化。鸿蒙的包是预览版。
 
 ## 能做什么
 
@@ -26,7 +26,7 @@ Mxui 是 .NET 10 及以上版本的界面框架。用过 WPF 或 Avalonia 的话
 需要 .NET SDK 10.0.4xx 或 11。
 
 ```powershell
-dotnet new install MicroSugar.Mxui.Templates::1.0.0-rc.2
+dotnet new install MicroSugar.Mxui.Templates::1.0.0-rc.3
 dotnet new mxui.single -n MyApp
 cd MyApp
 dotnet run
@@ -58,7 +58,7 @@ dotnet run
 
 ## 更多的包
 
-[mxui-extensions](https://github.com/MicroSugarDeveloperOrg/mxui-extensions) 放的是不是每个应用都要用的功能：图表、打印、Markdown 和公式、SVG 和 Lottie、音视频、截图录屏、停靠窗口、网页视图、Skia 和 Vulkan。这些包有自己的预览版本号。源码仓库暂未公开，包可以从 NuGet 安装。
+[mxui-extensions](https://github.com/MicroSugarDeveloperOrg/mxui-extensions) 放的是不是每个应用都要用的功能：图表、打印、Markdown 和公式、SVG 和 Lottie、音视频、相机、扫码、麦克风、截图录屏、停靠窗口、网页视图、Skia 和 Vulkan。这些包与 Mxui 用同一个版本号。源码仓库暂未公开，包可以从 NuGet 安装。
 
 [mxui-compositions](https://github.com/MicroSugarDeveloperOrg/mxui-compositions) 用来把应用拆成模块、区域和对话框。
 

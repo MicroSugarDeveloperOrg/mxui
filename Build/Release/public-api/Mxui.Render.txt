@@ -9,12 +9,12 @@ MicroSugar.Mxui.Input.ICommandTarget? MicroSugar.Mxui.Rendering.IDrawingWindowCo
 MicroSugar.Mxui.Point MicroSugar.Mxui.Rendering.IDrawingRasterScaleContext.RasterScale { get; }
 MicroSugar.Mxui.Point MicroSugar.Mxui.Rendering.IIndependentCompositionRasterizationLayer.RasterScale { get; }
 MicroSugar.Mxui.Point?? MicroSugar.Mxui.Rendering.IDrawingWindowGeometryContent.NativeContentOrigin { get; set; }
-MicroSugar.Mxui.Rect! MicroSugar.Mxui.Rendering.IDrawingGlyphRasterizer.GetCaretBounds(MicroSugar.Mxui.Rendering.TextLayout! layout, int position, object! owner, long generation)
-MicroSugar.Mxui.Rect! MicroSugar.Mxui.Rendering.IIndependentCompositionLayer.Bounds { get; }
-MicroSugar.Mxui.Rect! MicroSugar.Mxui.Rendering.IMultilineDrawingGlyphRasterizer.GetCaretBounds(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Rendering.TextCaretPosition position, object! owner, long generation)
-MicroSugar.Mxui.Rect! MicroSugar.Mxui.Rendering.IMultilineTextGeometryContext.GetCaretBounds(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Rendering.TextCaretPosition position)
-MicroSugar.Mxui.Rect! MicroSugar.Mxui.Rendering.ITextGeometry.HitTestTextPosition(MicroSugar.Mxui.Rendering.TextCaretPosition position)
-MicroSugar.Mxui.Rect! MicroSugar.Mxui.Rendering.ITextHitTestContext.GetCaretBounds(MicroSugar.Mxui.Rendering.TextLayout! layout, int textPosition)
+MicroSugar.Mxui.Rect MicroSugar.Mxui.Rendering.IDrawingGlyphRasterizer.GetCaretBounds(MicroSugar.Mxui.Rendering.TextLayout! layout, int position, object! owner, long generation)
+MicroSugar.Mxui.Rect MicroSugar.Mxui.Rendering.IIndependentCompositionLayer.Bounds { get; }
+MicroSugar.Mxui.Rect MicroSugar.Mxui.Rendering.IMultilineDrawingGlyphRasterizer.GetCaretBounds(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Rendering.TextCaretPosition position, object! owner, long generation)
+MicroSugar.Mxui.Rect MicroSugar.Mxui.Rendering.IMultilineTextGeometryContext.GetCaretBounds(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Rendering.TextCaretPosition position)
+MicroSugar.Mxui.Rect MicroSugar.Mxui.Rendering.ITextGeometry.HitTestTextPosition(MicroSugar.Mxui.Rendering.TextCaretPosition position)
+MicroSugar.Mxui.Rect MicroSugar.Mxui.Rendering.ITextHitTestContext.GetCaretBounds(MicroSugar.Mxui.Rendering.TextLayout! layout, int textPosition)
 MicroSugar.Mxui.Rect? MicroSugar.Mxui.Rendering.Hosting.IDrawingNestedPopupSurface.InheritedPlacementRegion { get; }
 MicroSugar.Mxui.Rect? MicroSugar.Mxui.Rendering.IDrawingSessionDamage.RepaintBounds { get; }
 MicroSugar.Mxui.Rect? MicroSugar.Mxui.Rendering.ITextCaretSource.CaretBounds { get; }
@@ -121,9 +121,9 @@ MicroSugar.Mxui.Rendering.Composition.MxuiCompositor! MicroSugar.Mxui.Rendering.
 MicroSugar.Mxui.Rendering.Composition.NativeCompositionLayerRegistry! MicroSugar.Mxui.Rendering.Composition.INativeCompositionLayerRegistryProvider.NativeLayers { get; }
 MicroSugar.Mxui.Rendering.DrawingAlphaMode.Straight = 0
 MicroSugar.Mxui.Rendering.DrawingColorSpace.Srgb = 0
-MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.IDrawingColorGlyphRasterizer.RasterizeColor(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Rect! region, double scaleX, double scaleY, MicroSugar.Mxui.Media.Color! foreground, object! owner, long generation)
-MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.IDrawingGlyphRasterizer.Rasterize(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Rect! region, double scaleX, double scaleY, object! owner, long generation)
-MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.IDrawingGlyphStrokeRasterizer.RasterizeStroke(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Rect! region, double scaleX, double scaleY, MicroSugar.Mxui.Rendering.DrawingStrokeStyle! style, object! owner, long generation)
+MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.IDrawingColorGlyphRasterizer.RasterizeColor(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Rect region, double scaleX, double scaleY, MicroSugar.Mxui.Media.Color foreground, object! owner, long generation)
+MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.IDrawingGlyphRasterizer.Rasterize(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Rect region, double scaleX, double scaleY, object! owner, long generation)
+MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.IDrawingGlyphStrokeRasterizer.RasterizeStroke(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Rect region, double scaleX, double scaleY, MicroSugar.Mxui.Rendering.DrawingStrokeStyle! style, object! owner, long generation)
 MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.IDrawingImageDecoder.Decode(byte[]! encoded, [int maxPixelWidth = 0], [int maxPixelHeight = 0])
 MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.IDrawingImageSourceLoader.Load(MicroSugar.Mxui.ImageSource! source)
 MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.IDrawingSnapshotFeature.Capture(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
@@ -140,7 +140,7 @@ MicroSugar.Mxui.Rendering.DrawingLineCap.Square = 2
 MicroSugar.Mxui.Rendering.DrawingLineJoin.Bevel = 1
 MicroSugar.Mxui.Rendering.DrawingLineJoin.Miter = 2
 MicroSugar.Mxui.Rendering.DrawingLineJoin.Round = 0
-MicroSugar.Mxui.Rendering.DrawingPaintMask! MicroSugar.Mxui.Rendering.ITextMaskDrawingContext.PushTextMask(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Point! origin, MicroSugar.Mxui.Rect! bounds)
+MicroSugar.Mxui.Rendering.DrawingPaintMask! MicroSugar.Mxui.Rendering.ITextMaskDrawingContext.PushTextMask(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Point origin, MicroSugar.Mxui.Rect bounds)
 MicroSugar.Mxui.Rendering.DrawingPathBooleanOperation.Difference = 2
 MicroSugar.Mxui.Rendering.DrawingPathBooleanOperation.Intersect = 1
 MicroSugar.Mxui.Rendering.DrawingPathBooleanOperation.Union = 0
@@ -213,15 +213,16 @@ MicroSugar.Mxui.Rendering.IDrawingImageSourceLoader? MicroSugar.Mxui.Rendering.I
 MicroSugar.Mxui.Rendering.IDrawingSession! MicroSugar.Mxui.Rendering.IDrawingSurfaceFeature.BeginDraw()
 MicroSugar.Mxui.Rendering.IDrawingSession! MicroSugar.Mxui.Rendering.IRenderSurfaceGpuDrawingFeature.BeginGpuDraw(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info, MicroSugar.Mxui.Rendering.RenderFrame! frame)
 MicroSugar.Mxui.Rendering.IDrawingSnapshotFeature! MicroSugar.Mxui.Rendering.IBackdropSnapshotContext.BackdropSnapshot { get; }
-MicroSugar.Mxui.Rendering.IDrawingState! MicroSugar.Mxui.Rendering.IPixelEffectLayerDrawingContext.PushPixelEffect(MicroSugar.Mxui.Rendering.DrawingPixelEffect! effect, MicroSugar.Mxui.Rect!? layerBounds, long budgetBytes)
+MicroSugar.Mxui.Rendering.IDrawingState! MicroSugar.Mxui.Rendering.IPixelEffectLayerDrawingContext.PushPixelEffect(MicroSugar.Mxui.Rendering.DrawingPixelEffect! effect, MicroSugar.Mxui.Rect? layerBounds, long budgetBytes)
+MicroSugar.Mxui.Rendering.IDrawingState! MicroSugar.Mxui.Rendering.IShaderEffectLayerDrawingContext.PushShaderEffect(MicroSugar.Mxui.Rendering.DrawingShaderEffect! effect, MicroSugar.Mxui.Rect elementBounds, MicroSugar.Mxui.Rect? layerBounds, long budgetBytes)
 MicroSugar.Mxui.Rendering.IExternalMetalImageLease! MicroSugar.Mxui.Rendering.IExternalMetalImageSource.Acquire(nint nativeDevice)
 MicroSugar.Mxui.Rendering.IFormattedTextLine? MicroSugar.Mxui.Rendering.ITextFormatter.FormatLine(int start, double width, [MicroSugar.Mxui.Rendering.IFormattedTextLine? previous = null])
 MicroSugar.Mxui.Rendering.IGraphicsDevice! MicroSugar.Mxui.Rendering.IRenderSurfaceGraphicsDeviceFeature.GraphicsDevice { get; }
 MicroSugar.Mxui.Rendering.IIndependentCompositionAnimation! MicroSugar.Mxui.Rendering.Composition.IIndependentCompositionGroupLayer.StartAnimationGroup(MicroSugar.Mxui.Rendering.Composition.IndependentCompositionAnimationGroup! group)
 MicroSugar.Mxui.Rendering.IIndependentCompositionAnimation! MicroSugar.Mxui.Rendering.Composition.IRenderSurfaceIndependentCompositionActivationFeature.StartAnimationGroup(MicroSugar.Mxui.Rendering.IIndependentCompositionLayer! root, MicroSugar.Mxui.Rendering.Composition.IndependentCompositionAnimationGroup! animation, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.Composition.IndependentCompositionInitialValue!>! values)
 MicroSugar.Mxui.Rendering.IIndependentCompositionAnimation! MicroSugar.Mxui.Rendering.IIndependentCompositionLayer.StartAnimation(MicroSugar.Mxui.Rendering.Composition.IndependentDoubleAnimation! animation)
-MicroSugar.Mxui.Rendering.IIndependentCompositionLayer! MicroSugar.Mxui.Rendering.IRenderSurfaceIndependentCompositionFeature.CreateLayer(MicroSugar.Mxui.Rect! bounds, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
-MicroSugar.Mxui.Rendering.IIndependentCompositionLayer! MicroSugar.Mxui.Rendering.IRenderSurfaceNativeCompositionFeature.CreateLayer(MicroSugar.Mxui.Rect! bounds, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
+MicroSugar.Mxui.Rendering.IIndependentCompositionLayer! MicroSugar.Mxui.Rendering.IRenderSurfaceIndependentCompositionFeature.CreateLayer(MicroSugar.Mxui.Rect bounds, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
+MicroSugar.Mxui.Rendering.IIndependentCompositionLayer! MicroSugar.Mxui.Rendering.IRenderSurfaceNativeCompositionFeature.CreateLayer(MicroSugar.Mxui.Rect bounds, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
 MicroSugar.Mxui.Rendering.INativeOverlaySlot! MicroSugar.Mxui.Rendering.Hosting.IDrawingNativeOverlayHost.CreateSlot()
 MicroSugar.Mxui.Rendering.INativeOverlaySlot! MicroSugar.Mxui.Rendering.IRenderSurfaceNativeOverlayFeature.CreateSlot()
 MicroSugar.Mxui.Rendering.IRenderSurface! MicroSugar.Mxui.Rendering.IRenderSurfaceHost.Surface { get; }
@@ -252,9 +253,9 @@ MicroSugar.Mxui.Rendering.TextCaretAffinity.Upstream = 1
 MicroSugar.Mxui.Rendering.TextDecorationUnit.FontRecommended = 0
 MicroSugar.Mxui.Rendering.TextDecorationUnit.FontRenderingEmSize = 1
 MicroSugar.Mxui.Rendering.TextDecorationUnit.Pixel = 2
-MicroSugar.Mxui.Rendering.TextHitTestResult MicroSugar.Mxui.Rendering.IMultilineDrawingGlyphRasterizer.HitTestText(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Point! point, object! owner, long generation)
-MicroSugar.Mxui.Rendering.TextHitTestResult MicroSugar.Mxui.Rendering.IMultilineTextGeometryContext.HitTestText(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Point! point)
-MicroSugar.Mxui.Rendering.TextHitTestResult MicroSugar.Mxui.Rendering.ITextGeometry.HitTestPoint(MicroSugar.Mxui.Point! point)
+MicroSugar.Mxui.Rendering.TextHitTestResult MicroSugar.Mxui.Rendering.IMultilineDrawingGlyphRasterizer.HitTestText(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Point point, object! owner, long generation)
+MicroSugar.Mxui.Rendering.TextHitTestResult MicroSugar.Mxui.Rendering.IMultilineTextGeometryContext.HitTestText(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Point point)
+MicroSugar.Mxui.Rendering.TextHitTestResult MicroSugar.Mxui.Rendering.ITextGeometry.HitTestPoint(MicroSugar.Mxui.Point point)
 MicroSugar.Mxui.Rendering.TextLayout! MicroSugar.Mxui.Rendering.IDrawingGlyphRasterizer.Create(MicroSugar.Mxui.Rendering.TextLayoutRequest! request, object! owner, long generation)
 MicroSugar.Mxui.Rendering.TextLayout! MicroSugar.Mxui.Rendering.ITextLayoutContext.CreateTextLayout(MicroSugar.Mxui.Rendering.TextLayoutRequest! request)
 MicroSugar.Mxui.Rendering.TextLayout! MicroSugar.Mxui.Rendering.ITextLayoutProvider.CreateTextLayout(MicroSugar.Mxui.Rendering.TextLayoutRequest! request)
@@ -263,9 +264,9 @@ MicroSugar.Mxui.Typography.IFontCoverage? MicroSugar.Mxui.Typography.IFontCovera
 MicroSugar.Mxui.WindowInputRegion! MicroSugar.Mxui.Rendering.IDrawingWindowInputGeometrySource.GetWindowInputGeometry(byte alphaThreshold)
 MicroSugar.Mxui.WindowInputRegion? MicroSugar.Mxui.Rendering.IDrawingWindowContent.WindowInputRegion { get; }
 System.Action? MicroSugar.Mxui.Rendering.IDrawingWindowContent.ValidateWindowPresentation { get; set; }
-System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rect!>! MicroSugar.Mxui.Rendering.IDrawingGlyphRasterizer.GetTextRangeBounds(MicroSugar.Mxui.Rendering.TextLayout! layout, int start, int length, object! owner, long generation)
-System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rect!>! MicroSugar.Mxui.Rendering.ITextGeometry.HitTestTextRange(int start, int length)
-System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rect!>! MicroSugar.Mxui.Rendering.ITextRangeGeometryContext.GetTextRangeBounds(MicroSugar.Mxui.Rendering.TextLayout! layout, int start, int length)
+System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rect>! MicroSugar.Mxui.Rendering.IDrawingGlyphRasterizer.GetTextRangeBounds(MicroSugar.Mxui.Rendering.TextLayout! layout, int start, int length, object! owner, long generation)
+System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rect>! MicroSugar.Mxui.Rendering.ITextGeometry.HitTestTextRange(int start, int length)
+System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rect>! MicroSugar.Mxui.Rendering.ITextRangeGeometryContext.GetTextRangeBounds(MicroSugar.Mxui.Rendering.TextLayout! layout, int start, int length)
 System.Exception? MicroSugar.Mxui.Rendering.IGpuBackgroundTriangleSurfaceFeature.BackgroundRenderError { get; }
 System.Exception? MicroSugar.Mxui.Rendering.IGpuTriangleTransferSurfaceFeature.BackgroundRenderError { get; }
 System.Exception? MicroSugar.Mxui.Rendering.IIndependentCompositionLayer.LastCallbackError { get; }
@@ -282,7 +283,7 @@ System.IDisposable! MicroSugar.Mxui.Rendering.IGlSurfaceTargetFeature.OwnResourc
 System.IDisposable! MicroSugar.Mxui.Rendering.IGlWorkerContext.EnterCurrent(System.Threading.CancellationToken cancellation)
 System.IDisposable! MicroSugar.Mxui.Rendering.IRenderSurfaceDirectInputFeature.BindInput(MicroSugar.Mxui.IPointerTarget! target, System.Action<System.EventArgs!>! gotFocus, System.Action<System.EventArgs!>! lostFocus)
 System.IDisposable! MicroSugar.Mxui.Rendering.IRenderSurfaceInputFeature.BindInput(MicroSugar.Mxui.IView! view, MicroSugar.Mxui.IPointerTarget! target)
-System.IDisposable! MicroSugar.Mxui.Rendering.IRenderSurfacePresentedTextInputFeature.BindCaret(System.Func<MicroSugar.Mxui.Rect!?>! readPresentedCaret, [System.Func<bool>? needsPresentationUpdates = null])
+System.IDisposable! MicroSugar.Mxui.Rendering.IRenderSurfacePresentedTextInputFeature.BindCaret(System.Func<MicroSugar.Mxui.Rect?>! readPresentedCaret, [System.Func<bool>? needsPresentationUpdates = null])
 System.IDisposable! MicroSugar.Mxui.Rendering.IRenderSurfaceTextEditingFeature.BindCompositionRegion(System.Func<int, int, bool>! mark)
 System.IDisposable! MicroSugar.Mxui.Rendering.IRenderSurfaceTextEditingFeature.BindSelection(System.Action<int, int>! select)
 System.IDisposable! MicroSugar.Mxui.Rendering.IRenderSurfaceTextInputFeature.BindTextInput(System.Action<MicroSugar.Mxui.Input.TextInputEventArgs!>! committed, System.Action<MicroSugar.Mxui.Input.TextCompositionEventArgs!>! composing)
@@ -314,21 +315,21 @@ bool MicroSugar.Mxui.Rendering.IDrawingContentLayout.IsMeasureValid { get; }
 bool MicroSugar.Mxui.Rendering.IDrawingNativeTablePresentationFeature.RequiresRealizedCellElements { get; }
 bool MicroSugar.Mxui.Rendering.IDrawingSnapshotTextSource.TryGetTextLayoutProvider(double pixelScale, out MicroSugar.Mxui.Rendering.ITextLayoutProvider? provider)
 bool MicroSugar.Mxui.Rendering.IDrawingWindowContent.HitTestWindowMaximize(MicroSugar.Mxui.Point? point)
-bool MicroSugar.Mxui.Rendering.IExternalImageDrawingContext.DrawExternalImage(MicroSugar.Mxui.Rendering.IExternalDrawingImage! image, MicroSugar.Mxui.Rect! source, MicroSugar.Mxui.Rect! destination)
+bool MicroSugar.Mxui.Rendering.IExternalImageDrawingContext.DrawExternalImage(MicroSugar.Mxui.Rendering.IExternalDrawingImage! image, MicroSugar.Mxui.Rect source, MicroSugar.Mxui.Rect destination)
 bool MicroSugar.Mxui.Rendering.IGlSurfaceTargetFeature.IsOpenGles { get; }
 bool MicroSugar.Mxui.Rendering.IGlWorkerContext.IsConsumerCurrent { get; }
 bool MicroSugar.Mxui.Rendering.IGpuBackgroundScene3DSurfaceFeature.TryRecordScene(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! target, MicroSugar.Mxui.Rendering.GpuScene3DSubmission! submission, bool transparent, out System.Threading.Tasks.Task<MicroSugar.Mxui.Rendering.IGpuTriangleSubmission!>? completion)
-bool MicroSugar.Mxui.Rendering.IGpuBackgroundTriangleSurfaceFeature.TryRecordTriangles(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! target, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! batches, System.Numerics.Matrix4x4! viewProjection, bool transparent, out System.Threading.Tasks.Task<MicroSugar.Mxui.Rendering.IGpuTriangleSubmission!>? completion)
+bool MicroSugar.Mxui.Rendering.IGpuBackgroundTriangleSurfaceFeature.TryRecordTriangles(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! target, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! batches, System.Numerics.Matrix4x4 viewProjection, bool transparent, out System.Threading.Tasks.Task<MicroSugar.Mxui.Rendering.IGpuTriangleSubmission!>? completion)
 bool MicroSugar.Mxui.Rendering.IGpuCrossDeviceTransfer.IsComplete(MicroSugar.Mxui.Rendering.GpuCrossDeviceTransferPoint! point)
 bool MicroSugar.Mxui.Rendering.IGpuCrossDeviceTransfer.TryTransfer(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceReadFrame! source, MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! destination, out MicroSugar.Mxui.Rendering.GpuCrossDeviceTransferPoint? point)
 bool MicroSugar.Mxui.Rendering.IGpuQueueFence.CanWait(MicroSugar.Mxui.Rendering.GpuFencePoint! point)
 bool MicroSugar.Mxui.Rendering.IGpuQueueFence.IsComplete(MicroSugar.Mxui.Rendering.GpuFencePoint! point)
 bool MicroSugar.Mxui.Rendering.IGpuScene3DTransferSurfaceFeature.TryRecordScene(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! target, MicroSugar.Mxui.Rendering.GpuScene3DSubmission! submission, bool transparent, out System.Threading.Tasks.Task<MicroSugar.Mxui.Rendering.IGpuTriangleSubmission!>? completion)
-bool MicroSugar.Mxui.Rendering.IGpuSurfaceDrawingContext.DrawGpuSurface(MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease! surface, MicroSugar.Mxui.Rect! destination)
-bool MicroSugar.Mxui.Rendering.IGpuSurfacePresentationFeature.TryPresent(MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease! surface, MicroSugar.Mxui.Rect! destination)
+bool MicroSugar.Mxui.Rendering.IGpuSurfaceDrawingContext.DrawGpuSurface(MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease! surface, MicroSugar.Mxui.Rect destination)
+bool MicroSugar.Mxui.Rendering.IGpuSurfacePresentationFeature.TryPresent(MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease! surface, MicroSugar.Mxui.Rect destination)
 bool MicroSugar.Mxui.Rendering.IGpuTransientDepthFeature.UsesMemorylessDepth { get; }
 bool MicroSugar.Mxui.Rendering.IGpuTriangleTransferControlFeature.IsTransferProfilingEnabled { get; set; }
-bool MicroSugar.Mxui.Rendering.IGpuTriangleTransferSurfaceFeature.TryRecordTriangles(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! target, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! batches, System.Numerics.Matrix4x4! viewProjection, bool transparent, out System.Threading.Tasks.Task<MicroSugar.Mxui.Rendering.IGpuTriangleSubmission!>? completion)
+bool MicroSugar.Mxui.Rendering.IGpuTriangleTransferSurfaceFeature.TryRecordTriangles(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! target, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! batches, System.Numerics.Matrix4x4 viewProjection, bool transparent, out System.Threading.Tasks.Task<MicroSugar.Mxui.Rendering.IGpuTriangleSubmission!>? completion)
 bool MicroSugar.Mxui.Rendering.IGraphicsDevice.CanImport(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceDescriptor! descriptor)
 bool MicroSugar.Mxui.Rendering.IGraphicsDevice.CheckAccess()
 bool MicroSugar.Mxui.Rendering.IGraphicsDevice.IsDisposed { get; }
@@ -350,10 +351,11 @@ bool MicroSugar.Mxui.Rendering.IRenderSurfaceRasterFrameFeature.TryPresentRaster
 bool MicroSugar.Mxui.Rendering.IRenderSurfaceRecoveryFeature.IsRecovering { get; }
 bool MicroSugar.Mxui.Rendering.IRenderSurfaceRecoveryFeature.IsRecoveryReady { get; }
 bool MicroSugar.Mxui.Rendering.IRenderSurfaceRecoveryFeature.RequestRecovery()
-bool MicroSugar.Mxui.Rendering.IRetainedLineTarget.TryDrawLine(MicroSugar.Mxui.Rendering.TextLayout! layout, int index, MicroSugar.Mxui.Point! paragraphOrigin, MicroSugar.Mxui.Media.Color! color)
+bool MicroSugar.Mxui.Rendering.IRetainedLineTarget.TryDrawLine(MicroSugar.Mxui.Rendering.TextLayout! layout, int index, MicroSugar.Mxui.Point paragraphOrigin, MicroSugar.Mxui.Media.Color color)
 bool MicroSugar.Mxui.Rendering.IRoundedRectangleClipDrawingContext.TryClipRoundedRectangle(MicroSugar.Mxui.Rect bounds, MicroSugar.Mxui.CornerRadius corners)
-bool MicroSugar.Mxui.Rendering.IRoundedRectangleDrawingContext.TryFillRoundedRectangle(MicroSugar.Mxui.Rect! bounds, MicroSugar.Mxui.CornerRadius! corners, MicroSugar.Mxui.Media.Brush! brush)
+bool MicroSugar.Mxui.Rendering.IRoundedRectangleDrawingContext.TryFillRoundedRectangle(MicroSugar.Mxui.Rect bounds, MicroSugar.Mxui.CornerRadius corners, MicroSugar.Mxui.Media.Brush! brush)
 bool MicroSugar.Mxui.Rendering.IRoundedRectangleDrawingContext.TryStrokeRoundedRectangle(MicroSugar.Mxui.Rect bounds, MicroSugar.Mxui.CornerRadius corners, MicroSugar.Mxui.Media.Color color, double width)
+bool MicroSugar.Mxui.Rendering.IShaderEffectLayerDrawingContext.SupportsShaderEffects { get; }
 double MicroSugar.Mxui.Rendering.IFormattedTextLine.Baseline { get; }
 double MicroSugar.Mxui.Rendering.IFormattedTextLine.Height { get; }
 double MicroSugar.Mxui.Rendering.IFormattedTextLine.Width { get; }
@@ -377,7 +379,7 @@ forward MicroSugar.Mxui.Rendering.TextLayoutDirection
 forward MicroSugar.Mxui.Rendering.TextLayoutRequest
 forward MicroSugar.Mxui.Rendering.TextLayoutTrimming
 forward MicroSugar.Mxui.Rendering.TextLayoutWrapping
-int MicroSugar.Mxui.Rendering.IDrawingGlyphRasterizer.HitTestTextPosition(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Point! point, object! owner, long generation)
+int MicroSugar.Mxui.Rendering.IDrawingGlyphRasterizer.HitTestTextPosition(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Point point, object! owner, long generation)
 int MicroSugar.Mxui.Rendering.IExternalDrawingImage.PixelHeight { get; }
 int MicroSugar.Mxui.Rendering.IExternalDrawingImage.PixelWidth { get; }
 int MicroSugar.Mxui.Rendering.IFormattedTextLine.Length { get; }
@@ -385,7 +387,7 @@ int MicroSugar.Mxui.Rendering.IFormattedTextLine.NewlineLength { get; }
 int MicroSugar.Mxui.Rendering.IFormattedTextLine.Start { get; }
 int MicroSugar.Mxui.Rendering.IFormattedTextLine.TrailingWhitespaceLength { get; }
 int MicroSugar.Mxui.Rendering.IGpuTriangleSurfaceLimitsFeature.MaximumTrianglePixelDimension { get; }
-int MicroSugar.Mxui.Rendering.ITextHitTestContext.HitTestTextPosition(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Point! point)
+int MicroSugar.Mxui.Rendering.ITextHitTestContext.HitTestTextPosition(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Point point)
 long MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease.FrameVersion { get; }
 long MicroSugar.Mxui.Rendering.Composition.IIndependentCompositionContentVersionLayer.ContentVersion { get; }
 long MicroSugar.Mxui.Rendering.IGlDrawingBackend.TextureBytes { get; }
@@ -398,10 +400,12 @@ nint MicroSugar.Mxui.Rendering.IExternalMetalImageLease.NativeTexture { get; }
 nint MicroSugar.Mxui.Rendering.IGlSurfaceTargetFeature.GetProcAddress(string! name)
 nint MicroSugar.Mxui.Rendering.IGlWorkerContext.Resolve(string! name)
 protected MicroSugar.Mxui.Rendering.Composition.CompositionObject.CompositionObject(MicroSugar.Mxui.Rendering.Composition.MxuiCompositor! compositor)
+protected MicroSugar.Mxui.Rendering.DrawingShaderEffect.DrawingShaderEffect(MicroSugar.Mxui.Rendering.DrawingShader! shader, System.ReadOnlySpan<float> values, params MicroSugar.Mxui.Rendering.DrawingImage?[]! images)
 protected MicroSugar.Mxui.Rendering.DrawingSnapshotBackend.DrawingSnapshotBackend([long maximumPixelBytes = 268435456])
 protected MicroSugar.Mxui.Rendering.RenderSurfaceView.RenderSurfaceView()
 protected MicroSugar.Mxui.Rendering.TextLayout.TextLayout(MicroSugar.Mxui.Rendering.TextLayoutRequest! request, MicroSugar.Mxui.Rendering.TextLayoutMetrics! metrics)
 protected abstract MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.DrawingSnapshotBackend.CaptureCore(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
+protected abstract MicroSugar.Mxui.Rendering.DrawingShaderEffect! MicroSugar.Mxui.Rendering.DrawingShaderEffect.WithValues(System.ReadOnlySpan<float> values)
 protected abstract void MicroSugar.Mxui.Rendering.TextLayout.DisposeCore()
 protected internal void MicroSugar.Mxui.Rendering.Composition.CompositionObject.CheckAccess()
 protected internal void MicroSugar.Mxui.Rendering.TextLayout.VerifyGeometryAccess()
@@ -438,7 +442,7 @@ public MicroSugar.Mxui.Animations.AnimationGroup! MicroSugar.Mxui.Rendering.Comp
 public MicroSugar.Mxui.Animations.IAnimationEasing? MicroSugar.Mxui.Rendering.Composition.CompositionAnimationSnapshot.EasingFunction { get; }
 public MicroSugar.Mxui.Animations.IAnimationEasing? MicroSugar.Mxui.Rendering.Composition.CompositionDoubleKeyFrameAnimation.EasingFunction { get; set; }
 public MicroSugar.Mxui.Animations.IAnimationEasing? MicroSugar.Mxui.Rendering.Composition.CompositionPointKeyFrameAnimation.EasingFunction { get; set; }
-public MicroSugar.Mxui.Animations.SpringMotionSample! MicroSugar.Mxui.Rendering.Composition.IndependentSpringAnimation.Sample(System.TimeSpan elapsed)
+public MicroSugar.Mxui.Animations.SpringMotionSample MicroSugar.Mxui.Rendering.Composition.IndependentSpringAnimation.Sample(System.TimeSpan elapsed)
 public MicroSugar.Mxui.Animations.SpringParameters! MicroSugar.Mxui.Rendering.Composition.IndependentSpringAnimation.Parameters { get; }
 public MicroSugar.Mxui.DoubleCollection? MicroSugar.Mxui.Rendering.TextDecoration.StrokeDashArray { get; set; }
 public MicroSugar.Mxui.DrawControls.AutomationLiveSetting? MicroSugar.Mxui.Rendering.DrawingSemanticNode.LiveSetting { get; init; }
@@ -453,11 +457,12 @@ public MicroSugar.Mxui.IPlatformView? MicroSugar.Mxui.Rendering.RenderSurfaceHan
 public MicroSugar.Mxui.IVirtualView? MicroSugar.Mxui.Rendering.RenderSurfaceHandler.VirtualView { get; }
 public MicroSugar.Mxui.Input.InteractionCollection<MicroSugar.Mxui.Rendering.Viewport3D!>! MicroSugar.Mxui.Rendering.Viewport3D.ViewportInteractions { get; }
 public MicroSugar.Mxui.Media.Brush? MicroSugar.Mxui.Rendering.TextDecoration.Stroke { get; set; }
+public MicroSugar.Mxui.Media.Color MicroSugar.Mxui.Rendering.DrawingImageBrush.FallbackColor { get; }
 public MicroSugar.Mxui.Media.Color MicroSugar.Mxui.Rendering.DrawingImageEncodeOptions.Background { get; }
-public MicroSugar.Mxui.Media.Color! MicroSugar.Mxui.Rendering.DrawingImageBrush.FallbackColor { get; }
-public MicroSugar.Mxui.Media.Color!? MicroSugar.Mxui.Rendering.DrawingGlyphStrokeRasterizer.GetRasterForeground(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Media.Color! foreground)
-public MicroSugar.Mxui.Media.ImageSampling! MicroSugar.Mxui.Rendering.DrawingImageBrush.Sampling { get; }
-public MicroSugar.Mxui.Media.ImageStretch! MicroSugar.Mxui.Rendering.DrawingImageBrush.Stretch { get; }
+public MicroSugar.Mxui.Media.Color? MicroSugar.Mxui.Rendering.DrawingGlyphStrokeRasterizer.GetRasterForeground(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Media.Color foreground)
+public MicroSugar.Mxui.Media.ImageSampling MicroSugar.Mxui.Rendering.DrawingImageBrush.Sampling { get; }
+public MicroSugar.Mxui.Media.ImageStretch MicroSugar.Mxui.Rendering.DrawingImageBrush.Stretch { get; }
+public MicroSugar.Mxui.Point MicroSugar.Mxui.Rendering.Composition.CompositionVisual.CenterPoint { get; set; }
 public MicroSugar.Mxui.Point MicroSugar.Mxui.Rendering.Composition.IndependentScrollAnimation.From { get; }
 public MicroSugar.Mxui.Point MicroSugar.Mxui.Rendering.Composition.IndependentScrollAnimation.Maximum { get; }
 public MicroSugar.Mxui.Point MicroSugar.Mxui.Rendering.Composition.IndependentScrollAnimation.Velocity { get; }
@@ -467,27 +472,26 @@ public MicroSugar.Mxui.Point MicroSugar.Mxui.Rendering.DrawingPathSample.Positio
 public MicroSugar.Mxui.Point MicroSugar.Mxui.Rendering.DrawingPathSample.Tangent { get; }
 public MicroSugar.Mxui.Point MicroSugar.Mxui.Rendering.LinearGradientAxis.End { get; }
 public MicroSugar.Mxui.Point MicroSugar.Mxui.Rendering.LinearGradientAxis.Start { get; }
-public MicroSugar.Mxui.Point! MicroSugar.Mxui.Rendering.Composition.CompositionVisual.CenterPoint { get; set; }
-public MicroSugar.Mxui.Point!? MicroSugar.Mxui.Rendering.Composition.IndependentCompositionContentUpdate.RasterScale { get; }
+public MicroSugar.Mxui.Point? MicroSugar.Mxui.Rendering.Composition.IndependentCompositionContentUpdate.RasterScale { get; }
+public MicroSugar.Mxui.Rect MicroSugar.Mxui.Rendering.AdvancedTextLayout.GetCaretBounds(MicroSugar.Mxui.Rendering.IMultilineTextGeometryContext! context, MicroSugar.Mxui.Rendering.TextCaretPosition position)
+public MicroSugar.Mxui.Rect MicroSugar.Mxui.Rendering.Composition.CompositionVisual.Bounds { get; }
 public MicroSugar.Mxui.Rect MicroSugar.Mxui.Rendering.Composition.IndependentScrollAnimation.Window { get; }
 public MicroSugar.Mxui.Rect MicroSugar.Mxui.Rendering.Composition.IndependentScrollPresentation.Window { get; }
+public MicroSugar.Mxui.Rect MicroSugar.Mxui.Rendering.DrawingGlyphStrokeRasterizer.GetCaretBounds(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Rendering.TextCaretPosition position, object! owner, long generation)
+public MicroSugar.Mxui.Rect MicroSugar.Mxui.Rendering.DrawingGlyphStrokeRasterizer.GetCaretBounds(MicroSugar.Mxui.Rendering.TextLayout! layout, int position, object! owner, long generation)
+public MicroSugar.Mxui.Rect MicroSugar.Mxui.Rendering.DrawingImageBrush.Source { get; }
+public MicroSugar.Mxui.Rect MicroSugar.Mxui.Rendering.DrawingImageBrushProjection.Bounds { get; }
+public MicroSugar.Mxui.Rect MicroSugar.Mxui.Rendering.DrawingImageBrushProjection.Destination { get; }
+public MicroSugar.Mxui.Rect MicroSugar.Mxui.Rendering.DrawingImageBrushProjection.Source { get; }
 public MicroSugar.Mxui.Rect MicroSugar.Mxui.Rendering.DrawingImageBrushTile.Destination { get; }
 public MicroSugar.Mxui.Rect MicroSugar.Mxui.Rendering.DrawingImageBrushTile.Source { get; }
-public MicroSugar.Mxui.Rect! MicroSugar.Mxui.Rendering.AdvancedTextLayout.GetCaretBounds(MicroSugar.Mxui.Rendering.IMultilineTextGeometryContext! context, MicroSugar.Mxui.Rendering.TextCaretPosition position)
-public MicroSugar.Mxui.Rect! MicroSugar.Mxui.Rendering.Composition.CompositionVisual.Bounds { get; }
-public MicroSugar.Mxui.Rect! MicroSugar.Mxui.Rendering.DrawingGlyphStrokeRasterizer.GetCaretBounds(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Rendering.TextCaretPosition position, object! owner, long generation)
-public MicroSugar.Mxui.Rect! MicroSugar.Mxui.Rendering.DrawingGlyphStrokeRasterizer.GetCaretBounds(MicroSugar.Mxui.Rendering.TextLayout! layout, int position, object! owner, long generation)
-public MicroSugar.Mxui.Rect! MicroSugar.Mxui.Rendering.DrawingImageBrush.Source { get; }
-public MicroSugar.Mxui.Rect! MicroSugar.Mxui.Rendering.DrawingImageBrushProjection.Bounds { get; }
-public MicroSugar.Mxui.Rect! MicroSugar.Mxui.Rendering.DrawingImageBrushProjection.Destination { get; }
-public MicroSugar.Mxui.Rect! MicroSugar.Mxui.Rendering.DrawingImageBrushProjection.Source { get; }
-public MicroSugar.Mxui.Rect! MicroSugar.Mxui.Rendering.TextGeometry.Caret(MicroSugar.Mxui.Rendering.TextCaretPosition position)
-public MicroSugar.Mxui.Rect!? MicroSugar.Mxui.Rendering.Composition.CompositionVisual.Clip { get; set; }
-public MicroSugar.Mxui.Rect!? MicroSugar.Mxui.Rendering.Composition.IndependentCompositionTreeNode.Clip { get; }
-public MicroSugar.Mxui.Rect!? MicroSugar.Mxui.Rendering.DrawingGeometry.Bounds { get; }
-public MicroSugar.Mxui.Rect!? MicroSugar.Mxui.Rendering.DrawingPath.Bounds { get; }
-public MicroSugar.Mxui.Rect!? MicroSugar.Mxui.Rendering.DrawingPathGeometrySnapshot.Bounds { get; }
+public MicroSugar.Mxui.Rect MicroSugar.Mxui.Rendering.TextGeometry.Caret(MicroSugar.Mxui.Rendering.TextCaretPosition position)
+public MicroSugar.Mxui.Rect? MicroSugar.Mxui.Rendering.Composition.CompositionVisual.Clip { get; set; }
 public MicroSugar.Mxui.Rect? MicroSugar.Mxui.Rendering.Composition.CompositionVisualSnapshot.Bounds { get; }
+public MicroSugar.Mxui.Rect? MicroSugar.Mxui.Rendering.Composition.IndependentCompositionTreeNode.Clip { get; }
+public MicroSugar.Mxui.Rect? MicroSugar.Mxui.Rendering.DrawingGeometry.Bounds { get; }
+public MicroSugar.Mxui.Rect? MicroSugar.Mxui.Rendering.DrawingPath.Bounds { get; }
+public MicroSugar.Mxui.Rect? MicroSugar.Mxui.Rendering.DrawingPathGeometrySnapshot.Bounds { get; }
 public MicroSugar.Mxui.Rect? MicroSugar.Mxui.Rendering.DrawingSemanticNode.Bounds { get; }
 public MicroSugar.Mxui.Rect?? MicroSugar.Mxui.Rendering.Composition.CompositionVisualSnapshot.Clip { get; }
 public MicroSugar.Mxui.Rect?? MicroSugar.Mxui.Rendering.RenderFrame.Damage { get; }
@@ -559,7 +563,7 @@ public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionAnimationGrou
 public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionBaseline.IndependentCompositionBaseline(MicroSugar.Mxui.Rendering.Composition.CompositionProperty<double>! property, double value)
 public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionCapabilities.IndependentCompositionCapabilities(MicroSugar.Mxui.Rendering.Composition.IndependentCompositionExecution execution, MicroSugar.Mxui.Rendering.Composition.IndependentCompositionProperties properties, MicroSugar.Mxui.Rendering.Composition.IndependentCompositionAnimationFeatures animationFeatures, MicroSugar.Mxui.Rendering.Composition.IndependentCompositionEasings easings, MicroSugar.Mxui.Rendering.Composition.IndependentCompositionEasings exactEasings)
 public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionCapabilities.IndependentCompositionCapabilities(MicroSugar.Mxui.Rendering.Composition.IndependentCompositionExecution execution, [MicroSugar.Mxui.Rendering.Composition.IndependentCompositionProperties properties = MicroSugar.Mxui.Rendering.Composition.IndependentCompositionProperties.All], [MicroSugar.Mxui.Rendering.Composition.IndependentCompositionAnimationFeatures animationFeatures = MicroSugar.Mxui.Rendering.Composition.IndependentCompositionAnimationFeatures.All], [MicroSugar.Mxui.Rendering.Composition.IndependentCompositionEasings easings = MicroSugar.Mxui.Rendering.Composition.IndependentCompositionEasings.All])
-public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionContentUpdate.IndependentCompositionContentUpdate(MicroSugar.Mxui.Rendering.IIndependentCompositionLayer! layer, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter, [MicroSugar.Mxui.Point!? rasterScale = null])
+public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionContentUpdate.IndependentCompositionContentUpdate(MicroSugar.Mxui.Rendering.IIndependentCompositionLayer! layer, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter, [MicroSugar.Mxui.Point? rasterScale = null])
 public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionEasings MicroSugar.Mxui.Rendering.Composition.IndependentCompositionCapabilities.Easings { get; }
 public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionEasings MicroSugar.Mxui.Rendering.Composition.IndependentCompositionCapabilities.ExactEasings { get; }
 public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionEasings.IndependentCompositionEasings()
@@ -579,7 +583,7 @@ public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionRoute.Indepen
 public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionSampleSource MicroSugar.Mxui.Rendering.Composition.IndependentCompositionPresentation.Source { get; }
 public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionSampleSource.IndependentCompositionSampleSource()
 public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionTree.IndependentCompositionTree(System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.Composition.IndependentCompositionTreeNode!>! nodes)
-public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionTreeNode.IndependentCompositionTreeNode(MicroSugar.Mxui.Rendering.IIndependentCompositionLayer! layer, [MicroSugar.Mxui.Rendering.IIndependentCompositionLayer? parent = null], [MicroSugar.Mxui.Rect!? clip = null])
+public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionTreeNode.IndependentCompositionTreeNode(MicroSugar.Mxui.Rendering.IIndependentCompositionLayer! layer, [MicroSugar.Mxui.Rendering.IIndependentCompositionLayer? parent = null], [MicroSugar.Mxui.Rect? clip = null])
 public MicroSugar.Mxui.Rendering.Composition.IndependentDoubleAnimation.IndependentDoubleAnimation(MicroSugar.Mxui.Rendering.Composition.CompositionProperty<double>! property, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.Composition.IndependentKeyFrame>! keyFrames, System.TimeSpan duration, [System.TimeSpan delay = default(System.TimeSpan)], [int iterationCount = 1], [bool autoReverse = false], [bool holdFinalValue = false])
 public MicroSugar.Mxui.Rendering.Composition.IndependentDoubleAnimation.IndependentDoubleAnimation(MicroSugar.Mxui.Rendering.Composition.CompositionProperty<double>! property, double from, double to, System.TimeSpan duration, [MicroSugar.Mxui.Rendering.Composition.CompositionEasing easing = MicroSugar.Mxui.Rendering.Composition.CompositionEasing.Linear], [System.TimeSpan delay = default(System.TimeSpan)], [int iterationCount = 1], [bool autoReverse = false], [bool holdFinalValue = false])
 public MicroSugar.Mxui.Rendering.Composition.IndependentKeyFrame.IndependentKeyFrame()
@@ -613,24 +617,24 @@ public MicroSugar.Mxui.Rendering.DrawingColorSpace.DrawingColorSpace()
 public MicroSugar.Mxui.Rendering.DrawingDashArray.DrawingDashArray(params double[]! values)
 public MicroSugar.Mxui.Rendering.DrawingEffectLayerBounds.DrawingEffectLayerBounds()
 public MicroSugar.Mxui.Rendering.DrawingEffectLayerBounds.DrawingEffectLayerBounds(int x, int y, int width, int height)
-public MicroSugar.Mxui.Rendering.DrawingFillRule! MicroSugar.Mxui.Rendering.DrawingGeometry.FillRule { get; }
+public MicroSugar.Mxui.Rendering.DrawingFillRule MicroSugar.Mxui.Rendering.DrawingGeometry.FillRule { get; }
 public MicroSugar.Mxui.Rendering.DrawingGeometry! MicroSugar.Mxui.Rendering.DrawingGeometry.Combine(MicroSugar.Mxui.Rendering.IDrawingGeometry! other, MicroSugar.Mxui.Rendering.DrawingPathBooleanOperation operation)
-public MicroSugar.Mxui.Rendering.DrawingGeometry! MicroSugar.Mxui.Rendering.DrawingGeometry.Transform(MicroSugar.Mxui.Rendering.DrawingTransform! transform)
-public MicroSugar.Mxui.Rendering.DrawingGeometry.DrawingGeometry(MicroSugar.Mxui.Rendering.IDrawingPath! path, [MicroSugar.Mxui.Rendering.DrawingFillRule! fillRule = 0])
+public MicroSugar.Mxui.Rendering.DrawingGeometry! MicroSugar.Mxui.Rendering.DrawingGeometry.Transform(MicroSugar.Mxui.Rendering.DrawingTransform transform)
+public MicroSugar.Mxui.Rendering.DrawingGeometry.DrawingGeometry(MicroSugar.Mxui.Rendering.IDrawingPath! path, [MicroSugar.Mxui.Rendering.DrawingFillRule fillRule = 0])
 public MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.AssetDrawingImageSourceLoader.Load(MicroSugar.Mxui.ImageSource! source)
 public MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.AssetDrawingImageSourceLoader.Load(MicroSugar.Mxui.ImageSource! source, int maxPixelWidth, int maxPixelHeight)
 public MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.DecoderImageSourceLoader.Load(MicroSugar.Mxui.ImageSource! source)
 public MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.DecoderImageSourceLoader.Load(MicroSugar.Mxui.ImageSource! source, int maxPixelWidth, int maxPixelHeight)
-public MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.DrawingGlyphStrokeRasterizer.Rasterize(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Rect! region, double x, double y, MicroSugar.Mxui.Media.Color!? foreground, object! owner, long generation)
-public MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.DrawingGlyphStrokeRasterizer.Rasterize(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Rect! region, double x, double y, object! owner, long generation)
+public MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.DrawingGlyphStrokeRasterizer.Rasterize(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Rect region, double x, double y, MicroSugar.Mxui.Media.Color? foreground, object! owner, long generation)
+public MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.DrawingGlyphStrokeRasterizer.Rasterize(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Rect region, double x, double y, object! owner, long generation)
 public MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.DrawingImageBrush.Image { get; }
 public MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.DrawingImageColorAdjustment.Apply(MicroSugar.Mxui.Rendering.DrawingImage! source)
 public MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.DrawingRasterEffectResult.Image { get; }
 public MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.DrawingSnapshotBackend.Capture(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
-public MicroSugar.Mxui.Rendering.DrawingImageBrush.DrawingImageBrush(MicroSugar.Mxui.Rendering.DrawingImage! image, MicroSugar.Mxui.Media.ImageStretch! stretch, MicroSugar.Mxui.Rendering.DrawingImageTileMode tileModeX, MicroSugar.Mxui.Rendering.DrawingImageTileMode tileModeY, MicroSugar.Mxui.Media.ImageSampling! sampling)
-public MicroSugar.Mxui.Rendering.DrawingImageBrush.DrawingImageBrush(MicroSugar.Mxui.Rendering.DrawingImage! image, MicroSugar.Mxui.Rect! source, MicroSugar.Mxui.Media.ImageStretch! stretch, MicroSugar.Mxui.Rendering.DrawingImageTileMode tileModeX, MicroSugar.Mxui.Rendering.DrawingImageTileMode tileModeY, MicroSugar.Mxui.Media.ImageSampling! sampling)
-public MicroSugar.Mxui.Rendering.DrawingImageBrush.DrawingImageBrush(MicroSugar.Mxui.Rendering.DrawingImage! image, MicroSugar.Mxui.Rect! source, [MicroSugar.Mxui.Media.ImageStretch! stretch = 3], [MicroSugar.Mxui.Rendering.DrawingImageTileMode tileModeX = MicroSugar.Mxui.Rendering.DrawingImageTileMode.None], [MicroSugar.Mxui.Rendering.DrawingImageTileMode tileModeY = MicroSugar.Mxui.Rendering.DrawingImageTileMode.None])
-public MicroSugar.Mxui.Rendering.DrawingImageBrush.DrawingImageBrush(MicroSugar.Mxui.Rendering.DrawingImage! image, [MicroSugar.Mxui.Media.ImageStretch! stretch = 3], [MicroSugar.Mxui.Rendering.DrawingImageTileMode tileModeX = MicroSugar.Mxui.Rendering.DrawingImageTileMode.None], [MicroSugar.Mxui.Rendering.DrawingImageTileMode tileModeY = MicroSugar.Mxui.Rendering.DrawingImageTileMode.None])
+public MicroSugar.Mxui.Rendering.DrawingImageBrush.DrawingImageBrush(MicroSugar.Mxui.Rendering.DrawingImage! image, MicroSugar.Mxui.Media.ImageStretch stretch, MicroSugar.Mxui.Rendering.DrawingImageTileMode tileModeX, MicroSugar.Mxui.Rendering.DrawingImageTileMode tileModeY, MicroSugar.Mxui.Media.ImageSampling sampling)
+public MicroSugar.Mxui.Rendering.DrawingImageBrush.DrawingImageBrush(MicroSugar.Mxui.Rendering.DrawingImage! image, MicroSugar.Mxui.Rect source, MicroSugar.Mxui.Media.ImageStretch stretch, MicroSugar.Mxui.Rendering.DrawingImageTileMode tileModeX, MicroSugar.Mxui.Rendering.DrawingImageTileMode tileModeY, MicroSugar.Mxui.Media.ImageSampling sampling)
+public MicroSugar.Mxui.Rendering.DrawingImageBrush.DrawingImageBrush(MicroSugar.Mxui.Rendering.DrawingImage! image, MicroSugar.Mxui.Rect source, [MicroSugar.Mxui.Media.ImageStretch stretch = 3], [MicroSugar.Mxui.Rendering.DrawingImageTileMode tileModeX = MicroSugar.Mxui.Rendering.DrawingImageTileMode.None], [MicroSugar.Mxui.Rendering.DrawingImageTileMode tileModeY = MicroSugar.Mxui.Rendering.DrawingImageTileMode.None])
+public MicroSugar.Mxui.Rendering.DrawingImageBrush.DrawingImageBrush(MicroSugar.Mxui.Rendering.DrawingImage! image, [MicroSugar.Mxui.Media.ImageStretch stretch = 3], [MicroSugar.Mxui.Rendering.DrawingImageTileMode tileModeX = MicroSugar.Mxui.Rendering.DrawingImageTileMode.None], [MicroSugar.Mxui.Rendering.DrawingImageTileMode tileModeY = MicroSugar.Mxui.Rendering.DrawingImageTileMode.None])
 public MicroSugar.Mxui.Rendering.DrawingImageBrushProjection.DrawingImageBrushProjection()
 public MicroSugar.Mxui.Rendering.DrawingImageBrushTile.DrawingImageBrushTile()
 public MicroSugar.Mxui.Rendering.DrawingImageCache.DrawingImageCache()
@@ -652,18 +656,18 @@ public MicroSugar.Mxui.Rendering.DrawingLineJoin MicroSugar.Mxui.Rendering.Drawi
 public MicroSugar.Mxui.Rendering.DrawingLineJoin.DrawingLineJoin()
 public MicroSugar.Mxui.Rendering.DrawingPaintMask.DrawingPaintMask(MicroSugar.Mxui.Rendering.IDrawingContext! context, MicroSugar.Mxui.Rendering.IDrawingState! state)
 public MicroSugar.Mxui.Rendering.DrawingPath! MicroSugar.Mxui.Rendering.DrawingGeometry.Path { get; }
-public MicroSugar.Mxui.Rendering.DrawingPath! MicroSugar.Mxui.Rendering.DrawingPath.Combine(MicroSugar.Mxui.Rendering.DrawingPath! other, MicroSugar.Mxui.Rendering.DrawingPathBooleanOperation operation, [MicroSugar.Mxui.Rendering.DrawingFillRule! fillRule = 0], [MicroSugar.Mxui.Rendering.DrawingFillRule! otherFillRule = 0], [double flatteningTolerance = 0.25], [double topologyTolerance = 1E-09], [int maximumSegments = 2048], [int maximumIntersections = 100000])
+public MicroSugar.Mxui.Rendering.DrawingPath! MicroSugar.Mxui.Rendering.DrawingPath.Combine(MicroSugar.Mxui.Rendering.DrawingPath! other, MicroSugar.Mxui.Rendering.DrawingPathBooleanOperation operation, [MicroSugar.Mxui.Rendering.DrawingFillRule fillRule = 0], [MicroSugar.Mxui.Rendering.DrawingFillRule otherFillRule = 0], [double flatteningTolerance = 0.25], [double topologyTolerance = 1E-09], [int maximumSegments = 2048], [int maximumIntersections = 100000])
 public MicroSugar.Mxui.Rendering.DrawingPath! MicroSugar.Mxui.Rendering.DrawingPath.Flatten([double flatteningTolerance = 0.25], [int maximumSegments = 65536])
 public MicroSugar.Mxui.Rendering.DrawingPath! MicroSugar.Mxui.Rendering.DrawingPath.Simplify([double topologyTolerance = 1E-09], [int maximumSegments = 65536])
 public MicroSugar.Mxui.Rendering.DrawingPath! MicroSugar.Mxui.Rendering.DrawingPath.StrokeToFillPath(MicroSugar.Mxui.Rendering.DrawingStrokeStyle! style, [double flatteningTolerance = 0.25], [int maximumCenterlineSegments = 2048], [int maximumPrimitiveSegments = 8192])
 public MicroSugar.Mxui.Rendering.DrawingPath! MicroSugar.Mxui.Rendering.DrawingPath.StrokeToPath(MicroSugar.Mxui.Rendering.DrawingStrokeStyle! style, [double flatteningTolerance = 0.25], [double topologyTolerance = 1E-09], [int maximumCenterlineSegments = 2048], [int maximumPrimitiveSegments = 8192], [int maximumIntersections = 100000])
-public MicroSugar.Mxui.Rendering.DrawingPath! MicroSugar.Mxui.Rendering.DrawingPath.Transform(MicroSugar.Mxui.Rendering.DrawingTransform! transform)
+public MicroSugar.Mxui.Rendering.DrawingPath! MicroSugar.Mxui.Rendering.DrawingPath.Transform(MicroSugar.Mxui.Rendering.DrawingTransform transform)
 public MicroSugar.Mxui.Rendering.DrawingPath! MicroSugar.Mxui.Rendering.DrawingPathBuilder.Build()
 public MicroSugar.Mxui.Rendering.DrawingPathBooleanOperation.DrawingPathBooleanOperation()
-public MicroSugar.Mxui.Rendering.DrawingPathBuilder! MicroSugar.Mxui.Rendering.DrawingPathBuilder.AddEllipse(MicroSugar.Mxui.Rect! bounds)
-public MicroSugar.Mxui.Rendering.DrawingPathBuilder! MicroSugar.Mxui.Rendering.DrawingPathBuilder.AddRectangle(MicroSugar.Mxui.Rect! bounds)
-public MicroSugar.Mxui.Rendering.DrawingPathBuilder! MicroSugar.Mxui.Rendering.DrawingPathBuilder.AddRoundedRectangle(MicroSugar.Mxui.Rect! bounds, MicroSugar.Mxui.CornerRadius! cornerRadius)
-public MicroSugar.Mxui.Rendering.DrawingPathBuilder! MicroSugar.Mxui.Rendering.DrawingPathBuilder.AddRoundedRectangle(MicroSugar.Mxui.Rect! bounds, double radius)
+public MicroSugar.Mxui.Rendering.DrawingPathBuilder! MicroSugar.Mxui.Rendering.DrawingPathBuilder.AddEllipse(MicroSugar.Mxui.Rect bounds)
+public MicroSugar.Mxui.Rendering.DrawingPathBuilder! MicroSugar.Mxui.Rendering.DrawingPathBuilder.AddRectangle(MicroSugar.Mxui.Rect bounds)
+public MicroSugar.Mxui.Rendering.DrawingPathBuilder! MicroSugar.Mxui.Rendering.DrawingPathBuilder.AddRoundedRectangle(MicroSugar.Mxui.Rect bounds, MicroSugar.Mxui.CornerRadius cornerRadius)
+public MicroSugar.Mxui.Rendering.DrawingPathBuilder! MicroSugar.Mxui.Rendering.DrawingPathBuilder.AddRoundedRectangle(MicroSugar.Mxui.Rect bounds, double radius)
 public MicroSugar.Mxui.Rendering.DrawingPathBuilder! MicroSugar.Mxui.Rendering.DrawingPathBuilder.ArcTo(double centerX, double centerY, double radius, double startAngle, double sweepAngle)
 public MicroSugar.Mxui.Rendering.DrawingPathBuilder! MicroSugar.Mxui.Rendering.DrawingPathBuilder.Close()
 public MicroSugar.Mxui.Rendering.DrawingPathBuilder! MicroSugar.Mxui.Rendering.DrawingPathBuilder.CubicTo(double x1, double y1, double x2, double y2, double x, double y)
@@ -678,11 +682,11 @@ public MicroSugar.Mxui.Rendering.DrawingPathSample MicroSugar.Mxui.Rendering.Dra
 public MicroSugar.Mxui.Rendering.DrawingPathSample.DrawingPathSample()
 public MicroSugar.Mxui.Rendering.DrawingPixelFormat MicroSugar.Mxui.Rendering.DrawingImage.PixelFormat { get; }
 public MicroSugar.Mxui.Rendering.DrawingPixelFormat.DrawingPixelFormat()
-public MicroSugar.Mxui.Rendering.DrawingPoints.DrawingPoints(params MicroSugar.Mxui.Point![]! points)
+public MicroSugar.Mxui.Rendering.DrawingPoints.DrawingPoints(params MicroSugar.Mxui.Point[]! points)
 public MicroSugar.Mxui.Rendering.DrawingProjectiveTransform? MicroSugar.Mxui.Rendering.Composition.IndependentCompositionPresentation.Projection { get; }
 public MicroSugar.Mxui.Rendering.DrawingRasterEffectCache.DrawingRasterEffectCache([long capacityBytes = 16777216])
 public MicroSugar.Mxui.Rendering.DrawingRasterEffectResult! MicroSugar.Mxui.Rendering.DrawingRasterEffectCache.Blur(MicroSugar.Mxui.Rendering.DrawingImage! source, double sigmaPixels, long budgetBytes)
-public MicroSugar.Mxui.Rendering.DrawingRasterEffectResult! MicroSugar.Mxui.Rendering.DrawingRasterEffectCache.DropShadow(MicroSugar.Mxui.Rendering.DrawingImage! source, double sigmaPixels, int offsetX, int offsetY, MicroSugar.Mxui.Media.Color! color, long budgetBytes)
+public MicroSugar.Mxui.Rendering.DrawingRasterEffectResult! MicroSugar.Mxui.Rendering.DrawingRasterEffectCache.DropShadow(MicroSugar.Mxui.Rendering.DrawingImage! source, double sigmaPixels, int offsetX, int offsetY, MicroSugar.Mxui.Media.Color color, long budgetBytes)
 public MicroSugar.Mxui.Rendering.DrawingRasterEffectStatistics MicroSugar.Mxui.Rendering.DrawingRasterEffectCache.Statistics { get; }
 public MicroSugar.Mxui.Rendering.DrawingRasterEffectStatistics.DrawingRasterEffectStatistics()
 public MicroSugar.Mxui.Rendering.DrawingRasterEffectStatistics.DrawingRasterEffectStatistics(long captures, long capturedPixels, long filteredPixels, long captureTicks, long filterTicks, long compositeTicks, long cacheHits, long cacheMisses)
@@ -690,13 +694,14 @@ public MicroSugar.Mxui.Rendering.DrawingRenderer.DrawingRenderer(System.Action<M
 public MicroSugar.Mxui.Rendering.DrawingSemanticBridge.DrawingSemanticBridge(System.Action! changed, [bool deferUpdates = false])
 public MicroSugar.Mxui.Rendering.DrawingSemanticBridge.DrawingSemanticBridge(System.Action! changed, bool deferUpdates, System.Action<string!>? announce)
 public MicroSugar.Mxui.Rendering.DrawingSemanticNode.DrawingSemanticNode()
-public MicroSugar.Mxui.Rendering.DrawingSemanticNode.DrawingSemanticNode(int id, int parentId, MicroSugar.Mxui.DrawControls.DrawingSemanticRole! role, string! name, bool isEnabled, bool isFocused, bool isFocusable, MicroSugar.Mxui.Rect! bounds, [bool? isChecked = null], [int selectionGroupId = 0], [int rowCount = -1], [int columnCount = -1], [int rowIndex = -1], [int columnIndex = -1], [bool isSelected = false], [int tableId = 0], [bool canSelectMultiple = false])
-public MicroSugar.Mxui.Rendering.DrawingSnapshotOptions.DrawingSnapshotOptions(MicroSugar.Mxui.Size! size, [double scaleX = 1], [double scaleY = 1], [long maximumPixelBytes = 268435456])
+public MicroSugar.Mxui.Rendering.DrawingSemanticNode.DrawingSemanticNode(int id, int parentId, MicroSugar.Mxui.DrawControls.DrawingSemanticRole role, string! name, bool isEnabled, bool isFocused, bool isFocusable, MicroSugar.Mxui.Rect bounds, [bool? isChecked = null], [int selectionGroupId = 0], [int rowCount = -1], [int columnCount = -1], [int rowIndex = -1], [int columnIndex = -1], [bool isSelected = false], [int tableId = 0], [bool canSelectMultiple = false])
+public MicroSugar.Mxui.Rendering.DrawingShader! MicroSugar.Mxui.Rendering.DrawingShaderEffect.Shader { get; }
+public MicroSugar.Mxui.Rendering.DrawingSnapshotOptions.DrawingSnapshotOptions(MicroSugar.Mxui.Size size, [double scaleX = 1], [double scaleY = 1], [long maximumPixelBytes = 268435456])
 public MicroSugar.Mxui.Rendering.DrawingStrokeStyle.DrawingStrokeStyle([double width = 1], [MicroSugar.Mxui.Rendering.DrawingLineCap cap = MicroSugar.Mxui.Rendering.DrawingLineCap.Flat], [MicroSugar.Mxui.Rendering.DrawingLineJoin join = MicroSugar.Mxui.Rendering.DrawingLineJoin.Round], [double[]? dashPattern = null], [double dashOffset = 0], [double miterLimit = 4])
 public MicroSugar.Mxui.Rendering.DrawingStrokeStyle.DrawingStrokeStyle(double width, MicroSugar.Mxui.Rendering.DrawingLineCap cap, MicroSugar.Mxui.Rendering.DrawingLineJoin join, double[]? dashPattern, double dashOffset)
 public MicroSugar.Mxui.Rendering.DrawingSurface.DrawingSurface()
+public MicroSugar.Mxui.Rendering.DrawingTransform MicroSugar.Mxui.Rendering.Composition.CompositionVisual.Transform { get; }
 public MicroSugar.Mxui.Rendering.DrawingTransform MicroSugar.Mxui.Rendering.Composition.IndependentCompositionPresentation.Transform { get; }
-public MicroSugar.Mxui.Rendering.DrawingTransform! MicroSugar.Mxui.Rendering.Composition.CompositionVisual.Transform { get; }
 public MicroSugar.Mxui.Rendering.DrawingTransform? MicroSugar.Mxui.Rendering.Composition.CompositionVisualSnapshot.Transform { get; }
 public MicroSugar.Mxui.Rendering.GpuCrossDeviceTransferPoint.GpuCrossDeviceTransferPoint(MicroSugar.Mxui.Rendering.IGpuCrossDeviceTransfer! transfer, ulong value)
 public MicroSugar.Mxui.Rendering.GpuCullMode MicroSugar.Mxui.Rendering.GpuEngineeringMaterial.CullMode { get; }
@@ -740,8 +745,8 @@ public MicroSugar.Mxui.Rendering.GpuTriangleBatch! MicroSugar.Mxui.Rendering.Gpu
 public MicroSugar.Mxui.Rendering.GpuTriangleBatch! MicroSugar.Mxui.Rendering.GpuSceneMeshDraw.Batch { get; }
 public MicroSugar.Mxui.Rendering.GpuTriangleBatch! MicroSugar.Mxui.Rendering.GpuTriangleBatch.WithGeometry(System.ReadOnlySpan<float> vertices, System.ReadOnlySpan<uint> indices)
 public MicroSugar.Mxui.Rendering.GpuTriangleBatch! MicroSugar.Mxui.Rendering.GpuTriangleBatch.WithTexture(MicroSugar.Mxui.Rendering.GpuTextureData? texture)
-public MicroSugar.Mxui.Rendering.GpuTriangleBatch! MicroSugar.Mxui.Rendering.GpuTriangleBatch.WithTint(System.Numerics.Matrix4x4! world, System.Numerics.Vector4! tint, MicroSugar.Mxui.Rendering.GpuMeshAlphaMode alphaMode, [bool clearTexture = false])
-public MicroSugar.Mxui.Rendering.GpuTriangleBatch! MicroSugar.Mxui.Rendering.GpuTriangleBatch.WithWorld(System.Numerics.Matrix4x4! world)
+public MicroSugar.Mxui.Rendering.GpuTriangleBatch! MicroSugar.Mxui.Rendering.GpuTriangleBatch.WithTint(System.Numerics.Matrix4x4 world, System.Numerics.Vector4 tint, MicroSugar.Mxui.Rendering.GpuMeshAlphaMode alphaMode, [bool clearTexture = false])
+public MicroSugar.Mxui.Rendering.GpuTriangleBatch! MicroSugar.Mxui.Rendering.GpuTriangleBatch.WithWorld(System.Numerics.Matrix4x4 world)
 public MicroSugar.Mxui.Rendering.GpuTriangleBatch.GpuTriangleBatch(System.ReadOnlySpan<float> vertices, System.ReadOnlySpan<uint> indices, System.Numerics.Matrix4x4 world, System.Numerics.Vector4 tint, [MicroSugar.Mxui.Rendering.GpuTextureData? texture = null], [System.Numerics.Vector3? lightDirection = null], [float lightIntensity = 1], [float ambient = 1], [float alphaCutoff = 0], [MicroSugar.Mxui.Rendering.GpuMeshAlphaMode alphaMode = MicroSugar.Mxui.Rendering.GpuMeshAlphaMode.Opaque])
 public MicroSugar.Mxui.Rendering.GpuTriangleTransferDiagnostics.GpuTriangleTransferDiagnostics([long workers = 0], [long pending = 0], [long bitmaps = 0], [long bitmapBytes = 0], [long transferredFrames = 0], [long importedFrames = 0], [long busyFrames = 0], [long discardedFrames = 0], [long restarts = 0], [long failures = 0], [long profiledRecordings = 0], [long profiledImports = 0], [double queueMilliseconds = 0], [double renderMilliseconds = 0], [double snapshotMilliseconds = 0], [double recordRoundTripMilliseconds = 0], [double clientWaitMilliseconds = 0], [double importMilliseconds = 0])
 public MicroSugar.Mxui.Rendering.GpuTriangleTransferException.GpuTriangleTransferException(MicroSugar.Mxui.Rendering.GpuTriangleTransferStatus! status, [System.Exception? inner = null])
@@ -768,7 +773,7 @@ public MicroSugar.Mxui.Rendering.Hosting.RenderDrawingMode MicroSugar.Mxui.Rende
 public MicroSugar.Mxui.Rendering.Hosting.RenderDrawingMode.RenderDrawingMode()
 public MicroSugar.Mxui.Rendering.Hosting.RenderRecoveryFaultPoint.RenderRecoveryFaultPoint()
 public MicroSugar.Mxui.Rendering.Hosting.WindowCapabilityIssue.WindowCapabilityIssue(string! code, string! message)
-public MicroSugar.Mxui.Rendering.Hosting.WindowFeatureAvailability MicroSugar.Mxui.Rendering.Hosting.WindowPresentationCapabilities.GetAvailability(MicroSugar.Mxui.WindowFeatures! feature)
+public MicroSugar.Mxui.Rendering.Hosting.WindowFeatureAvailability MicroSugar.Mxui.Rendering.Hosting.WindowPresentationCapabilities.GetAvailability(MicroSugar.Mxui.WindowFeatures feature)
 public MicroSugar.Mxui.Rendering.Hosting.WindowFeatureAvailability.WindowFeatureAvailability()
 public MicroSugar.Mxui.Rendering.Hosting.WindowPresentationCapabilities! MicroSugar.Mxui.Rendering.Hosting.RenderApplication.GetWindowCapabilities(MicroSugar.Mxui.IWindow! window)
 public MicroSugar.Mxui.Rendering.Hosting.WindowRenderRecovery! MicroSugar.Mxui.Rendering.Hosting.RenderApplication.GetWindowRecovery(MicroSugar.Mxui.IWindow! window)
@@ -814,7 +819,7 @@ public MicroSugar.Mxui.Rendering.RenderRecoveryStatus! MicroSugar.Mxui.Rendering
 public MicroSugar.Mxui.Rendering.RenderRecoveryStatus! MicroSugar.Mxui.Rendering.RenderSurfaceController.RecoveryStatus { get; }
 public MicroSugar.Mxui.Rendering.RenderRecoveryStatus.RenderRecoveryStatus(MicroSugar.Mxui.Rendering.RenderRecoveryPhase phase, [MicroSugar.Mxui.Rendering.RenderRecoveryStage stage = MicroSugar.Mxui.Rendering.RenderRecoveryStage.None], [long generation = 0], [int attempt = 0], [System.Exception? error = null])
 public MicroSugar.Mxui.Rendering.RenderSurfaceController.RenderSurfaceController(MicroSugar.Mxui.Rendering.IRenderSurfaceHost! host)
-public MicroSugar.Mxui.Rendering.RenderSurfaceExposeEventArgs.RenderSurfaceExposeEventArgs(MicroSugar.Mxui.Rect! bounds, MicroSugar.Mxui.Rect!? visibleBounds, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rect!>! regions)
+public MicroSugar.Mxui.Rendering.RenderSurfaceExposeEventArgs.RenderSurfaceExposeEventArgs(MicroSugar.Mxui.Rect bounds, MicroSugar.Mxui.Rect? visibleBounds, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rect>! regions)
 public MicroSugar.Mxui.Rendering.RenderSurfaceExposeEventArgs.RenderSurfaceExposeEventArgs(MicroSugar.Mxui.Rect?? bounds, MicroSugar.Mxui.Rect?? visibleBounds)
 public MicroSugar.Mxui.Rendering.RenderSurfaceExposeEventArgs.RenderSurfaceExposeEventArgs([MicroSugar.Mxui.Rect?? bounds = null])
 public MicroSugar.Mxui.Rendering.RenderSurfaceFrameEventArgs.RenderSurfaceFrameEventArgs(System.TimeSpan timestamp, string! source, [System.TimeSpan? targetTimestamp = null])
@@ -828,7 +833,7 @@ public MicroSugar.Mxui.Rendering.RenderSurfaceInfo? MicroSugar.Mxui.Rendering.Su
 public MicroSugar.Mxui.Rendering.SharedSurfaceCompositionFeature.SharedSurfaceCompositionFeature(MicroSugar.Mxui.Rendering.IRenderSurface! surface, string! backend, [bool directPresentation = false], [bool gpuSurfaceImport = false])
 public MicroSugar.Mxui.Rendering.SurfaceLayoutLifetime.SurfaceLayoutLifetime(MicroSugar.Mxui.Rendering.IRenderSurface! surface)
 public MicroSugar.Mxui.Rendering.SurfaceLayoutLifetime.SurfaceLayoutLifetime(System.Func<MicroSugar.Mxui.Rendering.RenderSurfaceInfo?>! current)
-public MicroSugar.Mxui.Rendering.TextBidiParagraph.TextBidiParagraph(string! text, [MicroSugar.Mxui.Rendering.TextLayoutDirection! direction = 0])
+public MicroSugar.Mxui.Rendering.TextBidiParagraph.TextBidiParagraph(string! text, [MicroSugar.Mxui.Rendering.TextLayoutDirection direction = 0])
 public MicroSugar.Mxui.Rendering.TextCaretAffinity MicroSugar.Mxui.Rendering.TextCaretPosition.Affinity { get; }
 public MicroSugar.Mxui.Rendering.TextCaretAffinity.TextCaretAffinity()
 public MicroSugar.Mxui.Rendering.TextCaretPosition MicroSugar.Mxui.Rendering.TextHitTestResult.Position { get; }
@@ -844,22 +849,22 @@ public MicroSugar.Mxui.Rendering.TextDecorationUnit.TextDecorationUnit()
 public MicroSugar.Mxui.Rendering.TextFragmentContext MicroSugar.Mxui.Rendering.TextBidiParagraph.GetContext(int start, int length)
 public MicroSugar.Mxui.Rendering.TextFragmentContext MicroSugar.Mxui.Rendering.TextFragmentContextIndex.this[int index] { get; }
 public MicroSugar.Mxui.Rendering.TextFragmentContext.TextFragmentContext()
-public MicroSugar.Mxui.Rendering.TextFragmentContext.TextFragmentContext(string! Prefix, string! Suffix, MicroSugar.Mxui.Rendering.TextLayoutDirection! Direction)
+public MicroSugar.Mxui.Rendering.TextFragmentContext.TextFragmentContext(string! Prefix, string! Suffix, MicroSugar.Mxui.Rendering.TextLayoutDirection Direction)
 public MicroSugar.Mxui.Rendering.TextFragmentContextIndex.TextFragmentContextIndex(string! text, System.Collections.Generic.IReadOnlyList<(int Start, int Length)>! windows)
 public MicroSugar.Mxui.Rendering.TextGeometry.TextGeometry(MicroSugar.Mxui.Rendering.TextLayoutRequest! request, MicroSugar.Mxui.Rendering.TextLayoutMetrics! metrics, System.Func<int, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.TextGeometryCell>!>! readLine, System.Func<int, double>! emptyX, double emptyHeight)
 public MicroSugar.Mxui.Rendering.TextGeometryCell.TextGeometryCell()
 public MicroSugar.Mxui.Rendering.TextGeometryCell.TextGeometryCell(int Start, int End, double Leading, double Trailing)
-public MicroSugar.Mxui.Rendering.TextHitTestResult MicroSugar.Mxui.Rendering.AdvancedTextLayout.HitTestText(MicroSugar.Mxui.Rendering.IMultilineTextGeometryContext! context, MicroSugar.Mxui.Point! point)
-public MicroSugar.Mxui.Rendering.TextHitTestResult MicroSugar.Mxui.Rendering.DrawingGlyphStrokeRasterizer.HitTestText(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Point! point, object! owner, long generation)
-public MicroSugar.Mxui.Rendering.TextHitTestResult MicroSugar.Mxui.Rendering.TextGeometry.Hit(MicroSugar.Mxui.Point! point)
+public MicroSugar.Mxui.Rendering.TextHitTestResult MicroSugar.Mxui.Rendering.AdvancedTextLayout.HitTestText(MicroSugar.Mxui.Rendering.IMultilineTextGeometryContext! context, MicroSugar.Mxui.Point point)
+public MicroSugar.Mxui.Rendering.TextHitTestResult MicroSugar.Mxui.Rendering.DrawingGlyphStrokeRasterizer.HitTestText(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Point point, object! owner, long generation)
+public MicroSugar.Mxui.Rendering.TextHitTestResult MicroSugar.Mxui.Rendering.TextGeometry.Hit(MicroSugar.Mxui.Point point)
 public MicroSugar.Mxui.Rendering.TextHitTestResult.TextHitTestResult()
 public MicroSugar.Mxui.Rendering.TextHitTestResult.TextHitTestResult(MicroSugar.Mxui.Rendering.TextCaretPosition position, int lineIndex, bool isInside)
 public MicroSugar.Mxui.Rendering.TextLayout! MicroSugar.Mxui.Rendering.DrawingGlyphStrokeRasterizer.Create(MicroSugar.Mxui.Rendering.TextLayoutRequest! request, object! owner, long generation)
 public MicroSugar.Mxui.Rendering.TextLayout! MicroSugar.Mxui.Rendering.DrawingGlyphStrokeRasterizer.Stroke(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Rendering.DrawingStrokeStyle! style)
-public MicroSugar.Mxui.Rendering.TextLayoutDirection! MicroSugar.Mxui.Rendering.TextBidiParagraph.Direction { get; }
-public MicroSugar.Mxui.Rendering.TextLayoutDirection! MicroSugar.Mxui.Rendering.TextFragmentContext.Direction { get; init; }
+public MicroSugar.Mxui.Rendering.TextLayoutDirection MicroSugar.Mxui.Rendering.TextBidiParagraph.Direction { get; }
+public MicroSugar.Mxui.Rendering.TextLayoutDirection MicroSugar.Mxui.Rendering.TextFragmentContext.Direction { get; init; }
 public MicroSugar.Mxui.Rendering.TextLayoutMetrics! MicroSugar.Mxui.Rendering.TextLayout.Metrics { get; }
-public MicroSugar.Mxui.Rendering.TextLayoutMetrics.TextLayoutMetrics(MicroSugar.Mxui.Size! size, System.Collections.Generic.IEnumerable<MicroSugar.Mxui.Rendering.TextLineMetrics>! lines, [bool hasOverflow = false])
+public MicroSugar.Mxui.Rendering.TextLayoutMetrics.TextLayoutMetrics(MicroSugar.Mxui.Size size, System.Collections.Generic.IEnumerable<MicroSugar.Mxui.Rendering.TextLineMetrics>! lines, [bool hasOverflow = false])
 public MicroSugar.Mxui.Rendering.TextLayoutRequest! MicroSugar.Mxui.Rendering.TextLayout.Request { get; }
 public MicroSugar.Mxui.Rendering.TextLineMetrics MicroSugar.Mxui.Rendering.TextLineMetrics.WithLineEnd(string! text, bool rightToLeft, double trailingWidth)
 public MicroSugar.Mxui.Rendering.TextLineMetrics.TextLineMetrics()
@@ -867,10 +872,11 @@ public MicroSugar.Mxui.Rendering.TextLineMetrics.TextLineMetrics(int textStart, 
 public MicroSugar.Mxui.Rendering.Viewport3D.Viewport3D()
 public MicroSugar.Mxui.Size MicroSugar.Mxui.Rendering.Composition.IndependentScrollAnimation.Viewport { get; }
 public MicroSugar.Mxui.Size MicroSugar.Mxui.Rendering.RenderSurfaceInfo.LogicalSize { get; }
-public MicroSugar.Mxui.Size! MicroSugar.Mxui.Rendering.TextLayoutMetrics.Size { get; }
-public MicroSugar.Mxui.WindowCaptionButtons! MicroSugar.Mxui.Rendering.Hosting.WindowPresentationCapabilities.CaptionButtonVisibility { get; }
-public MicroSugar.Mxui.WindowFeatures! MicroSugar.Mxui.Rendering.Hosting.WindowPresentationCapabilities.Features { get; }
-public MicroSugar.Mxui.WindowInputRegion! MicroSugar.Mxui.Rendering.DrawingImageInputRegion.Get(MicroSugar.Mxui.Rendering.DrawingImage? image, MicroSugar.Mxui.Size! size, MicroSugar.Mxui.Media.ImageStretch! stretch, byte threshold, [MicroSugar.Mxui.Media.ImageSampling! sampling = 0], [MicroSugar.Mxui.CornerRadius! corners = null])
+public MicroSugar.Mxui.Size MicroSugar.Mxui.Rendering.TextLayoutMetrics.Size { get; }
+public MicroSugar.Mxui.Thickness MicroSugar.Mxui.Rendering.DrawingShaderEffect.Padding { get; init; }
+public MicroSugar.Mxui.WindowCaptionButtons MicroSugar.Mxui.Rendering.Hosting.WindowPresentationCapabilities.CaptionButtonVisibility { get; }
+public MicroSugar.Mxui.WindowFeatures MicroSugar.Mxui.Rendering.Hosting.WindowPresentationCapabilities.Features { get; }
+public MicroSugar.Mxui.WindowInputRegion! MicroSugar.Mxui.Rendering.DrawingImageInputRegion.Get(MicroSugar.Mxui.Rendering.DrawingImage? image, MicroSugar.Mxui.Size size, MicroSugar.Mxui.Media.ImageStretch stretch, byte threshold, [MicroSugar.Mxui.Media.ImageSampling sampling = 0], [MicroSugar.Mxui.CornerRadius corners = null])
 public MicroSugar.Mxui.WindowPlatformCapabilities! MicroSugar.Mxui.Rendering.Hosting.WindowPresentationCapabilities.Platform { get; }
 public System.Action<MicroSugar.Mxui.ApplicationExtensionContext!>! MicroSugar.Mxui.Rendering.Hosting.RenderConfiguration.Compile()
 public System.Action<MicroSugar.Mxui.ApplicationExtensionContext!>! MicroSugar.Mxui.Rendering.ImageCodecConfiguration.Compile()
@@ -878,10 +884,10 @@ public System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! MicroSugar.Mxu
 public System.Collections.Generic.IEnumerator<MicroSugar.Mxui.Rendering.Composition.CompositionVisual!>! MicroSugar.Mxui.Rendering.Composition.CompositionVisualCollection.GetEnumerator()
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Animations.IAnimationEasing?>! MicroSugar.Mxui.Rendering.Composition.CompositionAnimationSnapshot.SegmentEasing { get; }
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.ApplicationInitialization!>! MicroSugar.Mxui.Rendering.Hosting.RenderBackendRegistration.Initializations { get; }
-public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Point!>! MicroSugar.Mxui.Rendering.DrawingPoints.Values { get; }
-public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rect!>! MicroSugar.Mxui.Rendering.AdvancedTextLayout.GetTextRangeBounds(MicroSugar.Mxui.Rendering.IMultilineTextGeometryContext! context, int start, int length)
-public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rect!>! MicroSugar.Mxui.Rendering.DrawingGlyphStrokeRasterizer.GetTextRangeBounds(MicroSugar.Mxui.Rendering.TextLayout! layout, int start, int length, object! owner, long generation)
-public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rect!>! MicroSugar.Mxui.Rendering.TextGeometry.Range(int start, int length)
+public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Point>! MicroSugar.Mxui.Rendering.DrawingPoints.Values { get; }
+public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rect>! MicroSugar.Mxui.Rendering.AdvancedTextLayout.GetTextRangeBounds(MicroSugar.Mxui.Rendering.IMultilineTextGeometryContext! context, int start, int length)
+public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rect>! MicroSugar.Mxui.Rendering.DrawingGlyphStrokeRasterizer.GetTextRangeBounds(MicroSugar.Mxui.Rendering.TextLayout! layout, int start, int length, object! owner, long generation)
+public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rect>! MicroSugar.Mxui.Rendering.TextGeometry.Range(int start, int length)
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rect?>? MicroSugar.Mxui.Rendering.RenderFrame.DamageRegions { get; }
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rect?>? MicroSugar.Mxui.Rendering.RenderSurfaceExposeEventArgs.Regions { get; }
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.Composition.CompositionAnimationSnapshot!>! MicroSugar.Mxui.Rendering.Composition.CompositionFrame.Animations { get; }
@@ -890,8 +896,8 @@ public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.Compos
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.Composition.IndependentCompositionTreeNode!>! MicroSugar.Mxui.Rendering.Composition.IndependentCompositionTree.Nodes { get; }
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.Composition.IndependentDoubleAnimation!>! MicroSugar.Mxui.Rendering.Composition.IndependentCompositionAnimationGroup.Animations { get; }
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.Composition.IndependentKeyFrame>! MicroSugar.Mxui.Rendering.Composition.IndependentDoubleAnimation.KeyFrames { get; }
-public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.DrawingPathCommand!>! MicroSugar.Mxui.Rendering.DrawingGeometry.Commands { get; }
-public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.DrawingPathCommand!>! MicroSugar.Mxui.Rendering.DrawingPath.Commands { get; }
+public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.DrawingPathCommand>! MicroSugar.Mxui.Rendering.DrawingGeometry.Commands { get; }
+public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.DrawingPathCommand>! MicroSugar.Mxui.Rendering.DrawingPath.Commands { get; }
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.DrawingSemanticNode>! MicroSugar.Mxui.Rendering.DrawingSemanticBridge.Snapshot()
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuInstancedMeshDraw!>! MicroSugar.Mxui.Rendering.GpuScene3DSubmission.InstancedMeshes { get; }
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuLightParameters>! MicroSugar.Mxui.Rendering.GpuScene3DSubmission.Lights { get; }
@@ -902,7 +908,7 @@ public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTri
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.Hosting.WindowCapabilityIssue!>! MicroSugar.Mxui.Rendering.Hosting.WindowPresentationCapabilities.Issues { get; }
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.TextLineMetrics>! MicroSugar.Mxui.Rendering.TextLayoutMetrics.Lines { get; }
 public System.Collections.Generic.IReadOnlyList<System.Collections.Generic.KeyValuePair<double, double>>! MicroSugar.Mxui.Rendering.Composition.CompositionAnimationSnapshot.KeyFrames { get; }
-public System.Collections.Generic.IReadOnlyList<System.Numerics.Vector4!>! MicroSugar.Mxui.Rendering.GpuScene3DSubmission.ClipPlanes { get; }
+public System.Collections.Generic.IReadOnlyList<System.Numerics.Vector4>! MicroSugar.Mxui.Rendering.GpuScene3DSubmission.ClipPlanes { get; }
 public System.Collections.Generic.IReadOnlyList<T!>! MicroSugar.Mxui.Rendering.GpuMeshResourceCache<T>.DetachResources()
 public System.Collections.Generic.IReadOnlyList<double>! MicroSugar.Mxui.Rendering.DrawingDashArray.Values { get; }
 public System.Collections.Generic.IReadOnlyList<double>! MicroSugar.Mxui.Rendering.DrawingStrokeStyle.DashPattern { get; }
@@ -926,18 +932,18 @@ public System.Guid MicroSugar.Mxui.Rendering.GraphicsDeviceIdentity.DeviceId { g
 public System.Guid MicroSugar.Mxui.Rendering.GraphicsDeviceIdentity.QueueId { get; }
 public System.IDisposable! MicroSugar.Mxui.Rendering.Composition.CompositionPresentationObserver.Observe(System.Action! callback)
 public System.IDisposable! MicroSugar.Mxui.Rendering.Composition.MxuiCompositor.BeginUpdate()
-public System.IDisposable! MicroSugar.Mxui.Rendering.PresentedTextInputFeature.BindCaret(System.Func<MicroSugar.Mxui.Rect!?>! readPresentedCaret, [System.Func<bool>? needsPresentationUpdates = null])
+public System.IDisposable! MicroSugar.Mxui.Rendering.PresentedTextInputFeature.BindCaret(System.Func<MicroSugar.Mxui.Rect?>! readPresentedCaret, [System.Func<bool>? needsPresentationUpdates = null])
 public System.IO.Compression.CompressionLevel MicroSugar.Mxui.Rendering.DrawingImageEncodeOptions.PngCompression { get; set; }
 public System.Numerics.Matrix4x4 MicroSugar.Mxui.Rendering.GpuLineDraw.World { get; }
 public System.Numerics.Matrix4x4 MicroSugar.Mxui.Rendering.GpuPointDraw.World { get; }
+public System.Numerics.Matrix4x4 MicroSugar.Mxui.Rendering.GpuScene3DSubmission.ViewProjection { get; }
 public System.Numerics.Matrix4x4 MicroSugar.Mxui.Rendering.GpuTriangleBatch.NormalTransform { get; }
 public System.Numerics.Matrix4x4 MicroSugar.Mxui.Rendering.GpuTriangleBatch.World { get; }
-public System.Numerics.Matrix4x4! MicroSugar.Mxui.Rendering.GpuScene3DSubmission.ViewProjection { get; }
-public System.Numerics.Matrix4x4!? MicroSugar.Mxui.Rendering.GpuScene3DSubmission.ShadowViewProjection { get; }
+public System.Numerics.Matrix4x4? MicroSugar.Mxui.Rendering.GpuScene3DSubmission.ShadowViewProjection { get; }
+public System.Numerics.Vector3 MicroSugar.Mxui.Rendering.GpuScene3DSubmission.AmbientGroundColor { get; }
+public System.Numerics.Vector3 MicroSugar.Mxui.Rendering.GpuScene3DSubmission.AmbientSkyColor { get; }
+public System.Numerics.Vector3 MicroSugar.Mxui.Rendering.GpuScene3DSubmission.CameraPosition { get; }
 public System.Numerics.Vector3 MicroSugar.Mxui.Rendering.GpuTriangleBatch.GeometryCenter { get; }
-public System.Numerics.Vector3! MicroSugar.Mxui.Rendering.GpuScene3DSubmission.AmbientGroundColor { get; }
-public System.Numerics.Vector3! MicroSugar.Mxui.Rendering.GpuScene3DSubmission.AmbientSkyColor { get; }
-public System.Numerics.Vector3! MicroSugar.Mxui.Rendering.GpuScene3DSubmission.CameraPosition { get; }
 public System.Numerics.Vector3? MicroSugar.Mxui.Rendering.GpuEngineeringMaterial.Emissive { get; }
 public System.Numerics.Vector4 MicroSugar.Mxui.Rendering.GpuTriangleBatch.Light { get; }
 public System.Numerics.Vector4 MicroSugar.Mxui.Rendering.GpuTriangleBatch.Tint { get; }
@@ -949,6 +955,8 @@ public System.ReadOnlyMemory<float> MicroSugar.Mxui.Rendering.GpuLineDraw.Vertic
 public System.ReadOnlyMemory<float> MicroSugar.Mxui.Rendering.GpuPointDraw.Vertices { get; }
 public System.ReadOnlyMemory<float> MicroSugar.Mxui.Rendering.GpuTriangleBatch.Vertices { get; }
 public System.ReadOnlyMemory<uint> MicroSugar.Mxui.Rendering.GpuTriangleBatch.Indices { get; }
+public System.ReadOnlySpan<MicroSugar.Mxui.Rendering.DrawingImage?> MicroSugar.Mxui.Rendering.DrawingShaderEffect.Images { get; }
+public System.ReadOnlySpan<float> MicroSugar.Mxui.Rendering.DrawingShaderEffect.Values { get; }
 public System.Threading.Tasks.Task! MicroSugar.Mxui.Rendering.Composition.CompositionAnimationHandle.Completion { get; }
 public System.Threading.Tasks.Task<MicroSugar.Mxui.Rendering.DrawingImage!>! MicroSugar.Mxui.Rendering.AssetDrawingImageSourceLoader.LoadAsync(MicroSugar.Mxui.ImageSource! source, System.Threading.CancellationToken cancellationToken)
 public System.Threading.Tasks.Task<MicroSugar.Mxui.Rendering.DrawingImage!>! MicroSugar.Mxui.Rendering.AssetDrawingImageSourceLoader.LoadAsync(MicroSugar.Mxui.ImageSource! source, int maxPixelWidth, int maxPixelHeight, System.Threading.CancellationToken cancellationToken)
@@ -982,6 +990,7 @@ public T! MicroSugar.Mxui.Rendering.GpuMeshResourceCache<T>.GetOrCreate(long ide
 public TResource! MicroSugar.Mxui.Rendering.Composition.GpuSurfaceReadFrame.GetResource<TResource>() where TResource : class!
 public TResource! MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame.GetResource<TResource>() where TResource : class!
 public abstract class MicroSugar.Mxui.Rendering.Composition.CompositionObject implements System.IDisposable
+public abstract class MicroSugar.Mxui.Rendering.DrawingShaderEffect base MicroSugar.Mxui.Rendering.DrawingEffect
 public abstract class MicroSugar.Mxui.Rendering.DrawingSnapshotBackend implements MicroSugar.Mxui.Rendering.IDrawingSnapshotFeature implements MicroSugar.Mxui.Rendering.IDrawingSnapshotTextSource implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature
 public abstract class MicroSugar.Mxui.Rendering.RenderSurfaceView base MicroSugar.Mxui.View implements MicroSugar.Mxui.IView implements MicroSugar.Mxui.IVirtualView implements MicroSugar.Mxui.Rendering.IRenderSurfaceView
 public abstract class MicroSugar.Mxui.Rendering.TextLayout implements System.IDisposable
@@ -1015,7 +1024,7 @@ public bool MicroSugar.Mxui.Rendering.Composition.IndependentCompositionCapabili
 public bool MicroSugar.Mxui.Rendering.Composition.IndependentCompositionCapabilities.SupportsExact(MicroSugar.Mxui.Rendering.Composition.IndependentDoubleAnimation! animation)
 public bool MicroSugar.Mxui.Rendering.Composition.IndependentCompositionPlayback.IsCompleted { get; }
 public bool MicroSugar.Mxui.Rendering.Composition.IndependentCompositionPlayback.IsDisposed { get; }
-public bool MicroSugar.Mxui.Rendering.Composition.IndependentCompositionSelection.TryStart(MicroSugar.Mxui.Rect! bounds, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.Composition.IndependentCompositionBaseline!>! baselines, out MicroSugar.Mxui.Rendering.Composition.IndependentCompositionPlayback? playback, out System.Exception? failure)
+public bool MicroSugar.Mxui.Rendering.Composition.IndependentCompositionSelection.TryStart(MicroSugar.Mxui.Rect bounds, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.Composition.IndependentCompositionBaseline!>! baselines, out MicroSugar.Mxui.Rendering.Composition.IndependentCompositionPlayback? playback, out System.Exception? failure)
 public bool MicroSugar.Mxui.Rendering.Composition.IndependentCompositionSelection.TryStart(MicroSugar.Mxui.Rect? bounds, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter, out MicroSugar.Mxui.Rendering.Composition.IndependentCompositionPlayback? playback, out System.Exception? failure)
 public bool MicroSugar.Mxui.Rendering.Composition.IndependentDoubleAnimation.AutoReverse { get; }
 public bool MicroSugar.Mxui.Rendering.Composition.IndependentDoubleAnimation.HoldFinalValue { get; }
@@ -1032,30 +1041,30 @@ public bool MicroSugar.Mxui.Rendering.Composition.NativeCompositionLayerRegistry
 public bool MicroSugar.Mxui.Rendering.Composition.NativeCompositionLayerReservation.IsDisposed { get; }
 public bool MicroSugar.Mxui.Rendering.Composition.OrderedGpuQueueSynchronization.TryBeginRead(long frameVersion)
 public bool MicroSugar.Mxui.Rendering.Composition.OrderedGpuQueueSynchronization.TryBeginWrite()
-public bool MicroSugar.Mxui.Rendering.DrawingCachedLayerStore<T>.TryGet(MicroSugar.Mxui.Rendering.EffectLayerKey! key, double scale, out T! value)
-public bool MicroSugar.Mxui.Rendering.DrawingCachedLayerStore<T>.TryGetForReplay(MicroSugar.Mxui.Rendering.EffectLayerKey! key, double scale, out T! value, MicroSugar.Mxui.Rendering.IDrawingContext! context)
-public bool MicroSugar.Mxui.Rendering.DrawingGeometry.FillContains(MicroSugar.Mxui.Point! point)
+public bool MicroSugar.Mxui.Rendering.DrawingCachedLayerStore<T>.TryGet(MicroSugar.Mxui.Rendering.EffectLayerKey key, double scale, out T! value)
+public bool MicroSugar.Mxui.Rendering.DrawingCachedLayerStore<T>.TryGetForReplay(MicroSugar.Mxui.Rendering.EffectLayerKey key, double scale, out T! value, MicroSugar.Mxui.Rendering.IDrawingContext! context)
+public bool MicroSugar.Mxui.Rendering.DrawingGeometry.FillContains(MicroSugar.Mxui.Point point)
 public bool MicroSugar.Mxui.Rendering.DrawingImageBrush.Equals(MicroSugar.Mxui.Rendering.DrawingImageBrush? other)
 public bool MicroSugar.Mxui.Rendering.DrawingImageBrushProjection.IsEmpty { get; }
 public bool MicroSugar.Mxui.Rendering.DrawingImageBrushTile.FlipX { get; }
 public bool MicroSugar.Mxui.Rendering.DrawingImageBrushTile.FlipY { get; }
 public bool MicroSugar.Mxui.Rendering.DrawingImageCache.TryGet(MicroSugar.Mxui.Rendering.IDrawingImageSourceLoader! loader, MicroSugar.Mxui.ImageSource! source, int width, int height, out MicroSugar.Mxui.Rendering.DrawingImage? image)
 public bool MicroSugar.Mxui.Rendering.DrawingImageColorAdjustment.IsIdentity { get; }
-public bool MicroSugar.Mxui.Rendering.DrawingKeyedEffectCache.TryGet(MicroSugar.Mxui.Rendering.EffectLayerKey! key, int kind, double sigma, int offsetX, int offsetY, MicroSugar.Mxui.Media.Color! color, int layerWidth, int layerHeight, object? context, out MicroSugar.Mxui.Rendering.DrawingKeyedEffectCache.Entry! entry)
-public bool MicroSugar.Mxui.Rendering.DrawingKeyedEffectCache.TryGet(MicroSugar.Mxui.Rendering.EffectLayerKey! key, int kind, double sigma, int offsetX, int offsetY, MicroSugar.Mxui.Media.Color! color, int layerWidth, int layerHeight, out MicroSugar.Mxui.Rendering.DrawingKeyedEffectCache.Entry! entry)
-public bool MicroSugar.Mxui.Rendering.DrawingPath.FillContains(MicroSugar.Mxui.Point! point, [MicroSugar.Mxui.Rendering.DrawingFillRule! fillRule = 0], [double flatteningTolerance = 0.25])
-public bool MicroSugar.Mxui.Rendering.DrawingPath.StrokeContains(MicroSugar.Mxui.Point! point, MicroSugar.Mxui.Rendering.DrawingStrokeStyle! style, [double flatteningTolerance = 0.25])
-public bool MicroSugar.Mxui.Rendering.DrawingPathGeometrySnapshot.FillContains(MicroSugar.Mxui.Point! point, [MicroSugar.Mxui.Rendering.DrawingFillRule! fillRule = 0])
-public bool MicroSugar.Mxui.Rendering.DrawingPathGeometrySnapshot.StrokeContains(MicroSugar.Mxui.Point! point, MicroSugar.Mxui.Rendering.DrawingStrokeStyle! style)
+public bool MicroSugar.Mxui.Rendering.DrawingKeyedEffectCache.TryGet(MicroSugar.Mxui.Rendering.EffectLayerKey key, int kind, double sigma, int offsetX, int offsetY, MicroSugar.Mxui.Media.Color color, int layerWidth, int layerHeight, object? context, out MicroSugar.Mxui.Rendering.DrawingKeyedEffectCache.Entry! entry)
+public bool MicroSugar.Mxui.Rendering.DrawingKeyedEffectCache.TryGet(MicroSugar.Mxui.Rendering.EffectLayerKey key, int kind, double sigma, int offsetX, int offsetY, MicroSugar.Mxui.Media.Color color, int layerWidth, int layerHeight, out MicroSugar.Mxui.Rendering.DrawingKeyedEffectCache.Entry! entry)
+public bool MicroSugar.Mxui.Rendering.DrawingPath.FillContains(MicroSugar.Mxui.Point point, [MicroSugar.Mxui.Rendering.DrawingFillRule fillRule = 0], [double flatteningTolerance = 0.25])
+public bool MicroSugar.Mxui.Rendering.DrawingPath.StrokeContains(MicroSugar.Mxui.Point point, MicroSugar.Mxui.Rendering.DrawingStrokeStyle! style, [double flatteningTolerance = 0.25])
+public bool MicroSugar.Mxui.Rendering.DrawingPathGeometrySnapshot.FillContains(MicroSugar.Mxui.Point point, [MicroSugar.Mxui.Rendering.DrawingFillRule fillRule = 0])
+public bool MicroSugar.Mxui.Rendering.DrawingPathGeometrySnapshot.StrokeContains(MicroSugar.Mxui.Point point, MicroSugar.Mxui.Rendering.DrawingStrokeStyle! style)
 public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.AdjustRangeValue(int id, int direction)
-public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.ContainsPoint(int id, MicroSugar.Mxui.Point! rootPoint)
+public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.ContainsPoint(int id, MicroSugar.Mxui.Point rootPoint)
 public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.Focus(int id)
 public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.HasPendingUpdates { get; }
 public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.Invoke(int id)
 public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.Realize(int id)
 public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.ReplaceTextEditingRange(int id, int start, int length, string! replacement)
 public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.ReplaceTextRange(int id, int start, int length, string! replacement)
-public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.Scroll(int id, MicroSugar.Mxui.DrawControls.DrawingSemanticScrollAmount! horizontal, MicroSugar.Mxui.DrawControls.DrawingSemanticScrollAmount! vertical)
+public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.Scroll(int id, MicroSugar.Mxui.DrawControls.DrawingSemanticScrollAmount horizontal, MicroSugar.Mxui.DrawControls.DrawingSemanticScrollAmount vertical)
 public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.ScrollTextRangeIntoView(int id, int start, int end)
 public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.Select(int id)
 public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.SelectItem(int id, bool selected, [bool add = false])
@@ -1069,15 +1078,15 @@ public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.SetTableCellValue(in
 public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.SetText(int id, string! value, [int? caret = null])
 public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.SetValue(int id, string! value)
 public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.TryGetNode(int id, out MicroSugar.Mxui.Rendering.DrawingSemanticNode node)
-public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.TryGetScrollState(int id, out MicroSugar.Mxui.DrawControls.DrawingSemanticScrollState! state)
+public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.TryGetScrollState(int id, out MicroSugar.Mxui.DrawControls.DrawingSemanticScrollState state)
 public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.TryGetTableCellValue(int id, out string! value, out bool readOnly)
 public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.TryGetTextEditingGeometry(int id, out MicroSugar.Mxui.DrawControls.DrawingSemanticTextGeometry! geometry)
 public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.TryGetTextEditor(int id, out MicroSugar.Mxui.DrawControls.IDrawingTextBox! editor)
 public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.TryGetTextEditorPart(int id, out MicroSugar.Mxui.DrawControls.IDrawingTextEditorPart! editor)
 public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.TryGetTextGeometry(int id, out MicroSugar.Mxui.DrawControls.DrawingSemanticTextGeometry! geometry)
-public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.TryGetTextState(int id, out MicroSugar.Mxui.DrawControls.DrawingSemanticTextState! state)
-public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.TryGetValueState(int id, out MicroSugar.Mxui.DrawControls.DrawingSemanticValueState! state)
-public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.TryMapTextBounds(int id, MicroSugar.Mxui.Rect! localBounds, out MicroSugar.Mxui.Rect! rootBounds)
+public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.TryGetTextState(int id, out MicroSugar.Mxui.DrawControls.DrawingSemanticTextState state)
+public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.TryGetValueState(int id, out MicroSugar.Mxui.DrawControls.DrawingSemanticValueState state)
+public bool MicroSugar.Mxui.Rendering.DrawingSemanticBridge.TryMapTextBounds(int id, MicroSugar.Mxui.Rect localBounds, out MicroSugar.Mxui.Rect rootBounds)
 public bool MicroSugar.Mxui.Rendering.DrawingSemanticNode.CanSelectMultiple { get; }
 public bool MicroSugar.Mxui.Rendering.DrawingSemanticNode.Equals(MicroSugar.Mxui.Rendering.DrawingSemanticNode other)
 public bool MicroSugar.Mxui.Rendering.DrawingSemanticNode.HasSelection { get; init; }
@@ -1325,7 +1334,7 @@ public int MicroSugar.Mxui.Rendering.DrawingEffectLayerBounds.Height { get; }
 public int MicroSugar.Mxui.Rendering.DrawingEffectLayerBounds.Width { get; }
 public int MicroSugar.Mxui.Rendering.DrawingEffectLayerBounds.X { get; }
 public int MicroSugar.Mxui.Rendering.DrawingEffectLayerBounds.Y { get; }
-public int MicroSugar.Mxui.Rendering.DrawingGlyphStrokeRasterizer.HitTestTextPosition(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Point! point, object! owner, long generation)
+public int MicroSugar.Mxui.Rendering.DrawingGlyphStrokeRasterizer.HitTestTextPosition(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Point point, object! owner, long generation)
 public int MicroSugar.Mxui.Rendering.DrawingImage.PixelHeight { get; }
 public int MicroSugar.Mxui.Rendering.DrawingImage.PixelWidth { get; }
 public int MicroSugar.Mxui.Rendering.DrawingImageEncodeOptions.Quality { get; }
@@ -1540,6 +1549,7 @@ public interface MicroSugar.Mxui.Rendering.IRenderSurfaceView implements MicroSu
 public interface MicroSugar.Mxui.Rendering.IRetainedLineTarget
 public interface MicroSugar.Mxui.Rendering.IRoundedRectangleClipDrawingContext implements MicroSugar.Mxui.Rendering.IDrawingContext
 public interface MicroSugar.Mxui.Rendering.IRoundedRectangleDrawingContext implements MicroSugar.Mxui.Rendering.IDrawingContext
+public interface MicroSugar.Mxui.Rendering.IShaderEffectLayerDrawingContext implements MicroSugar.Mxui.Rendering.IDrawingContext
 public interface MicroSugar.Mxui.Rendering.ISizedDrawingImageSourceLoader implements MicroSugar.Mxui.Rendering.IAsyncDrawingImageSourceLoader implements MicroSugar.Mxui.Rendering.IDrawingImageSourceLoader
 public interface MicroSugar.Mxui.Rendering.IStyledStrokeDrawingContext implements MicroSugar.Mxui.Rendering.IDrawingContext
 public interface MicroSugar.Mxui.Rendering.ITextCaretSource
@@ -1824,10 +1834,10 @@ public sealed class MicroSugar.Mxui.Rendering.TextLayoutMetrics
 public static (int Width, int Height) MicroSugar.Mxui.Rendering.DrawingImage.BoundSize(int width, int height, int maxWidth, int maxHeight)
 public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.Rendering.DrawingImageCodecs.UseImageCodec(this MicroSugar.Mxui.ApplicationBuilder! builder, System.Action<MicroSugar.Mxui.Rendering.ImageCodecConfiguration!>! configure)
 public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.Rendering.Hosting.RenderApplicationRegistration.UseRender(this MicroSugar.Mxui.ApplicationBuilder! builder, System.Action<MicroSugar.Mxui.Rendering.Hosting.RenderConfiguration!>! configure)
-public static MicroSugar.Mxui.Media.Color! MicroSugar.Mxui.Rendering.LinearGradientSampler.Sample(MicroSugar.Mxui.Media.LinearGradientBrush! gradient, double position)
-public static MicroSugar.Mxui.Media.Color! MicroSugar.Mxui.Rendering.LinearGradientSampler.Sample(System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Media.GradientStop!>! stops, double position)
-public static MicroSugar.Mxui.Media.Color! MicroSugar.Mxui.Rendering.RadialGradientSampler.Sample(MicroSugar.Mxui.Media.RadialGradientBrush! brush, MicroSugar.Mxui.Size! size, MicroSugar.Mxui.Point! point)
-public static MicroSugar.Mxui.Rect! MicroSugar.Mxui.Rendering.DrawingBoxShadowRasterCache.GetInkBounds(MicroSugar.Mxui.Rect! box, MicroSugar.Mxui.Rendering.DrawingBoxShadowCollection! shadows, [double scale = 1])
+public static MicroSugar.Mxui.Media.Color MicroSugar.Mxui.Rendering.LinearGradientSampler.Sample(MicroSugar.Mxui.Media.LinearGradientBrush! gradient, double position)
+public static MicroSugar.Mxui.Media.Color MicroSugar.Mxui.Rendering.LinearGradientSampler.Sample(System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Media.GradientStop>! stops, double position)
+public static MicroSugar.Mxui.Media.Color MicroSugar.Mxui.Rendering.RadialGradientSampler.Sample(MicroSugar.Mxui.Media.RadialGradientBrush! brush, MicroSugar.Mxui.Size size, MicroSugar.Mxui.Point point)
+public static MicroSugar.Mxui.Rect MicroSugar.Mxui.Rendering.DrawingBoxShadowRasterCache.GetInkBounds(MicroSugar.Mxui.Rect box, MicroSugar.Mxui.Rendering.DrawingBoxShadowCollection! shadows, [double scale = 1])
 public static MicroSugar.Mxui.Rect? MicroSugar.Mxui.Rendering.SceneCuller.ResolveInkBounds(bool clipToBounds, MicroSugar.Mxui.Rect layoutBounds, MicroSugar.Mxui.Rect? localInkBounds)
 public static MicroSugar.Mxui.Rendering.AdvancedTextLayout! MicroSugar.Mxui.Rendering.AdvancedTextLayout.Create(MicroSugar.Mxui.Rendering.IMultilineTextGeometryContext! context, MicroSugar.Mxui.Rendering.TextLayoutRequest! request)
 public static MicroSugar.Mxui.Rendering.AdvancedTextLayout! MicroSugar.Mxui.Rendering.AdvancedTextLayout.CreateFromShaper(System.Func<MicroSugar.Mxui.Rendering.TextLayoutRequest!, MicroSugar.Mxui.Rendering.TextLayout!>! create, MicroSugar.Mxui.Rendering.TextLayoutRequest! request)
@@ -1848,11 +1858,11 @@ public static MicroSugar.Mxui.Rendering.Composition.NativeCompositionLayerRegist
 public static MicroSugar.Mxui.Rendering.DrawingDashArray! MicroSugar.Mxui.Rendering.DrawingDashArray.Empty { get; }
 public static MicroSugar.Mxui.Rendering.DrawingDashArray! MicroSugar.Mxui.Rendering.DrawingDashArray.Parse(string! text)
 public static MicroSugar.Mxui.Rendering.DrawingEffectLayerBounds MicroSugar.Mxui.Rendering.DrawingEffectLayerBounds.Map(MicroSugar.Mxui.Rect bounds, double m11, double m12, double m21, double m22, double tx, double ty, int targetWidth, int targetHeight)
-public static MicroSugar.Mxui.Rendering.DrawingGeometry! MicroSugar.Mxui.Rendering.DrawingGeometry.Ellipse(MicroSugar.Mxui.Rect! bounds)
+public static MicroSugar.Mxui.Rendering.DrawingGeometry! MicroSugar.Mxui.Rendering.DrawingGeometry.Ellipse(MicroSugar.Mxui.Rect bounds)
 public static MicroSugar.Mxui.Rendering.DrawingGeometry! MicroSugar.Mxui.Rendering.DrawingGeometry.Freeze(MicroSugar.Mxui.Rendering.IDrawingGeometry! geometry)
-public static MicroSugar.Mxui.Rendering.DrawingGeometry! MicroSugar.Mxui.Rendering.DrawingGeometry.Group(System.Collections.Generic.IEnumerable<MicroSugar.Mxui.Rendering.IDrawingGeometry!>! geometries, [MicroSugar.Mxui.Rendering.DrawingFillRule! fillRule = 1])
+public static MicroSugar.Mxui.Rendering.DrawingGeometry! MicroSugar.Mxui.Rendering.DrawingGeometry.Group(System.Collections.Generic.IEnumerable<MicroSugar.Mxui.Rendering.IDrawingGeometry!>! geometries, [MicroSugar.Mxui.Rendering.DrawingFillRule fillRule = 1])
 public static MicroSugar.Mxui.Rendering.DrawingGeometry! MicroSugar.Mxui.Rendering.DrawingGeometry.Parse(string! data)
-public static MicroSugar.Mxui.Rendering.DrawingGeometry! MicroSugar.Mxui.Rendering.DrawingGeometry.Rectangle(MicroSugar.Mxui.Rect! bounds, [MicroSugar.Mxui.CornerRadius! radius = null])
+public static MicroSugar.Mxui.Rendering.DrawingGeometry! MicroSugar.Mxui.Rendering.DrawingGeometry.Rectangle(MicroSugar.Mxui.Rect bounds, [MicroSugar.Mxui.CornerRadius radius = null])
 public static MicroSugar.Mxui.Rendering.DrawingGlyphStrokeRasterizer! MicroSugar.Mxui.Rendering.DrawingGlyphStrokeRasterizer.Wrap(MicroSugar.Mxui.Rendering.IDrawingGlyphRasterizer! inner)
 public static MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.DrawingImage.Decode(byte[]! encoded)
 public static MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.DrawingImage.Decode(byte[]! encoded, MicroSugar.Mxui.Rendering.IDrawingImageDecoder! decoder, [int maxPixelWidth = 0], [int maxPixelHeight = 0])
@@ -1860,14 +1870,14 @@ public static MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.
 public static MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.DrawingImage.FromRgba32(int pixelWidth, int pixelHeight, System.ReadOnlySpan<byte> rgba32)
 public static MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.DrawingImage.FromRgba32(int pixelWidth, int pixelHeight, byte[]! rgba32)
 public static MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Rendering.DrawingOffscreenRenderer.Render(MicroSugar.Mxui.Rendering.IRenderSurfaceRenderer! renderer, MicroSugar.Mxui.Rendering.IDrawingSnapshotFeature! backend, MicroSugar.Mxui.Rendering.DrawingSnapshotOptions! options)
-public static MicroSugar.Mxui.Rendering.DrawingImageBrushProjection MicroSugar.Mxui.Rendering.DrawingImageBrushProjection.Project(MicroSugar.Mxui.Rendering.DrawingImageBrush! brush, MicroSugar.Mxui.Rect! bounds)
+public static MicroSugar.Mxui.Rendering.DrawingImageBrushProjection MicroSugar.Mxui.Rendering.DrawingImageBrushProjection.Project(MicroSugar.Mxui.Rendering.DrawingImageBrush! brush, MicroSugar.Mxui.Rect bounds)
 public static MicroSugar.Mxui.Rendering.DrawingPath! MicroSugar.Mxui.Rendering.DrawingPath.FromPath(MicroSugar.Mxui.Rendering.IDrawingPath! path)
-public static MicroSugar.Mxui.Rendering.DrawingPath! MicroSugar.Mxui.Rendering.DrawingRoundedRectangle.GetPath(MicroSugar.Mxui.Rect! bounds, MicroSugar.Mxui.CornerRadius! corners)
+public static MicroSugar.Mxui.Rendering.DrawingPath! MicroSugar.Mxui.Rendering.DrawingRoundedRectangle.GetPath(MicroSugar.Mxui.Rect bounds, MicroSugar.Mxui.CornerRadius corners)
 public static MicroSugar.Mxui.Rendering.DrawingPoints! MicroSugar.Mxui.Rendering.DrawingPoints.Empty { get; }
 public static MicroSugar.Mxui.Rendering.DrawingPoints! MicroSugar.Mxui.Rendering.DrawingPoints.Parse(string! text)
 public static MicroSugar.Mxui.Rendering.DrawingProjectiveTransform MicroSugar.Mxui.Rendering.Composition.IndependentCompositionProjection.Compute(double angleX, double angleY, double depth, MicroSugar.Mxui.Point center)
 public static MicroSugar.Mxui.Rendering.DrawingRasterEffectResult! MicroSugar.Mxui.Rendering.DrawingRasterEffects.Blur(MicroSugar.Mxui.Rendering.DrawingImage! source, double sigmaPixels, long budgetBytes)
-public static MicroSugar.Mxui.Rendering.DrawingRasterEffectResult! MicroSugar.Mxui.Rendering.DrawingRasterEffects.DropShadow(MicroSugar.Mxui.Rendering.DrawingImage! source, double sigmaPixels, int offsetX, int offsetY, MicroSugar.Mxui.Media.Color! color, long budgetBytes)
+public static MicroSugar.Mxui.Rendering.DrawingRasterEffectResult! MicroSugar.Mxui.Rendering.DrawingRasterEffects.DropShadow(MicroSugar.Mxui.Rendering.DrawingImage! source, double sigmaPixels, int offsetX, int offsetY, MicroSugar.Mxui.Media.Color color, long budgetBytes)
 public static MicroSugar.Mxui.Rendering.GpuEngineeringMaterial MicroSugar.Mxui.Rendering.GpuEngineeringMaterial.Default { get; }
 public static MicroSugar.Mxui.Rendering.GpuLightParameters MicroSugar.Mxui.Rendering.GpuLightParameters.Directional(System.Numerics.Vector3 directionTowardLight, System.Numerics.Vector3 color, [float intensity = 1])
 public static MicroSugar.Mxui.Rendering.GpuScene3DCapabilities MicroSugar.Mxui.Rendering.GpuScene3DCapabilities.FullSoftwareCompiled { get; }
@@ -1881,10 +1891,10 @@ public static MicroSugar.Mxui.Rendering.IRenderSurfacePresentedTextInputFeature?
 public static MicroSugar.Mxui.Rendering.IRenderSurfaceRenderer! MicroSugar.Mxui.Rendering.GpuDrawingRenderExtensions.UseGpu2DRender(this MicroSugar.Mxui.Rendering.IRenderSurfaceRenderer! renderer)
 public static MicroSugar.Mxui.Rendering.ITextFormatter! MicroSugar.Mxui.Typography.TextLayoutProviderExtensions.CreateRetainedFormatter(this MicroSugar.Mxui.Rendering.ITextLayoutProvider! provider, MicroSugar.Mxui.Rendering.TextLayoutRequest! paragraph)
 public static MicroSugar.Mxui.Rendering.ITextLayoutProvider! MicroSugar.Mxui.Typography.TextLayoutProviderExtensions.CreateDetachedProvider(System.Func<MicroSugar.Mxui.Rendering.TextLayoutRequest!, MicroSugar.Mxui.Rendering.TextLayout?>! create, [MicroSugar.Mxui.Typography.IFontCoverage? coverage = null])
-public static MicroSugar.Mxui.Rendering.LinearGradientAxis! MicroSugar.Mxui.Rendering.LinearGradientAxis.Resolve(MicroSugar.Mxui.Rect! bounds, MicroSugar.Mxui.Media.LinearGradientBrush! gradient)
+public static MicroSugar.Mxui.Rendering.LinearGradientAxis! MicroSugar.Mxui.Rendering.LinearGradientAxis.Resolve(MicroSugar.Mxui.Rect bounds, MicroSugar.Mxui.Media.LinearGradientBrush! gradient)
 public static MicroSugar.Mxui.Rendering.RenderPerformanceDiagnostics.Scope MicroSugar.Mxui.Rendering.RenderPerformanceDiagnostics.Begin(string! stage, string! subject)
 public static MicroSugar.Mxui.Rendering.RenderSurfaceFrameEventArgs! MicroSugar.Mxui.Rendering.RenderSurfaceFrameEventArgs.MonotonicNow()
-public static MicroSugar.Mxui.Rendering.RenderSurfaceInfo! MicroSugar.Mxui.Rendering.Composition.IndependentDoubleAnimation.ValidateBounds(MicroSugar.Mxui.Rect! bounds, MicroSugar.Mxui.Rendering.RenderSurfaceInfo! surface)
+public static MicroSugar.Mxui.Rendering.RenderSurfaceInfo! MicroSugar.Mxui.Rendering.Composition.IndependentDoubleAnimation.ValidateBounds(MicroSugar.Mxui.Rect bounds, MicroSugar.Mxui.Rendering.RenderSurfaceInfo! surface)
 public static MicroSugar.Mxui.Rendering.TextDecorationCollection! MicroSugar.Mxui.Rendering.TextDecorations.Baseline { get; }
 public static MicroSugar.Mxui.Rendering.TextDecorationCollection! MicroSugar.Mxui.Rendering.TextDecorations.Overline { get; }
 public static MicroSugar.Mxui.Rendering.TextDecorationCollection! MicroSugar.Mxui.Rendering.TextDecorations.Strikethrough { get; }
@@ -1895,10 +1905,10 @@ public static MicroSugar.Mxui.WindowInputRegion! MicroSugar.Mxui.Rendering.Drawi
 public static MicroSugar.Mxui.WindowInputRegion! MicroSugar.Mxui.Rendering.DrawingWindowInputRegion.Sample(int width, int height, System.Func<int, int, bool>! contains)
 public static System.Action<string!, string!, System.TimeSpan>? MicroSugar.Mxui.Rendering.RenderPerformanceDiagnostics.Sink { get; set; }
 public static System.Collections.Generic.IEnumerable<MicroSugar.Mxui.Input.Interaction<MicroSugar.Mxui.Rendering.Viewport3D!>!>! MicroSugar.Mxui.Rendering.Viewport3D.CreateDefaultViewportInteractions()
-public static System.Collections.Generic.IEnumerable<MicroSugar.Mxui.Rendering.DrawingImageBrushTile>! MicroSugar.Mxui.Rendering.DrawingImageBrushProjection.EnumerateTiles(MicroSugar.Mxui.Rendering.DrawingImageBrush! brush, MicroSugar.Mxui.Rect! bounds)
+public static System.Collections.Generic.IEnumerable<MicroSugar.Mxui.Rendering.DrawingImageBrushTile>! MicroSugar.Mxui.Rendering.DrawingImageBrushProjection.EnumerateTiles(MicroSugar.Mxui.Rendering.DrawingImageBrush! brush, MicroSugar.Mxui.Rect bounds)
 public static System.Collections.Generic.IReadOnlyList<(MicroSugar.Mxui.Rect Bounds, double Baseline)> MicroSugar.Mxui.Rendering.TextDecorationGeometry.GetBoundsWithBaseline(MicroSugar.Mxui.Rendering.ITextLayoutContext! context, MicroSugar.Mxui.Rendering.TextLayout! layout, int start, int length)
-public static System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rect!>! MicroSugar.Mxui.Rendering.TextDecorationGeometry.GetBounds(MicroSugar.Mxui.Rendering.ITextLayoutContext! context, MicroSugar.Mxui.Rendering.TextLayout! layout, int start, int length)
-public static System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! MicroSugar.Mxui.Rendering.GpuTriangleBatch.OrderForRendering(System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! batches, System.Numerics.Matrix4x4! projection)
+public static System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rect>! MicroSugar.Mxui.Rendering.TextDecorationGeometry.GetBounds(MicroSugar.Mxui.Rendering.ITextLayoutContext! context, MicroSugar.Mxui.Rendering.TextLayout! layout, int start, int length)
+public static System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! MicroSugar.Mxui.Rendering.GpuTriangleBatch.OrderForRendering(System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! batches, System.Numerics.Matrix4x4 projection)
 public static System.Func<long>? MicroSugar.Mxui.Rendering.RenderPerformanceDiagnostics.AllocationCounter { get; set; }
 public static System.IDisposable! MicroSugar.Mxui.Rendering.RenderPerformanceDiagnostics.Subscribe(System.Action<MicroSugar.Mxui.Rendering.RenderPerformanceSample>! observer)
 public static bool MicroSugar.Mxui.Rendering.AdvancedTextLayout.RequiresComposition(MicroSugar.Mxui.Rendering.TextLayoutRequest? request)
@@ -1931,7 +1941,7 @@ public static bool MicroSugar.Mxui.Rendering.TextGeometryCell.operator !=(MicroS
 public static bool MicroSugar.Mxui.Rendering.TextGeometryCell.operator ==(MicroSugar.Mxui.Rendering.TextGeometryCell left, MicroSugar.Mxui.Rendering.TextGeometryCell right)
 public static bool MicroSugar.Mxui.Rendering.TextHitTestResult.operator !=(MicroSugar.Mxui.Rendering.TextHitTestResult left, MicroSugar.Mxui.Rendering.TextHitTestResult right)
 public static bool MicroSugar.Mxui.Rendering.TextHitTestResult.operator ==(MicroSugar.Mxui.Rendering.TextHitTestResult left, MicroSugar.Mxui.Rendering.TextHitTestResult right)
-public static byte[]! MicroSugar.Mxui.Rendering.DrawingColorFilterKernels.Table(MicroSugar.Mxui.Rendering.DrawingTransferFunction! function, bool linear)
+public static byte[]! MicroSugar.Mxui.Rendering.DrawingColorFilterKernels.Table(MicroSugar.Mxui.Rendering.DrawingTransferFunction function, bool linear)
 public static byte[]! MicroSugar.Mxui.Rendering.DrawingImageEncoder.Encode(this MicroSugar.Mxui.Rendering.DrawingImage! image, MicroSugar.Mxui.Rendering.DrawingImageEncodeOptions? options, MicroSugar.Mxui.Rendering.IDrawingImageEncoder? encoder)
 public static byte[]! MicroSugar.Mxui.Rendering.DrawingImageEncoder.Encode(this MicroSugar.Mxui.Rendering.DrawingImage! image, [MicroSugar.Mxui.Rendering.DrawingImageEncodeOptions? options = null])
 public static byte[]! MicroSugar.Mxui.Rendering.DrawingPixelEffects.Run(MicroSugar.Mxui.Rendering.DrawingPixelEffect! effect, byte[]! pixels, int width, int height, double scale, [bool bgra = false])
@@ -1979,7 +1989,7 @@ public static long MicroSugar.Mxui.Rendering.RasterPipelineMetricsSnapshot.Ticks
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Rendering.TextDecoration!, MicroSugar.Mxui.DoubleCollection?>! MicroSugar.Mxui.Rendering.TextDecoration.StrokeDashArrayProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Rendering.TextDecoration!, MicroSugar.Mxui.Media.Brush?>! MicroSugar.Mxui.Rendering.TextDecoration.StrokeProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Rendering.TextDecoration!, MicroSugar.Mxui.Rendering.DrawingLineCap>! MicroSugar.Mxui.Rendering.TextDecoration.StrokeLineCapProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Rendering.TextDecoration!, MicroSugar.Mxui.Rendering.TextDecorationKind!>! MicroSugar.Mxui.Rendering.TextDecoration.LocationProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Rendering.TextDecoration!, MicroSugar.Mxui.Rendering.TextDecorationKind>! MicroSugar.Mxui.Rendering.TextDecoration.LocationProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Rendering.TextDecoration!, MicroSugar.Mxui.Rendering.TextDecorationUnit>! MicroSugar.Mxui.Rendering.TextDecoration.StrokeOffsetUnitProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Rendering.TextDecoration!, MicroSugar.Mxui.Rendering.TextDecorationUnit>! MicroSugar.Mxui.Rendering.TextDecoration.StrokeThicknessUnitProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Rendering.TextDecoration!, double>! MicroSugar.Mxui.Rendering.TextDecoration.StrokeDashOffsetProperty
@@ -1996,7 +2006,7 @@ public static readonly MicroSugar.Mxui.Rendering.Composition.CompositionProperty
 public static readonly MicroSugar.Mxui.Rendering.Composition.CompositionProperty<double>! MicroSugar.Mxui.Rendering.Composition.CompositionVisual.RotationAngleYProperty
 public static readonly MicroSugar.Mxui.Rendering.Composition.CompositionProperty<double>! MicroSugar.Mxui.Rendering.Composition.CompositionVisual.ScaleXProperty
 public static readonly MicroSugar.Mxui.Rendering.Composition.CompositionProperty<double>! MicroSugar.Mxui.Rendering.Composition.CompositionVisual.ScaleYProperty
-public static string! MicroSugar.Mxui.Rendering.GpuTrianglePacket.Serialize(System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! batches, System.Numerics.Matrix4x4! viewProjection)
+public static string! MicroSugar.Mxui.Rendering.GpuTrianglePacket.Serialize(System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! batches, System.Numerics.Matrix4x4 viewProjection)
 public static void MicroSugar.Mxui.Rendering.Composition.CompositionVisualPainter.Draw(MicroSugar.Mxui.Rendering.IDrawingContext! context, MicroSugar.Mxui.Rendering.Composition.CompositionVisual! visual, [MicroSugar.Mxui.Rendering.RenderSurfaceInfo? info = null], [long layerBudgetBytes = 268435456], [int activeLayers = 0])
 public static void MicroSugar.Mxui.Rendering.Composition.IndependentCompositionContentTransaction.Run<T>(System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.Composition.IndependentCompositionContentUpdate!>! updates, System.Func<MicroSugar.Mxui.Rendering.IIndependentCompositionLayer!, T!>! resolve, System.Func<T!, MicroSugar.Mxui.Rendering.Composition.IndependentCompositionContentUpdate!, MicroSugar.Mxui.Rendering.Composition.PreparedCompositionContent!>! prepare, System.Action<System.Action!>! commit, System.Action! abort) where T : class!
 public static void MicroSugar.Mxui.Rendering.Composition.IndependentDoubleAnimation.ValidateValue(MicroSugar.Mxui.Rendering.Composition.CompositionProperty<double>! property, double value)
@@ -2007,8 +2017,8 @@ public static void MicroSugar.Mxui.Rendering.DrawingImageLoaderRegistration.Regi
 public static void MicroSugar.Mxui.Rendering.DrawingOffscreenRenderer.Draw(MicroSugar.Mxui.Rendering.IRenderSurfaceRenderer! renderer, MicroSugar.Mxui.Rendering.IDrawingContext! context, MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
 public static void MicroSugar.Mxui.Rendering.DrawingPngEncoding.SavePng(this MicroSugar.Mxui.Rendering.DrawingImage! image, System.IO.Stream! destination)
 public static void MicroSugar.Mxui.Rendering.DrawingProjectiveResampler.Resample(System.ReadOnlySpan<byte> source, int sourceWidth, int sourceHeight, int sourceStride, MicroSugar.Mxui.Rendering.DrawingProjectiveTransform layerToDevice, System.Span<byte> destination, MicroSugar.Mxui.Rendering.DrawingEffectLayerBounds area, int destinationStride)
-public static void MicroSugar.Mxui.Rendering.DrawingRoundedRectangle.ClipOrPath(MicroSugar.Mxui.Rendering.IDrawingContext! context, MicroSugar.Mxui.Rect! bounds, MicroSugar.Mxui.CornerRadius! corners, [MicroSugar.Mxui.Rendering.DrawingPath? fallbackPath = null])
-public static void MicroSugar.Mxui.Rendering.DrawingTextCoverage.Draw(MicroSugar.Mxui.Rendering.ITextLayoutContext! context, MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Point! origin)
+public static void MicroSugar.Mxui.Rendering.DrawingRoundedRectangle.ClipOrPath(MicroSugar.Mxui.Rendering.IDrawingContext! context, MicroSugar.Mxui.Rect bounds, MicroSugar.Mxui.CornerRadius corners, [MicroSugar.Mxui.Rendering.DrawingPath? fallbackPath = null])
+public static void MicroSugar.Mxui.Rendering.DrawingTextCoverage.Draw(MicroSugar.Mxui.Rendering.ITextLayoutContext! context, MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Point origin)
 public static void MicroSugar.Mxui.Rendering.GpuTriangleBatch.ValidateScene(System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! batches)
 public static void MicroSugar.Mxui.Rendering.GpuTriangleBatch.ValidateScene(System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! batches, int maximumBatches, long maximumStagingBytes)
 public static void MicroSugar.Mxui.Rendering.GpuTriangleBatch.ValidateViewProjection(System.Numerics.Matrix4x4 matrix)
@@ -2043,9 +2053,9 @@ public string? MicroSugar.Mxui.Rendering.RenderRecoveryStatus.Code { get; }
 public ulong MicroSugar.Mxui.Rendering.GpuCrossDeviceTransferPoint.Value { get; }
 public ulong MicroSugar.Mxui.Rendering.GpuFencePoint.Value { get; }
 public virtual bool MicroSugar.Mxui.Rendering.DrawingSnapshotBackend.TryGetTextLayoutProvider(double pixelScale, out MicroSugar.Mxui.Rendering.ITextLayoutProvider? provider)
-public void MicroSugar.Mxui.Rendering.AdvancedTextLayout.Draw(MicroSugar.Mxui.Rendering.IMultilineTextGeometryContext! context, MicroSugar.Mxui.Point! origin, MicroSugar.Mxui.Media.Color! foreground)
-public void MicroSugar.Mxui.Rendering.AdvancedTextLayout.DrawExplicitInk(MicroSugar.Mxui.Rendering.IMultilineTextGeometryContext! context, MicroSugar.Mxui.Point! origin, MicroSugar.Mxui.Media.Color! fallback)
-public void MicroSugar.Mxui.Rendering.AdvancedTextLayout.Stroke(MicroSugar.Mxui.Rendering.ITextStrokeDrawingContext! context, MicroSugar.Mxui.Point! origin, MicroSugar.Mxui.Media.Color! color, MicroSugar.Mxui.Rendering.DrawingStrokeStyle! style)
+public void MicroSugar.Mxui.Rendering.AdvancedTextLayout.Draw(MicroSugar.Mxui.Rendering.IMultilineTextGeometryContext! context, MicroSugar.Mxui.Point origin, MicroSugar.Mxui.Media.Color foreground)
+public void MicroSugar.Mxui.Rendering.AdvancedTextLayout.DrawExplicitInk(MicroSugar.Mxui.Rendering.IMultilineTextGeometryContext! context, MicroSugar.Mxui.Point origin, MicroSugar.Mxui.Media.Color fallback)
+public void MicroSugar.Mxui.Rendering.AdvancedTextLayout.Stroke(MicroSugar.Mxui.Rendering.ITextStrokeDrawingContext! context, MicroSugar.Mxui.Point origin, MicroSugar.Mxui.Media.Color color, MicroSugar.Mxui.Rendering.DrawingStrokeStyle! style)
 public void MicroSugar.Mxui.Rendering.Composition.CompositionAnimationHandle.Dispose()
 public void MicroSugar.Mxui.Rendering.Composition.CompositionAnimationHandle.Pause()
 public void MicroSugar.Mxui.Rendering.Composition.CompositionAnimationHandle.Resume()
@@ -2059,7 +2069,7 @@ public void MicroSugar.Mxui.Rendering.Composition.CompositionPointKeyFrameAnimat
 public void MicroSugar.Mxui.Rendering.Composition.CompositionPresentationObserver.Dispose()
 public void MicroSugar.Mxui.Rendering.Composition.CompositionPresentationObserver.Invalidate()
 public void MicroSugar.Mxui.Rendering.Composition.CompositionVisual.CheckPublicAccess()
-public void MicroSugar.Mxui.Rendering.Composition.CompositionVisual.PublishBounds(MicroSugar.Mxui.Rect! bounds)
+public void MicroSugar.Mxui.Rendering.Composition.CompositionVisual.PublishBounds(MicroSugar.Mxui.Rect bounds)
 public void MicroSugar.Mxui.Rendering.Composition.CompositionVisualCollection.Add(MicroSugar.Mxui.Rendering.Composition.CompositionVisual! visual)
 public void MicroSugar.Mxui.Rendering.Composition.CompositionVisualCollection.Clear()
 public void MicroSugar.Mxui.Rendering.Composition.CompositionVisualCollection.Insert(int index, MicroSugar.Mxui.Rendering.Composition.CompositionVisual! visual)
@@ -2085,24 +2095,24 @@ public void MicroSugar.Mxui.Rendering.Composition.PreparedCompositionContent.Pai
 public void MicroSugar.Mxui.Rendering.Composition.PreparedCompositionContent.Publish()
 public void MicroSugar.Mxui.Rendering.Composition.PreparedCompositionContent.Revert()
 public void MicroSugar.Mxui.Rendering.Composition.PreparedCompositionContent.Validate()
-public void MicroSugar.Mxui.Rendering.DrawingBoxShadowRasterCache.Draw(MicroSugar.Mxui.Rendering.IDrawingContext! context, MicroSugar.Mxui.Rect! box, MicroSugar.Mxui.CornerRadius! corners, MicroSugar.Mxui.Thickness! borderThickness, MicroSugar.Mxui.Rendering.DrawingBoxShadowCollection! shadows, MicroSugar.Mxui.Media.Color! currentColor, double scale, long budgetBytes, bool inset)
-public void MicroSugar.Mxui.Rendering.DrawingBoxShadowRasterCache.Draw(MicroSugar.Mxui.Rendering.IDrawingContext! context, MicroSugar.Mxui.Rect! box, MicroSugar.Mxui.CornerRadius! corners, MicroSugar.Mxui.Thickness! borderThickness, MicroSugar.Mxui.Rendering.DrawingBoxShadowCollection! shadows, MicroSugar.Mxui.Media.Color! currentColor, double scale, long budgetBytes, bool inset, MicroSugar.Mxui.Rendering.DrawingBoxShadowRasterCache.SharedCache? sharedCache)
-public void MicroSugar.Mxui.Rendering.DrawingBoxShadowRasterCache.Draw(MicroSugar.Mxui.Rendering.IDrawingContext! context, MicroSugar.Mxui.Rect! box, MicroSugar.Mxui.CornerRadius! corners, double borderThickness, MicroSugar.Mxui.Rendering.DrawingBoxShadowCollection! shadows, MicroSugar.Mxui.Media.Color! currentColor, double scale, long budgetBytes, bool inset)
-public void MicroSugar.Mxui.Rendering.DrawingBoxShadowRasterCache.Draw(MicroSugar.Mxui.Rendering.IDrawingContext! context, MicroSugar.Mxui.Rect! box, MicroSugar.Mxui.CornerRadius! corners, double borderThickness, MicroSugar.Mxui.Rendering.DrawingBoxShadowCollection! shadows, MicroSugar.Mxui.Media.Color! currentColor, double scale, long budgetBytes, bool inset, MicroSugar.Mxui.Rendering.DrawingBoxShadowRasterCache.SharedCache? sharedCache)
+public void MicroSugar.Mxui.Rendering.DrawingBoxShadowRasterCache.Draw(MicroSugar.Mxui.Rendering.IDrawingContext! context, MicroSugar.Mxui.Rect box, MicroSugar.Mxui.CornerRadius corners, MicroSugar.Mxui.Thickness borderThickness, MicroSugar.Mxui.Rendering.DrawingBoxShadowCollection! shadows, MicroSugar.Mxui.Media.Color currentColor, double scale, long budgetBytes, bool inset)
+public void MicroSugar.Mxui.Rendering.DrawingBoxShadowRasterCache.Draw(MicroSugar.Mxui.Rendering.IDrawingContext! context, MicroSugar.Mxui.Rect box, MicroSugar.Mxui.CornerRadius corners, MicroSugar.Mxui.Thickness borderThickness, MicroSugar.Mxui.Rendering.DrawingBoxShadowCollection! shadows, MicroSugar.Mxui.Media.Color currentColor, double scale, long budgetBytes, bool inset, MicroSugar.Mxui.Rendering.DrawingBoxShadowRasterCache.SharedCache? sharedCache)
+public void MicroSugar.Mxui.Rendering.DrawingBoxShadowRasterCache.Draw(MicroSugar.Mxui.Rendering.IDrawingContext! context, MicroSugar.Mxui.Rect box, MicroSugar.Mxui.CornerRadius corners, double borderThickness, MicroSugar.Mxui.Rendering.DrawingBoxShadowCollection! shadows, MicroSugar.Mxui.Media.Color currentColor, double scale, long budgetBytes, bool inset)
+public void MicroSugar.Mxui.Rendering.DrawingBoxShadowRasterCache.Draw(MicroSugar.Mxui.Rendering.IDrawingContext! context, MicroSugar.Mxui.Rect box, MicroSugar.Mxui.CornerRadius corners, double borderThickness, MicroSugar.Mxui.Rendering.DrawingBoxShadowCollection! shadows, MicroSugar.Mxui.Media.Color currentColor, double scale, long budgetBytes, bool inset, MicroSugar.Mxui.Rendering.DrawingBoxShadowRasterCache.SharedCache? sharedCache)
 public void MicroSugar.Mxui.Rendering.DrawingBoxShadowRasterCache.SharedCache.Clear()
 public void MicroSugar.Mxui.Rendering.DrawingCachedLayerStore<T>.Remove(MicroSugar.Mxui.DrawControls.IDrawingElement! element)
-public void MicroSugar.Mxui.Rendering.DrawingCachedLayerStore<T>.Set(MicroSugar.Mxui.Rendering.EffectLayerKey! key, double scale, T! value)
+public void MicroSugar.Mxui.Rendering.DrawingCachedLayerStore<T>.Set(MicroSugar.Mxui.Rendering.EffectLayerKey key, double scale, T! value)
 public void MicroSugar.Mxui.Rendering.DrawingGlyphStrokeRasterizer.ValidateTextLayout(MicroSugar.Mxui.Rendering.TextLayout! layout, object! owner, long generation)
 public void MicroSugar.Mxui.Rendering.DrawingImage.CopyRgba32Pixels(System.Span<byte> destination)
-public void MicroSugar.Mxui.Rendering.DrawingImage.ValidateSourceRectangle(MicroSugar.Mxui.Rect! source)
+public void MicroSugar.Mxui.Rendering.DrawingImage.ValidateSourceRectangle(MicroSugar.Mxui.Rect source)
 public void MicroSugar.Mxui.Rendering.DrawingImageCache.Clear()
 public void MicroSugar.Mxui.Rendering.DrawingImageCache.Lease.Dispose()
 public void MicroSugar.Mxui.Rendering.DrawingImageCache.Store(MicroSugar.Mxui.Rendering.IDrawingImageSourceLoader! loader, MicroSugar.Mxui.ImageSource! source, int width, int height, MicroSugar.Mxui.Rendering.DrawingImage! image)
 public void MicroSugar.Mxui.Rendering.DrawingImageInputRegion.Clear()
 public void MicroSugar.Mxui.Rendering.DrawingKeyedEffectCache.Clear()
 public void MicroSugar.Mxui.Rendering.DrawingKeyedEffectCache.DisposeNative(object! native)
-public void MicroSugar.Mxui.Rendering.DrawingKeyedEffectCache.Store(MicroSugar.Mxui.Rendering.EffectLayerKey! key, int kind, double sigma, int offsetX, int offsetY, MicroSugar.Mxui.Media.Color! color, int layerWidth, int layerHeight, MicroSugar.Mxui.Rendering.DrawingRasterEffectResult! result, object! native)
-public void MicroSugar.Mxui.Rendering.DrawingKeyedEffectCache.Store(MicroSugar.Mxui.Rendering.EffectLayerKey! key, int kind, double sigma, int offsetX, int offsetY, MicroSugar.Mxui.Media.Color! color, int layerWidth, int layerHeight, MicroSugar.Mxui.Rendering.DrawingRasterEffectResult! result, object! native, object? context)
+public void MicroSugar.Mxui.Rendering.DrawingKeyedEffectCache.Store(MicroSugar.Mxui.Rendering.EffectLayerKey key, int kind, double sigma, int offsetX, int offsetY, MicroSugar.Mxui.Media.Color color, int layerWidth, int layerHeight, MicroSugar.Mxui.Rendering.DrawingRasterEffectResult! result, object! native)
+public void MicroSugar.Mxui.Rendering.DrawingKeyedEffectCache.Store(MicroSugar.Mxui.Rendering.EffectLayerKey key, int kind, double sigma, int offsetX, int offsetY, MicroSugar.Mxui.Media.Color color, int layerWidth, int layerHeight, MicroSugar.Mxui.Rendering.DrawingRasterEffectResult! result, object! native, object? context)
 public void MicroSugar.Mxui.Rendering.DrawingPaintMask.Dispose()
 public void MicroSugar.Mxui.Rendering.DrawingRasterEffectCache.Clear()
 public void MicroSugar.Mxui.Rendering.DrawingRasterEffectCache.RecordCapture(int layerPixels, int filteredPixels, long ticks)
@@ -2157,7 +2167,7 @@ public void MicroSugar.Mxui.Rendering.RenderSurfaceView.OnRenderFailed(System.Ex
 public void MicroSugar.Mxui.Rendering.RenderSurfaceView.RetryRendering()
 public void MicroSugar.Mxui.Rendering.SurfaceLayoutLifetime.Retire()
 public void MicroSugar.Mxui.Rendering.SurfaceLayoutLifetime.Validate(long generation)
-public void MicroSugar.Mxui.Rendering.TextFragmentContext.Deconstruct(out string! Prefix, out string! Suffix, out MicroSugar.Mxui.Rendering.TextLayoutDirection! Direction)
+public void MicroSugar.Mxui.Rendering.TextFragmentContext.Deconstruct(out string! Prefix, out string! Suffix, out MicroSugar.Mxui.Rendering.TextLayoutDirection Direction)
 public void MicroSugar.Mxui.Rendering.TextGeometryCell.Deconstruct(out int Start, out int End, out double Leading, out double Trailing)
 public void MicroSugar.Mxui.Rendering.TextLayout.Dispose()
 public void MicroSugar.Mxui.Rendering.Viewport3D.OnPointerCancelled([MicroSugar.Mxui.Input.PointerEventArgs? e = null])
@@ -2167,7 +2177,7 @@ public void MicroSugar.Mxui.Rendering.Viewport3D.OnPointerMoved([MicroSugar.Mxui
 public void MicroSugar.Mxui.Rendering.Viewport3D.OnPointerPressed([MicroSugar.Mxui.Input.PointerEventArgs? e = null])
 public void MicroSugar.Mxui.Rendering.Viewport3D.OnPointerReleased([MicroSugar.Mxui.Input.PointerEventArgs? e = null])
 public void MicroSugar.Mxui.Rendering.Viewport3D.OnPointerWheelChanged([MicroSugar.Mxui.Input.PointerEventArgs? e = null])
-required public required MicroSugar.Mxui.Media.Color! MicroSugar.Mxui.Rendering.DrawingKeyedEffectCache.Entry.Color
+required public required MicroSugar.Mxui.Media.Color MicroSugar.Mxui.Rendering.DrawingKeyedEffectCache.Entry.Color
 required public required MicroSugar.Mxui.Rendering.DrawingRasterEffectResult! MicroSugar.Mxui.Rendering.DrawingKeyedEffectCache.Entry.Result
 required public required int MicroSugar.Mxui.Rendering.DrawingKeyedEffectCache.Entry.Kind
 required public required int MicroSugar.Mxui.Rendering.DrawingKeyedEffectCache.Entry.LayerHeight
@@ -2197,8 +2207,8 @@ void MicroSugar.Mxui.Rendering.Hosting.IDrawingNativePopupSurface.Present(MicroS
 void MicroSugar.Mxui.Rendering.Hosting.IDrawingPopupSurface.Present(MicroSugar.Mxui.Rect anchorBounds, MicroSugar.Mxui.Size size)
 void MicroSugar.Mxui.Rendering.Hosting.IDrawingPopupSurfaceSource.SetPopupSurfaceHost(MicroSugar.Mxui.Rendering.Hosting.IDrawingPopupSurfaceHost? host)
 void MicroSugar.Mxui.Rendering.IAbortableDrawingSession.Abort()
-void MicroSugar.Mxui.Rendering.IBrushDrawingContext.FillPath(MicroSugar.Mxui.Rendering.DrawingPath! path, MicroSugar.Mxui.Rect! brushBounds, MicroSugar.Mxui.Media.Brush! brush, [MicroSugar.Mxui.Rendering.DrawingFillRule! fillRule = 0])
-void MicroSugar.Mxui.Rendering.IBrushDrawingContext.FillRectangle(MicroSugar.Mxui.Rect! bounds, MicroSugar.Mxui.Media.Brush! brush)
+void MicroSugar.Mxui.Rendering.IBrushDrawingContext.FillPath(MicroSugar.Mxui.Rendering.DrawingPath! path, MicroSugar.Mxui.Rect brushBounds, MicroSugar.Mxui.Media.Brush! brush, [MicroSugar.Mxui.Rendering.DrawingFillRule fillRule = 0])
+void MicroSugar.Mxui.Rendering.IBrushDrawingContext.FillRectangle(MicroSugar.Mxui.Rect bounds, MicroSugar.Mxui.Media.Brush! brush)
 void MicroSugar.Mxui.Rendering.IDeferredGlDrawingBackend.CompleteFrame(bool publish)
 void MicroSugar.Mxui.Rendering.IDrawingGlyphLayoutValidator.ValidateTextLayout(MicroSugar.Mxui.Rendering.TextLayout! layout, object! owner, long generation)
 void MicroSugar.Mxui.Rendering.IDrawingImageEncoder.Save(MicroSugar.Mxui.Rendering.DrawingImage! image, System.IO.Stream! destination, MicroSugar.Mxui.Rendering.DrawingImageEncodeOptions! options)
@@ -2208,7 +2218,7 @@ void MicroSugar.Mxui.Rendering.IEdgeModeDrawingContext.SetEdgeMode(MicroSugar.Mx
 void MicroSugar.Mxui.Rendering.IExplicitGlFramePublisher.CompleteFrame(bool publish, uint framebuffer, bool topLeft)
 void MicroSugar.Mxui.Rendering.IExternalMetalImageLease.RetireAfterQueue(nint nativeCommandQueue)
 void MicroSugar.Mxui.Rendering.IExternalMetalImageSynchronization.PrepareForQueue(nint nativeCommandQueue)
-void MicroSugar.Mxui.Rendering.IFormattedTextLine.Draw(MicroSugar.Mxui.Rendering.ITextLayoutContext! context, MicroSugar.Mxui.Point! origin)
+void MicroSugar.Mxui.Rendering.IFormattedTextLine.Draw(MicroSugar.Mxui.Rendering.ITextLayoutContext! context, MicroSugar.Mxui.Point origin)
 void MicroSugar.Mxui.Rendering.IGlDrawingBackend.Abandon()
 void MicroSugar.Mxui.Rendering.IGlSurfaceTargetFeature.WithTarget(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! target, System.Action<int, int>! draw)
 void MicroSugar.Mxui.Rendering.IGlWorkerContext.Retire(System.Action! cleanup)
@@ -2219,23 +2229,23 @@ void MicroSugar.Mxui.Rendering.IGpuSurfaceProducer.Attach(MicroSugar.Mxui.Render
 void MicroSugar.Mxui.Rendering.IGpuSurfaceProducer.Detach()
 void MicroSugar.Mxui.Rendering.IGpuSurfaceProducer.Resize(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
 void MicroSugar.Mxui.Rendering.IGpuTriangleSubmission.Complete(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! target)
-void MicroSugar.Mxui.Rendering.IGpuTriangleSurfaceFeature.RenderTriangles(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! target, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! batches, System.Numerics.Matrix4x4! viewProjection, bool transparent)
+void MicroSugar.Mxui.Rendering.IGpuTriangleSurfaceFeature.RenderTriangles(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame! target, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! batches, System.Numerics.Matrix4x4 viewProjection, bool transparent)
 void MicroSugar.Mxui.Rendering.IGpuTriangleTransferControlFeature.RetryTriangleTransfer()
-void MicroSugar.Mxui.Rendering.IImageBrushDrawingContext.FillPath(MicroSugar.Mxui.Rendering.DrawingPath! path, MicroSugar.Mxui.Rect! brushBounds, MicroSugar.Mxui.Rendering.DrawingImageBrush! brush, [MicroSugar.Mxui.Rendering.DrawingFillRule! fillRule = 0])
-void MicroSugar.Mxui.Rendering.IImageBrushDrawingContext.FillRectangle(MicroSugar.Mxui.Rect! bounds, MicroSugar.Mxui.Rendering.DrawingImageBrush! brush)
-void MicroSugar.Mxui.Rendering.IImageDrawingContext.DrawImage(MicroSugar.Mxui.Rendering.DrawingImage! image, MicroSugar.Mxui.Rect! source, MicroSugar.Mxui.Rect! destination)
-void MicroSugar.Mxui.Rendering.IImageSamplingDrawingContext.DrawImage(MicroSugar.Mxui.Rendering.DrawingImage! image, MicroSugar.Mxui.Rect! source, MicroSugar.Mxui.Rect! destination, MicroSugar.Mxui.Media.ImageSampling! sampling)
+void MicroSugar.Mxui.Rendering.IImageBrushDrawingContext.FillPath(MicroSugar.Mxui.Rendering.DrawingPath! path, MicroSugar.Mxui.Rect brushBounds, MicroSugar.Mxui.Rendering.DrawingImageBrush! brush, [MicroSugar.Mxui.Rendering.DrawingFillRule fillRule = 0])
+void MicroSugar.Mxui.Rendering.IImageBrushDrawingContext.FillRectangle(MicroSugar.Mxui.Rect bounds, MicroSugar.Mxui.Rendering.DrawingImageBrush! brush)
+void MicroSugar.Mxui.Rendering.IImageDrawingContext.DrawImage(MicroSugar.Mxui.Rendering.DrawingImage! image, MicroSugar.Mxui.Rect source, MicroSugar.Mxui.Rect destination)
+void MicroSugar.Mxui.Rendering.IImageSamplingDrawingContext.DrawImage(MicroSugar.Mxui.Rendering.DrawingImage! image, MicroSugar.Mxui.Rect source, MicroSugar.Mxui.Rect destination, MicroSugar.Mxui.Media.ImageSampling sampling)
 void MicroSugar.Mxui.Rendering.IIndependentCompositionAnimation.Dispose()
 void MicroSugar.Mxui.Rendering.IIndependentCompositionAnimation.Pause()
 void MicroSugar.Mxui.Rendering.IIndependentCompositionAnimation.Resume()
 void MicroSugar.Mxui.Rendering.IIndependentCompositionLayer.SetValue(MicroSugar.Mxui.Rendering.Composition.CompositionProperty<double>! property, double value)
-void MicroSugar.Mxui.Rendering.IIndependentCompositionLayer.Update(MicroSugar.Mxui.Rect! bounds, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
+void MicroSugar.Mxui.Rendering.IIndependentCompositionLayer.Update(MicroSugar.Mxui.Rect bounds, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
 void MicroSugar.Mxui.Rendering.IIndependentCompositionMutableContentLayer.UpdateContent(System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
-void MicroSugar.Mxui.Rendering.IIndependentCompositionRasterizationLayer.RasterizeContent(MicroSugar.Mxui.Point! scale, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
+void MicroSugar.Mxui.Rendering.IIndependentCompositionRasterizationLayer.RasterizeContent(MicroSugar.Mxui.Point scale, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
 void MicroSugar.Mxui.Rendering.INativeOverlaySlot.SetOrder(int order)
 void MicroSugar.Mxui.Rendering.INativeOverlaySlot.Unmount()
 void MicroSugar.Mxui.Rendering.INativeOverlaySlot.Update(MicroSugar.Mxui.Rect bounds, MicroSugar.Mxui.Rect clip, bool visible)
-void MicroSugar.Mxui.Rendering.IPathClipDrawingContext.ClipPath(MicroSugar.Mxui.Rendering.DrawingPath! path, [MicroSugar.Mxui.Rendering.DrawingFillRule! fillRule = 0])
+void MicroSugar.Mxui.Rendering.IPathClipDrawingContext.ClipPath(MicroSugar.Mxui.Rendering.DrawingPath! path, [MicroSugar.Mxui.Rendering.DrawingFillRule fillRule = 0])
 void MicroSugar.Mxui.Rendering.IRenderSurfaceDamageHost.SetDamage(MicroSugar.Mxui.Rect? logicalBounds)
 void MicroSugar.Mxui.Rendering.IRenderSurfaceDirectInputFeature.ReleasePointer()
 void MicroSugar.Mxui.Rendering.IRenderSurfaceGpuDrawingFeature.ResizeGpuDrawing(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
@@ -2260,8 +2270,8 @@ void MicroSugar.Mxui.Rendering.IRenderSurfaceTextInputKeyboardFeature.SetTextInp
 void MicroSugar.Mxui.Rendering.IRenderSurfaceTextInputMethodFeature.SetInputMethodEnabled(bool enabled)
 void MicroSugar.Mxui.Rendering.IRenderSurfaceTextInputOptionsFeature.SetTextInputOptions(bool isPassword, bool acceptsReturn)
 void MicroSugar.Mxui.Rendering.IRenderSurfaceView.OnRenderFailed(System.Exception! error)
-void MicroSugar.Mxui.Rendering.IStyledStrokeDrawingContext.StrokePath(MicroSugar.Mxui.Rendering.DrawingPath! path, MicroSugar.Mxui.Media.Color! color, MicroSugar.Mxui.Rendering.DrawingStrokeStyle! style)
-void MicroSugar.Mxui.Rendering.ITextDrawingContext.DrawText(string! text, MicroSugar.Mxui.Point! origin, MicroSugar.Mxui.Media.Color! color, [MicroSugar.Mxui.Typography.FontDescriptor? style = null])
-void MicroSugar.Mxui.Rendering.ITextLayoutContext.DrawTextLayout(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Point! origin, MicroSugar.Mxui.Media.Color! color)
+void MicroSugar.Mxui.Rendering.IStyledStrokeDrawingContext.StrokePath(MicroSugar.Mxui.Rendering.DrawingPath! path, MicroSugar.Mxui.Media.Color color, MicroSugar.Mxui.Rendering.DrawingStrokeStyle! style)
+void MicroSugar.Mxui.Rendering.ITextDrawingContext.DrawText(string! text, MicroSugar.Mxui.Point origin, MicroSugar.Mxui.Media.Color color, [MicroSugar.Mxui.Typography.FontDescriptor? style = null])
+void MicroSugar.Mxui.Rendering.ITextLayoutContext.DrawTextLayout(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Point origin, MicroSugar.Mxui.Media.Color color)
 void MicroSugar.Mxui.Rendering.ITextOptionsDrawingContext.SetTextOptions(MicroSugar.Mxui.Media.DrawingTextOptions options)
-void MicroSugar.Mxui.Rendering.ITextStrokeDrawingContext.StrokeTextLayout(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Point! origin, MicroSugar.Mxui.Media.Color! color, MicroSugar.Mxui.Rendering.DrawingStrokeStyle! style)
+void MicroSugar.Mxui.Rendering.ITextStrokeDrawingContext.StrokeTextLayout(MicroSugar.Mxui.Rendering.TextLayout! layout, MicroSugar.Mxui.Point origin, MicroSugar.Mxui.Media.Color color, MicroSugar.Mxui.Rendering.DrawingStrokeStyle! style)

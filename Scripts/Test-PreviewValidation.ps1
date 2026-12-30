@@ -298,7 +298,7 @@ $pdbMapped = Join-Path $root 'pdb-mapped'; Pdb-Fixture $pdbMapped '/_/Source/Cor
 $null = Test-PreviewPackageSet $pdbMapped $version @('Mxui.Pdb') -RequireMappedPdb; $passed++; Write-Host 'PASS mapped PDB documents and SourceLink roots'
 $pdbHost = Join-Path $root 'pdb-host'; Pdb-Fixture $pdbHost 'D:\Mxui\mxwt\cell\source\Source\Core\Core\Rect.cs' '/_/*'
 Rejects 'build-host PDB document' { Test-PreviewPackageSet $pdbHost $version @('Mxui.Pdb') -RequireMappedPdb } 'Unmapped PDB document'
-$pdbLink = Join-Path $root 'pdb-link'; Pdb-Fixture $pdbLink '/_/Source/Core/Core/Rect.cs' '/home/builder/mxwt/cell/source/*'
+$pdbLink = Join-Path $root 'pdb-link'; Pdb-Fixture $pdbLink '/_/Source/Core/Core/Rect.cs' '/builder/mxwt/cell/source/*'
 Rejects 'build-host SourceLink root' { Test-PreviewPackageSet $pdbLink $version @('Mxui.Pdb') -RequireMappedPdb } 'Unmapped SourceLink root'
 . (Join-Path $PSScriptRoot 'verification/preview-wasm.ps1')
 function Wasm-Fixture([string]$Name,[string]$Mode='Software',[string[]]$ExtraAssemblies=@(),

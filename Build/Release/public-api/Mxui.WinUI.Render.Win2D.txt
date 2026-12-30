@@ -1,8 +1,8 @@
 package Mxui.WinUI.Render.Win2D
 assembly lib/net10.0-windows10.0.19041/Mxui.WinUI.Render.Win2D.dll
 public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.WinUI.Rendering.WinUINativeGpuRenderBuilderExtensions.UseNativeGPURender(this MicroSugar.Mxui.ApplicationBuilder! builder)
-public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.WinUI.Rendering.WinUINativeGpuRenderBuilderExtensions.UseNativeGPURender(this MicroSugar.Mxui.ApplicationBuilder! builder, MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! colorSpace)
-public static MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost! MicroSugar.Mxui.WinUI.Rendering.WinUIGpu2D.CreateHost(MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! colorSpace, [long maximumFrameBytes = 268435456])
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.WinUI.Rendering.WinUINativeGpuRenderBuilderExtensions.UseNativeGPURender(this MicroSugar.Mxui.ApplicationBuilder! builder, MicroSugar.Mxui.Rendering.Composition.GpuColorSpace colorSpace)
+public static MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost! MicroSugar.Mxui.WinUI.Rendering.WinUIGpu2D.CreateHost(MicroSugar.Mxui.Rendering.Composition.GpuColorSpace colorSpace, [long maximumFrameBytes = 268435456])
 public static MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost! MicroSugar.Mxui.WinUI.Rendering.WinUIGpu2D.CreateHost([MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device? device = null], [long maximumFrameBytes = 134217728])
 public static class MicroSugar.Mxui.WinUI.Rendering.WinUIGpu2D
 public static class MicroSugar.Mxui.WinUI.Rendering.WinUINativeGpuRenderBuilderExtensions

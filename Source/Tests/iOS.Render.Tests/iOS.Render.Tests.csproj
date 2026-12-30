@@ -33,4 +33,9 @@
 		<Compile Include="../Shared/AppleImageDrawingTests.cs" Link="AppleImageDrawingTests.cs" />
 		<Compile Include="../Shared/AppleRenderTestProgram.cs" Link="AppleRenderTestProgram.cs" />
 	</ItemGroup>
+	<ItemGroup Condition="'$(MxuiTestMetalEffects)' == 'true'">
+		<MxuiShader Include="../Shared/ShaderEffects/*.mxshader" />
+		<Compile Include="../Shared/AppleShaderTests.cs" />
+	</ItemGroup>
+	<Import Project="../../Tools/Mxui.Sdk/Sdk/ShaderEffects.targets" Condition="'$(MxuiTestMetalEffects)' == 'true'" />
 </Project>

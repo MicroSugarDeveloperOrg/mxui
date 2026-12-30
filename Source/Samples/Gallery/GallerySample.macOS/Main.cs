@@ -6,9 +6,9 @@ using MicroSugar.Mxui.macOS.Rendering.Metal;
 using MicroSugar.Mxui.Rendering;
 
 var compact = args.Contains("--compact", StringComparer.Ordinal);
-await ApplicationBuilder.UseMxuiApp<GallerySampleApp>()
+var builder = ApplicationBuilder.UseMxuiApp<GallerySampleApp>()
     .UseGallerySample(compact, renderFailure: error => Console.Error.WriteLine(error))
     .UseRender()
-    .UseMacOS()
-    .Build()
-    .RunAsync();
+    .UseMacOS();
+if (args.Contains("--gpu2d", StringComparer.OrdinalIgnoreCase)) builder.UseNativeGPURender();
+await builder.Build().RunAsync();

@@ -8,8 +8,8 @@ public sealed partial class LanguageWorkspace
     public object SyncRoot { get; } = new();
     public const int MaximumDocuments = 128;
     public const int MaximumWorkspaceFiles = 4096;
-    public Dictionary<string, TextDocument> OpenDocuments { get; } = new(StringComparer.Ordinal);
-    private readonly Dictionary<string, TextDocument> _files = new(StringComparer.Ordinal);
+    public Dictionary<string, TextDocument> OpenDocuments { get; } = new(DocumentUris.Instance);
+    private readonly Dictionary<string, TextDocument> _files = new(DocumentUris.Instance);
     private readonly List<string> _roots = [];
     private int _indexedCharacters;
     private HashSet<string> _catalogFiles = new(StringComparer.OrdinalIgnoreCase);
@@ -24,7 +24,7 @@ public sealed partial class LanguageWorkspace
     {
         if (_modelRoots.Count >= 128) { ModelIndexIncomplete=true;return; }
         if (!System.Uri.TryCreate(uri, UriKind.Absolute, out var parsed) || !parsed.IsFile) return;
-        var directory = Path.GetDirectoryName(parsed.LocalPath);
+        var directory = Path.GetDirectoryName(DocumentUris.LocalPath(parsed));
         try
         {
             for (var depth = 0; directory is not null && depth < 16; depth++, directory = Path.GetDirectoryName(directory))
@@ -73,7 +73,7 @@ public sealed partial class LanguageWorkspace
     public void DiscoverRoot(string uri)
     {
         if (_roots.Count != 0 || !System.Uri.TryCreate(uri, UriKind.Absolute, out var parsed) || !parsed.IsFile) return;
-        var directory = Path.GetDirectoryName(parsed.LocalPath); string? project = null;
+        var directory = Path.GetDirectoryName(DocumentUris.LocalPath(parsed)); string? project = null;
         for (var depth = 0; depth < 16 && directory is not null; depth++, directory = Path.GetDirectoryName(directory))
         {
             try
@@ -90,8 +90,8 @@ public sealed partial class LanguageWorkspace
     {
         _scopedModels.Clear();_roots.Clear(); _modelRoots.Clear();ModelIndexIncomplete=false; _modelFiles.Clear(); _modelCharacters = 0; ProjectModel = new();
         foreach (var uri in roots.Take(32))
-            if (System.Uri.TryCreate(uri, UriKind.Absolute, out var parsed) && parsed.IsFile && Directory.Exists(parsed.LocalPath))
-                _roots.Add(Path.GetFullPath(parsed.LocalPath));
+            if (System.Uri.TryCreate(uri, UriKind.Absolute, out var parsed) && parsed.IsFile && Directory.Exists(DocumentUris.LocalPath(parsed)))
+                _roots.Add(DocumentUris.LocalPath(parsed));
         ReloadCatalog(); _files.Clear(); _indexedCharacters = 0;
         var count = 0;
         foreach (var root in _roots)
@@ -157,20 +157,21 @@ public sealed partial class LanguageWorkspace
         if (OpenDocuments.Count >= MaximumDocuments && !OpenDocuments.ContainsKey(document.Uri)) throw new ArgumentException("Too many open Mxui documents.");
         if (OpenDocuments.Values.Sum(d => d.Text.Length) - (OpenDocuments.GetValueOrDefault(document.Uri)?.Text.Length ?? 0) + document.Text.Length > 16 * TextDocument.MaximumLength)
             throw new ArgumentException("Open documents exceed 16 Mi UTF-16 characters.");
-        IndexModels(document.Uri);
+        if (!document.IsShader) IndexModels(document.Uri);
         OpenDocuments[document.Uri] = document;
     }
     public void Change(string uri, int version, JsonArray changes)
     {
         if (!OpenDocuments.TryGetValue(uri, out var previous)) throw new ArgumentException("Document is not open.");
         if (version <= previous.Version) return;
-        var next = new TextDocument(uri, previous.Language, previous.Text, previous.Version);
+        var next = new TextDocument(previous.Uri, previous.Language, previous.Text, previous.Version);
         next.Change(version, changes); Open(next);
     }
     public bool IsCatalog(string uri) => System.Uri.TryCreate(uri, UriKind.Absolute, out var parsed) && parsed.IsFile &&
-        (Path.GetFileName(parsed.LocalPath) == ".mxui-language.json" || _catalogFiles.Contains(Path.GetFullPath(parsed.LocalPath)));
+        (Path.GetFileName(DocumentUris.LocalPath(parsed)) == ".mxui-language.json" || _catalogFiles.Contains(DocumentUris.LocalPath(parsed)));
     public void Close(string uri) { OpenDocuments.Remove(uri); UpdateFile(uri); }
-    public IEnumerable<TextDocument> Documents() => OpenDocuments.Values.Concat(_files.Where(p => !OpenDocuments.ContainsKey(p.Key)).Select(p => p.Value));
+    internal IEnumerable<TextDocument> OpenMarkupDocuments => OpenDocuments.Values.Where(d => !d.IsShader);
+    public IEnumerable<TextDocument> Documents() => OpenMarkupDocuments.Concat(_files.Where(p => !OpenDocuments.ContainsKey(p.Key)).Select(p => p.Value));
     public Analysis Analyze(TextDocument document)
     {
         if (document.Analysis is { } current) return current;
@@ -182,13 +183,13 @@ public sealed partial class LanguageWorkspace
     public void UpdateFile(string uri)
     {
         if (!System.Uri.TryCreate(uri, UriKind.Absolute, out var parsed) || !parsed.IsFile) return;
-        var path = Path.GetFullPath(parsed.LocalPath);
+        var path = DocumentUris.LocalPath(parsed);
         if (_controlReferenceFiles.Contains(path) || Path.GetFileName(path) == "project.assets.json") { _scopedModels.Clear(); InvalidateAnalyses(); }
         if (!_roots.Any(root => Inside(root, path) && !HasLink(root, path))) return;
         if(Path.GetExtension(path).ToLowerInvariant() is ".csproj" or ".shproj" or ".projitems" or ".props" or ".targets")
         {
             _scopedModels.Clear();_modelRoots.Clear();_modelFiles.Clear();_modelCharacters=0;ModelIndexIncomplete=false;ProjectModel=new();
-            foreach(var document in OpenDocuments.Values)IndexModels(document.Uri);
+            foreach(var document in OpenMarkupDocuments)IndexModels(document.Uri);
             InvalidateAnalyses(); return;
         }
         if (Path.GetExtension(path).Equals(".cs", StringComparison.OrdinalIgnoreCase))

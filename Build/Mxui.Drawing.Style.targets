@@ -1,4 +1,9 @@
 <Project>
+	<!-- The SDK and the style compiler ship the same shader task. The first import owns it. -->
+	<ImportGroup Condition="'$(_MxuiShaderEffectsImported)' != 'true'">
+		<Import Project="ShaderEffects.targets" Condition="Exists('$(MSBuildThisFileDirectory)ShaderEffects.targets')" />
+		<Import Project="../Source/Tools/Mxui.Sdk/Sdk/ShaderEffects.targets" Condition="'$(_MxuiShaderEffectsImported)' != 'true'" />
+	</ImportGroup>
 	<PropertyGroup>
 		<MxuiHotReloadRefreshSupported>true</MxuiHotReloadRefreshSupported>
 		<MxuiSourceMaps Condition="'$(MxuiSourceMaps)' == '' and '$(Configuration)' == 'Debug'">true</MxuiSourceMaps>

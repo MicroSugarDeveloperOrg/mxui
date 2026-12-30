@@ -47,16 +47,20 @@ public sealed partial class LanguageServer
                         catch (Exception error) when (error is IOException or UnauthorizedAccessException)
                         { await WriteAsync(output, Json.Object("jsonrpc", "2.0", "method", "window/logMessage", "params", Json.Object("type", 2, "message", "Mxui source bridge unavailable: " + error.Message))); }
                     }
-                    if (method is "textDocument/didChange" or "textDocument/didSave" or "workspace/didChangeWatchedFiles") SchedulePreview();
+                    if (method == "workspace/didChangeWatchedFiles") SchedulePreview();
                     if (method is "textDocument/didOpen" or "textDocument/didChange" or "textDocument/didSave")
                     {
                         var uri = parameters["textDocument"]!["uri"]!.GetValue<string>();
-                        if (Workspace.OpenDocuments.TryGetValue(uri, out var document)) await Publish(output, document);
+                        if (Workspace.OpenDocuments.TryGetValue(uri, out var document))
+                        {
+                            if (!document.IsShader && method != "textDocument/didOpen") SchedulePreview();
+                            await Publish(output, document);
+                        }
                     }
                     else if (method == "textDocument/didClose")
                         await WriteAsync(output, Json.Object("jsonrpc", "2.0", "method", "textDocument/publishDiagnostics", "params", Json.Object("uri", parameters["textDocument"]!["uri"]!.GetValue<string>(), "diagnostics", new JsonArray())));
                     else if (method is "workspace/didChangeWatchedFiles" or "workspace/didChangeConfiguration" or "workspace/didChangeWorkspaceFolders")
-                        foreach (var document in Workspace.OpenDocuments.Values) await Publish(output, document);
+                        foreach (var document in Workspace.OpenMarkupDocuments) await Publish(output, document);
                 }
                 catch (Exception error) when (error is RpcException or ArgumentException or InvalidOperationException or KeyNotFoundException or JsonException or FormatException or NullReferenceException or System.Text.RegularExpressions.RegexMatchTimeoutException or IOException or UnauthorizedAccessException)
                 {
@@ -97,6 +101,15 @@ public sealed partial class LanguageServer
     { lock (Workspace.SyncRoot) return HandleCore(method, p); }
     private JsonNode? HandleCore(string method, JsonObject p)
     {
+        // The client advertises capabilities once for all languages. Shader buffers
+        // use TextMate and diagnostics only. Never send them through XAML editing.
+        if (method is not ("textDocument/didOpen" or "textDocument/didChange" or "textDocument/didSave" or "textDocument/didClose") &&
+            p["textDocument"] is JsonObject descriptor && descriptor["uri"] is JsonValue value &&
+            value.TryGetValue<string>(out var targetUri) &&
+            Workspace.OpenDocuments.TryGetValue(targetUri, out var target) && target.IsShader)
+            return method is "textDocument/documentColor" or "textDocument/colorPresentation" or "mxui/documentColor"
+                ? new JsonArray() : null;
+
         switch (method)
         {
             case "initialize":
@@ -125,8 +138,12 @@ public sealed partial class LanguageServer
             case "shutdown": _shutdown = true; return null;
             case "textDocument/didOpen":
                 var item = p["textDocument"]!;
-                Workspace.DiscoverRoot(item["uri"]!.GetValue<string>());
-                Workspace.Open(new(item["uri"]!.GetValue<string>(), item["languageId"]?.GetValue<string>() == "mxui-css" || item["uri"]!.GetValue<string>().EndsWith(".mxcss", StringComparison.OrdinalIgnoreCase) ? "mxui-css" : "mxui-xaml", item["text"]!.GetValue<string>(), item["version"]!.GetValue<int>())); return null;
+                var uri = item["uri"]!.GetValue<string>();
+                var id = item["languageId"]?.GetValue<string>();
+                var language = id == "mxui-shader" || uri.EndsWith(".mxshader", StringComparison.OrdinalIgnoreCase) ? "mxui-shader" :
+                    id == "mxui-css" || uri.EndsWith(".mxcss", StringComparison.OrdinalIgnoreCase) ? "mxui-css" : "mxui-xaml";
+                if (language != "mxui-shader") Workspace.DiscoverRoot(uri);
+                Workspace.Open(new(uri, language, item["text"]!.GetValue<string>(), item["version"]!.GetValue<int>())); return null;
             case "textDocument/didChange":
                 Workspace.Change(p["textDocument"]!["uri"]!.GetValue<string>(), p["textDocument"]!["version"]!.GetValue<int>(), p["contentChanges"]!.AsArray()); return null;
             case "textDocument/didSave": return null;

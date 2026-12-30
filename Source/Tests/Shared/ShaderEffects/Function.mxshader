@@ -1,0 +1,12 @@
+param float Amount = 0.5;
+
+float3 Invert(float3 rgb, float alpha)
+{
+    return float3(alpha, alpha, alpha) - rgb;
+}
+
+float4 Main(float2 uv)
+{
+    float4 c = Source(uv);
+    return float4(mix(c.rgb, Invert(c.rgb, c.a), Amount), c.a);
+}

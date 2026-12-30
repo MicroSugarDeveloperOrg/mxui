@@ -9,7 +9,7 @@ internal sealed class ProjectScope
     internal ProjectScope(LanguageWorkspace workspace,string uri)
     {
         _workspace=workspace;if(!Uri.TryCreate(uri,UriKind.Absolute,out var parsed)||!parsed.IsFile){Error="Source refactoring needs a workspace file.";return;}
-        var path=Path.GetFullPath(parsed.LocalPath);var root=workspace.Roots.Where(r=>LanguageWorkspace.Inside(r,path)&&!LanguageWorkspace.HasLink(r,path)).OrderByDescending(r=>r.Length).FirstOrDefault();
+        var path=DocumentUris.LocalPath(parsed);var root=workspace.Roots.Where(r=>LanguageWorkspace.Inside(r,path)&&!LanguageWorkspace.HasLink(r,path)).OrderByDescending(r=>r.Length).FirstOrDefault();
         if(root is null){Error="File is outside the trusted workspace.";return;}
         Folder=root;var project=NearestProject(path);if(project is null)return;Visit(project,0);
     }
@@ -47,7 +47,7 @@ internal sealed class ProjectScope
     }
     internal bool ContainsPath(string path)
     {
-        if(!Uri.TryCreate(path,UriKind.Absolute,out var parsed)||!parsed.IsFile)return false;var file=Path.GetFullPath(parsed.LocalPath);
+        if(!Uri.TryCreate(path,UriKind.Absolute,out var parsed)||!parsed.IsFile)return false;var file=DocumentUris.LocalPath(parsed);
         if(!_workspace.Roots.Any(root=>LanguageWorkspace.Inside(root,file)&&!LanguageWorkspace.HasLink(root,file)))return false;
         var project=NearestProject(file);return Projects.Count==0?project is null&&Folder is not null&&LanguageWorkspace.Inside(Folder,file):project is not null&&Projects.Contains(project);
     }

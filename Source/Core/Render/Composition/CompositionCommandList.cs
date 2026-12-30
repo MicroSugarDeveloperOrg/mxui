@@ -42,7 +42,9 @@ public sealed class CompositionCommandList
         try { painter(recorder); return recorder.Freeze(); }
         finally { recorder.Close(); }
     }
-    public void Replay(IDrawingContext context)
+    public void Replay(IDrawingContext context) => ReplayWithPendingShaders(context);
+
+    internal bool ReplayWithPendingShaders(IDrawingContext context)
     {
         if (context is null) throw new ArgumentNullException(nameof(context));
         if (!IsValid) throw new ObjectDisposedException(nameof(TextLayout), "A retained text resource has been released.");
@@ -55,11 +57,18 @@ public sealed class CompositionCommandList
             throw;
         }
         replay.Dispose();
+        return replay.HasPendingShaders;
     }
     private sealed class Playback(IDrawingContext context) : IDisposable
     {
         public IDrawingContext Context { get; } = context;
         public Stack<IDrawingState> States { get; } = new();
+        public bool HasPendingShaders { get; private set; }
+        public void PushShader(IDrawingState state)
+        {
+            States.Push(state);
+            HasPendingShaders |= state is PendingShaderState;
+        }
         public void Dispose()
         {
             List<Exception>? errors = null;
@@ -67,7 +76,7 @@ public sealed class CompositionCommandList
             if (errors is not null) throw new AggregateException("Failed to restore composition drawing states.", errors);
         }
     }
-    private class Recorder : IDrawingContext, IBrushDrawingContext, IImageSamplingDrawingContext, IEdgeModeDrawingContext, ITextOptionsDrawingContext,
+    private class Recorder : IShaderEffectLayerDrawingContext, IBrushDrawingContext, IImageSamplingDrawingContext, IEdgeModeDrawingContext, ITextOptionsDrawingContext,
         IImageBrushDrawingContext, IStyledStrokeDrawingContext, IPathClipDrawingContext,
           ITextDrawingContext, ITextLayoutContext, ITextStrokeDrawingContext, IOpacityLayerDrawingContext, IRasterEffectLayerDrawingContext
     {
@@ -88,7 +97,12 @@ public sealed class CompositionCommandList
             _commands.Add(command);
         }
         protected IDrawingState ScopeFor(IDrawingState state, Action<Playback> start)
-        { Add(start); var scope = new Scope(this, state); _states.Push(scope); return scope; }
+        {
+            Add(start);
+            var scope = new Scope(this, state);
+            _states.Push(scope);
+            return state is PendingShaderState ? new PendingShaderState(scope) : scope;
+        }
         private sealed class Scope(Recorder owner, IDrawingState state) : IDrawingState
         {
             private bool _closed;
@@ -117,6 +131,11 @@ public sealed class CompositionCommandList
         public IDrawingState PushComponentTransfer(DrawingComponentTransfer transfer, DrawingColorInterpolation space, Rect? bounds, long budget)
             => ScopeFor(((IColorFilterLayerDrawingContext)Live).PushComponentTransfer(transfer, space, bounds, budget),
                 r => r.States.Push(((IColorFilterLayerDrawingContext)r.Context).PushComponentTransfer(transfer, space, bounds, budget)));
+        public bool SupportsShaderEffects => Live is IShaderEffectLayerDrawingContext { SupportsShaderEffects: true };
+        public IDrawingState PushShaderEffect(DrawingShaderEffect effect, Rect element, Rect? bounds, long budget)
+            => ScopeFor(((IShaderEffectLayerDrawingContext)Live).PushShaderEffect(effect, element, bounds, budget),
+                r => r.PushShader(r.Context is IShaderEffectLayerDrawingContext { SupportsShaderEffects: true } layer
+                    ? layer.PushShaderEffect(effect, element, bounds, budget) : r.Context.Save()));
         public IDrawingState PushPixelEffect(DrawingPixelEffect effect, Rect? bounds, long budget)
             => ScopeFor(Pixels(Live).PushPixelEffect(effect, bounds, budget),
                 r => r.States.Push(Pixels(r.Context).PushPixelEffect(effect, bounds, budget)));

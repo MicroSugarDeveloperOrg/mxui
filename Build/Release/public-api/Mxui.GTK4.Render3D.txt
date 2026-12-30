@@ -6,7 +6,7 @@ public MicroSugar.Mxui.Rendering.GpuMeshUploadDiagnostics! MicroSugar.Mxui.GTK4.
 public override bool MicroSugar.Mxui.GTK4.Rendering.ThreeD.Gtk4GlSurfaceHost.RequestFocus()
 public override string! MicroSugar.Mxui.GTK4.Rendering.ThreeD.Gtk4GlSurfaceHost.Backend { get; }
 public override void MicroSugar.Mxui.GTK4.Rendering.ThreeD.Gtk4GlSurfaceHost.RequestFrame()
-public override void MicroSugar.Mxui.GTK4.Rendering.ThreeD.Gtk4GlSurfaceHost.SetFrame(MicroSugar.Mxui.Rect! rect)
+public override void MicroSugar.Mxui.GTK4.Rendering.ThreeD.Gtk4GlSurfaceHost.SetFrame(MicroSugar.Mxui.Rect rect)
 public sealed class MicroSugar.Mxui.GTK4.Rendering.ThreeD.Gtk4GlSurfaceHost base MicroSugar.Mxui.Rendering.ThreeD.NativeRender3DSurfaceHost implements MicroSugar.Mxui.Rendering.IGpuMeshDiagnosticsFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature
 public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.GTK4.Rendering.ThreeD.GTK4Render3DBuilderExtensions.UseRender3D(this MicroSugar.Mxui.ApplicationBuilder! builder)
 public static class MicroSugar.Mxui.GTK4.Rendering.ThreeD.GTK4Render3DBuilderExtensions

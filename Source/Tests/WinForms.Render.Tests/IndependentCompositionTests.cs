@@ -149,8 +149,11 @@ public sealed class IndependentCompositionTests
             {
                 Assert.AreEqual(DrawingDecorationState.Shared, playback.State); Assert.AreEqual(0, feature.NativeLayers.ActiveLayerCount);
                 // The new publisher allocates its own double-buffer before painting;
-                // only those 8x8 RGBA buffers may remain, not the old 32x24 layer.
-                Assert.AreEqual(8L * 8 * 4 * 2, feature.AllocatedPixelBytes);
+                // only the 8x8 DIP layer at the current device scale may remain.
+                var info = host.Surface.Info;
+                var width = (long)Math.Ceiling(8 * info.ScaleX);
+                var height = (long)Math.Ceiling(8 * info.ScaleY);
+                Assert.AreEqual(width * height * 4 * 2, feature.AllocatedPixelBytes);
                 context.FillRectangle(new Rect(0, 0, 8, 8), MicroSugar.Mxui.Media.Colors.Red);
             });
             Assert.AreEqual(position, playback.Position); Assert.IsTrue(playback.IsPaused); playback.Resume();

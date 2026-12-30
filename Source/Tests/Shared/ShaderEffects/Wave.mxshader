@@ -1,0 +1,6 @@
+param float Amount = 0.5;
+
+float4 Main(float2 uv)
+{
+    return Source(uv + float2(0.035 * Amount * sin(uv.y * 25.0),0.0));
+}

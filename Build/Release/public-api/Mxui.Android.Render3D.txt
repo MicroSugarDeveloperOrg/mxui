@@ -11,7 +11,7 @@ public override string! MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidGlSurfac
 public override void MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidGlSurfaceHost.CancelFrame()
 public override void MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidGlSurfaceHost.ReleasePointer()
 public override void MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidGlSurfaceHost.RequestFrame()
-public override void MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidGlSurfaceHost.SetFrame(MicroSugar.Mxui.Rect! rect)
+public override void MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidGlSurfaceHost.SetFrame(MicroSugar.Mxui.Rect rect)
 public sealed class MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidGlSurfaceHost base MicroSugar.Mxui.Rendering.ThreeD.NativeRender3DSurfaceHost implements MicroSugar.Mxui.Rendering.IGpuMeshDiagnosticsFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature
 public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidRender3DBuilderExtensions.UseRender3D(this MicroSugar.Mxui.ApplicationBuilder! builder)
 public static class MicroSugar.Mxui.Android.Rendering.ThreeD.AndroidRender3DBuilderExtensions

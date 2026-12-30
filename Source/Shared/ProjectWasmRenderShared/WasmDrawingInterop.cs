@@ -59,6 +59,15 @@ internal static partial class WasmDrawingInterop
         double x, double y, double width, double height, double budgetBytes);
 #endif
 #if MXUI_WEBGL2
+    [JSImport("prepareShader", Module)]
+    internal static partial int PrepareShader(JSObject session, string name, string source);
+    [JSImport("pushShader", Module)]
+    [return: JSMarshalAs<JSType.Array<JSType.Number>>]
+    internal static partial double[] PushShader(JSObject session, bool bounded, double x, double y, double width, double height, double budget);
+    [JSImport("setShaderImage", Module)]
+    internal static partial void SetShaderImage(JSObject session, JSObject token, [JSMarshalAs<JSType.MemoryView>] Span<byte> pixels, int width, int height);
+    [JSImport("setShaderData", Module)]
+    internal static partial void SetShaderData(JSObject session, [JSMarshalAs<JSType.Array<JSType.Number>>] double[] values);
     [JSImport("pushColorFilter", Module)]
     internal static partial void PushColorFilter(JSObject session, [JSMarshalAs<JSType.Array<JSType.Number>>] double[] values,
         bool linear, bool bounded, double x, double y, double width, double height, double budgetBytes);

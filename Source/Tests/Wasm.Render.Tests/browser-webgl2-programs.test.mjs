@@ -91,3 +91,52 @@ test('WebGL2 color matrix, color table and blur are separate programs with their
     near(result.matrix, [0, 255, 128, 255]); near(result.table, [0, 255, 191, 255]); near(result.blur, [255, 0, 64, 255]); near(result.again, [0, 0, 64, 255]);
     assert.ok(result.edge[3] > 100 && result.edge[3] < 200, JSON.stringify(result));
 }));
+
+test('WebGL2 shader layers reuse linked programs, keep premultiplied inputs and recover after disposal',
+    {skip: !playwright, timeout: 60000}, () => withPage(async page => {
+    const result = await page.evaluate(async () => {
+        const gpu = await import('/Mxui.Wasm.Render.WebGL2/gpu2d.js');
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 48;
+        const gl = canvas.getContext('webgl2'), token = {};
+        const source = `#version 300 es
+precision highp float;
+uniform sampler2D mxImage0, mxImage1;
+uniform vec4 mxData[8];
+out vec4 color;
+void main() { color=mix(texture(mxImage0,vec2(.5)),texture(mxImage1,vec2(.5)),mxData[7].x); }`;
+        let warnings = 0;
+        const warn = console.warn;
+        console.warn = message => { if (message.startsWith('GLSLES300 Broken:')) warnings++; else warn(message); };
+        async function render(fragment, value) {
+            for (let frame = 0; frame < 120; frame++) {
+                const s = gpu.begin(canvas, 1.5, 1.5, 32, 32, []);
+                const status = gpu.prepareShader(s, 'Broken', fragment);
+                if (status > 0) {
+                    gpu.pushShader(s, true, 0, 0, 32, 32, 1 << 20);
+                    const data = new Float32Array(32);
+                    data[28] = value;
+                    gpu.setShaderData(s, data);
+                    gpu.setShaderImage(s, token, new Uint8Array([0, 255, 0, 128]), 1, 1);
+                }
+                gpu.fillRoundedRectangle(s, 0, 0, 32, 32, 6, '#ff0000ff');
+                if (status > 0) gpu.popRasterEffect(s);
+                gpu.end(s);
+                const pixel = new Uint8Array(4);
+                gl.readPixels(24, 24, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+                if (status !== 0) return [...pixel];
+                if (pixel.join() !== '255,0,0,255') throw Error('Pending shader lost its source.');
+                await new Promise(requestAnimationFrame);
+            }
+            throw Error('Shader still pending.');
+        }
+        try {
+            const first = await render(source, 1), second = await render(source, 0);
+            const bad = await render('invalid', 1), again = await render('invalid', 1);
+            gpu.disposeCanvas(canvas);
+            return {first, second, bad, again, warnings, restored: await render(source, 1), error: gl.getError()};
+        } finally { console.warn = warn; gpu.disposeCanvas(canvas); }
+    });
+    const red = [255, 0, 0, 255], green = [0, 128, 0, 128];
+    assert.deepEqual(result, {first: green, second: red, bad: red, again: red, warnings: 1, restored: green, error: 0});
+}));

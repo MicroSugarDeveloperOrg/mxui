@@ -60,18 +60,29 @@ public sealed partial class AppleMetalRenderSurfaceHost
         return _view!.Device!.CreateTexture(desc, surface, 0) ?? throw new InvalidOperationException("No IOSurface texture.");
     }
 
-    private Surface Capture(RenderSurfaceInfo info, Action<IDrawingContext> paint)
+    private void SnapshotShadersReady()
+    {
+        if (_disposed || _failed) return;
+        _composition?.RefreshPendingShaders();
+    }
+
+    private (Surface Image, bool Pending) Capture(RenderSurfaceInfo info, Action<IDrawingContext> paint)
     {
         if (CompositionBlock() is { } reason) throw new NotSupportedException(reason);
-        var gpu = _snapshotDevice ??= new(_view!.Device!, _budget, Dispatch, Wake, Fail, _extendedColor);
+        var gpu = _snapshotDevice ??= new(_view!.Device!, _budget, Dispatch, Wake, Fail, _extendedColor, SnapshotShadersReady);
         var surface = Allocate(info);
         try
         {
             using var texture = Texture(surface, info);
             using var frame = gpu.Offscreen(texture);
-            using (var session = gpu.BeginDraw(info, _text, _layoutOwner)) paint(session.Context);
+            bool pending;
+            using (var session = gpu.BeginDraw(info, _text, _layoutOwner))
+            {
+                paint(session.Context);
+                pending = ((MetalDrawingSession)session).HasPendingShader;
+            }
             frame.Commit();
-            return surface;
+            return (surface, pending);
         }
         catch { surface.Dispose(); throw; }
     }

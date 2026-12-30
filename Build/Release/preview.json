@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "packageVersion": "1.0.0-rc.2",
+  "packageVersion": "1.0.0-rc.3",
   "dotnetSdk": "11.0.100",
   "sdkRollForward": "latestFeature",
   "dotnet10ConsumerSdk": "10.0.404",
@@ -158,5 +158,5 @@
     "Device/computer-use acceptance",
     "Public publishing"
   ],
-  "currentBatch": "second-candidate-current.json"
+  "currentBatch": "third-candidate-current.json"
 }

@@ -27,7 +27,7 @@ var format = new SymbolDisplayFormat(
         SymbolDisplayMiscellaneousOptions.IncludeNotNullableReferenceTypeModifier);
 var typeFormat = format.WithGenericsOptions(SymbolDisplayGenericsOptions.IncludeTypeParameters)
     .WithKindOptions(SymbolDisplayKindOptions.None).WithMemberOptions(SymbolDisplayMemberOptions.None);
-// Resolve primitive types and attribute constructors against the tool's framework only.
+// Framework references plus metadata from this feed only.
 // Never load a package assembly, invoke its code or probe for adjacent dependencies.
 var runtime = Path.GetDirectoryName(typeof(object).Assembly.Location)!;
 var framework = new[] { "System.Private.CoreLib", "System.Runtime", "netstandard", "System.ComponentModel.Primitives" }
@@ -38,6 +38,7 @@ var paths = Directory.Exists(args[1]) ? Directory.GetFiles(args[1], "*.nupkg") :
 if (paths.Length == 0) throw new InvalidDataException("No packages found.");
 var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 var failures = 0;
+var batch = new List<(string Id, string Path, PortableExecutableReference Reference)>();
 foreach (var path in paths.Order(StringComparer.Ordinal))
 {
     using var zip = ZipFile.OpenRead(path);
@@ -48,6 +49,23 @@ foreach (var path in paths.Order(StringComparer.Ordinal))
         throw new InvalidDataException($"Invalid or duplicate package ID: {id}");
     // The interface of a 0.x package may still change, also in a feed of stable packages.
     if (metadata.Elements().Single(e => e.Name.LocalName == "version").Value.StartsWith("0.", StringComparison.Ordinal)) continue;
+    var entries = zip.Entries.Where(e => Regex.IsMatch(e.FullName,
+        @"^(?:(?:ref|lib)/[^/]+|runtimes/[^/]+/lib/[^/]+)/[^/]+\.dll$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
+        .OrderBy(e => e.FullName, StringComparer.Ordinal).ToArray();
+    foreach (var entry in entries)
+    {
+        using var input = entry.Open();
+        using var buffer = new MemoryStream();
+        input.CopyTo(buffer);
+        batch.Add((id, entry.FullName, MetadataReference.CreateFromImage(buffer.ToArray())));
+    }
+}
+
+// Resolve symbols only after every package has been indexed. A package can
+// ship multiple TFMs (or both ref and lib); never bind two copies at once.
+var groups = batch.GroupBy(item => Path.GetFileName(item.Path), StringComparer.OrdinalIgnoreCase).ToArray();
+foreach (var id in ids.Order(StringComparer.Ordinal))
+{
     var baseline = Path.Combine(args[2], id + ".txt");
     if (args[0] == "registered" && !File.Exists(baseline))
     {
@@ -55,23 +73,26 @@ foreach (var path in paths.Order(StringComparer.Ordinal))
         continue;
     }
     var lines = new List<string> { "package " + id };
-    var entries = zip.Entries.Where(e => Regex.IsMatch(e.FullName,
-        @"^(?:(?:ref|lib)/[^/]+|runtimes/[^/]+/lib/[^/]+)/[^/]+\.dll$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
-        .OrderBy(e => e.FullName, StringComparer.Ordinal).ToArray();
-    // Tool-only, template and native packages have no managed compile/runtime surface.
-    // A package which *lost* its last DLL must still be compared with its inventory.
+    var entries = batch.Where(item => item.Id == id).ToArray();
     if (entries.Length == 0 && !File.Exists(baseline)) continue;
     foreach (var entry in entries)
     {
-        using var input = entry.Open();
-        using var buffer = new MemoryStream();
-        input.CopyTo(buffer);
-        var reference = MetadataReference.CreateFromImage(buffer.ToArray());
-        var assembly = (IAssemblySymbol)compilation.AddReferences(reference).GetAssemblyOrModuleSymbol(reference)!;
-        lines.Add("assembly " + entry.FullName);
+        var tfm = Path.GetDirectoryName(entry.Path);
+        var references = groups.Select(group => group
+            .OrderByDescending(other => other.Reference == entry.Reference)
+            .ThenByDescending(other => Path.GetDirectoryName(other.Path) == tfm)
+            .ThenByDescending(other => other.Path.StartsWith("ref/", StringComparison.Ordinal))
+            .First().Reference);
+        var reader = compilation.AddReferences(references);
+        // Keep the original display context for optional parameters and nullable
+        // annotations. Binding everything there also turns numeric enum defaults
+        // into named constants and changes unrelated '?' annotations.
+        var assembly = (IAssemblySymbol)compilation.AddReferences(entry.Reference)
+            .GetAssemblyOrModuleSymbol(entry.Reference)!;
+        lines.Add("assembly " + entry.Path);
         var members = new List<string>();
-        Visit(assembly.GlobalNamespace, members);
-        foreach (var forwarded in assembly.GetForwardedTypes()) members.Add("forward " + forwarded.ToDisplayString(typeFormat));
+        Visit(assembly.GlobalNamespace, members, reader);
+        foreach (var forwarded in assembly.GetForwardedTypes()) members.Add("forward " + Display(forwarded, typeFormat, reader));
         lines.AddRange(members.Order(StringComparer.Ordinal));
     }
     if (args[0] == "write")
@@ -102,13 +123,56 @@ static string Marker(ISymbol symbol) => symbol.GetAttributes().Any(a =>
     a.AttributeClass?.ToDisplayString() == "System.ComponentModel.EditorBrowsableAttribute" &&
     a.ConstructorArguments is [{ Value: 1 }]) ? "[EditorBrowsable(Never)] " : "";
 
-void Visit(INamespaceOrTypeSymbol parent, List<string> lines)
+static ISymbol? TypeBeforeMarker(System.Collections.Immutable.ImmutableArray<SymbolDisplayPart> parts, int marker)
+{
+    int depth = 0;
+    for (int i = marker - 1; i >= 0; --i)
+    {
+        if (parts[i].Kind == SymbolDisplayPartKind.Punctuation)
+        {
+            if (parts[i].ToString() == ">") { ++depth; continue; }
+            if (parts[i].ToString() == "<") { --depth; continue; }
+        }
+        if (depth == 0) return parts[i].Symbol;
+    }
+    return null;
+}
+
+static string Display(ISymbol symbol, SymbolDisplayFormat format, CSharpCompilation reader)
+{
+    var parts = symbol.ToDisplayParts(format);
+    var result = new System.Text.StringBuilder();
+    for (int i = 0; i < parts.Length; i++)
+    {
+        // Only discard Roslyn's synthetic non-null marker on a missing type
+        // now known to be a value type. Never rewrite literals or identifiers.
+        var part = parts[i];
+        if (part.Kind == SymbolDisplayPartKind.Punctuation && part.ToString() == "!" && i > 0 &&
+            TypeBeforeMarker(parts, i) is IErrorTypeSymbol missing)
+        {
+            var type = missing;
+            var name = missing.MetadataName;
+            while (type.ContainingType is IErrorTypeSymbol owner)
+            {
+                name = owner.MetadataName + "+" + name;
+                type = owner;
+            }
+            if (type.ContainingNamespace is { IsGlobalNamespace: false } ns)
+                name = ns.ToDisplayString() + "." + name;
+            if (reader.GetTypeByMetadataName(name)?.IsValueType == true) continue;
+        }
+        result.Append(part.ToString());
+    }
+    return result.ToString();
+}
+
+void Visit(INamespaceOrTypeSymbol parent, List<string> lines, CSharpCompilation reader)
 {
     foreach (var symbol in parent.GetMembers())
     {
-        if (symbol is INamespaceSymbol ns) { Visit(ns, lines); continue; }
+        if (symbol is INamespaceSymbol ns) { Visit(ns, lines, reader); continue; }
         if (!Visible(symbol) || symbol is IMethodSymbol { AssociatedSymbol: not null }) continue;
-        var text = Marker(symbol) + symbol.ToDisplayString(format);
+        var text = Marker(symbol) + Display(symbol, format, reader);
         if (symbol is INamedTypeSymbol type)
         {
             var visibility = type.DeclaredAccessibility switch
@@ -120,11 +184,11 @@ void Visit(INamespaceOrTypeSymbol parent, List<string> lines)
             var modifiers = type.TypeKind == TypeKind.Class ?
                 (type.IsStatic ? "static " : type.IsAbstract ? "abstract " : type.IsSealed ? "sealed " : "") : "";
             text = visibility + modifiers + (type.IsReadOnly ? "readonly " : "") + (type.IsRefLikeType ? "ref " : "") + text;
-            if (type.EnumUnderlyingType is { } underlying) text += " : " + underlying.ToDisplayString(typeFormat);
-            if (type.BaseType is { SpecialType: SpecialType.None } baseType) text += " base " + baseType.ToDisplayString(typeFormat);
-            foreach (var contract in type.Interfaces.Select(i => i.ToDisplayString(typeFormat)).Order(StringComparer.Ordinal))
+            if (type.EnumUnderlyingType is { } underlying) text += " : " + Display(underlying, typeFormat, reader);
+            if (type.BaseType is { SpecialType: SpecialType.None } baseType) text += " base " + Display(baseType, typeFormat, reader);
+            foreach (var contract in type.Interfaces.Select(i => Display(i, typeFormat, reader)).Order(StringComparer.Ordinal))
                 text += " implements " + contract;
-            Visit(type, lines);
+            Visit(type, lines, reader);
         }
         if (symbol is IPropertySymbol property)
         {

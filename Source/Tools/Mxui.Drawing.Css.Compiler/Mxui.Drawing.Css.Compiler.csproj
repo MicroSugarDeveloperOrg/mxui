@@ -39,6 +39,8 @@
 		<None Include="$(TargetPath)" Pack="true" PackagePath="tools/net10.0/any/" />
 		<None Include="$(TargetDir)$(AssemblyName).deps.json" Pack="true" PackagePath="tools/net10.0/any/" />
 		<None Include="$(TargetDir)$(AssemblyName).runtimeconfig.json" Pack="true" PackagePath="tools/net10.0/any/" />
+		<None Include="../Mxui.Sdk/Sdk/ShaderEffects.targets" Pack="true" PackagePath="buildTransitive/" />
+		<None Include="../Mxui.Sdk/Sdk/Tasks/MxuiCompileShader.cs" Pack="true" PackagePath="buildTransitive/Tasks/" />
 		<None Include="../../../Build/Mxui.Drawing.Style.targets" Pack="true" PackagePath="buildTransitive/" />
 		<None Include="../../../Build/Mxui.Drawing.Style.props" Pack="true" PackagePath="buildTransitive/" />
 		<None Include="../../../Build/Mxui.Drawing.Style.DefaultItems.targets" Pack="true" PackagePath="buildTransitive/" />

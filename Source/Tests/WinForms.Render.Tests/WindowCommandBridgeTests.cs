@@ -144,8 +144,8 @@ public class WindowCommandBridgeTests
                 changes.Clear(); scroll.ScrollTo(position.Item1, position.Item2);
                 CollectionAssert.AreEqual(new[] { position }, changes,
                     "Native content movement must not publish a half-applied programmatic scroll.");
-                Assert.AreEqual((int)Math.Round(position.Item1 * native.DeviceDpi / 96d), native.HorizontalScroll.Value);
-                Assert.AreEqual((int)Math.Round(position.Item2 * native.DeviceDpi / 96d), native.VerticalScroll.Value);
+                Assert.AreEqual((int)Math.Round(position.Item1 * native.DeviceDpi / 96d, MidpointRounding.AwayFromZero), native.HorizontalScroll.Value);
+                Assert.AreEqual((int)Math.Round(position.Item2 * native.DeviceDpi / 96d, MidpointRounding.AwayFromZero), native.VerticalScroll.Value);
             }
             changes.Clear(); scroll.ScrollTo(0, 0); Assert.AreEqual(0, changes.Count);
             var wheel = typeof(Control).GetMethod("OnMouseWheel", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!;

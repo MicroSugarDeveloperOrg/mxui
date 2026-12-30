@@ -1714,6 +1714,8 @@ public sealed partial class DrawingScene : DrawingElement, IDrawingImageResource
             for (var i = 0; i < effects.Count; i++)
             {
                 var handler = scene.EffectHandlers.Resolve(effects[i]);
+                if (handler is BuiltInDrawingEffectHandlers.ShaderHandler &&
+                    context is not IShaderEffectLayerDrawingContext { SupportsShaderEffects: true }) continue;
                 if (handler.IsRaster) hasRaster = true;
                 if (handler.SuppressesDrawing(effects[i])) suppresses = true;
                 effectLayers += handler.LayerCount;
@@ -1822,8 +1824,8 @@ public sealed partial class DrawingScene : DrawingElement, IDrawingImageResource
             var key = snapshotRoot is null && element is IDrawingRenderRevision ownerElement
                 ? new EffectLayerKey(element, ownerElement.EffectEpoch)
                 : default;
-            using var effectScope = BeginEffects(context, effects, scene.EffectHandlers,
-                scene.LayerBudgetBytes, effectBounds, key);
+            using var effectScope = BeginEffects(context, effects, scene,
+                scene.LayerBudgetBytes, effectBounds, key, element);
             // A native semantic container still paints the actual template. Snapshot
             // output remains inert drawing and must not publish interactive peers.
             using var nativeControl = snapshotRoot is null
@@ -2187,7 +2189,7 @@ public sealed partial class DrawingScene : DrawingElement, IDrawingImageResource
             }
         }
         private static IDisposable BeginEffects(IDrawingContext context, IDrawingEffectChain effects,
-            DrawingEffectRegistry handlers, long budgetBytes, Rect? sourceBounds, EffectLayerKey key)
+            DrawingScene scene, long budgetBytes, Rect? sourceBounds, EffectLayerKey key, IDrawingElement element)
         {
             // 无效果是绝大多数元素的常态：连 Stack 都不建。
             if (effects.Count == 0) return EmptyScope.Instance;
@@ -2198,9 +2200,14 @@ public sealed partial class DrawingScene : DrawingElement, IDrawingImageResource
                 foreach (var effect in effects)
                 {
                     var layerKey = key.HasElement ? new EffectLayerKey(key.Element!, key.Epoch, slot++) : default;
-                    var state = handlers.Resolve(effect).Push(effect, context, budgetBytes, sourceBounds, layerKey)
+                    var handler = scene.EffectHandlers.Resolve(effect);
+                    var state = handler is BuiltInDrawingEffectHandlers.ShaderHandler
+                        ? BuiltInDrawingEffectHandlers.ShaderHandler.Begin((DrawingShaderEffect)effect, context,
+                            budgetBytes, sourceBounds, new Rect(0, 0, element.LayoutRect.Width, element.LayoutRect.Height))
+                        : handler.Push(effect, context, budgetBytes, sourceBounds, layerKey)
                         ?? throw new InvalidOperationException("Drawing effect handler returned no state.");
                     states.Push(state);
+                    if (state is PendingShaderState) scene.RequestShaderFrame(element);
                 }
                 return new EffectScope(states);
             }

@@ -5,7 +5,7 @@ public MicroSugar.Mxui.Rendering.GpuMeshUploadDiagnostics! MicroSugar.Mxui.macOS
 public MicroSugar.Mxui.macOS.Rendering.ThreeD.MacOSMetalSurfaceHost.MacOSMetalSurfaceHost()
 public override string! MicroSugar.Mxui.macOS.Rendering.ThreeD.MacOSMetalSurfaceHost.Backend { get; }
 public override void MicroSugar.Mxui.macOS.Rendering.ThreeD.MacOSMetalSurfaceHost.RequestFrame()
-public override void MicroSugar.Mxui.macOS.Rendering.ThreeD.MacOSMetalSurfaceHost.SetFrame(MicroSugar.Mxui.Rect! rect)
+public override void MicroSugar.Mxui.macOS.Rendering.ThreeD.MacOSMetalSurfaceHost.SetFrame(MicroSugar.Mxui.Rect rect)
 public sealed class MicroSugar.Mxui.macOS.Rendering.ThreeD.MacOSMetalSurfaceHost base MicroSugar.Mxui.Rendering.ThreeD.NativeRender3DSurfaceHost implements MicroSugar.Mxui.Rendering.IGpuMeshDiagnosticsFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature
 public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.macOS.Rendering.ThreeD.MacOSRender3DBuilderExtensions.UseRender3D(this MicroSugar.Mxui.ApplicationBuilder! builder)
 public static class MicroSugar.Mxui.macOS.Rendering.ThreeD.MacOSRender3DBuilderExtensions

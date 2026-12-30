@@ -1,0 +1,8 @@
+param float Amount = 0.5;
+image Noise;
+float4 Main(float2 uv)
+{
+    float v = Noise(uv).r;
+    float edge = Amount * 1.08 - 0.04;
+    return Source(uv) * smoothstep(edge - 0.04, edge + 0.04, v);
+}

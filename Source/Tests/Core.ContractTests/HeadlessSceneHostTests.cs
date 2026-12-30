@@ -11,6 +11,52 @@ namespace MicroSugar.Mxui.ContractTests;
 public sealed class HeadlessSceneHostTests
 {
     [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public void AnimationsCompleteOnTheMountingThreadWithAWorkerContext(bool application)
+    {
+        var previous = SynchronizationContext.Current;
+        var context = new WorkerContext();
+        SynchronizationContext.SetSynchronizationContext(context);
+        try
+        {
+            App? app = null;
+            if (application) (app = new App()).AttachDispatcherProvider(new SynchronizationContextDispatcher());
+            using var scene = new DrawingScene(app);
+            using var theme = AntDesignStyles.Attach(scene);
+            using var manager = new DrawingNotificationManager { MaxItems = 1 };
+            scene.Content = manager;
+            using var host = new HeadlessSceneHost(scene, new Size(800, 600));
+            var closed = 0;
+            manager.Show("1", onClose: () => { Assert.AreEqual(context.Owner, Environment.CurrentManagedThreadId); closed++; });
+            manager.Show("2");
+            host.Advance(TimeSpan.FromMilliseconds(400));
+            Assert.AreEqual(1, closed);
+        }
+        finally { SynchronizationContext.SetSynchronizationContext(previous); }
+    }
+
+    private sealed class App : MxuiApplication
+    {
+        protected override Task<bool> OnStarting() => Task.FromResult(true);
+        protected override Task<IVirtualView?> OnCreating() => Task.FromResult<IVirtualView?>(null);
+        protected override Task<bool> OnStopping() => Task.FromResult(true);
+        protected override Task<bool> OnStopped() => Task.FromResult(true);
+    }
+
+    // Runs a posted callback on another thread before Post returns, the earliest a worker can take it.
+    private sealed class WorkerContext : SynchronizationContext
+    {
+        internal int Owner { get; } = Environment.CurrentManagedThreadId;
+        public override void Post(SendOrPostCallback callback, object? state)
+        {
+            var worker = new Thread(() => callback(state));
+            worker.Start();
+            worker.Join();
+        }
+    }
+
+    [TestMethod]
     public void C184TextInputKeepsCompositionAndFocusAcrossCapture()
     {
         using var scene = new DrawingScene();

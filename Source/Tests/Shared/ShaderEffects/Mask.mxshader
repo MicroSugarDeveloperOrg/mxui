@@ -1,0 +1,7 @@
+param float Amount = 0.5;
+image Mask;
+
+float4 Main(float2 uv)
+{
+    return Source(uv) * mix(1.0,Mask(uv).r,Amount);
+}

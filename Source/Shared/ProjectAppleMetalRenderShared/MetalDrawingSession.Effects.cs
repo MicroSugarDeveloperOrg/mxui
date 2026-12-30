@@ -122,7 +122,7 @@ internal sealed unsafe partial class MetalDrawingSession : IColorFilterLayerDraw
         return _device.UploadEffect(width, height, DrawingPixelEffects.Run(effect, rgba, width, height, scale));
     }
 
-    private IDrawingState PushLayer(double sigma, double dx, double dy, Color? shadow, double opacity, long budget, Rect? sourceBounds, bool isOpacity = false, float[]? colorFilter = null, DrawingPixelEffect? pixelEffect = null)
+    private IDrawingState PushLayer(double sigma, double dx, double dy, Color? shadow, double opacity, long budget, Rect? sourceBounds, bool isOpacity = false, float[]? colorFilter = null, DrawingPixelEffect? pixelEffect = null, ShaderPass? shader = null)
     {
         Check(); if (budget <= 0) throw new ArgumentOutOfRangeException(nameof(budget));
         var matrix = _state.Matrix;
@@ -143,7 +143,7 @@ internal sealed unsafe partial class MetalDrawingSession : IColorFilterLayerDraw
         var targetBytes = _device.ExtendedColor ? 9 : 5;
         // Pixel effects also hold the readback, two RGBA arrays and an uploaded texture.
         var perPixel = pixelEffect is not null ? targetBytes * 2 + 11 :
-            isOpacity ? targetBytes : targetBytes * (colorFilter is null ? 3 : 2);
+            isOpacity ? targetBytes : targetBytes * (colorFilter is null && shader is null ? 3 : 2);
         var bytes = checked((long)capture.Width * (long)capture.Height * perPixel);
         if (bytes > budget) throw new InvalidOperationException("Metal effect layer budget exceeded.");
         return _states.Save(() =>
@@ -177,12 +177,13 @@ internal sealed unsafe partial class MetalDrawingSession : IColorFilterLayerDraw
                         }
                         finally { _device.ReleaseTexture(result); }
                     }
-                    else if (colorFilter is not null)
+                    else if (colorFilter is not null || shader is not null)
                     {
                         var result = _device.CreateTarget(target.Bounds);
                         try
                         {
-                            EncodeFilter(target, result, colorFilter);
+                            if (shader is not null) EncodeShader(target, result, shader);
+                            else EncodeFilter(target, result, colorFilter!);
                             _target = parent; _state = state; _device.BatchMask = null; Bind();
                             Composite(result, White);
                         }

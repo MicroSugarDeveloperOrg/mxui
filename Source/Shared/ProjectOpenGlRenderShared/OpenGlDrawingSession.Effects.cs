@@ -141,7 +141,7 @@ internal sealed unsafe partial class OpenGlDrawingSession : IColorFilterLayerDra
         _ = new DrawingDropShadowEffect(sigma, offsetX, offsetY, color);
         return PushLayer(sigma * Math.Max(_info.ScaleX, _info.ScaleY), offsetX * _info.ScaleX, offsetY * _info.ScaleY, color, 1, budgetBytes, bounds);
     }
-    private IDrawingState PushLayer(double sigma, double dx, double dy, Color? shadow, double opacity, long budget, Rect? sourceBounds, bool isOpacity = false, float[]? values = null, int conversion = 0, DrawingPixelEffect? pixels = null)
+    private IDrawingState PushLayer(double sigma, double dx, double dy, Color? shadow, double opacity, long budget, Rect? sourceBounds, bool isOpacity = false, float[]? values = null, int conversion = 0, DrawingPixelEffect? pixels = null, OpenGlDrawingBackend.ShaderProgram? shader = null, DrawingShaderEffect? effect = null, Rect element = default)
     {
         Check(); if (budget <= 0) throw new ArgumentOutOfRangeException(nameof(budget));
         if (sigma > 512) throw new NotSupportedException("OpenGL blur sigma exceeds 512 physical pixels.");
@@ -197,12 +197,13 @@ internal sealed unsafe partial class OpenGlDrawingSession : IColorFilterLayerDra
                         _target = parent; _state = state; _device.BatchMask = null; Bind();
                         Composite(target, White);
                     }
-                    else if (values is not null)
+                    else if (values is not null || shader is not null)
                     {
                         var output = RentTarget(target.Bounds, withStencil: false);
                         try
                         {
-                            FilterPass(target, output, 0, false, 0, 0, null, values, conversion);
+                            if (shader is not null) Shade(target, output, shader, effect!, element, state.Matrix);
+                            else FilterPass(target, output, 0, false, 0, 0, null, values, conversion);
                             _target = parent; _state = state; _device.BatchMask = null; Bind();
                             Composite(output, White);
                         }

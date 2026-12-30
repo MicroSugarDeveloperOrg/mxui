@@ -134,7 +134,7 @@ public class RelativePointTransition : Transition<RelativePoint>
 }
 /// <summary>
 /// Standard XAML EffectTransition for the Effects chain: chains with the same shape (same effect kinds in the same
-/// order: blur, drop-shadow, opacity) interpolate their parameters; an empty chain stands for the "no effect" end
+/// order: blur, drop-shadow, opacity, matching shader programs) interpolate their parameters; an empty chain stands for the "no effect" end
 /// of each effect (CSS: zero blur, a zero-offset transparent shadow, full opacity). Other chains (clip, custom effects, different
 /// shapes) snap.
 /// </summary>
@@ -164,13 +164,15 @@ public class EffectsTransition : Transition<IDrawingEffectChain>
         var result = new List<(DrawingEffect, DrawingEffect)>();
         for (var i = 0; i < from.Length; i++)
         {
-            if (from[i] is not { } x || to[i] is not { } y || x.GetType() != y.GetType() || x is not (DrawingBlurEffect or DrawingDropShadowEffect or DrawingOpacityEffect)) return null;
+            if (from[i] is not { } x || to[i] is not { } y || x.GetType() != y.GetType() || x is not (DrawingBlurEffect or DrawingDropShadowEffect or DrawingOpacityEffect or DrawingShaderEffect)) return null;
+            if (x is DrawingShaderEffect shader && !ReferenceEquals(shader.Shader, ((DrawingShaderEffect)y).Shader)) return null;
             result.Add((x, y));
         }
         return result;
     }
     private static DrawingEffect Mix(DrawingEffect a, DrawingEffect b, double p) => (a, b) switch
     {
+        (DrawingShaderEffect x, DrawingShaderEffect y) => x.Interpolate(y, p),
         (DrawingBlurEffect x, DrawingBlurEffect y) => new DrawingBlurEffect(TransitionMath.Mix(x.Sigma, y.Sigma, p)),
         (DrawingOpacityEffect x, DrawingOpacityEffect y) => new DrawingOpacityEffect(TransitionMath.Mix(x.Opacity, y.Opacity, p)),
         (DrawingDropShadowEffect x, DrawingDropShadowEffect y) => new DrawingDropShadowEffect(TransitionMath.Mix(x.Sigma, y.Sigma, p),

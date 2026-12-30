@@ -10,9 +10,9 @@ public MicroSugar.Mxui.Android.Rendering.AndroidRenderSurfaceHost.AndroidRenderS
 public MicroSugar.Mxui.Android.Rendering.Resource.Resource()
 public MicroSugar.Mxui.IPlatformView! MicroSugar.Mxui.Android.Rendering.AndroidRenderSurfaceHost.PlatformView { get; }
 public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionCapabilities! MicroSugar.Mxui.Android.Rendering.AndroidRenderSurfaceHost.IndependentCapabilities { get; }
-public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionGroupGuarantees! MicroSugar.Mxui.Android.Rendering.AndroidRenderSurfaceHost.GroupGuarantees { get; }
+public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionGroupGuarantees MicroSugar.Mxui.Android.Rendering.AndroidRenderSurfaceHost.GroupGuarantees { get; }
 public MicroSugar.Mxui.Rendering.Composition.NativeCompositionLayerRegistry! MicroSugar.Mxui.Android.Rendering.AndroidRenderSurfaceHost.NativeLayers { get; }
-public MicroSugar.Mxui.Rendering.DrawingRasterEffectStatistics! MicroSugar.Mxui.Android.Rendering.AndroidRenderSurfaceHost.EffectStatistics { get; }
+public MicroSugar.Mxui.Rendering.DrawingRasterEffectStatistics MicroSugar.Mxui.Android.Rendering.AndroidRenderSurfaceHost.EffectStatistics { get; }
 public MicroSugar.Mxui.Rendering.IDrawingSession! MicroSugar.Mxui.Android.Rendering.AndroidRenderSurfaceHost.BeginDraw()
 public MicroSugar.Mxui.Rendering.IRenderSurface! MicroSugar.Mxui.Android.Rendering.AndroidRenderSurfaceHost.Surface { get; }
 public MicroSugar.Mxui.Rendering.IRenderSurfaceRenderer! MicroSugar.Mxui.Android.Rendering.AndroidRenderSurfaceHost.DecorateRenderer(MicroSugar.Mxui.Rendering.IRenderSurfaceRenderer! renderer)
@@ -40,7 +40,7 @@ public void MicroSugar.Mxui.Android.Rendering.AndroidRenderSurfaceHost.CancelFra
 public void MicroSugar.Mxui.Android.Rendering.AndroidRenderSurfaceHost.Dispose()
 public void MicroSugar.Mxui.Android.Rendering.AndroidRenderSurfaceHost.EnablePopupAlpha()
 public void MicroSugar.Mxui.Android.Rendering.AndroidRenderSurfaceHost.RequestFrame()
-public void MicroSugar.Mxui.Android.Rendering.AndroidRenderSurfaceHost.SetCursor(MicroSugar.Mxui.Input.CursorShape! shape)
-public void MicroSugar.Mxui.Android.Rendering.AndroidRenderSurfaceHost.SetDamage(MicroSugar.Mxui.Rect!? logicalBounds)
-public void MicroSugar.Mxui.Android.Rendering.AndroidRenderSurfaceHost.SetFrame(MicroSugar.Mxui.Rect! rect)
+public void MicroSugar.Mxui.Android.Rendering.AndroidRenderSurfaceHost.SetCursor(MicroSugar.Mxui.Input.CursorShape shape)
+public void MicroSugar.Mxui.Android.Rendering.AndroidRenderSurfaceHost.SetDamage(MicroSugar.Mxui.Rect? logicalBounds)
+public void MicroSugar.Mxui.Android.Rendering.AndroidRenderSurfaceHost.SetFrame(MicroSugar.Mxui.Rect rect)
 public void MicroSugar.Mxui.Android.Rendering.AndroidRenderSurfaceHost.SetSemanticRoot(MicroSugar.Mxui.Rendering.IDrawingContent? content)

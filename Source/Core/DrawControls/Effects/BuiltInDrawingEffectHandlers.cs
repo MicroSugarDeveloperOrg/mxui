@@ -14,6 +14,7 @@ internal static class BuiltInDrawingEffectHandlers
         registry.Register<DrawingColorMatrixEffect>(new ColorMatrixHandler());
         registry.Register<DrawingComponentTransferEffect>(new ComponentTransferHandler());
         registry.Register<DrawingPixelEffect>(new PixelHandler());
+        registry.Register<DrawingShaderEffect>(new ShaderHandler());
         return registry;
     }
 
@@ -41,6 +42,34 @@ internal static class BuiltInDrawingEffectHandlers
             long budgetBytes, Rect? sourceBounds)
             => ColorFilters(context).PushComponentTransfer(effect.Transfer, effect.Interpolation,
                 DrawingColorFilterKernels.AffectsTransparent(effect.Transfer) ? null : sourceBounds, budgetBytes);
+    }
+
+    internal sealed class ShaderHandler : DrawingEffectHandler<DrawingShaderEffect>
+    {
+        private sealed class PassThrough : IDrawingState
+        {
+            internal static readonly PassThrough Instance = new();
+            public void Dispose() { }
+        }
+
+        public override int LayerCount => 1;
+        public override bool IsRaster => true;
+        protected override bool TryExpandBounds(DrawingShaderEffect effect, Rect source, out Rect bounds)
+        {
+            var p = effect.Padding;
+            bounds = new Rect(source.X - p.Left, source.Y - p.Top,
+                source.Width + p.Left + p.Right, source.Height + p.Top + p.Bottom);
+            return true;
+        }
+
+        protected override IDrawingState Push(DrawingShaderEffect effect, IDrawingContext context, long budgetBytes, Rect? sourceBounds)
+            => Begin(effect, context, budgetBytes, sourceBounds, sourceBounds ?? default);
+
+        internal static IDrawingState Begin(DrawingShaderEffect effect, IDrawingContext context,
+            long budgetBytes, Rect? layerBounds, Rect elementBounds)
+            => context is IShaderEffectLayerDrawingContext { SupportsShaderEffects: true } layer
+                ? layer.PushShaderEffect(effect, elementBounds, layerBounds, budgetBytes)
+                : PassThrough.Instance;
     }
 
     private sealed class PixelHandler : DrawingEffectHandler<DrawingPixelEffect>

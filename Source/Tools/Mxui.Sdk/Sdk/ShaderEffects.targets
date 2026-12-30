@@ -1,0 +1,23 @@
+<Project>
+  <PropertyGroup>
+    <_MxuiShaderEffectsImported>true</_MxuiShaderEffectsImported>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(EnableDefaultItems)' != 'false'">
+    <MxuiShader Include="**/*.mxshader" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder);@(MxuiShader)" />
+    <UpToDateCheckInput Include="@(MxuiShader)" />
+  </ItemGroup>
+  <UsingTask TaskName="MxuiCompileShader" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <Task><Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)Tasks/MxuiCompileShader.cs" /></Task>
+  </UsingTask>
+  <!-- WinUI compiles the application once before CoreCompile, for its own XAML. -->
+  <Target Name="MxuiGenerateShaders" BeforeTargets="XamlPreCompile;CoreCompile" Condition="'@(MxuiShader)' != ''"
+          Inputs="@(MxuiShader);$(MSBuildProjectFullPath);$(MSBuildThisFileFullPath);$(MSBuildThisFileDirectory)Tasks/MxuiCompileShader.cs"
+          Outputs="@(MxuiShader->'$(IntermediateOutputPath)shaders/%(Filename).g.cs')">
+    <ItemGroup>
+      <Compile Include="@(MxuiShader->'$(IntermediateOutputPath)shaders/%(Filename).g.cs')" />
+      <FileWrites Include="@(MxuiShader->'$(IntermediateOutputPath)shaders/%(Filename).g.cs')" />
+    </ItemGroup>
+    <MxuiCompileShader Input="%(MxuiShader.FullPath)" Namespace="$(RootNamespace)"
+                       Output="$([System.IO.Path]::GetFullPath('$(IntermediateOutputPath)shaders/%(MxuiShader.Filename).g.cs'))" />
+  </Target>
+</Project>

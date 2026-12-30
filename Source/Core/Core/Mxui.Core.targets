@@ -1,0 +1,36 @@
+<Project>
+  <!-- The compiler sees the resolved DLLs, including packages introduced by extensions.
+       Keep restore, IDE design-time builds and fast up-to-date checks free of work. -->
+  <Target Name="MxuiCheckFoundationVersions" BeforeTargets="CoreCompile"
+          Condition="'$(DesignTimeBuild)' != 'true'">
+    <ItemGroup>
+      <_MxuiResolved Include="@(ReferencePath)" Condition="'%(ReferencePath.NuGetPackageId)' != ''">
+        <Actual>%(ReferencePath.NuGetPackageId)/%(ReferencePath.NuGetPackageVersion)</Actual>
+      </_MxuiResolved>
+      <_MxuiMixed Include="@(_MxuiResolved)" Condition="$(_MxuiFoundationNames.Contains(';%(_MxuiResolved.NuGetPackageId);')) and !$(_MxuiFoundationVersions.Contains(';%(_MxuiResolved.Actual);'))" />
+      <!-- SDK users can deliberately select a newer version in their project or CPM. -->
+      <_MxuiIndirectMismatch Include="@(_MxuiMixed->'%(NuGetPackageId)')" Exclude="@(PackageReference);@(PackageVersion)"
+                             Condition="'$(UsingMxuiSdk)' == 'true'" />
+    </ItemGroup>
+    <!-- Ask the SDK for the dependency graph only on a mismatch. Never change restore settings. -->
+    <ResolvePackageDependencies Condition="'@(_MxuiIndirectMismatch)' != ''"
+                                ProjectPath="$(MSBuildProjectFullPath)" ProjectAssetsFile="$(ProjectAssetsFile)"
+                                ProjectLanguage="$(Language)" TargetFramework="$(TargetFramework)">
+      <Output TaskParameter="PackageDependencies" ItemName="_MxuiPackageEdges" />
+    </ResolvePackageDependencies>
+    <ItemGroup Condition="'@(_MxuiPackageEdges)' != ''">
+      <_MxuiOtherEdges Include="@(_MxuiPackageEdges)" Exclude="@(_MxuiIndirectMismatch->'%(Actual)')" />
+      <_MxuiPackageEdges Remove="@(_MxuiOtherEdges)" />
+      <_MxuiParent Include="@(_MxuiPackageEdges)">
+        <PackageId>$([System.String]::Copy('%(_MxuiPackageEdges.Identity)').Split('/').GetValue(0))</PackageId>
+      </_MxuiParent>
+      <_MxuiVersionHint Include="@(_MxuiParent)">
+        <Expected>$([System.Text.RegularExpressions.Regex]::Match('$(_MxuiFoundationVersions)', '(?&lt;=;$([System.Text.RegularExpressions.Regex]::Escape('%(_MxuiParent.PackageId)'))/)[^;]+').Value)</Expected>
+      </_MxuiVersionHint>
+    </ItemGroup>
+    <Warning Code="MXUISDK042" Condition="'@(_MxuiVersionHint)' != ''"
+             Text="Mixed Mxui foundation versions: @(_MxuiVersionHint->'%(ParentPackage) brings %(Identity). Add a direct PackageReference to %(PackageId) version %(Expected)', '. ')." />
+    <Warning Code="MXUISDK042" Condition="'$(UsingMxuiSdk)' != 'true' and '@(_MxuiMixed)' != ''"
+             Text="Mixed Mxui foundation versions with Mxui.Core $(_MxuiCoreRelease): @(_MxuiMixed->'%(Actual)', ', '). Add direct PackageReferences at the matching foundation release, or use Mxui.Sdk with MxuiVersion=$(_MxuiCoreRelease). Extension packages have independent versions." />
+  </Target>
+</Project>

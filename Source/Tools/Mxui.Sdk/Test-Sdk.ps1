@@ -33,6 +33,20 @@ if ($PublishedSdkTestDirectory) {
         Write-Host "HarmonyOS Vulkan with $($case[0]) resolved to $($vulkan.Version)"
     }
 
+    foreach ($case in @(
+        @('1.0.0-rc.2','1.0.0-rc.2','0.1.0-preview.10'),
+        @('1.0.0-rc.3','','0.1.0-preview.11'),
+        @('1.0.0-rc.3','1.0.0-rc.3','0.1.0-preview.11'),
+        @('1.0.0-rc.3','1.0.0-rc.4','1.0.0-rc.4'))) {
+        $options = @("-p:MxuiVersion=$($case[0])",'-p:MxuiPlatform=HarmonyOS','-p:MxuiRenderMode=NativeGpu','-p:MxuiEnableVulkan=true')
+        if ($case[1]) { $options += "-p:MxuiExtensionsVersion=$($case[1])" }
+        $raw = & dotnet msbuild $consumer -nologo @options -getItem:PackageReference 2>&1
+        Check ($LASTEXITCODE -eq 0) "HarmonyOS Vulkan evaluation failed: $raw"
+        $references = ($raw -join "`n" | ConvertFrom-Json -AsHashtable).Items.PackageReference
+        $vulkan = @($references | Where-Object Identity -EQ 'Mxui.HarmonyOS.Render3D.Vulkan')
+        Check ($vulkan.Count -eq 1 -and $vulkan[0].Version -ceq $case[2]) "HarmonyOS Vulkan resolved to '$($vulkan.Version)', expected $($case[2])."
+        Write-Host "HarmonyOS Vulkan $($case[0]) override '$($case[1])' resolved to $($vulkan.Version)"
+    }
     foreach ($version in @('0.1.0-preview.2','0.1.0-preview.3')) {
         foreach ($platform in @('GTK3','GTK4')) {
             foreach ($mode in @('SkiaSoftware','SkiaGpu')) {
@@ -92,7 +106,7 @@ function Test-IndependentPackageVersions {
     $extension = '1.0.0-rc.2'
     $harmony = '0.1.0-preview.10'
     $upgrade = '1.0.0-rc.3'
-    $ids = 'Mxui.Controls','Mxui.DrawControls.Styles','Mxui.GTK','Mxui.GTK.Render','Mxui.Wasm','Mxui.Wasm.Render','Mxui.HarmonyOS','Mxui.HarmonyOS.Render'
+    $ids = 'Mxui.Render3D','Mxui.Controls','Mxui.DrawControls.Styles','Mxui.GTK','Mxui.GTK.Render','Mxui.Wasm','Mxui.Wasm.Render','Mxui.HarmonyOS','Mxui.HarmonyOS.Render'
     $extras = 'Mxui.GTK.Render.Skia','Mxui.GTK.Render3D.Vulkan','Mxui.Wasm.Render.SkiaSoftware','Mxui.Linux.Drm'
     function Add-TestPackage($id, $version) {
         $zip = [IO.Compression.ZipFile]::Open("$root/feed/$id.$version.nupkg", 'Create')
@@ -112,6 +126,7 @@ function Test-IndependentPackageVersions {
             Add-TestPackage $id ($entry.version ?? $foundation)
             $entry
         }
+        Add-TestPackage 'Mxui.Render3D' '1.0.0-rc.3'
         Add-TestPackage 'MicroSugar.Mxui.Drawing.Style.Compiler' $foundation
         foreach ($id in $extras) { Add-TestPackage $id $extension; Add-TestPackage $id $upgrade }
         @{ packageVersion=$foundation; extensionsVersion=$extension; packages=$packages; extensionPackages=$extras } |
@@ -120,16 +135,19 @@ function Test-IndependentPackageVersions {
         foreach ($central in 'false','true') {
             "<Project><PropertyGroup><ManagePackageVersionsCentrally>$central</ManagePackageVersionsCentrally></PropertyGroup></Project>" |
                 Set-Content "$root/Directory.Packages.props"
-            foreach ($case in 'HarmonyOS','LinuxDrm','Skia','Override','Direct','Wasm','Vulkan','Central') {
+            foreach ($case in 'HarmonyOS','LinuxDrm','Skia','Override','Direct','Wasm','Vulkan','Higher','Central') {
                 if ($case -eq 'Central' -and $central -eq 'false') { continue }
                 $bridge = switch ($case) { 'HarmonyOS' {'Mxui.HarmonyOS'} 'Wasm' {'Mxui.Wasm'} default {'Mxui.GTK'} }
                 $platform = if ($case -in 'HarmonyOS','LinuxDrm','Wasm') { $case } else { 'GTK3' }
-                $mode = if ($case -in 'HarmonyOS','LinuxDrm','Vulkan') { 'Software' } else { 'SkiaSoftware' }
-                $expected = switch ($case) { 'HarmonyOS' {$ids[-1]} 'LinuxDrm' {$extras[3]} 'Vulkan' {$extras[1]} 'Wasm' {$extras[2]} default {$extras[0]} }
+                $mode = if ($case -in 'HarmonyOS','LinuxDrm','Vulkan','Higher') { 'Software' } else { 'SkiaSoftware' }
+                $expected = switch ($case) { 'HarmonyOS' {$ids[-1]} 'LinuxDrm' {$extras[3]} {$_ -in 'Vulkan','Higher'} {$extras[1]} 'Wasm' {$extras[2]} default {$extras[0]} }
                 $wanted = switch ($case) { 'HarmonyOS' {$harmony} {$_ -in 'Direct','Override','Central'} {$upgrade} default {$extension} }
                 $extra = if ($case -eq 'Direct' -and $central -eq 'false') { "<PackageReference Include='$expected' Version='$upgrade' />" }
                     elseif ($case -eq 'Direct') { "<PackageReference Include='$expected' /><PackageVersion Include='$expected' Version='$upgrade' />" }
                     elseif ($case -eq 'Central') { "<PackageVersion Include='$expected' Version='$upgrade' />" }
+                if ($case -eq 'Higher') {
+                    $extra = $central -eq 'true' ? "<PackageVersion Include='Mxui.Render3D' Version='1.0.0-rc.3' />" : "<PackageReference Include='Mxui.Render3D' Version='1.0.0-rc.3' />"
+                }
                 $override = if ($case -in 'Override','Central') { $case -eq 'Central' ? $extension : $upgrade }
                 @"
 <Project Sdk="Microsoft.NET.Sdk">
@@ -141,7 +159,7 @@ function Test-IndependentPackageVersions {
     <MxuiExtensionsVersion>$override</MxuiExtensionsVersion>
     <MxuiCompilerVersion>$foundation</MxuiCompilerVersion>
     <MxuiRenderMode>$mode</MxuiRenderMode>
-    <MxuiEnableVulkan>$($case -eq 'Vulkan')</MxuiEnableVulkan>
+    <MxuiEnableVulkan>$($case -in 'Vulkan','Higher')</MxuiEnableVulkan>
   </PropertyGroup>
   <ItemGroup>$extra</ItemGroup>
   <Import Project="Sdk/References.targets" />
@@ -151,6 +169,10 @@ function Test-IndependentPackageVersions {
                 Check ($LASTEXITCODE -eq 0) "$case CPM=$central restore failed: $raw"
                 $resolved = (Get-Content "$root/obj/project.assets.json" -Raw | ConvertFrom-Json -AsHashtable).libraries.Keys
                 Check ($resolved -contains "$expected/$wanted" -and $resolved -contains "Mxui.Controls/$foundation") "$case CPM=$central selected $resolved"
+                if ($case -in 'Vulkan','Higher') {
+                    $chosen = $case -eq 'Higher' ? '1.0.0-rc.3' : $foundation
+                    Check ($resolved -contains "Mxui.Render3D/$chosen") "Unexpected Render3D version in $case CPM=$central"
+                }
                 Write-Host "Resolved $case CPM=$central $($resolved -join ', ')"
             }
         }

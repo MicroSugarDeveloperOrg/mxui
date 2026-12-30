@@ -1,6 +1,6 @@
 package Mxui.Render.Win2D
 assembly lib/net10.0-windows10.0.19041/Mxui.Render.Win2D.dll
-public MicroSugar.Mxui.Rendering.Composition.GpuBackend! MicroSugar.Mxui.Rendering.Win2D.Win2DGpuDrawingBackend.GpuBackend { get; }
+public MicroSugar.Mxui.Rendering.Composition.GpuBackend MicroSugar.Mxui.Rendering.Win2D.Win2DGpuDrawingBackend.GpuBackend { get; }
 public MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease! MicroSugar.Mxui.Rendering.Win2D.Win2DGpuDrawingBackend.CreateGpuSurface(int pixelWidth, int pixelHeight)
 public MicroSugar.Mxui.Rendering.IDrawingSession! MicroSugar.Mxui.Rendering.Win2D.Win2DGpuDrawingBackend.BeginGpuDraw(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info, MicroSugar.Mxui.Rendering.RenderFrame! frame)
 public MicroSugar.Mxui.Rendering.IGraphicsDevice! MicroSugar.Mxui.Rendering.Win2D.Win2DGpuDrawingBackend.GraphicsDevice { get; }

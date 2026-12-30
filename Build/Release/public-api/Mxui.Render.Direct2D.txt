@@ -1,13 +1,13 @@
 package Mxui.Render.Direct2D
 assembly lib/net10.0/Mxui.Render.Direct2D.dll
-public MicroSugar.Mxui.Rendering.Composition.GpuBackend! MicroSugar.Mxui.Rendering.Direct2D.Direct2DGpuDrawingBackend.GpuBackend { get; }
+public MicroSugar.Mxui.Rendering.Composition.GpuBackend MicroSugar.Mxui.Rendering.Direct2D.Direct2DGpuDrawingBackend.GpuBackend { get; }
+public MicroSugar.Mxui.Rendering.Composition.GpuColorSpace MicroSugar.Mxui.Rendering.Direct2D.Direct2DGpuDrawingBackend.ColorSpace { get; }
 public MicroSugar.Mxui.Rendering.Composition.GpuColorSpace MicroSugar.Mxui.Rendering.Direct2D.Direct2DImageSurface.ColorSpace { get; }
-public MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! MicroSugar.Mxui.Rendering.Direct2D.Direct2DGpuDrawingBackend.ColorSpace { get; }
 public MicroSugar.Mxui.Rendering.Composition.GpuPixelFormat MicroSugar.Mxui.Rendering.Direct2D.Direct2DImageSurface.PixelFormat { get; }
 public MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease! MicroSugar.Mxui.Rendering.Direct2D.Direct2DGpuDrawingBackend.CreateGpuSurface(int pixelWidth, int pixelHeight)
-public MicroSugar.Mxui.Rendering.Direct2D.Direct2DColorConverter.Direct2DColorConverter(nint nativeDevice, int width, int height, MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! sourceSpace, [long maximumBytes = 134217728])
+public MicroSugar.Mxui.Rendering.Direct2D.Direct2DColorConverter.Direct2DColorConverter(nint nativeDevice, int width, int height, MicroSugar.Mxui.Rendering.Composition.GpuColorSpace sourceSpace, [long maximumBytes = 134217728])
 public MicroSugar.Mxui.Rendering.Direct2D.Direct2DColorConverter.Direct2DColorConverter(nint nativeDevice, int width, int height, [long maximumBytes = 134217728])
-public MicroSugar.Mxui.Rendering.Direct2D.Direct2DGpuDrawingBackend.Direct2DGpuDrawingBackend(System.Action<MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease!, MicroSugar.Mxui.Rendering.RenderSurfaceInfo!>! present, [MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device? device = null], [long maximumFrameBytes = 134217728], [MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! colorSpace = 0])
+public MicroSugar.Mxui.Rendering.Direct2D.Direct2DGpuDrawingBackend.Direct2DGpuDrawingBackend(System.Action<MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease!, MicroSugar.Mxui.Rendering.RenderSurfaceInfo!>! present, [MicroSugar.Mxui.Rendering.Direct3D11.Direct3D11Device? device = null], [long maximumFrameBytes = 134217728], [MicroSugar.Mxui.Rendering.Composition.GpuColorSpace colorSpace = 0])
 public MicroSugar.Mxui.Rendering.Direct2D.Direct2DImageSurface! MicroSugar.Mxui.Rendering.Direct2D.Direct2DColorConverter.Output { get; }
 public MicroSugar.Mxui.Rendering.Direct2D.Direct2DImageSurface! MicroSugar.Mxui.Rendering.Direct2D.Direct2DColorConverter.Source { get; }
 public MicroSugar.Mxui.Rendering.IDrawingSession! MicroSugar.Mxui.Rendering.Direct2D.Direct2DGpuDrawingBackend.BeginGpuDraw(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info, MicroSugar.Mxui.Rendering.RenderFrame! frame)

@@ -1,0 +1,15 @@
+float4 Main(float2 uv)
+{
+    float4 c = Source(uv);
+    float2 p = uv;
+    p.xy += float2(0.1, 0.2);
+    c.r = 0;
+    c.rgb *= 0.25;
+    float3 normal = cross(float3(1, 0, 0), float3(0, 1, 0));
+    float3 reflected = reflect(float3(p, 1), normal);
+    c.r = mod(-1.5, 2);
+    c.g = round(-0.5) + round(0.5);
+    c.b = saturate(lerp(frac(reflected.x), sign(p.y), atan(1, 1)));
+    c.a = saturate(atan(1) + asin(0) + acos(0) + radians(90));
+    return c;
+}

@@ -298,7 +298,11 @@ public sealed partial class DrawingScene : IDrawingCompositionHost
         }
         if (entry.Content is { IsValid: true } cached && entry.ContentVersion == revisionOwner.DrawingContentVersion &&
             ReferenceEquals(entry.RoundedContentClip, roundedClip))
-        { cached.Replay(context); CompositionContentReplayCount++; return; }
+        {
+            if (cached.ReplayWithPendingShaders(context)) RequestShaderFrame(element);
+            CompositionContentReplayCount++;
+            return;
+        }
         ClearContent(entry);
         var revision = revisionOwner.DrawingContentVersion;
         var content = RecordElementContent(context, element, roundedClip);
@@ -312,7 +316,15 @@ public sealed partial class DrawingScene : IDrawingCompositionHost
     private void DrawChildComposition(IDrawingContext context, IDrawingElement element, RenderSurfaceInfo info, int activeLayers)
     {
         if (element is IDrawingCompositionParticipant { CompositionVisual: { IsDisposed: false } visual })
-            foreach (var child in visual.Children) CompositionVisualPainter.Draw(context, child, info, LayerBudgetBytes, activeLayers);
+            foreach (var child in visual.Children)
+                if (CompositionVisualPainter.Draw(context, child, info, LayerBudgetBytes, activeLayers, 0))
+                    RequestShaderFrame(element);
+    }
+
+    private void RequestShaderFrame(IDrawingElement element)
+    {
+        RecordDamage(element);
+        RequestContinuationFrame();
     }
     private void RequestCompositionFrames()
     { if (_compositor is { IsDisposed: false, HasActiveAnimations: true }) CompositionChanged(this, EventArgs.Empty); }

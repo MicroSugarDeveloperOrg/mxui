@@ -17,7 +17,7 @@ protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.FileDial
 protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.MessageBoxPlatform!>! MicroSugar.Mxui.Android.MessageBoxHandler.CreatePlatformElement()
 protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.TrayNotificationPlatform!>! MicroSugar.Mxui.Android.TrayIconHandler.CreatePlatformElement()
 protected override MicroSugar.Mxui.SystemUiPreferencesSnapshot! MicroSugar.Mxui.Android.SystemUiPreferencesProvider.ReadCurrent()
-protected override System.Threading.Tasks.Task<MicroSugar.Mxui.ExternalOpenResult!>! MicroSugar.Mxui.Android.ExternalOpenProvider.OpenCoreAsync(MicroSugar.Mxui.ExternalOpenRequest! request, System.Threading.CancellationToken cancellationToken)
+protected override System.Threading.Tasks.Task<MicroSugar.Mxui.ExternalOpenResult>! MicroSugar.Mxui.Android.ExternalOpenProvider.OpenCoreAsync(MicroSugar.Mxui.ExternalOpenRequest! request, System.Threading.CancellationToken cancellationToken)
 protected override string? MicroSugar.Mxui.Android.SystemLanguageProvider.ReadLanguage()
 protected override void MicroSugar.Mxui.Android.AdaptiveEnvironmentProvider.StartCore(long version)
 protected override void MicroSugar.Mxui.Android.AdaptiveEnvironmentProvider.StopCore()
@@ -112,25 +112,25 @@ public MicroSugar.Mxui.Android.WindowHandler.WindowHandler()
 public MicroSugar.Mxui.Display? MicroSugar.Mxui.Android.DisplayProvider.FromPoint(double logicalX, double logicalY)
 public MicroSugar.Mxui.HardwareKeyboardPresence MicroSugar.Mxui.Android.KeyboardProvider.HardwareKeyboard { get; }
 public MicroSugar.Mxui.IApplicationStateSource! MicroSugar.Mxui.Android.ApplicationLifeCycle.ApplicationStateSource { get; }
-public MicroSugar.Mxui.Input.SoftKeyboardCapabilities! MicroSugar.Mxui.Android.TextBoxHandler.SoftKeyboardCapabilities { get; }
-public MicroSugar.Mxui.Input.SoftKeyboardResult! MicroSugar.Mxui.Android.TextBoxHandler.SetSoftKeyboardVisible(bool visible)
-public MicroSugar.Mxui.MessageBoxIcon! MicroSugar.Mxui.Android.MessageBoxPlatform.Icon { get; }
+public MicroSugar.Mxui.Input.SoftKeyboardCapabilities MicroSugar.Mxui.Android.TextBoxHandler.SoftKeyboardCapabilities { get; }
+public MicroSugar.Mxui.Input.SoftKeyboardResult MicroSugar.Mxui.Android.TextBoxHandler.SetSoftKeyboardVisible(bool visible)
+public MicroSugar.Mxui.MessageBoxIcon MicroSugar.Mxui.Android.MessageBoxPlatform.Icon { get; }
 public MicroSugar.Mxui.PointerMonitorMode MicroSugar.Mxui.Android.PointerMonitorProvider.Mode { get; }
 public MicroSugar.Mxui.PointerState? MicroSugar.Mxui.Android.PointerMonitorProvider.Poll()
-public MicroSugar.Mxui.Size! MicroSugar.Mxui.Android.ImageMeasurer.Measure(MicroSugar.Mxui.ImageSource! source)
-public MicroSugar.Mxui.Size! MicroSugar.Mxui.Android.TextMeasurer.Measure(MicroSugar.Mxui.Rendering.TextLayoutRequest! request)
+public MicroSugar.Mxui.Size MicroSugar.Mxui.Android.ImageMeasurer.Measure(MicroSugar.Mxui.ImageSource! source)
+public MicroSugar.Mxui.Size MicroSugar.Mxui.Android.TextMeasurer.Measure(MicroSugar.Mxui.Rendering.TextLayoutRequest! request)
 public MicroSugar.Mxui.SystemTheme? MicroSugar.Mxui.Android.SystemThemeProvider.GetCurrentTheme()
 public System.Collections.Generic.IEnumerable<MicroSugar.Mxui.ApplicationInitialization!>! MicroSugar.Mxui.Android.KeyboardProvider.GetInitializations()
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Display!>! MicroSugar.Mxui.Android.DisplayProvider.GetAllDisplays()
 public System.IDisposable? MicroSugar.Mxui.Android.DragDropProvider.BindDragSource(MicroSugar.Mxui.IPlatformView! view, MicroSugar.Mxui.ISystemDragSource! source)
 public System.Threading.Tasks.Task<MicroSugar.Mxui.ClipboardImage?>! MicroSugar.Mxui.Android.AndroidClipboardPlatform.GetImageAsync()
 public System.Threading.Tasks.Task<MicroSugar.Mxui.ClipboardReadResult!>! MicroSugar.Mxui.Android.AndroidClipboardPlatform.ReadAsync(MicroSugar.Mxui.ClipboardRequest! request, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
-public System.Threading.Tasks.Task<MicroSugar.Mxui.ClipboardStatus!>! MicroSugar.Mxui.Android.AndroidClipboardPlatform.ClearAsync([System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
-public System.Threading.Tasks.Task<MicroSugar.Mxui.ClipboardStatus!>! MicroSugar.Mxui.Android.AndroidClipboardPlatform.WriteAsync(MicroSugar.Mxui.ClipboardOffer! offer, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<MicroSugar.Mxui.ClipboardStatus>! MicroSugar.Mxui.Android.AndroidClipboardPlatform.ClearAsync([System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<MicroSugar.Mxui.ClipboardStatus>! MicroSugar.Mxui.Android.AndroidClipboardPlatform.WriteAsync(MicroSugar.Mxui.ClipboardOffer! offer, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
 public System.Threading.Tasks.Task<MicroSugar.Mxui.DataTransferPackage?>! MicroSugar.Mxui.Android.AndroidClipboardPlatform.GetDataAsync(System.Collections.Generic.IReadOnlyList<string!>! formats, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
 public System.Threading.Tasks.Task<MicroSugar.Mxui.FileDialogResult?>! MicroSugar.Mxui.Android.FileDialogHandler.ShowAsync(MicroSugar.Mxui.IVirtualView? owner)
 public System.Threading.Tasks.Task<MicroSugar.Mxui.FileImportBatch?>! MicroSugar.Mxui.Android.AndroidClipboardPlatform.GetFileImportsAsync([System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
-public System.Threading.Tasks.Task<MicroSugar.Mxui.MessageBoxResult!?>! MicroSugar.Mxui.Android.MessageBoxHandler.ShowAsync(MicroSugar.Mxui.IVirtualView? owner)
+public System.Threading.Tasks.Task<MicroSugar.Mxui.MessageBoxResult?>! MicroSugar.Mxui.Android.MessageBoxHandler.ShowAsync(MicroSugar.Mxui.IVirtualView? owner)
 public System.Threading.Tasks.Task<MicroSugar.Mxui.PickedFile?>! MicroSugar.Mxui.Android.PickedFileBookmarkProvider.RestoreAsync(MicroSugar.Mxui.PickedFileBookmark! bookmark, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
 public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.Android.AndroidClipboardPlatform.SetDataAsync(MicroSugar.Mxui.DataTransferPackage! data, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
 public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.Android.AndroidClipboardPlatform.SetFilesAsync(MicroSugar.Mxui.FileExportBatch! files, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
@@ -255,12 +255,12 @@ public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IScrollViewer!, Mi
 public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.PlatformView<Android.Widget.TextView!>!>!>! MicroSugar.Mxui.Android.TextBlockHandler.TextBlockMapper
 public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.PlatformView<Android.Widget.EditText!>!>!>! MicroSugar.Mxui.Android.TextBoxHandler.TextBoxMapper
 public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Android.AndroidWindow!>!>!>! MicroSugar.Mxui.Android.WindowHandler.WindowMapper
-public static MicroSugar.Mxui.Input.SoftKeyboardResult! MicroSugar.Mxui.Android.AndroidSoftKeyboard.Request(Android.Views.View! view, bool visible)
+public static MicroSugar.Mxui.Input.SoftKeyboardResult MicroSugar.Mxui.Android.AndroidSoftKeyboard.Request(Android.Views.View! view, bool visible)
 public static System.Threading.Tasks.Task<MicroSugar.Mxui.Android.AndroidActivityResult!>! MicroSugar.Mxui.Android.AndroidActivityRequests.StartForResultAsync(Android.App.Activity! owner, Android.Content.Intent! intent, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
 public static System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.Android.AndroidActivityRequests.RequestPermissionsAsync(Android.App.Activity! owner, System.Collections.Generic.IReadOnlyList<string!>! permissions, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
 public static bool MicroSugar.Mxui.Android.AndroidActivityRequests.OnActivityResult(Android.App.Activity! owner, int requestCode, Android.App.Result! resultCode, Android.Content.Intent? data)
 public static bool MicroSugar.Mxui.Android.AndroidActivityRequests.OnRequestPermissionsResult(Android.App.Activity! owner, int requestCode, string![]? permissions, Android.Content.PM.Permission?[]? grantResults)
-public static bool MicroSugar.Mxui.Android.AndroidDragGestures.TryStartDrag(Android.Views.View! view, MicroSugar.Mxui.Point! position)
+public static bool MicroSugar.Mxui.Android.AndroidDragGestures.TryStartDrag(Android.Views.View! view, MicroSugar.Mxui.Point position)
 public static bool MicroSugar.Mxui.Android.AndroidKeyNotifications.OnBackRequested()
 public static bool MicroSugar.Mxui.Android.AndroidKeyNotifications.OnDispatchKeyEvent(Android.Views.KeyEvent? e)
 public static bool MicroSugar.Mxui.Android.AndroidTrayNotifications.OnRequestPermissionsResult(int requestCode)
@@ -295,9 +295,9 @@ public static void MicroSugar.Mxui.Android.AndroidSoftKeyboard.Reset(Android.Vie
 public static void MicroSugar.Mxui.Android.AndroidSoftKeyboard.Suppress(Android.Widget.EditText! edit)
 public static void MicroSugar.Mxui.Android.AndroidThemeNotifications.OnConfigurationChanged(Android.Content.Res.Configuration? newConfig)
 public static void MicroSugar.Mxui.Android.AndroidTrayNotifications.OnActivityIntent(Android.Content.Intent? intent)
-public static void MicroSugar.Mxui.Android.MxuiPlatformCommands.ApplyFrame(Android.Views.View! view, MicroSugar.Mxui.Rect! rect)
+public static void MicroSugar.Mxui.Android.MxuiPlatformCommands.ApplyFrame(Android.Views.View! view, MicroSugar.Mxui.Rect rect)
 public static void MicroSugar.Mxui.Android.MxuiPlatformCommands.RefreshChildFrame(MicroSugar.Mxui.LayoutChildChange! change)
-public static void MicroSugar.Mxui.Android.NativeViewLayout.SetFrame(Android.Views.View! view, MicroSugar.Mxui.Rect! frame)
+public static void MicroSugar.Mxui.Android.NativeViewLayout.SetFrame(Android.Views.View! view, MicroSugar.Mxui.Rect frame)
 public string! MicroSugar.Mxui.Android.MessageBoxPlatform.Message { get; }
 public string! MicroSugar.Mxui.Android.PickedFileBookmarkProvider.ProviderId { get; }
 public string? MicroSugar.Mxui.Android.AndroidClipboardPlatform.GetText()

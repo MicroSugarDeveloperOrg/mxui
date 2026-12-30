@@ -44,6 +44,7 @@ internal sealed unsafe partial class MetalDrawingSession : ICachedLayerDrawingCo
         if (checked((long)(width * height) * (_device.ExtendedColor ? 9 : 5)) > budgetBytes) throw new InvalidOperationException("Metal cached layer budget exceeded.");
         return _states.Save(() =>
         {
+            var fallbackCount = _shaderFallbacks;
             Flush(); var parent = _target; var state = _state;
             var target = _device.CreateTarget(new Rect(0, 0, width, height)); _layers.Add(target); _target = target;
             _state = new State(DrawingTransform.Scaling(sx, sy).Concat(DrawingTransform.Translation(-bounds.X, -bounds.Y)), new Rect(0, 0, width, height), null);
@@ -54,8 +55,14 @@ internal sealed unsafe partial class MetalDrawingSession : ICachedLayerDrawingCo
                 _target = parent; _state = state; _device.BatchMask = null; Bind();
                 _layers.Remove(target);
                 if (_aborted) { _device.ReleaseTarget(target); return; }
-                CachedLayers.Set(key, ScaleKey(sx, sy), new CachedTarget(_device, target));
-                Quad(bounds, White, 6, texture: target.Texture); Flush(); _device.BatchTexture = null;
+                bool retain = fallbackCount == _shaderFallbacks;
+                if (retain) CachedLayers.Set(key, ScaleKey(sx, sy), new CachedTarget(_device, target));
+                try { Quad(bounds, White, 6, texture: target.Texture); Flush(); }
+                finally
+                {
+                    _device.BatchTexture = null;
+                    if (!retain) _device.ReleaseTarget(target);
+                }
             };
         });
     }

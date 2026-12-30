@@ -13,4 +13,5 @@
 	<Import Project="../../../Build/Mxui.Roslyn.references.targets" />
 	<Import Project="../../Shared/ProjectIdeBridgeShared/ProjectIdeBridgeShared.projitems" Label="Shared" />
 	<Import Project="../Shared/ProjectIdePreviewShared/ProjectIdePreviewShared.projitems" Label="Shared" />
+	<Import Project="../Shared/ProjectShaderCompilerShared/ProjectShaderCompilerShared.projitems" Label="Shared" />
 </Project>

@@ -1,9 +1,9 @@
 package Mxui.Render.Composition.Windows
 assembly lib/netstandard2.0/Mxui.Render.Composition.Windows.dll
 public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionCapabilities! MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.IndependentCapabilities { get; }
-public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionGroupGuarantees! MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.GroupGuarantees { get; }
+public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionGroupGuarantees MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.GroupGuarantees { get; }
 public MicroSugar.Mxui.Rendering.Composition.NativeCompositionLayerRegistry! MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.NativeLayers { get; }
-public MicroSugar.Mxui.Rendering.IIndependentCompositionLayer! MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.CreateLayer(MicroSugar.Mxui.Rect! bounds, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
+public MicroSugar.Mxui.Rendering.IIndependentCompositionLayer! MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.CreateLayer(MicroSugar.Mxui.Rect bounds, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
 public MicroSugar.Mxui.Rendering.NativeWindows.NativeCompositionChildWindow.NativeCompositionChildWindow(nint parent)
 public MicroSugar.Mxui.Rendering.NativeWindows.WindowsDisplayFrameClock.WindowsDisplayFrameClock(System.Action<System.Action!>! post)
 public MicroSugar.Mxui.Rendering.NativeWindows.WindowsIndependentCompositionFeature.WindowsIndependentCompositionFeature(MicroSugar.Mxui.Rendering.IRenderSurfaceHost! host, nint hwnd, System.Func<MicroSugar.Mxui.Rendering.RenderSurfaceInfo!, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>!, byte[]!>! paint, System.Action<System.Action!>! post)

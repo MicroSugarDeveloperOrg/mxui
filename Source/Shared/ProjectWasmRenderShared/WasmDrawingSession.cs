@@ -21,7 +21,7 @@ internal sealed partial class WasmDrawingSession : IDrawingSession, IPathClipDra
     , IBoundedRasterEffectLayerDrawingContext, IExternalImageDrawingContext, ITextMaskDrawingContext, IProjectiveDrawingContext
     , IRoundedRectangleDrawingContext
 #if MXUI_WEBGL2
-    , IColorFilterLayerDrawingContext
+    , IColorFilterLayerDrawingContext, IShaderEffectLayerDrawingContext
 #endif
 #if MXUI_WEBGL2 || MXUI_WASM_SKIA
     , MicroSugar.Mxui.Rendering.Composition.IAdvancedColorDrawingContext
@@ -219,6 +219,42 @@ internal sealed partial class WasmDrawingSession : IDrawingSession, IPathClipDra
         });
     }
 #if MXUI_WEBGL2
+    public bool SupportsShaderEffects => true;
+
+    private static class ShaderFallback
+    {
+        internal static readonly DrawingImage Transparent = DrawingImage.FromRgba32(1, 1, new byte[4]);
+    }
+
+    public IDrawingState PushShaderEffect(DrawingShaderEffect effect, Rect elementBounds, Rect? layerBounds, long budgetBytes)
+    {
+        CheckAccess();
+        ArgumentNullException.ThrowIfNull(effect);
+        if (elementBounds.IsEmpty) return Save();
+        effect.Shader.Sources.TryGetValue("GLSLES300", out var source);
+        int status = WasmDrawingInterop.PrepareShader(ImmediateSession, effect.Shader.Name, source ?? string.Empty);
+        if (status < 0) return Save();
+        if (status == 0) return new PendingShaderState(Save());
+        return _states.Save(() =>
+        {
+            var r = layerBounds.GetValueOrDefault();
+            var m = WasmDrawingInterop.PushShader(ImmediateSession, layerBounds.HasValue, r.X, r.Y, r.Width, r.Height, budgetBytes);
+            var matrix = new DrawingTransform(m[0], m[1], m[2], m[3], m[4], m[5]);
+            var data = new float[DrawingShaderLayout.ValueOffset + ((effect.Values.Length + 3) & ~3)];
+            DrawingShaderLayout.Write(data, effect, elementBounds, matrix, m[6], m[7], (int)m[8]);
+            WasmDrawingInterop.SetShaderData(ImmediateSession, Array.ConvertAll(data, static v => (double)v));
+            foreach (var image in effect.Images)
+            {
+                var input = image ?? ShaderFallback.Transparent;
+                var state = GetImageUploadState(input);
+                WasmDrawingInterop.SetShaderImage(ImmediateSession, state.Token,
+                    state.Uploaded ? Span<byte>.Empty : input.CopyRgba32Pixels().AsSpan(), input.PixelWidth, input.PixelHeight);
+                state.Uploaded = true;
+            }
+            return () => WasmDrawingInterop.PopRasterEffect(ImmediateSession);
+        });
+    }
+
     public IDrawingState PushColorMatrix(DrawingColorMatrix matrix, DrawingColorInterpolation interpolation,
         Rect? sourceBounds, long budgetBytes)
         => ColorLayer(DrawingColorFilterKernels.MatrixUniforms(matrix), interpolation, sourceBounds, budgetBytes);

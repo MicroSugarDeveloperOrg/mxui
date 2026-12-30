@@ -78,10 +78,11 @@ internal sealed unsafe partial class MetalDrawingBackend : IDisposable
     internal long SubmittedFrames { get; private set; }
     internal long DrawCalls, ImageUploads, TextUploads, TargetAllocations;
 
-    internal MetalDrawingBackend(IMTLDevice device, long budget, Action<Action> dispatch, Action redraw, Action<Exception> failure, bool extendedColor = false)
+    internal MetalDrawingBackend(IMTLDevice device, long budget, Action<Action> dispatch, Action redraw, Action<Exception> failure, bool extendedColor = false, Action? shaderReady = null)
     {
         ExtendedColor = extendedColor;
         Device = device; MaximumTextureBytes = budget; _dispatch = dispatch; _failure = failure;
+        _shaderRedraw = shaderReady ?? redraw;
         _slots = new(2, redraw);
         try
         {
@@ -117,7 +118,7 @@ internal sealed unsafe partial class MetalDrawingBackend : IDisposable
     }
     private IMTLRenderPipelineState Pipeline(IMTLLibrary library, string vertex, string fragment, bool blend, bool stencil, bool noColor = false, MTLBlendFactor source = MTLBlendFactor.One, MTLBlendFactor destination = MTLBlendFactor.OneMinusSourceAlpha, MTLPixelFormat? colorFormat = null)
     {
-        using var v = library.CreateFunction(vertex); using var f = library.CreateFunction(fragment);
+        using var v = library.CreateFunction(vertex); using var f = library.CreateFunction(fragment) ?? throw new NotSupportedException($"Missing Metal fragment {fragment}.");
         using var d = new MTLRenderPipelineDescriptor { VertexFunction = v, FragmentFunction = f,
             StencilAttachmentPixelFormat = stencil ? MTLPixelFormat.Stencil8 : MTLPixelFormat.Invalid };
         using var c = d.ColorAttachments[0]; c.PixelFormat = colorFormat ?? TargetFormat; c.BlendingEnabled = blend;
@@ -330,6 +331,7 @@ internal sealed unsafe partial class MetalDrawingBackend : IDisposable
     {
         if (_disposed) return;
         if (Frame is not null) throw new InvalidOperationException("Retire interop after the native frame has been submitted or discarded.");
+        DisposeShaders();
         _interop.Dispose();
         _triangleDevice?.Dispose();
         _slots.Dispose();

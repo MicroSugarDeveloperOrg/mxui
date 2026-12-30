@@ -25,4 +25,5 @@
   <ItemGroup>
     <Compile Include="../Shared/Graphics.Direct2D.Tests/FontSelectionTests.Shared.cs" Link="Shared/FontSelectionTests.Shared.cs" />
   </ItemGroup>
+  <Import Project="../Shared/ProjectWindowsShaderTests/ProjectWindowsShaderTests.projitems" Label="Shared" />
 </Project>

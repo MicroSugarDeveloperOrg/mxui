@@ -82,13 +82,13 @@ const stencilVertex=`#version 300 es
 layout(location=0) in vec2 p;uniform vec2 resolution,origin;void main(){gl_Position=vec4((p-origin)/resolution*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);}`;
 const stencilFragment=`#version 300 es
 precision highp float;out vec4 c;void main(){c=vec4(1.);}`;
-function program(gl,vs,fs){
+function program(gl,vs,fs,defer=false){
     const shaders=[];let result;
     try{for(const [type,source] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
         const shader=gl.createShader(type);shaders.push(shader);gl.shaderSource(shader,source);gl.compileShader(shader);
-        if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(shader));}
+        if(!defer&&!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(shader));}
         result=gl.createProgram();for(const shader of shaders)gl.attachShader(result,shader);gl.linkProgram(result);
-        if(!gl.getProgramParameter(result,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(result));return result;
+        if(!defer&&!gl.getProgramParameter(result,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(result));return result;
     }catch(error){if(result)gl.deleteProgram(result);throw error;}finally{for(const shader of shaders)gl.deleteShader(shader);}
 }
 function locations(gl,program,names){return Object.fromEntries(names.map(name=>[name,gl.getUniformLocation(program,name)]));}
@@ -662,9 +662,95 @@ const filterNames={blur:['image','stepSize','offset','sigma','tint','shadow'],ma
 function filterProgram(d,kind){
     const gl=d.gl;let item=d.filters[kind];
     if(!item){const handle=program(gl,filterVertex,filterFragments[kind]);item=d.filters[kind]={handle,uniform:locations(gl,handle,filterNames[kind])};}
+    ensureFilterVertices(d);
+    return item;
+}
+function ensureFilterVertices(d){
+    const gl=d.gl;
     if(!d.filterVao){d.filterVao=gl.createVertexArray();d.filterBuffer=gl.createBuffer();gl.bindVertexArray(d.filterVao);gl.bindBuffer(gl.ARRAY_BUFFER,d.filterBuffer);
         gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,8,0);}
-    return item;
+}
+// Programs belong to the current device. Poll only at the next paint, without
+// querying shader status (a blocking driver call) while the link is pending.
+export function prepareShader(s,name,source){
+    const d=check(s),gl=d.gl,m=s.state.matrix;
+    if(m[0]*m[3]===m[1]*m[2])return -1;
+    const cache=d.shaderPrograms??=new Map(),key=source||name;
+    let item=cache.get(key);
+    if(item===null)return -1;
+    try{
+        if(!item){
+            if(!source)throw Error('No compatible GLSLES300 source');
+            if(d.parallelCompile===undefined)d.parallelCompile=gl.getExtension('KHR_parallel_shader_compile');
+            const fragment=d.hdr?source.replace('\n','\n#define MX_LINEAR_TARGET 1\n'):source;
+            item={handle:program(gl,filterVertex,fragment,!!d.parallelCompile)};
+            cache.set(key,item);
+        }
+        if(!item.uniform){
+            if(d.parallelCompile&&!gl.getProgramParameter(item.handle,d.parallelCompile.COMPLETION_STATUS_KHR)){
+                for(const layer of s.layers)if(layer.kind==='cache')layer.pendingShader=true;
+                return 0;
+            }
+            if(!gl.getProgramParameter(item.handle,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(item.handle));
+            item.uniform=locations(gl,item.handle,['mxData[0]','mxImage0','mxImage1','mxImage2','mxImage3']);
+        }
+        s.nextShader=item;
+        return 1;
+    }catch(error){
+        if(item)gl.deleteProgram(item.handle);
+        cache.set(key,null);
+        console.warn('GLSLES300 '+name+': '+error.message);
+        return -1;
+    }
+}
+export function pushShader(s,bounded,x,y,w,h,budget){
+    const m=s.state.matrix,viewport=s.target?.rect??[0,0,s.width,s.height];
+    const b=bounded?intersect(viewport,bounds(m,x,y,w,h)):viewport;
+    const rect=[Math.floor(b[0]),Math.floor(b[1]),Math.ceil(b[2]),Math.ceil(b[3])];
+    pushLayer(s,'effect',{shader:s.nextShader,images:[]},rect,budget);
+    s.nextShader=null;
+    return [...m,rect[0],rect[1],s.target.texture.h];
+}
+export function setShaderData(s,values){
+    topLayer(s,'effect').filter.data=new Float32Array(values);
+}
+const premultipliedInputs=new WeakMap();
+export function setShaderImage(s,token,pixels,w,h){
+    let input=premultipliedInputs.get(token);
+    if(!input){
+        token.pixels??=new Uint8Array(packetBytes(pixels));
+        token.w=w;token.h=h;
+        const rgba=token.pixels.slice();
+        for(let i=0;i<rgba.length;i+=4)
+            for(let k=i;k<i+3;k++)rgba[k]=Math.round(rgba[k]*rgba[i+3]/255);
+        input={pixels:rgba,w,h};premultipliedInputs.set(token,input);
+    }
+    topLayer(s,'effect').filter.images.push(input);
+}
+function shaderPass(s,source,destination,filter){
+    const d=s.d,gl=d.gl,{handle,uniform:u}=filter.shader;
+    const inputs=new Map();
+    try{
+        // Pin these images while uploading the remaining samplers.
+        for(const image of filter.images)if(!inputs.has(image)){
+            inputs.set(image,imageTexture(s,image,null,image.w,image.h));
+            d.images.delete(image);
+        }
+        ensureFilterVertices(d);
+        gl.bindFramebuffer(gl.FRAMEBUFFER,destination.framebuffer);
+        gl.viewport(0,0,destination.texture.w,destination.texture.h);
+        gl.disable(gl.BLEND);gl.useProgram(handle);gl.bindVertexArray(d.filterVao);
+        gl.uniform4fv(u['mxData[0]'],filter.data);
+        for(let i=0;i<=filter.images.length;i++){
+            gl.activeTexture(gl.TEXTURE0+i);
+            gl.bindTexture(gl.TEXTURE_2D,i?inputs.get(filter.images[i-1]).handle:source.texture.handle);
+            gl.uniform1i(u['mxImage'+i],i);
+        }
+        gl.drawArrays(gl.TRIANGLES,0,6);stats.drawCalls++;
+    }finally{
+        for(const [image,t] of inputs)touchImage(d,image,t);
+        gl.activeTexture(gl.TEXTURE0);gl.enable(gl.BLEND);
+    }
 }
 function filterPass(s,source,destination,sigma,horizontal,shadow=null,filter=null){
     const d=s.d,gl=d.gl,matrix=filter?.values.length===20,{handle,uniform:u}=filterProgram(d,filter?(matrix?'matrix':'table'):'blur');
@@ -683,7 +769,8 @@ function filterPass(s,source,destination,sigma,horizontal,shadow=null,filter=nul
 }
 export function popRasterEffect(s){const entry=topLayer(s,'effect');flush(s);s.layers.pop();const d=s.d,effect=entry.filter,prevMask=s.state.mask;let first,second,maskRetired=false;
     try{second=target(d,entry.target.rect);
-        if(effect.values)filterPass(s,entry.target,second,0,false,null,effect);
+        if(effect.shader)shaderPass(s,entry.target,second,effect);
+        else if(effect.values)filterPass(s,entry.target,second,0,false,null,effect);
         else {first=target(d,entry.target.rect);const passes=Math.max(1,Math.ceil(effect.sigma*effect.sigma/1024)),sigma=effect.sigma/Math.sqrt(passes);let source=entry.target;
         for(let i=0;i<passes;i++){filterPass(s,source,first,sigma,true);filterPass(s,first,second,sigma,false,i===passes-1&&effect.color?effect:null);source=second;}}
         s.target=entry.parent;s.state=entry.state;d.mask=null;maskRetired=true;retireMask(s,prevMask);bind(s);composite(s,second);if(effect.color)composite(s,entry.target);
@@ -704,6 +791,7 @@ function disposeDevice(d,abandoned=false){
     for(const t of [...d.resources])releaseTexture(d,t);d.images.clear();d.runs.clear();d.paths.clear();d.pathById.clear();d.atlases=[];
     if(!abandoned){
       for(const name of ['program','gradientProgram','stencilProgram','projectionProgram'])if(d[name])gl.deleteProgram(d[name]);
+      if(d.shaderPrograms)for(const item of d.shaderPrograms.values())if(item)gl.deleteProgram(item.handle);
       for(const item of Object.values(d.filters))gl.deleteProgram(item.handle);
       for(const name of ['buffer','stencilBuffer','filterBuffer','projectionBuffer'])if(d[name])gl.deleteBuffer(d[name]);
       for(const name of ['vao','stencilVao','filterVao','projectionVao'])if(d[name])gl.deleteVertexArray(d[name]);
@@ -821,7 +909,7 @@ export function popCachedLayer(s,retain=true){
     const e=topLayer(s,'cache');flush(s);s.layers.pop();const prevMask=s.state.mask;s.target=e.parent;s.state=e.state;s.d.mask=null;retireMask(s,prevMask);bind(s);
     try{drawCached(s,e);}
     catch(error){destroyTarget(s.d,e.target);throw error;}
-    if(!retain){destroyTarget(s.d,e.target);return;}
+    if(!retain||e.pendingShader){destroyTarget(s.d,e.target);return;}
     const old=cachedLayers.get(e.id);if(old&&old.target!==e.target)destroyTarget(old.d,old.target);
     cachedLayers.set(e.id,{d:s.d,target:e.target,epoch:e.epoch,slot:e.slot,x:e.x,y:e.y,w:e.w,h:e.h,sx:e.sx,sy:e.sy,pw:e.pw,ph:e.ph});
 }

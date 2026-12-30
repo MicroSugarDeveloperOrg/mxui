@@ -33,6 +33,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)MetalDrawingFrame.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)MetalDrawingSession.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)MetalDrawingSession.Effects.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MetalDrawingSession.Shaders.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)MetalDrawingSession.Projection.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)MetalDrawingSession.BlendLayer.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)MetalDrawingSession.CachedLayer.cs" />

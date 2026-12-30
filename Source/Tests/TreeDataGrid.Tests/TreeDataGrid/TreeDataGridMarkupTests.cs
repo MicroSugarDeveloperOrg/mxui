@@ -17,34 +17,63 @@ public sealed class TreeDataGridMarkupTests
         }
         public class Row:INotifyPropertyChanged {
           public string Name{get;set;}="row";public ObservableCollection<Row> Children{get;}=new(){ };
+          public string Label { get; init; } = "initial";
           public bool HasChildren=>Children.Count>0;
           private bool _expanded;public bool Expanded{get=>_expanded;set{_expanded=value;PropertyChanged?.Invoke(this,new(nameof(Expanded)));}}
           public event PropertyChangedEventHandler? PropertyChanged;
         }
         """;
-    private static System.Reflection.Assembly Compile(string xaml)
+    private static (int Code, string Generated, string Errors) CompileMarkup(string xaml, out string[] references)
     {
         var root = Path.Combine(Path.GetTempPath(), "mxui-tree-markup-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(root);
         try
         {
-            var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator).Concat(new[] { typeof(DrawingTreeDataGrid).Assembly.Location, typeof(DrawingPanel).Assembly.Location, typeof(MicroSugar.Mxui.BindableObject).Assembly.Location }).Distinct().ToArray();
+            references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator).Concat(new[] { typeof(DrawingTreeDataGrid).Assembly.Location, typeof(DrawingPanel).Assembly.Location, typeof(MicroSugar.Mxui.BindableObject).Assembly.Location }).Distinct().ToArray();
             var model = Path.Combine(root, "Model.cs");
             File.WriteAllText(model, Models);
             var context = Path.Combine(root, "types.txt");
             File.WriteAllLines(context, references.Select(path => "R|" + path).Append("S|" + model));
-            var result = BuiltInCompilerMetadataContractTests.Compile(xaml, discoveryContext: context);
-            Assert.AreEqual(0, result.Code, result.Errors);
-            var compilation = CSharpCompilation.Create("TreeMarkup" + Guid.NewGuid().ToString("N"), new[] { CSharpSyntaxTree.ParseText(Models), CSharpSyntaxTree.ParseText(result.Generated) }, references.Select(path => MetadataReference.CreateFromFile(path)), new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
-            using var bytes = new MemoryStream();
-            var emitted = compilation.Emit(bytes);
-            Assert.IsTrue(emitted.Success, string.Join("\n", emitted.Diagnostics));
-            return System.Reflection.Assembly.Load(bytes.ToArray());
+            return BuiltInCompilerMetadataContractTests.Compile(xaml, discoveryContext: context);
         }
         finally
         {
             Directory.Delete(root, true);
         }
+    }
+
+    private static System.Reflection.Assembly Compile(string xaml)
+    {
+        var result = CompileMarkup(xaml, out var references);
+        Assert.AreEqual(0, result.Code, result.Errors);
+        var compilation = CSharpCompilation.Create("TreeMarkup" + Guid.NewGuid().ToString("N"), new[] { CSharpSyntaxTree.ParseText(Models), CSharpSyntaxTree.ParseText(result.Generated) }, references.Select(path => MetadataReference.CreateFromFile(path)), new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+        using var bytes = new MemoryStream();
+        var emitted = compilation.Emit(bytes);
+        Assert.IsTrue(emitted.Success, string.Join("\n", emitted.Diagnostics));
+        return System.Reflection.Assembly.Load(bytes.ToArray());
+    }
+
+    [TestMethod]
+    [DataRow("")]
+    [DataRow(", Mode=OneWay")]
+    [DataRow(", Mode=TwoWay")]
+    [DataRow(", Mode=OneWayToSource")]
+    public void InitOnlyTreeColumnRejectsOnlyExplicitWrites(string mode)
+    {
+        var markup = $$"""
+            <DrawingTreeDataGrid xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:m="using:TreeMarkup" x:DataType="m:Model" ItemsSource="{Binding Items}">
+              <DrawingTreeDataGridTextColumn Binding="{Binding Label{{mode}}}"/>
+            </DrawingTreeDataGrid>
+            """;
+        if (mode is "" or ", Mode=OneWay")
+        {
+            Compile(markup);
+            return;
+        }
+        var result = CompileMarkup(markup, out _);
+        Assert.AreNotEqual(0, result.Code);
+        StringAssert.Contains(result.Errors, "Binding path 'Label' requires a public setter.");
+        StringAssert.Contains(result.Errors, "Input.mxaml(2,");
     }
 
     [TestMethod]

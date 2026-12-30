@@ -10,7 +10,7 @@ public sealed partial class LanguageFeatures(LanguageWorkspace workspace)
     private CSharpModel Model=>_activeModel??workspace.ProjectModel;
     private void Context(TextDocument document){_activeDocument=document;_activeModel=workspace.ModelFor(document);}
     private IEnumerable<TextDocument> ScopedDocuments(TextDocument document)
-    {var scope=workspace.Scope(document);return workspace.Documents().Where(d=>d.Uri==document.Uri||scope.Error is null&&scope.ContainsPath(d.Uri));}
+    {var scope=workspace.Scope(document);return workspace.Documents().Where(d=>DocumentUris.Instance.Equals(d.Uri, document.Uri)||scope.Error is null&&scope.ContainsPath(d.Uri));}
     private static readonly string[] Structural = ["Binding", "MultiBinding", "ResourceDictionary", "Styles", "Style", "ControlTheme", "ControlTemplate", "DataTemplate", "TreeDataTemplate", "ItemsPanelTemplate", "Setter", "StyleInclude", "ResourceInclude", "SolidColorBrush", "Color", "String", "Double"];
     private static readonly string[] Markups = ["Binding", "DynamicResource", "StaticResource", "TemplateBinding", "RelativeSource", "x:Type", "x:Static", "x:Null", "OnPlatform", "OnIdiom", "OnInteraction", "OnWidth"];
     public JsonObject Complete(TextDocument document, Position position, bool visualStudio = false)
@@ -209,10 +209,10 @@ public sealed partial class LanguageFeatures(LanguageWorkspace workspace)
         var symbol = Symbol(workspace.Analyze(document), document.Offset(position), document.Text);
         if (symbol is null) return references ? [] : ClrDefinition(document, position);
         var result = new JsonArray();
-        foreach (var file in ScopedDocuments(document).Where(d => d.Uri != document.Uri).Prepend(document)
-            .OrderBy(d => d.Uri == document.Uri ? 0 : 1).ThenBy(d => d.Uri, StringComparer.Ordinal))
+        foreach (var file in ScopedDocuments(document).Where(d => !DocumentUris.Instance.Equals(d.Uri, document.Uri)).Prepend(document)
+            .OrderBy(d => DocumentUris.Instance.Equals(d.Uri, document.Uri) ? 0 : 1).ThenBy(d => d.Uri, StringComparer.Ordinal))
         {
-            if (symbol.Value.Kind == "element" && file.Uri != document.Uri) continue;
+            if (symbol.Value.Kind == "element" && !DocumentUris.Instance.Equals(file.Uri, document.Uri)) continue;
             var analysis = workspace.Analyze(file);
             if (!references || includeDeclarations)
                 foreach (var item in analysis.Declarations.Where(d => d.Kind == symbol.Value.Kind && d.Name == symbol.Value.Name && (d.Kind != "element" || NameScope(workspace.Analyze(file),d.Start)==NameScope(workspace.Analyze(document),document.Offset(position)))).Take(1000 - result.Count))
@@ -338,8 +338,26 @@ public sealed partial class LanguageFeatures(LanguageWorkspace workspace)
         "name", d.Name, "kind", d.Kind == "rule" ? 5 : 13, "location", Json.Object("uri", document.Uri, "range", document.Range(d.Start, d.Length).ToJson()))));
     public JsonArray Folds(TextDocument document) => Json.Array(workspace.Analyze(document).Folds.Select(f => (Start: document.At(f.Start), End: document.At(Math.Max(f.Start, f.End - 1))))
         .Where(f => f.End.Line > f.Start.Line).Select(f => (JsonNode)Json.Object("startLine", f.Start.Line, "startCharacter", f.Start.Character, "endLine", f.End.Line, "endCharacter", f.End.Character)));
+    private static JsonArray CheckShader(TextDocument document)
+    {
+        var name = Uri.TryCreate(document.Uri, UriKind.Absolute, out var uri) && uri.IsFile
+            ? Path.GetFileNameWithoutExtension(DocumentUris.LocalPath(uri)) : null;
+        if (MxuiShaderCompiler.TryCompile(document.Text, name, null, out _, out var error))
+            return new JsonArray();
+
+        // The compiler normalizes newlines. Resolve its line/column against the
+        // original snapshot, keeping UTF-16 pairs intact and allowing EOF.
+        var start = document.Offset(new Position(error.Line - 1, error.Column - 1));
+        var text = document.Text;
+        var length = start == text.Length || text[start] is '\r' or '\n' ? 0 :
+            char.IsSurrogatePair(text, start) ? 2 : 1;
+        return new JsonArray(Json.Object("range", document.Range(start, length).ToJson(),
+            "severity", 1, "code", error.Code, "source", "Mxui", "message", error.Message));
+    }
+
     public JsonArray Diagnostics(TextDocument document)
     {
+        if (document.IsShader) return (document.ShaderDiagnostics ??= CheckShader(document)).DeepClone().AsArray();
         Context(document);
         var result = Json.Array(workspace.Analyze(document).Issues.Concat(BindingChecks(document).Select(c=>c.Issue)).Select(i => (JsonNode)Json.Object("range", document.Range(i.Start, i.Length).ToJson(),
             "severity", i.Severity, "code", i.Code, "source", "Mxui", "message", i.Message)));

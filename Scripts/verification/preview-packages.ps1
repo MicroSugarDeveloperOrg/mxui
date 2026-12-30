@@ -1,4 +1,5 @@
 #requires -Version 7.2
+. "$PSScriptRoot/package-paths.ps1"
 function Get-PreviewExtensionsVersion($Release) {
     return $Release.extensionsVersion ?? $Release.packageVersion
 }
@@ -51,6 +52,20 @@ function Write-PreviewPublishedPackages([string]$ReleaseDirectory, [string]$Path
             }
             $writer.WriteEndElement()
         }
+        $writer.WriteEndElement()
+    } finally { $writer.Dispose() }
+    # Ship only the selected batch in Mxui.Core. Extension and independently
+    # pinned runtime packages are deliberately absent from this check.
+    $batch = $releases[$RequiredVersion].versions
+    $values = foreach ($id in $batch.Keys) { "$id/$($batch[$id])" }
+    $writer = [Xml.XmlWriter]::Create("$Path.core.props", $settings)
+    try {
+        $writer.WriteStartElement('Project')
+        $writer.WriteStartElement('PropertyGroup')
+        $writer.WriteElementString('_MxuiCoreRelease', $RequiredVersion)
+        $writer.WriteElementString('_MxuiFoundationNames', ';' + ($batch.Keys -join ';') + ';')
+        $writer.WriteElementString('_MxuiFoundationVersions', ';' + ($values -join ';') + ';')
+        $writer.WriteEndElement()
         $writer.WriteEndElement()
     } finally { $writer.Dispose() }
 }
@@ -332,6 +347,9 @@ function Test-PreviewPackageSet([string]$Feed, [string]$Version, [string[]]$Expe
             if ($entry.producer -in $cells -and $entry.producer -ne $ProducerCell) { $externalIds[$entry.id] = $true }
         }
     }
+    foreach ($archive in Get-ChildItem -LiteralPath $Feed -File | Where-Object Extension -In '.nupkg','.snupkg') {
+        Assert-PackagePaths $archive.FullName
+    }
     $packages = @(Get-ChildItem -LiteralPath $Feed -Filter '*.nupkg' | ForEach-Object { Read-PreviewPackage $_.FullName })
     $ids = @{}
     foreach ($package in $packages) {
@@ -367,7 +385,7 @@ function Test-PreviewPackageSet([string]$Feed, [string]$Version, [string[]]$Expe
     foreach ($tool in @{
         'Mxui.Sdk'=@('Sdk/Sdk.props','Sdk/Sdk.targets','tools/net10.0/Mxui.Wasm.Launcher.dll','tools/net10.0/Mxui.Wasm.Launcher.deps.json','tools/net10.0/Mxui.Wasm.Launcher.runtimeconfig.json');
         'MicroSugar.Mxui.Templates'=@('content/singleproject/MxuiSingleProject.csproj','content/app/Directory.Build.props','content/app/MxuiProject.HarmonyOS/MxuiProject.HarmonyOS.csproj');
-        'MicroSugar.Mxui.Drawing.Style.Compiler'=@('buildTransitive/MicroSugar.Mxui.Drawing.Style.Compiler.targets','buildTransitive/MicroSugar.Mxui.Drawing.Style.Compiler.props','buildTransitive/Mxui.Drawing.Style.targets','buildTransitive/Mxui.Drawing.Style.props','buildTransitive/Mxui.Drawing.Style.DefaultItems.targets','buildTransitive/Tasks/MxuiReadMarkupClasses.cs','tools/net10.0/any/Microsoft.CodeAnalysis.dll','tools/net10.0/any/Microsoft.CodeAnalysis.CSharp.dll','tools/net10.0/any/Mxui.Drawing.Css.Compiler.dll','tools/net10.0/any/Mxui.Drawing.Css.Compiler.deps.json','tools/net10.0/any/Mxui.Drawing.Css.Compiler.runtimeconfig.json','licenses/Roslyn/Roslyn-LICENSE.txt')
+        'MicroSugar.Mxui.Drawing.Style.Compiler'=@('buildTransitive/MicroSugar.Mxui.Drawing.Style.Compiler.targets','buildTransitive/MicroSugar.Mxui.Drawing.Style.Compiler.props','buildTransitive/Mxui.Drawing.Style.targets','buildTransitive/Mxui.Drawing.Style.props','buildTransitive/Mxui.Drawing.Style.DefaultItems.targets','buildTransitive/Tasks/MxuiReadMarkupClasses.cs','buildTransitive/ShaderEffects.targets','buildTransitive/Tasks/MxuiCompileShader.cs','tools/net10.0/any/Microsoft.CodeAnalysis.dll','tools/net10.0/any/Microsoft.CodeAnalysis.CSharp.dll','tools/net10.0/any/Mxui.Drawing.Css.Compiler.dll','tools/net10.0/any/Mxui.Drawing.Css.Compiler.deps.json','tools/net10.0/any/Mxui.Drawing.Css.Compiler.runtimeconfig.json','licenses/Roslyn/Roslyn-LICENSE.txt')
     }.GetEnumerator()) {
         if (!$ids.ContainsKey($tool.Key)) { continue }
         foreach ($file in $tool.Value) { if ($file -notin $ids[$tool.Key].files) { throw "Missing tool payload: $($tool.Key) $file" } }

@@ -13,6 +13,7 @@ namespace MicroSugar.Mxui.WinForms.Render.Tests;
 public class DrawingAccessibilityTests
 {
     [TestMethod, TestCategory("Foreground")]
+    [DoNotParallelize]
     public void UiaPointQueryRejectsGeometryClipHole()
     {
         Exception? failure = null;
@@ -22,7 +23,12 @@ public class DrawingAccessibilityTests
         {
             try
             {
-                using var form = new Form { Width = 300, Height = 230 };
+                // AutomationElement.FromPoint queries the desktop, including unrelated windows.
+                using var form = new PointQueryForm
+                {
+                    Width = 300, Height = 230, StartPosition = FormStartPosition.CenterScreen,
+                    TopMost = true, ShowInTaskbar = false
+                };
                 using var scene = new DrawingScene();
                 using var panel = new DrawingPanel { Clip = MicroSugar.Mxui.Rendering.DrawingGeometry.Parse("F0 M0 0H100V100H0Z M30 30H70V70H30Z") };
                 using var button = new DrawingButton { Width = 100, Height = 100, AutomationName = "Clipped button" };
@@ -31,6 +37,8 @@ public class DrawingAccessibilityTests
                 panel.Arrange(new Rect(0, 0, 100, 100)); button.Arrange(new Rect(0, 0, 100, 100));
                 form.Shown += (_, _) =>
                 {
+                    // Raise the shown window without activation, then verify the exact query points below.
+                    MicroSugar.Mxui.ContractTests.WindowsCompositionHandoverTests.BringToFront(form);
                     form.Refresh(); var control = form.Controls[0]; var scale = control.DeviceDpi / 96d;
                     ready.TrySetResult((form, control.Handle,
                         control.PointToScreen(new System.Drawing.Point((int)(10 * scale), (int)(10 * scale))),
@@ -45,6 +53,8 @@ public class DrawingAccessibilityTests
         try
         {
             var root = AutomationElement.FromHandle(handle);
+            Assert.AreEqual(handle, WindowFromPoint(inside), "The button test point is covered.");
+            Assert.AreEqual(handle, WindowFromPoint(hole), "The clip hole test point is covered.");
             Assert.AreEqual("Clipped button", AutomationElement.FromPoint(new System.Windows.Point(inside.X, inside.Y)).Current.Name);
             Assert.AreEqual(root, AutomationElement.FromPoint(new System.Windows.Point(hole.X, hole.Y)));
         }
@@ -143,9 +153,15 @@ public class DrawingAccessibilityTests
         Assert.AreEqual(native, accessible.Parent);
         Assert.IsTrue((accessible.State & AccessibleStates.Focusable) != 0);
         Assert.IsFalse((accessible.State & AccessibleStates.Unavailable) != 0);
-        Assert.AreEqual(60, accessible.Bounds.Width);
-        Assert.AreEqual(24, accessible.Bounds.Height);
-        Assert.AreEqual(container.Controls[0].RectangleToScreen(new System.Drawing.Rectangle(14, 8, 60, 24)), accessible.Bounds);
+        // Accessibility exposes enclosing screen pixels, including fractional edges.
+        var view = container.Controls[0];
+        var scale = view.DeviceDpi / 96d;
+        var expected = System.Drawing.Rectangle.FromLTRB(
+            (int)Math.Floor(14 * scale), (int)Math.Floor(8 * scale),
+            (int)Math.Ceiling(74 * scale), (int)Math.Ceiling(32 * scale));
+        Assert.AreEqual(expected.Width, accessible.Bounds.Width);
+        Assert.AreEqual(expected.Height, accessible.Bounds.Height);
+        Assert.AreEqual(view.RectangleToScreen(expected), accessible.Bounds);
         accessible.DoDefaultAction(); Assert.AreEqual(1, clicks);
 
         button.AutomationName = "Save document";
@@ -305,6 +321,14 @@ public class DrawingAccessibilityTests
             if (failure is not null) ExceptionDispatchInfo.Capture(failure).Throw();
         }
     }
+
+    private sealed class PointQueryForm : Form
+    {
+        protected override bool ShowWithoutActivation => true;
+    }
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern nint WindowFromPoint(System.Drawing.Point point);
 
     private static void Sta(Action action)
     {

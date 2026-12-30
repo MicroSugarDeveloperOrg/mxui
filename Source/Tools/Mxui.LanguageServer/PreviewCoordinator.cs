@@ -35,8 +35,8 @@ internal sealed class PreviewCoordinator(LanguageWorkspace workspace) : IAsyncDi
             await _serial.WaitAsync(request.Token); entered = true; _rendered = false;
             JsonObject snapshot;bool native;string? nativeRoot=null;string? nativeFile=null;Dictionary<string,string>? buffers=null;
             native = designerSnapshot is not null;
-            if (designerSnapshot is null) lock(workspace.SyncRoot){var uri=new Uri(options["uri"]!.GetValue<string>());var file=uri.LocalPath;var source=workspace.OpenDocuments.TryGetValue(uri.AbsoluteUri,out var opened)?opened.Text:File.ReadAllText(file);native=file.EndsWith(".mxaml",StringComparison.OrdinalIgnoreCase)&&DesignDocumentContext.Native(source);
-                if(native){nativeFile=Path.GetFullPath(file);nativeRoot=workspace.Roots.Where(r=>Inside(r,nativeFile)).OrderByDescending(r=>r.Length).FirstOrDefault()??throw new ArgumentException("Native preview source must be inside its workspace.");buffers=workspace.OpenDocuments.Values.Where(d=>new Uri(d.Uri).IsFile).ToDictionary(d=>Path.GetFullPath(new Uri(d.Uri).LocalPath),d=>d.Text,StringComparer.OrdinalIgnoreCase);}}
+            if (designerSnapshot is null) lock(workspace.SyncRoot){var uri=new Uri(options["uri"]!.GetValue<string>());var file=DocumentUris.LocalPath(uri);var source=workspace.OpenDocuments.TryGetValue(uri.AbsoluteUri,out var opened)?opened.Text:File.ReadAllText(file);native=file.EndsWith(".mxaml",StringComparison.OrdinalIgnoreCase)&&DesignDocumentContext.Native(source);
+                if(native){nativeFile=Path.GetFullPath(file);nativeRoot=workspace.Roots.Where(r=>Inside(r,nativeFile)).OrderByDescending(r=>r.Length).FirstOrDefault()??throw new ArgumentException("Native preview source must be inside its workspace.");buffers=workspace.OpenMarkupDocuments.Where(d=>new Uri(d.Uri).IsFile).ToDictionary(d=>DocumentUris.LocalPath(new Uri(d.Uri)),d=>d.Text,StringComparer.OrdinalIgnoreCase);}}
             if(native){snapshot=designerSnapshot??await DesignDocumentContext.SnapshotAsync(nativeRoot!,nativeFile!,buffers,request.Token);snapshot["theme"]=options["theme"]?.DeepClone()??JsonValue.Create("light");}
             else {lock(workspace.SyncRoot)snapshot=Snapshot(options);}
             await DrainAsync(request.Token);
@@ -98,7 +98,7 @@ internal sealed class PreviewCoordinator(LanguageWorkspace workspace) : IAsyncDi
     private JsonObject Snapshot(JsonObject options)
     {
         var uri = new Uri(options["uri"]!.GetValue<string>()); if (!uri.IsFile) throw new ArgumentException("Save the preview document inside the workspace first.");
-        var path = Path.GetFullPath(uri.LocalPath); var root = workspace.Roots.Where(r => Inside(r, path)).OrderByDescending(r => r.Length).FirstOrDefault() ?? throw new ArgumentException("Preview source must be inside the workspace.");
+        var path = DocumentUris.LocalPath(uri); var root = workspace.Roots.Where(r => Inside(r, path)).OrderByDescending(r => r.Length).FirstOrDefault() ?? throw new ArgumentException("Preview source must be inside the workspace.");
         if (Path.GetExtension(path).ToLowerInvariant() is not (".mxaml" or ".mxcss")) throw new ArgumentException("Preview accepts .mxaml / .mxcss.");
         var files = new JsonObject(); var pending = new Queue<string>(); pending.Enqueue(path); var characters = 0;
         string Read(string file)

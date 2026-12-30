@@ -5,7 +5,7 @@ protected override MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.GTK.R
 public MicroSugar.Mxui.GTK.Rendering.GtkDrawingSnapshotBackend.GtkDrawingSnapshotBackend([long maximumPixelBytes = 268435456])
 public MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.GtkRenderSurfaceHost()
 public MicroSugar.Mxui.IPlatformView! MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.PlatformView { get; }
-public MicroSugar.Mxui.Rendering.DrawingRasterEffectStatistics! MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.EffectStatistics { get; }
+public MicroSugar.Mxui.Rendering.DrawingRasterEffectStatistics MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.EffectStatistics { get; }
 public MicroSugar.Mxui.Rendering.IDrawingSession! MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.BeginDraw()
 public MicroSugar.Mxui.Rendering.IRenderSurface! MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.Surface { get; }
 public MicroSugar.Mxui.Rendering.RenderSurfaceInfo! MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.Info { get; }
@@ -28,12 +28,12 @@ public sealed class MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost implement
 public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.GTK.Rendering.GTKRenderBuilderExtensions.UseRender(this MicroSugar.Mxui.ApplicationBuilder! builder)
 public static class MicroSugar.Mxui.GTK.Rendering.GTKRenderBuilderExtensions
 public static class MicroSugar.Mxui.GTK.Rendering.GtkPrintDrawingTarget
-public static void MicroSugar.Mxui.GTK.Rendering.GtkPrintDrawingTarget.Draw(nint cairo, MicroSugar.Mxui.Size! size, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! paint)
+public static void MicroSugar.Mxui.GTK.Rendering.GtkPrintDrawingTarget.Draw(nint cairo, MicroSugar.Mxui.Size size, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! paint)
 public string! MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.FrameClock { get; }
 public void MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.CancelFrame()
 public void MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.Dispose()
 public void MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.RequestFrame()
-public void MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.SetCursor(MicroSugar.Mxui.Input.CursorShape! shape)
-public void MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.SetDamage(MicroSugar.Mxui.Rect!? logicalBounds)
-public void MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.SetFrame(MicroSugar.Mxui.Rect! rect)
+public void MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.SetCursor(MicroSugar.Mxui.Input.CursorShape shape)
+public void MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.SetDamage(MicroSugar.Mxui.Rect? logicalBounds)
+public void MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.SetFrame(MicroSugar.Mxui.Rect rect)
 public void MicroSugar.Mxui.GTK.Rendering.GtkRenderSurfaceHost.SetSemanticRoot(MicroSugar.Mxui.Rendering.IDrawingContent? content)

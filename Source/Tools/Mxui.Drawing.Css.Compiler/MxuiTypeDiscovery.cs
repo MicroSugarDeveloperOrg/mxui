@@ -932,6 +932,11 @@ public sealed partial class MxuiTypeDiscovery
         Table("untypedProperties")[Full(type) + "." + member.Name] =
             UntypedMessage($"Property '{member.Name}' on '{type.Name}'", field, field.ContainingType, member.Type);
     }
+    // Converter and transition properties are assigned in object initializers.
+    // Controls and binding sources are written after construction, even for required members.
+    private static bool CanWriteAfterConstruction(IPropertySymbol? property) =>
+        property?.SetMethod is { DeclaredAccessibility: Accessibility.Public, IsInitOnly: false };
+
     private void Drawing(INamedTypeSymbol type)
     {
         // One member walk per type: fields and the property behind each are looked up, not re-enumerated per field.
@@ -949,7 +954,7 @@ public sealed partial class MxuiTypeDiscovery
             var name = field.Name[..^8];
             var member = propertiesByName.GetValueOrDefault(name);
             if (member?.GetMethod?.DeclaredAccessibility != Accessibility.Public) continue;
-            var readOnly = member.SetMethod?.DeclaredAccessibility != Accessibility.Public;
+            var readOnly = !CanWriteAfterConstruction(member);
             var alias = Regex.Replace(name, "([a-z])([A-Z])", "$1-$2").ToLowerInvariant();
             foreach (var key in new[] { name, alias }.Distinct(StringComparer.Ordinal))
             {
@@ -1043,7 +1048,7 @@ public sealed partial class MxuiTypeDiscovery
             {
                 if (body["collections"] is not JsonObject slots) body["collections"] = slots = new JsonObject();
                 slots[member.Name] = new JsonObject { ["member"] = member.Name, ["kind"] = element.GetValue<string>(),
-                    ["collectionType"] = Full(member.Type), ["assign"] = member.SetMethod?.DeclaredAccessibility == Accessibility.Public };
+                    ["collectionType"] = Full(member.Type), ["assign"] = CanWriteAfterConstruction(member) };
             }
         // Element collections other than the content property (CommandBar.SecondaryCommands, …): property elements
         // whose children are compiled as elements and added in order.
@@ -1066,14 +1071,14 @@ public sealed partial class MxuiTypeDiscovery
             if (field is not null) body["contentProperty"] = Full(field.ContainingType) + "." + field.Name;
             else
             {
-                if (slot?.SetMethod?.DeclaredAccessibility != Accessibility.Public) throw new FormatException($"Content property '{Full(type)}.{content}' needs a public setter.");
+                if (!CanWriteAfterConstruction(slot)) throw new FormatException($"Content property '{Full(type)}.{content}' needs a public setter.");
                 body["clrContent"] = true;
             }
             body["contentNullable"] = Nullable(slot!.Type);
             body["contentPropertyName"] = content;
         }
         foreach (var member in Members(type).OfType<IPropertySymbol>().Where(member => !member.IsStatic && !member.IsIndexer &&
-            member.Name != content && member.SetMethod?.DeclaredAccessibility == Accessibility.Public &&
+            member.Name != content && CanWriteAfterConstruction(member) &&
             member.Type is INamedTypeSymbol element && (Is(element, "MicroSugar.Mxui.DrawControls.IDrawingElement") ||
                 element.AllInterfaces.Any(iface => Is(iface, "MicroSugar.Mxui.DrawControls.IDrawingElement")))))
         {
@@ -1085,7 +1090,7 @@ public sealed partial class MxuiTypeDiscovery
         var bindableNames = new HashSet<string>(allowed, StringComparer.Ordinal);
         foreach (var member in Members(type).OfType<IPropertySymbol>().Where(member => !member.IsStatic && !member.IsIndexer &&
             member.Name != content && !bindableNames.Contains(member.Name) &&
-            member.SetMethod?.DeclaredAccessibility == Accessibility.Public && member.GetMethod?.DeclaredAccessibility == Accessibility.Public &&
+            CanWriteAfterConstruction(member) && member.GetMethod?.DeclaredAccessibility == Accessibility.Public &&
             member.GetAttributes().All(attribute => attribute.AttributeClass?.Name != "ObsoleteAttribute")))
         {
             if (Kind(member.Type) is not { } clrKind || clrKind is not (DrawingCssValueKind.String or DrawingCssValueKind.Double or DrawingCssValueKind.Integer or
@@ -1095,7 +1100,7 @@ public sealed partial class MxuiTypeDiscovery
         }
         // object-typed slots (Header, Pane, …) accept an element written as a property element.
         foreach (var member in Members(type).OfType<IPropertySymbol>().Where(member => !member.IsStatic && !member.IsIndexer &&
-            member.Name != content && member.SetMethod?.DeclaredAccessibility == Accessibility.Public &&
+            member.Name != content && CanWriteAfterConstruction(member) &&
             member.Type.SpecialType == SpecialType.System_Object))
         {
             if (body["objectProperties"] is not JsonObject slots) body["objectProperties"] = slots = new JsonObject();
@@ -1146,7 +1151,7 @@ public sealed partial class MxuiTypeDiscovery
         var properties = new JsonObject();
         var nullableProperties = new JsonArray();
         var fields = new JsonObject();
-        foreach (var property in Members(type).OfType<IPropertySymbol>().Where(property => !property.IsStatic && !property.IsIndexer && property.SetMethod?.DeclaredAccessibility == Accessibility.Public))
+        foreach (var property in Members(type).OfType<IPropertySymbol>().Where(property => !property.IsStatic && !property.IsIndexer && CanWriteAfterConstruction(property)))
             if (BindingKind(property.Type) is { } kind && DrawingCssCompiler.IsBindingKind(kind))
             {
                 properties[property.Name] = kind.ToString();
@@ -1277,7 +1282,8 @@ public sealed partial class MxuiTypeDiscovery
             var propertyMetadata = configured?["properties"]?[targetName] ?? catalog["properties"]?[targetName];
             var defaultMode = (control is not null ? propertyMetadata?["ownerBindingModes"]?[Full(control)]?.GetValue<string>() : null)
                 ?? propertyMetadata?["defaultBindingMode"]?.GetValue<string>();
-            if (!isTemplateBinding && element.Name.LocalName != "Setter" && !binding.HasExplicitMode && defaultMode is not null and not "OneWay")
+            var useDefaultMode = !isTemplateBinding && element.Name.LocalName != "Setter" && !binding.HasExplicitMode && defaultMode is not null and not "OneWay";
+            if (useDefaultMode)
             {
                 expressionText = expressionText[..^1] + ", Mode=" + defaultMode + "}";
                 binding = DrawingXamlObjectCompiler.ParseBindingExpression(expressionText);
@@ -1419,7 +1425,7 @@ public sealed partial class MxuiTypeDiscovery
                         if (step.IsIndexer || current is ITypeParameterSymbol ||
                             property.ContainingType.TypeKind == TypeKind.Interface && current.TypeKind != TypeKind.Interface)
                             segmentOwner = property.ContainingType;
-                        resultType = property.Type; finalWritable = property.SetMethod?.DeclaredAccessibility == Accessibility.Public;
+                        resultType = property.Type; finalWritable = CanWriteAfterConstruction(property);
                     }
                     if (Unwrap(resultType).TypeKind == TypeKind.Error)
                         throw new FormatException($"Binding path '{binding.Path}' at '{part}' has the unresolved type '{Unwrap(resultType).Name}'; its assembly is missing from the compiler reference list.");
@@ -1467,7 +1473,8 @@ public sealed partial class MxuiTypeDiscovery
                 kind = discoveredKind.Value;
                 if (binding.Mode is "TwoWay" or "OneWayToSource" && !finalWritable)
                     throw DrawingXamlObjectCompiler.WithLocation(expression.Location,
-                        new FormatException($"Binding path '{binding.Path}' requires a public setter."),
+                        new FormatException($"Binding path '{binding.Path}' requires a public setter." +
+                            (useDefaultMode ? " Write Mode=OneWay to display it only." : "")),
                         "Binding", $"<{element.Name.LocalName}>.{expression.Target}", DrawingCompilerDiagnostics.Configuration);
                 var entry = new JsonObject { ["type"] = Full(bindingContext), ["property"] = property?.Name ?? "Item", ["kind"] = kind.ToString(), ["nullable"] = Nullable(resultType) };
                 if (kind == DrawingCssValueKind.Object || binding.Mode is "TwoWay" or "OneWayToSource")

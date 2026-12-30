@@ -30,6 +30,7 @@
   <Import Project="References.targets" />
   <Import Project="$(MxuiSourceRoot)/Source/Bridges/Mxui.WinUI/buildTransitive/Mxui.WinUI.targets" Condition="'$(MxuiPlatform)' == 'WinUI' and '$(MxuiSourceRoot)' != '' and '$(MxuiWinUIPublishTargetsImported)' != 'true'" />
   <Import Project="Resources.targets" />
+  <Import Project="ShaderEffects.targets" Condition="'$(_MxuiShaderEffectsImported)' != 'true'" />
   <Import Project="WasmCompilation.targets" />
   <Import Project="HarmonyOS.targets" Condition="'$(MxuiPlatform)' == 'HarmonyOS'" />
   <!-- NuGet compiler targets run inside the underlying SDK import. Filter their

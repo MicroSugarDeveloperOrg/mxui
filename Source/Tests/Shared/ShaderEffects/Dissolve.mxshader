@@ -1,0 +1,8 @@
+param float Amount = 0.5;
+image Mask;
+
+float4 Main(float2 uv)
+{
+    float4 c = Source(uv);
+    return c * smoothstep(Amount - 0.04,Amount + 0.04,Mask(uv).r);
+}

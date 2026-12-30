@@ -1,0 +1,11 @@
+param float Amount = 0.5;
+
+float4 Main(float2 uv)
+{
+    float4 c = Source(uv);
+    if (c.r < Amount)
+    {
+        return float4(0, 0, 0, c.a);
+    }
+    return c;
+}

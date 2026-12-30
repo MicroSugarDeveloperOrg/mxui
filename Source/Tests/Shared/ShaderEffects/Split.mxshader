@@ -1,0 +1,8 @@
+param float Amount = 0.5;
+
+float4 Main(float2 uv)
+{
+    float2 d = float2(Amount * 0.03,0.0);
+    float4 c = Source(uv);
+    return float4(Source(uv+d).r,c.g,Source(uv-d).b,c.a);
+}

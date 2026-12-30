@@ -4,11 +4,11 @@ System.Runtime.InteropServices.JavaScript.JSObject! MicroSugar.Mxui.Wasm.Renderi
 protected MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.~WasmRenderSurfaceHost()
 public MicroSugar.Mxui.IPlatformView! MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.PlatformView { get; }
 public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionCapabilities! MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.IndependentCapabilities { get; }
-public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionGroupGuarantees! MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.GroupGuarantees { get; }
+public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionGroupGuarantees MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.GroupGuarantees { get; }
 public MicroSugar.Mxui.Rendering.Composition.NativeCompositionLayerRegistry! MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.NativeLayers { get; }
 public MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Wasm.Rendering.WasmDrawingSnapshotBackend.Capture(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
 public MicroSugar.Mxui.Rendering.IDrawingSession! MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.BeginDraw()
-public MicroSugar.Mxui.Rendering.IIndependentCompositionLayer! MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.CreateLayer(MicroSugar.Mxui.Rect! bounds, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
+public MicroSugar.Mxui.Rendering.IIndependentCompositionLayer! MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.CreateLayer(MicroSugar.Mxui.Rect bounds, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
 public MicroSugar.Mxui.Rendering.IRenderSurface! MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.Surface { get; }
 public MicroSugar.Mxui.Rendering.RenderSurfaceInfo! MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.Info { get; }
 public MicroSugar.Mxui.Wasm.Rendering.WasmDrawingSnapshotBackend.WasmDrawingSnapshotBackend([long maximumPixelBytes = 268435456])
@@ -50,9 +50,9 @@ public void MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.CancelFrame()
 public void MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.Dispose()
 public void MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.RefreshState()
 public void MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.RequestFrame()
-public void MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.SetCursor(MicroSugar.Mxui.Input.CursorShape! shape)
-public void MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.SetDamage(MicroSugar.Mxui.Rect!? logicalBounds)
-public void MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.SetFrame(MicroSugar.Mxui.Rect! rect)
+public void MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.SetCursor(MicroSugar.Mxui.Input.CursorShape shape)
+public void MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.SetDamage(MicroSugar.Mxui.Rect? logicalBounds)
+public void MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.SetFrame(MicroSugar.Mxui.Rect rect)
 public void MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.SetSemanticRoot(MicroSugar.Mxui.Rendering.IDrawingContent? content)
 public void MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.SetTree(MicroSugar.Mxui.Rendering.Composition.IndependentCompositionTree! tree)
 public void MicroSugar.Mxui.Wasm.Rendering.WasmRenderSurfaceHost.UpdateContents(System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.Composition.IndependentCompositionContentUpdate!>! updates)

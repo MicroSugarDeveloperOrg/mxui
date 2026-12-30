@@ -4,24 +4,24 @@ forward MicroSugar.Mxui.MessageBox
 forward MicroSugar.Mxui.OpenFileDialog
 protected MicroSugar.Mxui.TrayMenuItemBase.TrayMenuItemBase()
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.Border.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.Canvas.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.Grid.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.Image.GetNaturalSize(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.Panel.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.ScrollViewer.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.StackPanel.MeasureOverride(MicroSugar.Mxui.Size constraint)
-protected override MicroSugar.Mxui.Size! MicroSugar.Mxui.Canvas.MeasureOverride(MicroSugar.Mxui.Size! constraint)
-protected override MicroSugar.Mxui.Size! MicroSugar.Mxui.Grid.MeasureOverride(MicroSugar.Mxui.Size! constraint)
-protected override MicroSugar.Mxui.Size! MicroSugar.Mxui.TextBlock.GetNaturalSize(MicroSugar.Mxui.Size! constraint)
-protected override MicroSugar.Mxui.Size! MicroSugar.Mxui.TextBox.GetNaturalSize(MicroSugar.Mxui.Size! constraint)
-protected override MicroSugar.Mxui.Size! MicroSugar.Mxui.Window.GetAvailableSize()
-protected override MicroSugar.Mxui.Size! MicroSugar.Mxui.Window.MeasureOverride(MicroSugar.Mxui.Size! constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.TextBlock.GetNaturalSize(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.TextBox.GetNaturalSize(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.Window.GetAvailableSize()
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.Window.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.Button.GetNaturalSize(MicroSugar.Mxui.Size? constraint)
 protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.Popup.MeasureOverride(MicroSugar.Mxui.Size? constraint)
 protected override bool MicroSugar.Mxui.TextBox.YieldsDefaultKey(MicroSugar.Mxui.KeyEventArgs! e)
 protected override void MicroSugar.Mxui.Border.ArrangeOverride(MicroSugar.Mxui.Size finalSize)
 protected override void MicroSugar.Mxui.Button.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.Button.OnDispose(bool disposing)
-protected override void MicroSugar.Mxui.Canvas.ArrangeOverride(MicroSugar.Mxui.Size! finalSize)
-protected override void MicroSugar.Mxui.Grid.ArrangeOverride(MicroSugar.Mxui.Size! finalSize)
+protected override void MicroSugar.Mxui.Canvas.ArrangeOverride(MicroSugar.Mxui.Size finalSize)
+protected override void MicroSugar.Mxui.Grid.ArrangeOverride(MicroSugar.Mxui.Size finalSize)
 protected override void MicroSugar.Mxui.Grid.OnDispose(bool disposing)
 protected override void MicroSugar.Mxui.Hosting.ForeignWindowHost.OnDispose(bool disposing)
 protected override void MicroSugar.Mxui.Panel.ArrangeOverride(MicroSugar.Mxui.Size finalSize)
@@ -34,7 +34,7 @@ protected override void MicroSugar.Mxui.TextBox.OnBindablePropertyValueChanged(M
 protected override void MicroSugar.Mxui.TrayIcon.OnDispose(bool disposing)
 protected override void MicroSugar.Mxui.TrayMenuItem.OnOwnerChanged(MicroSugar.Mxui.IVirtualView? oldOwner, MicroSugar.Mxui.IVirtualView? newOwner)
 protected override void MicroSugar.Mxui.TrayMenuItemBase.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
-protected override void MicroSugar.Mxui.Window.ArrangeOverride(MicroSugar.Mxui.Size! finalSize)
+protected override void MicroSugar.Mxui.Window.ArrangeOverride(MicroSugar.Mxui.Size finalSize)
 protected override void MicroSugar.Mxui.Window.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.Window.OnDispose(bool disposing)
 protected virtual object? MicroSugar.Mxui.NativeViewHost.CreateNativeViewCore()
@@ -66,12 +66,12 @@ public MicroSugar.Mxui.ImageSource? MicroSugar.Mxui.Image.Source { get; set; }
 public MicroSugar.Mxui.ImageSource? MicroSugar.Mxui.TrayIcon.Icon { get; set; }
 public MicroSugar.Mxui.ImageSource? MicroSugar.Mxui.Window.Icon { get; set; }
 public MicroSugar.Mxui.Input.InputBindingCollection! MicroSugar.Mxui.Window.WindowBindings { get; }
-public MicroSugar.Mxui.Input.TextInputContentType! MicroSugar.Mxui.TextBox.ContentType { get; set; }
-public MicroSugar.Mxui.Input.TextInputReturnKey! MicroSugar.Mxui.TextBox.ReturnKey { get; set; }
+public MicroSugar.Mxui.Input.TextInputContentType MicroSugar.Mxui.TextBox.ContentType { get; set; }
+public MicroSugar.Mxui.Input.TextInputReturnKey MicroSugar.Mxui.TextBox.ReturnKey { get; set; }
 public MicroSugar.Mxui.Media.Brush? MicroSugar.Mxui.Border.BorderBrush { get; set; }
-public MicroSugar.Mxui.Media.Color!? MicroSugar.Mxui.TextBlock.Foreground { get; set; }
-public MicroSugar.Mxui.Media.Color!? MicroSugar.Mxui.TextBox.Foreground { get; set; }
-public MicroSugar.Mxui.Media.Color!? MicroSugar.Mxui.Window.SystemBarColor { get; set; }
+public MicroSugar.Mxui.Media.Color? MicroSugar.Mxui.TextBlock.Foreground { get; set; }
+public MicroSugar.Mxui.Media.Color? MicroSugar.Mxui.TextBox.Foreground { get; set; }
+public MicroSugar.Mxui.Media.Color? MicroSugar.Mxui.Window.SystemBarColor { get; set; }
 public MicroSugar.Mxui.Media.Color?? MicroSugar.Mxui.Button.Foreground { get; set; }
 public MicroSugar.Mxui.Media.ImageStretch MicroSugar.Mxui.Image.Stretch { get; set; }
 public MicroSugar.Mxui.NativeMenu.NativeMenu()
@@ -80,25 +80,25 @@ public MicroSugar.Mxui.Orientation MicroSugar.Mxui.StackPanel.Orientation { get;
 public MicroSugar.Mxui.Panel.Panel()
 public MicroSugar.Mxui.Popup.Popup()
 public MicroSugar.Mxui.PopupPlacement? MicroSugar.Mxui.Popup.Placement { get; set; }
-public MicroSugar.Mxui.Rect!? MicroSugar.Mxui.Window.CaptionButtonsArea { get; set; }
-public MicroSugar.Mxui.Rendering.TextLayoutAlignment! MicroSugar.Mxui.TextBlock.TextAlignment { get; set; }
-public MicroSugar.Mxui.Rendering.TextLayoutAlignment! MicroSugar.Mxui.TextBox.TextAlignment { get; set; }
-public MicroSugar.Mxui.Rendering.TextLayoutDirection! MicroSugar.Mxui.TextBlock.Direction { get; set; }
-public MicroSugar.Mxui.Rendering.TextLayoutTrimming! MicroSugar.Mxui.TextBlock.Trimming { get; set; }
-public MicroSugar.Mxui.Rendering.TextLayoutWrapping! MicroSugar.Mxui.TextBlock.Wrapping { get; set; }
-public MicroSugar.Mxui.ResizeMode! MicroSugar.Mxui.Window.ResizeMode { get; set; }
+public MicroSugar.Mxui.Rect? MicroSugar.Mxui.Window.CaptionButtonsArea { get; set; }
+public MicroSugar.Mxui.Rendering.TextLayoutAlignment MicroSugar.Mxui.TextBlock.TextAlignment { get; set; }
+public MicroSugar.Mxui.Rendering.TextLayoutAlignment MicroSugar.Mxui.TextBox.TextAlignment { get; set; }
+public MicroSugar.Mxui.Rendering.TextLayoutDirection MicroSugar.Mxui.TextBlock.Direction { get; set; }
+public MicroSugar.Mxui.Rendering.TextLayoutTrimming MicroSugar.Mxui.TextBlock.Trimming { get; set; }
+public MicroSugar.Mxui.Rendering.TextLayoutWrapping MicroSugar.Mxui.TextBlock.Wrapping { get; set; }
+public MicroSugar.Mxui.ResizeMode MicroSugar.Mxui.Window.ResizeMode { get; set; }
 public MicroSugar.Mxui.ScrollBarVisibility MicroSugar.Mxui.ScrollViewer.HorizontalScrollBarVisibility { get; set; }
 public MicroSugar.Mxui.ScrollBarVisibility MicroSugar.Mxui.ScrollViewer.VerticalScrollBarVisibility { get; set; }
 public MicroSugar.Mxui.ScrollViewer.ScrollViewer()
-public MicroSugar.Mxui.SizeToContent! MicroSugar.Mxui.Window.SizeToContent { get; set; }
+public MicroSugar.Mxui.SizeToContent MicroSugar.Mxui.Window.SizeToContent { get; set; }
 public MicroSugar.Mxui.StackPanel.StackPanel()
-public MicroSugar.Mxui.StartPosition! MicroSugar.Mxui.Window.StartPosition { get; set; }
+public MicroSugar.Mxui.StartPosition MicroSugar.Mxui.Window.StartPosition { get; set; }
 public MicroSugar.Mxui.TextBlock.TextBlock()
 public MicroSugar.Mxui.TextBox.TextBox()
 public MicroSugar.Mxui.Thickness MicroSugar.Mxui.Border.BorderThickness { get; set; }
 public MicroSugar.Mxui.Thickness MicroSugar.Mxui.Panel.Padding { get; set; }
-public MicroSugar.Mxui.Thickness! MicroSugar.Mxui.Window.CaptionButtonsMargin { get; set; }
-public MicroSugar.Mxui.Thickness! MicroSugar.Mxui.Window.Padding { get; set; }
+public MicroSugar.Mxui.Thickness MicroSugar.Mxui.Window.CaptionButtonsMargin { get; set; }
+public MicroSugar.Mxui.Thickness MicroSugar.Mxui.Window.Padding { get; set; }
 public MicroSugar.Mxui.TrayIcon.TrayIcon()
 public MicroSugar.Mxui.TrayMenu! MicroSugar.Mxui.TrayIcon.Menu { get; }
 public MicroSugar.Mxui.TrayMenuItem.TrayMenuItem(string! text, [System.Windows.Input.ICommand? command = null])
@@ -108,21 +108,21 @@ public MicroSugar.Mxui.Typography.FontDescriptor! MicroSugar.Mxui.TextBlock.Text
 public MicroSugar.Mxui.Typography.FontDescriptor! MicroSugar.Mxui.TextBox.TextStyle { get; set; }
 public MicroSugar.Mxui.UserControl.UserControl()
 public MicroSugar.Mxui.Window.Window()
-public MicroSugar.Mxui.WindowBackdropKind! MicroSugar.Mxui.Window.Backdrop { get; set; }
-public MicroSugar.Mxui.WindowCaptionButtonMode! MicroSugar.Mxui.Window.CaptionButtonMode { get; set; }
-public MicroSugar.Mxui.WindowCaptionButtons! MicroSugar.Mxui.Window.EnabledCaptionButtons { get; set; }
-public MicroSugar.Mxui.WindowCaptionButtons! MicroSugar.Mxui.Window.VisibleCaptionButtons { get; set; }
-public MicroSugar.Mxui.WindowClosingBehavior! MicroSugar.Mxui.Window.ClosingBehavior { get; set; }
-public MicroSugar.Mxui.WindowCornerPreference! MicroSugar.Mxui.Window.CornerPreference { get; set; }
+public MicroSugar.Mxui.WindowBackdropKind MicroSugar.Mxui.Window.Backdrop { get; set; }
+public MicroSugar.Mxui.WindowCaptionButtonMode MicroSugar.Mxui.Window.CaptionButtonMode { get; set; }
+public MicroSugar.Mxui.WindowCaptionButtons MicroSugar.Mxui.Window.EnabledCaptionButtons { get; set; }
+public MicroSugar.Mxui.WindowCaptionButtons MicroSugar.Mxui.Window.VisibleCaptionButtons { get; set; }
+public MicroSugar.Mxui.WindowClosingBehavior MicroSugar.Mxui.Window.ClosingBehavior { get; set; }
+public MicroSugar.Mxui.WindowCornerPreference MicroSugar.Mxui.Window.CornerPreference { get; set; }
 public MicroSugar.Mxui.WindowFullScreenStatus! MicroSugar.Mxui.Window.FullScreenStatus { get; }
 public MicroSugar.Mxui.WindowInputRegion? MicroSugar.Mxui.Window.InputRegion { get; set; }
 public MicroSugar.Mxui.WindowShape? MicroSugar.Mxui.Window.Shape { get; set; }
-public MicroSugar.Mxui.WindowState! MicroSugar.Mxui.Window.WindowState { get; set; }
-public MicroSugar.Mxui.WindowStyle! MicroSugar.Mxui.Window.WindowStyle { get; set; }
-public MicroSugar.Mxui.WindowTitleBarLayout! MicroSugar.Mxui.Window.TitleBarLayout { get; set; }
-public MicroSugar.Mxui.WindowTitleBarLayoutMode! MicroSugar.Mxui.Window.TitleBarLayoutMode { get; set; }
-public MicroSugar.Mxui.WindowTitleBarVisibility! MicroSugar.Mxui.Window.TitleBarVisibility { get; set; }
-public MicroSugar.Mxui.X11NetWmWindowType! MicroSugar.Mxui.Window.NetWmWindowType { get; set; }
+public MicroSugar.Mxui.WindowState MicroSugar.Mxui.Window.WindowState { get; set; }
+public MicroSugar.Mxui.WindowStyle MicroSugar.Mxui.Window.WindowStyle { get; set; }
+public MicroSugar.Mxui.WindowTitleBarLayout MicroSugar.Mxui.Window.TitleBarLayout { get; set; }
+public MicroSugar.Mxui.WindowTitleBarLayoutMode MicroSugar.Mxui.Window.TitleBarLayoutMode { get; set; }
+public MicroSugar.Mxui.WindowTitleBarVisibility MicroSugar.Mxui.Window.TitleBarVisibility { get; set; }
+public MicroSugar.Mxui.X11NetWmWindowType MicroSugar.Mxui.Window.NetWmWindowType { get; set; }
 public System.Collections.Generic.IEnumerator<MicroSugar.Mxui.ITrayMenuItemBase!>! MicroSugar.Mxui.TrayMenuItemCollection.GetEnumerator()
 public System.Collections.Generic.IList<MicroSugar.Mxui.ColumnDefinition!>! MicroSugar.Mxui.Grid.ColumnDefinitions { get; set; }
 public System.Collections.Generic.IList<MicroSugar.Mxui.ITrayMenuItemBase!>! MicroSugar.Mxui.NativeMenu.Items { get; }
@@ -131,7 +131,7 @@ public System.Collections.Generic.IList<MicroSugar.Mxui.ITrayMenuItemBase!>! Mic
 public System.Collections.Generic.IList<MicroSugar.Mxui.IVirtualView!>! MicroSugar.Mxui.Panel.Children { get; }
 public System.Collections.Generic.IList<MicroSugar.Mxui.RowDefinition!>! MicroSugar.Mxui.Grid.RowDefinitions { get; set; }
 public System.Exception! MicroSugar.Mxui.ImageFailedEventArgs.Error { get; }
-public System.Threading.Tasks.Task! MicroSugar.Mxui.Window.ShowDialogAsync([MicroSugar.Mxui.IWindow? owner = null], [MicroSugar.Mxui.WindowModality! modality = 0])
+public System.Threading.Tasks.Task! MicroSugar.Mxui.Window.ShowDialogAsync([MicroSugar.Mxui.IWindow? owner = null], [MicroSugar.Mxui.WindowModality modality = 0])
 public System.Threading.Tasks.Task<TResult?>! MicroSugar.Mxui.Window.ShowDialogAsync<TResult>([MicroSugar.Mxui.IWindow? owner = null], [MicroSugar.Mxui.WindowModality? modality = 0])
 public System.Windows.Input.ICommand! MicroSugar.Mxui.Window.ExitFullScreenCommand { get; }
 public System.Windows.Input.ICommand! MicroSugar.Mxui.Window.MoveFocusNextCommand { get; }
@@ -160,7 +160,7 @@ public bool MicroSugar.Mxui.TextBox.IsInputMethodEnabled { get; set; }
 public bool MicroSugar.Mxui.TextBox.IsPassword { get; set; }
 public bool MicroSugar.Mxui.TextBox.IsReadOnly { get; set; }
 public bool MicroSugar.Mxui.TextBox.Paste()
-public bool MicroSugar.Mxui.TextBox.PerformTextInputAction(MicroSugar.Mxui.Input.TextInputReturnKey! action)
+public bool MicroSugar.Mxui.TextBox.PerformTextInputAction(MicroSugar.Mxui.Input.TextInputReturnKey action)
 public bool MicroSugar.Mxui.TextBox.Redo()
 public bool MicroSugar.Mxui.TextBox.ReplaceSelection(string! text)
 public bool MicroSugar.Mxui.TextBox.Undo()
@@ -175,12 +175,12 @@ public bool MicroSugar.Mxui.Window.AutoInputRegion { get; set; }
 public bool MicroSugar.Mxui.Window.AutoSafeAreaPadding { get; set; }
 public bool MicroSugar.Mxui.Window.CanActivate { get; set; }
 public bool MicroSugar.Mxui.Window.ControlBox { get; set; }
-public bool MicroSugar.Mxui.Window.IsBackdropSupported(MicroSugar.Mxui.WindowBackdropKind! kind)
+public bool MicroSugar.Mxui.Window.IsBackdropSupported(MicroSugar.Mxui.WindowBackdropKind kind)
 public bool MicroSugar.Mxui.Window.IsDialog { get; }
 public bool MicroSugar.Mxui.Window.IsFullScreen { get; set; }
 public bool MicroSugar.Mxui.Window.IsInputTransparent { get; set; }
 public bool MicroSugar.Mxui.Window.IsPlatformInitialized { get; }
-public bool MicroSugar.Mxui.Window.IsShapeSupported(MicroSugar.Mxui.WindowShapeKind! kind)
+public bool MicroSugar.Mxui.Window.IsShapeSupported(MicroSugar.Mxui.WindowShapeKind kind)
 public bool MicroSugar.Mxui.Window.IsTitleBarCustomSupported()
 public bool MicroSugar.Mxui.Window.IsVisible { get; set; }
 public bool MicroSugar.Mxui.Window.MaximizeBox { get; set; }
@@ -281,10 +281,10 @@ public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Bin
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.BindableObject!, int>! MicroSugar.Mxui.Grid.ColumnSpanProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.BindableObject!, int>! MicroSugar.Mxui.Grid.RowProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.BindableObject!, int>! MicroSugar.Mxui.Grid.RowSpanProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Border!, MicroSugar.Mxui.CornerRadius!>! MicroSugar.Mxui.Border.CornerRadiusProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Border!, MicroSugar.Mxui.CornerRadius>! MicroSugar.Mxui.Border.CornerRadiusProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Border!, MicroSugar.Mxui.Media.Brush?>! MicroSugar.Mxui.Border.BorderBrushProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Border!, MicroSugar.Mxui.Thickness!>! MicroSugar.Mxui.Border.BorderThicknessProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Button!, MicroSugar.Mxui.Media.Color!?>! MicroSugar.Mxui.Button.ForegroundProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Border!, MicroSugar.Mxui.Thickness>! MicroSugar.Mxui.Border.BorderThicknessProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Button!, MicroSugar.Mxui.Media.Color?>! MicroSugar.Mxui.Button.ForegroundProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Button!, MicroSugar.Mxui.Typography.FontDescriptor!>! MicroSugar.Mxui.Button.TextStyleProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Button!, System.Windows.Input.ICommand?>! MicroSugar.Mxui.Button.CommandProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Button!, bool>! MicroSugar.Mxui.Button.IsEnabledProperty
@@ -294,39 +294,39 @@ public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Gri
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Grid!, System.Collections.Generic.IList<MicroSugar.Mxui.RowDefinition!>!>! MicroSugar.Mxui.Grid.RowDefinitionsProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Grid!, double>! MicroSugar.Mxui.Grid.ColumnSpacingProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Grid!, double>! MicroSugar.Mxui.Grid.RowSpacingProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Hosting.ForeignWindowHost!, MicroSugar.Mxui.Hosting.HostedWindowChrome!>! MicroSugar.Mxui.Hosting.ForeignWindowHost.ChromeProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Hosting.ForeignWindowHost!, MicroSugar.Mxui.Hosting.HostedWindowChrome>! MicroSugar.Mxui.Hosting.ForeignWindowHost.ChromeProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Hosting.ForeignWindowHost!, nint>! MicroSugar.Mxui.Hosting.ForeignWindowHost.GuestWindowHandleProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Image!, MicroSugar.Mxui.ImageSource?>! MicroSugar.Mxui.Image.SourceProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Image!, MicroSugar.Mxui.Media.ImageStretch!>! MicroSugar.Mxui.Image.StretchProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Panel!, MicroSugar.Mxui.Thickness!>! MicroSugar.Mxui.Panel.PaddingProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Image!, MicroSugar.Mxui.Media.ImageStretch>! MicroSugar.Mxui.Image.StretchProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Panel!, MicroSugar.Mxui.Thickness>! MicroSugar.Mxui.Panel.PaddingProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Popup!, MicroSugar.Mxui.IVirtualView?>! MicroSugar.Mxui.Popup.ChildProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Popup!, MicroSugar.Mxui.IVirtualView?>! MicroSugar.Mxui.Popup.PlacementTargetProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Popup!, MicroSugar.Mxui.PopupPlacement!>! MicroSugar.Mxui.Popup.PlacementProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Popup!, MicroSugar.Mxui.PopupPlacement>! MicroSugar.Mxui.Popup.PlacementProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Popup!, bool>! MicroSugar.Mxui.Popup.FlipOnOverflowProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Popup!, bool>! MicroSugar.Mxui.Popup.HasArrowProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Popup!, bool>! MicroSugar.Mxui.Popup.StaysOpenProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Popup!, double>! MicroSugar.Mxui.Popup.HorizontalOffsetProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Popup!, double>! MicroSugar.Mxui.Popup.VerticalOffsetProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.ScrollViewer!, MicroSugar.Mxui.ScrollBarVisibility!>! MicroSugar.Mxui.ScrollViewer.HorizontalScrollBarVisibilityProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.ScrollViewer!, MicroSugar.Mxui.ScrollBarVisibility!>! MicroSugar.Mxui.ScrollViewer.VerticalScrollBarVisibilityProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.ScrollViewer!, MicroSugar.Mxui.ScrollBarVisibility>! MicroSugar.Mxui.ScrollViewer.HorizontalScrollBarVisibilityProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.ScrollViewer!, MicroSugar.Mxui.ScrollBarVisibility>! MicroSugar.Mxui.ScrollViewer.VerticalScrollBarVisibilityProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.ScrollViewer!, double>! MicroSugar.Mxui.ScrollViewer.HorizontalOffsetProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.ScrollViewer!, double>! MicroSugar.Mxui.ScrollViewer.VerticalOffsetProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.StackPanel!, MicroSugar.Mxui.Orientation!>! MicroSugar.Mxui.StackPanel.OrientationProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.StackPanel!, MicroSugar.Mxui.Orientation>! MicroSugar.Mxui.StackPanel.OrientationProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.StackPanel!, double>! MicroSugar.Mxui.StackPanel.SpacingProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBlock!, MicroSugar.Mxui.Media.Color!?>! MicroSugar.Mxui.TextBlock.ForegroundProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBlock!, MicroSugar.Mxui.Rendering.TextLayoutAlignment!>! MicroSugar.Mxui.TextBlock.TextAlignmentProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBlock!, MicroSugar.Mxui.Rendering.TextLayoutDirection!>! MicroSugar.Mxui.TextBlock.DirectionProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBlock!, MicroSugar.Mxui.Rendering.TextLayoutTrimming!>! MicroSugar.Mxui.TextBlock.TrimmingProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBlock!, MicroSugar.Mxui.Rendering.TextLayoutWrapping!>! MicroSugar.Mxui.TextBlock.WrappingProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBlock!, MicroSugar.Mxui.Media.Color?>! MicroSugar.Mxui.TextBlock.ForegroundProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBlock!, MicroSugar.Mxui.Rendering.TextLayoutAlignment>! MicroSugar.Mxui.TextBlock.TextAlignmentProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBlock!, MicroSugar.Mxui.Rendering.TextLayoutDirection>! MicroSugar.Mxui.TextBlock.DirectionProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBlock!, MicroSugar.Mxui.Rendering.TextLayoutTrimming>! MicroSugar.Mxui.TextBlock.TrimmingProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBlock!, MicroSugar.Mxui.Rendering.TextLayoutWrapping>! MicroSugar.Mxui.TextBlock.WrappingProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBlock!, MicroSugar.Mxui.Typography.FontDescriptor!>! MicroSugar.Mxui.TextBlock.TextStyleProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBlock!, double?>! MicroSugar.Mxui.TextBlock.LineHeightProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBlock!, int?>! MicroSugar.Mxui.TextBlock.MaxLinesProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBlock!, string?>! MicroSugar.Mxui.TextBlock.LanguageProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBlock!, string?>! MicroSugar.Mxui.TextBlock.TextProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBox!, MicroSugar.Mxui.Input.TextInputContentType!>! MicroSugar.Mxui.TextBox.ContentTypeProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBox!, MicroSugar.Mxui.Input.TextInputReturnKey!>! MicroSugar.Mxui.TextBox.ReturnKeyProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBox!, MicroSugar.Mxui.Media.Color!?>! MicroSugar.Mxui.TextBox.ForegroundProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBox!, MicroSugar.Mxui.Rendering.TextLayoutAlignment!>! MicroSugar.Mxui.TextBox.TextAlignmentProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBox!, MicroSugar.Mxui.Input.TextInputContentType>! MicroSugar.Mxui.TextBox.ContentTypeProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBox!, MicroSugar.Mxui.Input.TextInputReturnKey>! MicroSugar.Mxui.TextBox.ReturnKeyProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBox!, MicroSugar.Mxui.Media.Color?>! MicroSugar.Mxui.TextBox.ForegroundProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBox!, MicroSugar.Mxui.Rendering.TextLayoutAlignment>! MicroSugar.Mxui.TextBox.TextAlignmentProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBox!, MicroSugar.Mxui.Typography.FontDescriptor!>! MicroSugar.Mxui.TextBox.TextStyleProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBox!, System.Windows.Input.ICommand?>! MicroSugar.Mxui.TextBox.ReturnCommandProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.TextBox!, bool>! MicroSugar.Mxui.TextBox.IsInputMethodEnabledProperty
@@ -349,28 +349,28 @@ public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Win
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.IVirtualView?>! MicroSugar.Mxui.Window.TitleBarContentProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.IWindow?>! MicroSugar.Mxui.Window.OwnerProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.ImageSource?>! MicroSugar.Mxui.Window.IconProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.Media.Color!?>! MicroSugar.Mxui.Window.SystemBarColorProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.Rect!?>! MicroSugar.Mxui.Window.CaptionButtonsAreaProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.ResizeMode!>! MicroSugar.Mxui.Window.ResizeModeProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.SizeToContent!>! MicroSugar.Mxui.Window.SizeToContentProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.StartPosition!>! MicroSugar.Mxui.Window.StartPositionProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.Thickness!>! MicroSugar.Mxui.Window.CaptionButtonsMarginProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.Thickness!>! MicroSugar.Mxui.Window.PaddingProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowBackdropKind!>! MicroSugar.Mxui.Window.BackdropProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowCaptionButtonMode!>! MicroSugar.Mxui.Window.CaptionButtonModeProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowCaptionButtons!>! MicroSugar.Mxui.Window.EnabledCaptionButtonsProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowCaptionButtons!>! MicroSugar.Mxui.Window.VisibleCaptionButtonsProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowClosingBehavior!>! MicroSugar.Mxui.Window.ClosingBehaviorProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowCornerPreference!>! MicroSugar.Mxui.Window.CornerPreferenceProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.Media.Color?>! MicroSugar.Mxui.Window.SystemBarColorProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.Rect?>! MicroSugar.Mxui.Window.CaptionButtonsAreaProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.ResizeMode>! MicroSugar.Mxui.Window.ResizeModeProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.SizeToContent>! MicroSugar.Mxui.Window.SizeToContentProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.StartPosition>! MicroSugar.Mxui.Window.StartPositionProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.Thickness>! MicroSugar.Mxui.Window.CaptionButtonsMarginProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.Thickness>! MicroSugar.Mxui.Window.PaddingProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowBackdropKind>! MicroSugar.Mxui.Window.BackdropProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowCaptionButtonMode>! MicroSugar.Mxui.Window.CaptionButtonModeProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowCaptionButtons>! MicroSugar.Mxui.Window.EnabledCaptionButtonsProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowCaptionButtons>! MicroSugar.Mxui.Window.VisibleCaptionButtonsProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowClosingBehavior>! MicroSugar.Mxui.Window.ClosingBehaviorProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowCornerPreference>! MicroSugar.Mxui.Window.CornerPreferenceProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowFullScreenStatus!>! MicroSugar.Mxui.Window.FullScreenStatusProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowInputRegion?>! MicroSugar.Mxui.Window.InputRegionProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowShape?>! MicroSugar.Mxui.Window.ShapeProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowState!>! MicroSugar.Mxui.Window.WindowStateProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowStyle!>! MicroSugar.Mxui.Window.WindowStyleProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowTitleBarLayout!>! MicroSugar.Mxui.Window.TitleBarLayoutProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowTitleBarLayoutMode!>! MicroSugar.Mxui.Window.TitleBarLayoutModeProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowTitleBarVisibility!>! MicroSugar.Mxui.Window.TitleBarVisibilityProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.X11NetWmWindowType!>! MicroSugar.Mxui.Window.NetWmWindowTypeProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowState>! MicroSugar.Mxui.Window.WindowStateProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowStyle>! MicroSugar.Mxui.Window.WindowStyleProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowTitleBarLayout>! MicroSugar.Mxui.Window.TitleBarLayoutProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowTitleBarLayoutMode>! MicroSugar.Mxui.Window.TitleBarLayoutModeProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.WindowTitleBarVisibility>! MicroSugar.Mxui.Window.TitleBarVisibilityProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, MicroSugar.Mxui.X11NetWmWindowType>! MicroSugar.Mxui.Window.NetWmWindowTypeProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, bool>! MicroSugar.Mxui.Window.AutoInputRegionProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, bool>! MicroSugar.Mxui.Window.AutoSafeAreaPaddingProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Window!, bool>! MicroSugar.Mxui.Window.CanActivateProperty

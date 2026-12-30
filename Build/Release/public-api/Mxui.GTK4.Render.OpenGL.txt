@@ -43,7 +43,7 @@ public long MicroSugar.Mxui.GTK4.Rendering.OpenGL.GtkOpenGlRenderSurfaceHost.Tex
 public sealed class MicroSugar.Mxui.GTK4.Rendering.OpenGL.GtkOpenGlRenderSurfaceHost implements MicroSugar.Mxui.Rendering.IDeferredGpuSurfaceInteropFeature implements MicroSugar.Mxui.Rendering.IRenderSurface implements MicroSugar.Mxui.Rendering.IRenderSurfaceExposeHost implements MicroSugar.Mxui.Rendering.IRenderSurfaceFailureFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceGpuDrawingFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceHost implements MicroSugar.Mxui.Rendering.IRenderSurfaceRecoveryFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceResourceRecoveryFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceTextLayoutFeature implements MicroSugar.Mxui.Rendering.ITextLayoutProvider implements MicroSugar.Mxui.Typography.IFontCoverageSource implements System.IDisposable
 public sealed class MicroSugar.Mxui.GTK4.Rendering.OpenGL.GtkWaylandHdrRenderSurfaceHost implements MicroSugar.Mxui.Rendering.IDeferredGpuSurfaceInteropFeature implements MicroSugar.Mxui.Rendering.IRenderSurface implements MicroSugar.Mxui.Rendering.IRenderSurfaceExposeHost implements MicroSugar.Mxui.Rendering.IRenderSurfaceFailureFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceGpuDrawingFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceHost implements MicroSugar.Mxui.Rendering.IRenderSurfaceRecoveryFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceResourceRecoveryFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceTextLayoutFeature implements MicroSugar.Mxui.Rendering.ITextLayoutProvider implements MicroSugar.Mxui.Typography.IFontCoverageSource implements System.IDisposable
 public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.GTK4.Rendering.OpenGL.GTK4NativeGpuRenderBuilderExtensions.UseNativeGPURender(this MicroSugar.Mxui.ApplicationBuilder! builder)
-public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.GTK4.Rendering.OpenGL.GTK4NativeGpuRenderBuilderExtensions.UseNativeGPURender(this MicroSugar.Mxui.ApplicationBuilder! builder, MicroSugar.Mxui.Rendering.Composition.GpuColorSpace! colorSpace)
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.GTK4.Rendering.OpenGL.GTK4NativeGpuRenderBuilderExtensions.UseNativeGPURender(this MicroSugar.Mxui.ApplicationBuilder! builder, MicroSugar.Mxui.Rendering.Composition.GpuColorSpace colorSpace)
 public static class MicroSugar.Mxui.GTK4.Rendering.OpenGL.GTK4NativeGpuRenderBuilderExtensions
 public string! MicroSugar.Mxui.GTK4.Rendering.OpenGL.GtkOpenGlRenderSurfaceHost.BackendName { get; }
 public string! MicroSugar.Mxui.GTK4.Rendering.OpenGL.GtkWaylandHdrRenderSurfaceHost.BackendName { get; }
@@ -53,10 +53,10 @@ public void MicroSugar.Mxui.GTK4.Rendering.OpenGL.GtkOpenGlRenderSurfaceHost.Dis
 public void MicroSugar.Mxui.GTK4.Rendering.OpenGL.GtkOpenGlRenderSurfaceHost.RequestFrame()
 public void MicroSugar.Mxui.GTK4.Rendering.OpenGL.GtkOpenGlRenderSurfaceHost.ResizeGpuDrawing(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
 public void MicroSugar.Mxui.GTK4.Rendering.OpenGL.GtkOpenGlRenderSurfaceHost.RetryGpuDrawing()
-public void MicroSugar.Mxui.GTK4.Rendering.OpenGL.GtkOpenGlRenderSurfaceHost.SetFrame(MicroSugar.Mxui.Rect! rect)
+public void MicroSugar.Mxui.GTK4.Rendering.OpenGL.GtkOpenGlRenderSurfaceHost.SetFrame(MicroSugar.Mxui.Rect rect)
 public void MicroSugar.Mxui.GTK4.Rendering.OpenGL.GtkWaylandHdrRenderSurfaceHost.CancelFrame()
 public void MicroSugar.Mxui.GTK4.Rendering.OpenGL.GtkWaylandHdrRenderSurfaceHost.Dispose()
 public void MicroSugar.Mxui.GTK4.Rendering.OpenGL.GtkWaylandHdrRenderSurfaceHost.RequestFrame()
 public void MicroSugar.Mxui.GTK4.Rendering.OpenGL.GtkWaylandHdrRenderSurfaceHost.ResizeGpuDrawing(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
 public void MicroSugar.Mxui.GTK4.Rendering.OpenGL.GtkWaylandHdrRenderSurfaceHost.RetryGpuDrawing()
-public void MicroSugar.Mxui.GTK4.Rendering.OpenGL.GtkWaylandHdrRenderSurfaceHost.SetFrame(MicroSugar.Mxui.Rect! rect)
+public void MicroSugar.Mxui.GTK4.Rendering.OpenGL.GtkWaylandHdrRenderSurfaceHost.SetFrame(MicroSugar.Mxui.Rect rect)

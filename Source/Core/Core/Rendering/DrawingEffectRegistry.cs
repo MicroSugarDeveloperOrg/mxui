@@ -79,7 +79,8 @@ public sealed class DrawingEffectRegistry
         if (effect is null) throw new ArgumentNullException(nameof(effect));
         // Applications derive their own pixel effects; all of them run through the same handler.
         return _handlers.TryGetValue(effect.GetType(), out handler!) ||
-            effect is DrawingPixelEffect && _handlers.TryGetValue(typeof(DrawingPixelEffect), out handler!);
+            effect is DrawingPixelEffect && _handlers.TryGetValue(typeof(DrawingPixelEffect), out handler!) ||
+            effect is DrawingEffect { HandlerFamily: { } family } && _handlers.TryGetValue(family, out handler!);
     }
 
     public DrawingEffectHandler Resolve(IDrawingEffect effect)

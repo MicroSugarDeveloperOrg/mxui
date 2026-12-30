@@ -1,5 +1,5 @@
 <!--/-:msbuild-conditional:noEmit -->
-<Project Sdk="Mxui.Sdk/0.1.12">
+<Project Sdk="Mxui.Sdk/1.0.0-rc.3">
 	<PropertyGroup>
 		<RootNamespace>MxuiSingleProject</RootNamespace>
 		<ApplicationId>com.example.mxuiappidstem</ApplicationId>

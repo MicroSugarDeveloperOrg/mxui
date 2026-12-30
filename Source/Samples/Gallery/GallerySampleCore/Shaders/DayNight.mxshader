@@ -1,0 +1,6 @@
+param float Amount = 0.5;
+image Night;
+float4 Main(float2 uv)
+{
+    return mix(Source(uv), Night(uv), Amount);
+}

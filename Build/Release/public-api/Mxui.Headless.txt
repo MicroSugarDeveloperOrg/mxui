@@ -1,26 +1,26 @@
 package Mxui.Headless
 assembly lib/netstandard2.0/Mxui.Headless.dll
 public MicroSugar.Mxui.DrawControls.DrawingScene! MicroSugar.Mxui.Headless.HeadlessSceneHost.Scene { get; }
-public MicroSugar.Mxui.DrawControls.IDrawingSemanticElement! MicroSugar.Mxui.Headless.HeadlessSceneHost.Find(string! name, [MicroSugar.Mxui.DrawControls.DrawingSemanticRole!? role = null])
+public MicroSugar.Mxui.DrawControls.IDrawingSemanticElement! MicroSugar.Mxui.Headless.HeadlessSceneHost.Find(string! name, [MicroSugar.Mxui.DrawControls.DrawingSemanticRole? role = null])
 public MicroSugar.Mxui.FileDialogOptions? MicroSugar.Mxui.Headless.HeadlessDialogRequest.File { get; }
 public MicroSugar.Mxui.Headless.HeadlessDialogRequest! MicroSugar.Mxui.Headless.HeadlessDialogRequest.<Clone>$()
 public MicroSugar.Mxui.Headless.HeadlessDialogs! MicroSugar.Mxui.Headless.HeadlessSession.Dialogs { get; }
 public MicroSugar.Mxui.Headless.HeadlessDialogs.HeadlessDialogs()
 public MicroSugar.Mxui.Headless.HeadlessOptions.HeadlessOptions()
-public MicroSugar.Mxui.Headless.HeadlessSceneHost.HeadlessSceneHost(MicroSugar.Mxui.DrawControls.DrawingScene! scene, MicroSugar.Mxui.Size! size, [double scale = 1])
+public MicroSugar.Mxui.Headless.HeadlessSceneHost.HeadlessSceneHost(MicroSugar.Mxui.DrawControls.DrawingScene! scene, MicroSugar.Mxui.Size size, [double scale = 1])
 public MicroSugar.Mxui.Headless.HeadlessTestApplicationAttribute.HeadlessTestApplicationAttribute(System.Type! applicationType)
 public MicroSugar.Mxui.IMxuiApplication! MicroSugar.Mxui.Headless.HeadlessSession.Application { get; }
 public MicroSugar.Mxui.MessageBoxOptions? MicroSugar.Mxui.Headless.HeadlessDialogRequest.Message { get; }
-public MicroSugar.Mxui.Rect!? MicroSugar.Mxui.Headless.HeadlessSceneHost.LastDamage { get; }
+public MicroSugar.Mxui.Rect? MicroSugar.Mxui.Headless.HeadlessSceneHost.LastDamage { get; }
 public MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Headless.HeadlessSceneHost.CaptureFrame(MicroSugar.Mxui.Rendering.IDrawingSnapshotFeature! backend)
-public MicroSugar.Mxui.Size! MicroSugar.Mxui.Headless.HeadlessOptions.ScreenSize { get; set; }
-public MicroSugar.Mxui.Size! MicroSugar.Mxui.Headless.HeadlessSceneHost.Size { get; set; }
+public MicroSugar.Mxui.Size MicroSugar.Mxui.Headless.HeadlessOptions.ScreenSize { get; set; }
+public MicroSugar.Mxui.Size MicroSugar.Mxui.Headless.HeadlessSceneHost.Size { get; set; }
 public MicroSugar.Mxui.ThemeVariant! MicroSugar.Mxui.Headless.HeadlessOptions.SystemTheme { get; set; }
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Headless.HeadlessDialogRequest!>! MicroSugar.Mxui.Headless.HeadlessDialogs.Requests { get; }
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.IWindow!>! MicroSugar.Mxui.Headless.HeadlessSession.Windows { get; }
 public System.Threading.Tasks.Task! MicroSugar.Mxui.Headless.HeadlessSession.Dispatch(System.Func<System.Threading.Tasks.Task!>! action, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
 public System.Threading.Tasks.Task<T>! MicroSugar.Mxui.Headless.HeadlessSession.Dispatch<T>(System.Func<System.Threading.Tasks.Task<T>!>! action, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
-public System.Threading.Tasks.ValueTask! MicroSugar.Mxui.Headless.HeadlessSession.DisposeAsync()
+public System.Threading.Tasks.ValueTask MicroSugar.Mxui.Headless.HeadlessSession.DisposeAsync()
 public System.TimeSpan MicroSugar.Mxui.Headless.HeadlessSceneHost.Time { get; }
 public System.Type! MicroSugar.Mxui.Headless.HeadlessTestApplicationAttribute.ApplicationType { get; }
 public bool MicroSugar.Mxui.Headless.HeadlessDialogRequest.Equals(MicroSugar.Mxui.Headless.HeadlessDialogRequest? other)
@@ -38,7 +38,7 @@ public sealed class MicroSugar.Mxui.Headless.HeadlessSession implements System.I
 public sealed class MicroSugar.Mxui.Headless.HeadlessTestApplicationAttribute base System.Attribute
 public sealed record MicroSugar.Mxui.Headless.HeadlessDialogRequest implements System.IEquatable<MicroSugar.Mxui.Headless.HeadlessDialogRequest>
 public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.Headless.HeadlessApplicationExtensions.UseHeadless(this MicroSugar.Mxui.ApplicationBuilder! builder, [System.Action<MicroSugar.Mxui.Headless.HeadlessOptions!>? configure = null])
-public static MicroSugar.Mxui.DrawControls.IDrawingSemanticElement! MicroSugar.Mxui.Headless.HeadlessWindowExtensions.Find(this MicroSugar.Mxui.IWindow! window, string! name, [MicroSugar.Mxui.DrawControls.DrawingSemanticRole!? role = null])
+public static MicroSugar.Mxui.DrawControls.IDrawingSemanticElement! MicroSugar.Mxui.Headless.HeadlessWindowExtensions.Find(this MicroSugar.Mxui.IWindow! window, string! name, [MicroSugar.Mxui.DrawControls.DrawingSemanticRole? role = null])
 public static MicroSugar.Mxui.Headless.HeadlessSession! MicroSugar.Mxui.Headless.HeadlessSession.Start(System.Func<MicroSugar.Mxui.ApplicationBuilder!>! create)
 public static MicroSugar.Mxui.Headless.HeadlessSession! MicroSugar.Mxui.Headless.HeadlessSession.Start<TApp>([System.Action<MicroSugar.Mxui.ApplicationBuilder!>? configure = null]) where TApp : MicroSugar.Mxui.MxuiApplication!, new()
 public static MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.Headless.HeadlessWindowExtensions.CaptureFrame(this MicroSugar.Mxui.IWindow! window)
@@ -50,34 +50,34 @@ public static class MicroSugar.Mxui.Headless.HeadlessWindowExtensions
 public static void MicroSugar.Mxui.Headless.HeadlessNative.Click(MicroSugar.Mxui.Button! button)
 public static void MicroSugar.Mxui.Headless.HeadlessNative.SetText(MicroSugar.Mxui.TextBox! textBox, string! text)
 public static void MicroSugar.Mxui.Headless.HeadlessWindowExtensions.Click(this MicroSugar.Mxui.IWindow! window, MicroSugar.Mxui.DrawControls.IDrawingElement! element)
-public static void MicroSugar.Mxui.Headless.HeadlessWindowExtensions.KeyDown(this MicroSugar.Mxui.IWindow! window, MicroSugar.Mxui.Input.Key! key, [MicroSugar.Mxui.Input.ModifierKeys! modifiers = 0])
-public static void MicroSugar.Mxui.Headless.HeadlessWindowExtensions.KeyPress(this MicroSugar.Mxui.IWindow! window, MicroSugar.Mxui.Input.Key! key, [MicroSugar.Mxui.Input.ModifierKeys! modifiers = 0])
+public static void MicroSugar.Mxui.Headless.HeadlessWindowExtensions.KeyDown(this MicroSugar.Mxui.IWindow! window, MicroSugar.Mxui.Input.Key key, [MicroSugar.Mxui.Input.ModifierKeys modifiers = 0])
+public static void MicroSugar.Mxui.Headless.HeadlessWindowExtensions.KeyPress(this MicroSugar.Mxui.IWindow! window, MicroSugar.Mxui.Input.Key key, [MicroSugar.Mxui.Input.ModifierKeys modifiers = 0])
 public static void MicroSugar.Mxui.Headless.HeadlessWindowExtensions.KeyTextInput(this MicroSugar.Mxui.IWindow! window, string! text)
-public static void MicroSugar.Mxui.Headless.HeadlessWindowExtensions.KeyUp(this MicroSugar.Mxui.IWindow! window, MicroSugar.Mxui.Input.Key! key, [MicroSugar.Mxui.Input.ModifierKeys! modifiers = 0])
-public static void MicroSugar.Mxui.Headless.HeadlessWindowExtensions.MouseDown(this MicroSugar.Mxui.IWindow! window, MicroSugar.Mxui.Point! position, [MicroSugar.Mxui.Input.MouseButton! button = 1], [MicroSugar.Mxui.Input.ModifierKeys! modifiers = 0])
-public static void MicroSugar.Mxui.Headless.HeadlessWindowExtensions.MouseMove(this MicroSugar.Mxui.IWindow! window, MicroSugar.Mxui.Point! position, [MicroSugar.Mxui.Input.ModifierKeys! modifiers = 0])
-public static void MicroSugar.Mxui.Headless.HeadlessWindowExtensions.MouseUp(this MicroSugar.Mxui.IWindow! window, MicroSugar.Mxui.Point! position, [MicroSugar.Mxui.Input.MouseButton! button = 1], [MicroSugar.Mxui.Input.ModifierKeys! modifiers = 0])
-public static void MicroSugar.Mxui.Headless.HeadlessWindowExtensions.MouseWheel(this MicroSugar.Mxui.IWindow! window, MicroSugar.Mxui.Point! position, double deltaY, [double deltaX = 0], [MicroSugar.Mxui.Input.ModifierKeys! modifiers = 0])
-public static void MicroSugar.Mxui.Headless.HeadlessWindowExtensions.TouchDown(this MicroSugar.Mxui.IWindow! window, MicroSugar.Mxui.Point! position, [int id = 0])
-public static void MicroSugar.Mxui.Headless.HeadlessWindowExtensions.TouchMove(this MicroSugar.Mxui.IWindow! window, MicroSugar.Mxui.Point! position, [int id = 0])
-public static void MicroSugar.Mxui.Headless.HeadlessWindowExtensions.TouchUp(this MicroSugar.Mxui.IWindow! window, MicroSugar.Mxui.Point! position, [int id = 0])
-public void MicroSugar.Mxui.Headless.HeadlessDialogs.Enqueue(MicroSugar.Mxui.FileDialogMode! mode, params string![]! paths)
-public void MicroSugar.Mxui.Headless.HeadlessDialogs.Enqueue(MicroSugar.Mxui.MessageBoxResult! result)
+public static void MicroSugar.Mxui.Headless.HeadlessWindowExtensions.KeyUp(this MicroSugar.Mxui.IWindow! window, MicroSugar.Mxui.Input.Key key, [MicroSugar.Mxui.Input.ModifierKeys modifiers = 0])
+public static void MicroSugar.Mxui.Headless.HeadlessWindowExtensions.MouseDown(this MicroSugar.Mxui.IWindow! window, MicroSugar.Mxui.Point position, [MicroSugar.Mxui.Input.MouseButton button = 1], [MicroSugar.Mxui.Input.ModifierKeys modifiers = 0])
+public static void MicroSugar.Mxui.Headless.HeadlessWindowExtensions.MouseMove(this MicroSugar.Mxui.IWindow! window, MicroSugar.Mxui.Point position, [MicroSugar.Mxui.Input.ModifierKeys modifiers = 0])
+public static void MicroSugar.Mxui.Headless.HeadlessWindowExtensions.MouseUp(this MicroSugar.Mxui.IWindow! window, MicroSugar.Mxui.Point position, [MicroSugar.Mxui.Input.MouseButton button = 1], [MicroSugar.Mxui.Input.ModifierKeys modifiers = 0])
+public static void MicroSugar.Mxui.Headless.HeadlessWindowExtensions.MouseWheel(this MicroSugar.Mxui.IWindow! window, MicroSugar.Mxui.Point position, double deltaY, [double deltaX = 0], [MicroSugar.Mxui.Input.ModifierKeys modifiers = 0])
+public static void MicroSugar.Mxui.Headless.HeadlessWindowExtensions.TouchDown(this MicroSugar.Mxui.IWindow! window, MicroSugar.Mxui.Point position, [int id = 0])
+public static void MicroSugar.Mxui.Headless.HeadlessWindowExtensions.TouchMove(this MicroSugar.Mxui.IWindow! window, MicroSugar.Mxui.Point position, [int id = 0])
+public static void MicroSugar.Mxui.Headless.HeadlessWindowExtensions.TouchUp(this MicroSugar.Mxui.IWindow! window, MicroSugar.Mxui.Point position, [int id = 0])
+public void MicroSugar.Mxui.Headless.HeadlessDialogs.Enqueue(MicroSugar.Mxui.FileDialogMode mode, params string![]! paths)
+public void MicroSugar.Mxui.Headless.HeadlessDialogs.Enqueue(MicroSugar.Mxui.MessageBoxResult result)
 public void MicroSugar.Mxui.Headless.HeadlessSceneHost.Advance(System.TimeSpan duration)
 public void MicroSugar.Mxui.Headless.HeadlessSceneHost.Click(MicroSugar.Mxui.DrawControls.IDrawingElement! element)
 public void MicroSugar.Mxui.Headless.HeadlessSceneHost.Dispose()
-public void MicroSugar.Mxui.Headless.HeadlessSceneHost.KeyDown(MicroSugar.Mxui.Input.Key! key, [MicroSugar.Mxui.Input.ModifierKeys! modifiers = 0])
-public void MicroSugar.Mxui.Headless.HeadlessSceneHost.KeyPress(MicroSugar.Mxui.Input.Key! key, [MicroSugar.Mxui.Input.ModifierKeys! modifiers = 0])
+public void MicroSugar.Mxui.Headless.HeadlessSceneHost.KeyDown(MicroSugar.Mxui.Input.Key key, [MicroSugar.Mxui.Input.ModifierKeys modifiers = 0])
+public void MicroSugar.Mxui.Headless.HeadlessSceneHost.KeyPress(MicroSugar.Mxui.Input.Key key, [MicroSugar.Mxui.Input.ModifierKeys modifiers = 0])
 public void MicroSugar.Mxui.Headless.HeadlessSceneHost.KeyTextInput(string! text)
-public void MicroSugar.Mxui.Headless.HeadlessSceneHost.KeyUp(MicroSugar.Mxui.Input.Key! key, [MicroSugar.Mxui.Input.ModifierKeys! modifiers = 0])
-public void MicroSugar.Mxui.Headless.HeadlessSceneHost.MouseDown(MicroSugar.Mxui.Point! position, [MicroSugar.Mxui.Input.MouseButton! button = 1], [MicroSugar.Mxui.Input.ModifierKeys! modifiers = 0])
-public void MicroSugar.Mxui.Headless.HeadlessSceneHost.MouseMove(MicroSugar.Mxui.Point! position, [MicroSugar.Mxui.Input.ModifierKeys! modifiers = 0])
-public void MicroSugar.Mxui.Headless.HeadlessSceneHost.MouseUp(MicroSugar.Mxui.Point! position, [MicroSugar.Mxui.Input.MouseButton! button = 1], [MicroSugar.Mxui.Input.ModifierKeys! modifiers = 0])
-public void MicroSugar.Mxui.Headless.HeadlessSceneHost.MouseWheel(MicroSugar.Mxui.Point! position, double deltaY, [double deltaX = 0], [MicroSugar.Mxui.Input.ModifierKeys! modifiers = 0])
+public void MicroSugar.Mxui.Headless.HeadlessSceneHost.KeyUp(MicroSugar.Mxui.Input.Key key, [MicroSugar.Mxui.Input.ModifierKeys modifiers = 0])
+public void MicroSugar.Mxui.Headless.HeadlessSceneHost.MouseDown(MicroSugar.Mxui.Point position, [MicroSugar.Mxui.Input.MouseButton button = 1], [MicroSugar.Mxui.Input.ModifierKeys modifiers = 0])
+public void MicroSugar.Mxui.Headless.HeadlessSceneHost.MouseMove(MicroSugar.Mxui.Point position, [MicroSugar.Mxui.Input.ModifierKeys modifiers = 0])
+public void MicroSugar.Mxui.Headless.HeadlessSceneHost.MouseUp(MicroSugar.Mxui.Point position, [MicroSugar.Mxui.Input.MouseButton button = 1], [MicroSugar.Mxui.Input.ModifierKeys modifiers = 0])
+public void MicroSugar.Mxui.Headless.HeadlessSceneHost.MouseWheel(MicroSugar.Mxui.Point position, double deltaY, [double deltaX = 0], [MicroSugar.Mxui.Input.ModifierKeys modifiers = 0])
 public void MicroSugar.Mxui.Headless.HeadlessSceneHost.RunFrame()
-public void MicroSugar.Mxui.Headless.HeadlessSceneHost.TouchDown(MicroSugar.Mxui.Point! position, [int id = 0])
-public void MicroSugar.Mxui.Headless.HeadlessSceneHost.TouchMove(MicroSugar.Mxui.Point! position, [int id = 0])
-public void MicroSugar.Mxui.Headless.HeadlessSceneHost.TouchUp(MicroSugar.Mxui.Point! position, [int id = 0])
+public void MicroSugar.Mxui.Headless.HeadlessSceneHost.TouchDown(MicroSugar.Mxui.Point position, [int id = 0])
+public void MicroSugar.Mxui.Headless.HeadlessSceneHost.TouchMove(MicroSugar.Mxui.Point position, [int id = 0])
+public void MicroSugar.Mxui.Headless.HeadlessSceneHost.TouchUp(MicroSugar.Mxui.Point position, [int id = 0])
 public void MicroSugar.Mxui.Headless.HeadlessSession.Advance(System.TimeSpan duration)
 public void MicroSugar.Mxui.Headless.HeadlessSession.RunFrame()
 public void MicroSugar.Mxui.Headless.HeadlessSession.RunJobs()

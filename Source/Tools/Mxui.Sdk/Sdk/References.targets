@@ -16,6 +16,15 @@
     <ProjectReference Include="@(_MxuiFoundation->'$(MxuiSourceRoot)/Source/%(Source)')" Condition="'$(MxuiSourceRoot)' != ''" />
     <ProjectReference Include="@(_MxuiExtension->'$(MxuiExtensionsSourceRoot)/Source/%(Source)')" Condition="'$(MxuiSourceRoot)' != '' and '$(MxuiExtensionsSourceRoot)' != ''" />
   </ItemGroup>
+  <!-- Resolve known extension edges during evaluation, before NuGet builds its graph.
+       Do not depend on a previous assets file or change the application's CPM policy. -->
+  <ItemGroup Condition="'$(MxuiSourceRoot)' == '' and '$(MxuiEnableDefaultReferences)' != 'false'">
+    <_MxuiRoot Include="@(_MxuiExtension);@(PackageReference)" />
+  </ItemGroup>
+  <Import Project="ExtensionDependencies.props" Condition="'$(MxuiSourceRoot)' == ''" />
+  <ItemGroup>
+    <_MxuiFoundation Include="@(_MxuiIndirect->Distinct())" Exclude="@(_MxuiFoundation);@(PackageReference)" ResolvedVersion="Unlisted" />
+  </ItemGroup>
   <Import Project="PublishedPackages.props" Condition="'$(MxuiSourceRoot)' == '' and Exists('$(MSBuildThisFileDirectory)PublishedPackages.props')" />
   <PropertyGroup Condition="'$(MxuiSourceRoot)' == ''">
     <_MxuiExplicitExtensionsVersion Condition="'$(MxuiExtensionsVersion)' != ''">true</_MxuiExplicitExtensionsVersion>
@@ -23,6 +32,8 @@
     <MxuiExtensionsVersion Condition="'$(MxuiExtensionsVersion)' == ''">$(MxuiVersion)</MxuiExtensionsVersion>
   </PropertyGroup>
   <ItemGroup Condition="'$(MxuiEnableDefaultReferences)' != 'false' and '$(MxuiSourceRoot)' == ''">
+    <!-- Older manifests can lack some of these IDs. -->
+    <_MxuiFoundation Remove="@(_MxuiFoundation->WithMetadataValue('ResolvedVersion','Unlisted'))" />
     <_MxuiAutomatic Include="@(_MxuiFoundation);@(_MxuiExtension)" Exclude="@(PackageReference)">
       <ResolvedVersion Condition="'%(Repository)' == 'Extensions'">$(MxuiExtensionsVersion)</ResolvedVersion>
       <ResolvedVersion Condition="'%(Identity)' == 'Mxui.HarmonyOS.Render3D.Vulkan' and '$(_MxuiHarmonyVersion)' != '' and '$(MxuiExtensionsVersion)' == '$(_MxuiDefaultExtensionsVersion)'">$(_MxuiHarmonyVersion)</ResolvedVersion>
@@ -36,6 +47,23 @@
     <PackageReference Include="MicroSugar.Mxui.Drawing.Style.Compiler" PrivateAssets="all" Condition="'$(MxuiSourceRoot)' == '' and '$(ManagePackageVersionsCentrally)' == 'true'" />
     <PackageVersion Include="MicroSugar.Mxui.Drawing.Style.Compiler" Exclude="@(PackageVersion)" Version="$(MxuiCompilerVersion)" Condition="'$(MxuiSourceRoot)' == '' and '$(ManagePackageVersionsCentrally)' == 'true'" />
   </ItemGroup>
+  <!-- NuGet compatibility checks run before PrepareForBuild. Inspect only active direct references. -->
+  <Target Name="CheckMxuiWinFormsMediaTarget" BeforeTargets="CollectPackageReferences"
+          Condition="'$(MxuiPlatform)' == 'WinForms' and '$(TargetFramework)' != '' and '$(TargetPlatformIdentifier)' == 'Windows'">
+    <!-- Only the older projected bridge needs a versioned TFM. Unknown versions
+         (including floating versions) must be resolved by NuGet first. -->
+    <ItemGroup>
+      <_MxuiMediaReference Include="@(PackageReference->WithMetadataValue('Identity', 'Mxui.WinForms.Media'))" />
+    </ItemGroup>
+    <PropertyGroup Condition="'@(_MxuiMediaReference)' != ''">
+      <_MxuiMediaVersion>@(_MxuiMediaReference->'%(VersionOverride)')</_MxuiMediaVersion>
+      <_MxuiMediaVersion Condition="'$(_MxuiMediaVersion)' == ''">@(_MxuiMediaReference->'%(Version)')</_MxuiMediaVersion>
+      <_MxuiMediaVersion Condition="'$(_MxuiMediaVersion)' == ''">@(PackageVersion->WithMetadataValue('Identity', 'Mxui.WinForms.Media')->'%(Version)')</_MxuiMediaVersion>
+    </PropertyGroup>
+    <Error Code="MXUISDK042"
+           Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(_MxuiMediaVersion)', '^(?i:0[.]1[.]0-preview[.][0-9]+|1[.]0[.]0-rc[.][12])$')) and ('$(TargetPlatformVersion)' == '' or $([MSBuild]::VersionLessThan('$(TargetPlatformVersion)', '10.0.19041')))"
+           Text="Mxui.WinForms.Media $(_MxuiMediaVersion) requires Windows 10.0.19041.0 or later. In your .csproj, set &lt;PropertyGroup Condition=&quot;'%24(MxuiPlatform)' == 'WinForms'&quot;&gt;&lt;TargetFramework&gt;$(_MxuiSelectedTargetFramework)-windows10.0.19041.0&lt;/TargetFramework&gt;&lt;/PropertyGroup&gt;." />
+  </Target>
   <!-- Skia and Vulkan live in mxui-extensions. Packages need nothing here; a build from sources needs both checkouts. -->
   <Target Name="CheckMxuiExtensionsSourceRoot" BeforeTargets="CollectPackageReferences;PrepareForBuild" Condition="'$(MxuiSourceRoot)' != '' and '$(MxuiExtensionsSourceRoot)' == ''">
     <Error Code="MXUISDK041" Condition="'@(_MxuiExtension)' != ''" Text="@(_MxuiExtension) is in the mxui-extensions repository. Set MxuiExtensionsSourceRoot to a checkout of it, as MxuiSourceRoot names the one of mxui." />

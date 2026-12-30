@@ -1,7 +1,7 @@
 package Mxui.Wasm.Render3D
 assembly lib/net10.0/Mxui.Wasm.Render3D.dll
 public MicroSugar.Mxui.IPlatformView! MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.PlatformView { get; }
-public MicroSugar.Mxui.Rendering.Composition.GpuBackend! MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.GpuBackend { get; }
+public MicroSugar.Mxui.Rendering.Composition.GpuBackend MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.GpuBackend { get; }
 public MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease! MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.CreateGpuSurface(int pixelWidth, int pixelHeight)
 public MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease? MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGl3DSession.Render(MicroSugar.Mxui.Rendering.RenderFrame! frame)
 public MicroSugar.Mxui.Rendering.IRenderSurface! MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.Surface { get; }
@@ -22,7 +22,7 @@ public bool MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGl3DSession.IsDeviceLos
 public bool MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.CanImport(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceDescriptor! descriptor)
 public bool MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.IsAvailable { get; }
 public bool MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.IsVisible { get; }
-public bool MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.TryPresent(MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease! surface, MicroSugar.Mxui.Rect! destination)
+public bool MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.TryPresent(MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease! surface, MicroSugar.Mxui.Rect destination)
 public bool MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.UsesWorker { get; }
 public event System.EventHandler? MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGl3DSession.FrameRequested
 public event System.EventHandler? MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.Frame
@@ -43,4 +43,4 @@ public void MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGl3DSession.Resize(Micr
 public void MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.CancelFrame()
 public void MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.Dispose()
 public void MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.RequestFrame()
-public void MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.SetFrame(MicroSugar.Mxui.Rect! rect)
+public void MicroSugar.Mxui.Wasm.Rendering.ThreeD.WasmWebGlSurfaceHost.SetFrame(MicroSugar.Mxui.Rect rect)

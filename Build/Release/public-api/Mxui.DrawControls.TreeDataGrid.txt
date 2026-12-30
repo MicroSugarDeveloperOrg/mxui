@@ -147,11 +147,11 @@ public MicroSugar.Mxui.DrawControls.DrawingHierarchicalTreeDataGridSource<TModel
 public MicroSugar.Mxui.DrawControls.DrawingScrollViewer? MicroSugar.Mxui.DrawControls.DrawingTreeDataGrid.Scroll { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticExpansionState? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRow.SemanticExpansionState { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticHierarchyState? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRow.SemanticHierarchyState { get; }
+public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingTreeDataGrid.SemanticRole { get; }
+public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCell.SemanticRole { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumnHeadersPresenter.SemanticRole { get; }
-public MicroSugar.Mxui.DrawControls.DrawingSemanticRole! MicroSugar.Mxui.DrawControls.DrawingTreeDataGrid.SemanticRole { get; }
-public MicroSugar.Mxui.DrawControls.DrawingSemanticRole! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCell.SemanticRole { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticRole? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRow.SemanticRole { get; }
-public MicroSugar.Mxui.DrawControls.DrawingSemanticScrollState! MicroSugar.Mxui.DrawControls.DrawingTreeDataGrid.SemanticScrollState { get; }
+public MicroSugar.Mxui.DrawControls.DrawingSemanticScrollState MicroSugar.Mxui.DrawControls.DrawingTreeDataGrid.SemanticScrollState { get; }
 public MicroSugar.Mxui.DrawControls.DrawingTreeDataGrid.DrawingTreeDataGrid()
 public MicroSugar.Mxui.DrawControls.DrawingTreeDataGridBeginEditGestures MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn.BeginEditGestures { get; set; }
 public MicroSugar.Mxui.DrawControls.DrawingTreeDataGridBeginEditGestures MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumnCreateOptions.BeginEditGestures { get; set; }
@@ -292,29 +292,29 @@ public MicroSugar.Mxui.GridLength?? MicroSugar.Mxui.DrawControls.DrawingTreeData
 public MicroSugar.Mxui.HorizontalAlignment? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn.HorizontalContentAlignment { get; set; }
 public MicroSugar.Mxui.HorizontalAlignment? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumnCreateOptions.HorizontalContentAlignment { get; set; }
 public MicroSugar.Mxui.IMxuiDispatcher? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridSource.Dispatcher { get; set; }
-public MicroSugar.Mxui.Input.DragEffect! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRowDragStartedEventArgs.AllowedEffects { get; set; }
+public MicroSugar.Mxui.Input.DragEffect MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRowDragStartedEventArgs.AllowedEffects { get; set; }
 public MicroSugar.Mxui.Input.DragEventArgs! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRowDragEventArgs.Inner { get; }
 public MicroSugar.Mxui.Media.Brush? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellContext.Foreground { get; }
 public MicroSugar.Mxui.Media.Brush? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellsPresenter.Foreground { get; set; }
 public MicroSugar.Mxui.Media.Brush? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellsPresenter.LineBrush { get; set; }
 public MicroSugar.Mxui.Media.Brush? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellsPresenter.SelectedBackground { get; set; }
 public MicroSugar.Mxui.Media.Brush? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellsPresenter.SelectedForeground { get; set; }
-public MicroSugar.Mxui.Rect!? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCell.PresentationClip { get; }
-public MicroSugar.Mxui.Rect!? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumnHeader.PresentationClip { get; }
+public MicroSugar.Mxui.Rect? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCell.PresentationClip { get; }
+public MicroSugar.Mxui.Rect? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumnHeader.PresentationClip { get; }
 public MicroSugar.Mxui.Rect? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRowsPresenter.Viewport { get; }
-public MicroSugar.Mxui.Rendering.TextLayoutAlignment! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellContext.TextAlignment { get; }
-public MicroSugar.Mxui.Rendering.TextLayoutAlignment! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRowHeaderCell.TextAlignment { get; set; }
-public MicroSugar.Mxui.Rendering.TextLayoutAlignment! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCell.TextAlignment { get; set; }
-public MicroSugar.Mxui.Rendering.TextLayoutAlignment! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn.TextAlignment { get; set; }
-public MicroSugar.Mxui.Rendering.TextLayoutAlignment! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumnCreateOptions.TextAlignment { get; set; }
-public MicroSugar.Mxui.Rendering.TextLayoutTrimming! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellContext.TextTrimming { get; }
-public MicroSugar.Mxui.Rendering.TextLayoutTrimming! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCell.TextTrimming { get; set; }
-public MicroSugar.Mxui.Rendering.TextLayoutTrimming! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn.TextTrimming { get; set; }
-public MicroSugar.Mxui.Rendering.TextLayoutTrimming! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumnCreateOptions.TextTrimming { get; set; }
-public MicroSugar.Mxui.Rendering.TextLayoutWrapping! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellContext.TextWrapping { get; }
-public MicroSugar.Mxui.Rendering.TextLayoutWrapping! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCell.TextWrapping { get; set; }
-public MicroSugar.Mxui.Rendering.TextLayoutWrapping! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn.TextWrapping { get; set; }
-public MicroSugar.Mxui.Rendering.TextLayoutWrapping! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumnCreateOptions.TextWrapping { get; set; }
+public MicroSugar.Mxui.Rendering.TextLayoutAlignment MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellContext.TextAlignment { get; }
+public MicroSugar.Mxui.Rendering.TextLayoutAlignment MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRowHeaderCell.TextAlignment { get; set; }
+public MicroSugar.Mxui.Rendering.TextLayoutAlignment MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCell.TextAlignment { get; set; }
+public MicroSugar.Mxui.Rendering.TextLayoutAlignment MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn.TextAlignment { get; set; }
+public MicroSugar.Mxui.Rendering.TextLayoutAlignment MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumnCreateOptions.TextAlignment { get; set; }
+public MicroSugar.Mxui.Rendering.TextLayoutTrimming MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellContext.TextTrimming { get; }
+public MicroSugar.Mxui.Rendering.TextLayoutTrimming MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCell.TextTrimming { get; set; }
+public MicroSugar.Mxui.Rendering.TextLayoutTrimming MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn.TextTrimming { get; set; }
+public MicroSugar.Mxui.Rendering.TextLayoutTrimming MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumnCreateOptions.TextTrimming { get; set; }
+public MicroSugar.Mxui.Rendering.TextLayoutWrapping MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellContext.TextWrapping { get; }
+public MicroSugar.Mxui.Rendering.TextLayoutWrapping MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCell.TextWrapping { get; set; }
+public MicroSugar.Mxui.Rendering.TextLayoutWrapping MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn.TextWrapping { get; set; }
+public MicroSugar.Mxui.Rendering.TextLayoutWrapping MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumnCreateOptions.TextWrapping { get; set; }
 public MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRowsPresenter.Extent { get; }
 public MicroSugar.Mxui.Thickness? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellsPresenter.CellPadding { get; set; }
 public MicroSugar.Mxui.VerticalAlignment? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn.VerticalContentAlignment { get; set; }
@@ -375,7 +375,7 @@ public TModel? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRowSelectionModel
 public abstract MicroSugar.Mxui.DrawControls.DrawingControl! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellRenderer.CreateEditControl(object? value)
 public abstract MicroSugar.Mxui.DrawControls.DrawingTreeDataGridIndexPath MicroSugar.Mxui.DrawControls.DrawingTreeDataGridSelectionModel.SelectedRowIndex { get; set; }
 public abstract MicroSugar.Mxui.DrawControls.IDrawingTreeDataGridRowModel! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRows.this[int index] { get; }
-public abstract MicroSugar.Mxui.Size! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellRenderer.MeasureContent(MicroSugar.Mxui.DrawControls.DrawingControl! owner, object? value, MicroSugar.Mxui.Size! constraint)
+public abstract MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellRenderer.MeasureContent(MicroSugar.Mxui.DrawControls.DrawingControl! owner, object? value, MicroSugar.Mxui.Size constraint)
 public abstract System.IDisposable! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridBinding.Observe(object? item, System.Action! changed)
 public abstract bool MicroSugar.Mxui.DrawControls.DrawingTreeDataGridBinding.CanWrite { get; }
 public abstract bool MicroSugar.Mxui.DrawControls.DrawingTreeDataGridBinding.TryParse(string! text, System.Globalization.CultureInfo! culture, out object? value)
@@ -394,7 +394,7 @@ public abstract int MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRows.Count {
 public abstract object? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridBinding.Read(object? item)
 public abstract void MicroSugar.Mxui.DrawControls.DrawingTreeDataGridBinding.Write(object? item, object? value)
 public abstract void MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellRenderer.CommitEdit(MicroSugar.Mxui.DrawControls.DrawingControl! editor)
-public abstract void MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellRenderer.RenderContent(MicroSugar.Mxui.DrawControls.DrawingControl! owner, MicroSugar.Mxui.Rendering.IDrawingContext! context, object? value, MicroSugar.Mxui.Rect! bounds, bool selected)
+public abstract void MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellRenderer.RenderContent(MicroSugar.Mxui.DrawControls.DrawingControl! owner, MicroSugar.Mxui.Rendering.IDrawingContext! context, object? value, MicroSugar.Mxui.Rect bounds, bool selected)
 public abstract void MicroSugar.Mxui.DrawControls.DrawingTreeDataGridSelectionModel.Clear()
 public abstract void MicroSugar.Mxui.DrawControls.DrawingTreeDataGridSelectionModel.SelectAll()
 public bool MicroSugar.Mxui.DrawControls.DrawingHierarchicalTreeDataGridSource<TModel>.TryGetModelAt(MicroSugar.Mxui.DrawControls.DrawingTreeDataGridIndexPath path, out TModel? model)
@@ -415,14 +415,14 @@ public bool MicroSugar.Mxui.DrawControls.DrawingTreeDataGrid.MoveRows(System.Col
 public bool MicroSugar.Mxui.DrawControls.DrawingTreeDataGrid.PreferCellTemplates { get; set; }
 public bool MicroSugar.Mxui.DrawControls.DrawingTreeDataGrid.RealizeSemanticVirtualItem(int index)
 public bool MicroSugar.Mxui.DrawControls.DrawingTreeDataGrid.ResizeColumn(MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn! column, double width)
-public bool MicroSugar.Mxui.DrawControls.DrawingTreeDataGrid.ScrollSemantic(MicroSugar.Mxui.DrawControls.DrawingSemanticScrollAmount! horizontal, MicroSugar.Mxui.DrawControls.DrawingSemanticScrollAmount! vertical)
+public bool MicroSugar.Mxui.DrawControls.DrawingTreeDataGrid.ScrollSemantic(MicroSugar.Mxui.DrawControls.DrawingSemanticScrollAmount horizontal, MicroSugar.Mxui.DrawControls.DrawingSemanticScrollAmount vertical)
 public bool MicroSugar.Mxui.DrawControls.DrawingTreeDataGrid.SelectSemanticVirtualItem(int index, bool selected, bool addToSelection)
 public bool MicroSugar.Mxui.DrawControls.DrawingTreeDataGrid.SemanticCanSelectMultiple { get; }
 public bool MicroSugar.Mxui.DrawControls.DrawingTreeDataGrid.SemanticIsSelectionRequired { get; }
 public bool MicroSugar.Mxui.DrawControls.DrawingTreeDataGrid.SetSemanticScrollPercent(double horizontal, double vertical)
 public bool MicroSugar.Mxui.DrawControls.DrawingTreeDataGrid.SetSemanticSelectionAll(bool selected)
 public bool MicroSugar.Mxui.DrawControls.DrawingTreeDataGrid.ShowColumnHeaders { get; set; }
-public bool MicroSugar.Mxui.DrawControls.DrawingTreeDataGrid.TryGetSemanticVirtualItem(int index, out MicroSugar.Mxui.DrawControls.DrawingSemanticVirtualItem! item)
+public bool MicroSugar.Mxui.DrawControls.DrawingTreeDataGrid.TryGetSemanticVirtualItem(int index, out MicroSugar.Mxui.DrawControls.DrawingSemanticVirtualItem item)
 public bool MicroSugar.Mxui.DrawControls.DrawingTreeDataGridBoundColumn.IsReadOnly { get; set; }
 public bool MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCell.HasSemanticDescendants { get; }
 public bool MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCell.InvokeSemantic()
@@ -636,11 +636,11 @@ public object? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTemplateColumn.Ce
 public override MicroSugar.Mxui.DrawControls.DrawingControl! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCellRenderer.CreateEditControl(object? value)
 public override MicroSugar.Mxui.DrawControls.DrawingControl? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellsPresenter.BringIntoView(int index, [MicroSugar.Mxui.Rect?? rect = null])
 public override MicroSugar.Mxui.DrawControls.DrawingControl? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRowsPresenter.BringIntoView(int index, [MicroSugar.Mxui.Rect?? rect = null])
-public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumnHeader.SemanticRole { get; }
+public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumnHeader.SemanticRole { get; }
 public override MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellRenderer? MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn.CellRenderer { get; }
 public override MicroSugar.Mxui.DrawControls.DrawingTreeDataGridIndexPath MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellSelectionModel<TModel>.SelectedRowIndex { get; set; }
 public override MicroSugar.Mxui.DrawControls.DrawingTreeDataGridIndexPath MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRowSelectionModel<TModel>.SelectedRowIndex { get; set; }
-public override MicroSugar.Mxui.Size! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCellRenderer.MeasureContent(MicroSugar.Mxui.DrawControls.DrawingControl! owner, object? value, MicroSugar.Mxui.Size! constraint)
+public override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCellRenderer.MeasureContent(MicroSugar.Mxui.DrawControls.DrawingControl! owner, object? value, MicroSugar.Mxui.Size constraint)
 public override System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.DrawControls.DrawingTemplatePart!>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGrid.TemplateParts { get; }
 public override System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.DrawControls.DrawingTemplatePart!>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumnHeader.TemplateParts { get; }
 public override System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.DrawControls.DrawingTemplatePart!>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRow.TemplateParts { get; }
@@ -668,7 +668,7 @@ public override void MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRowSelectio
 public override void MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRowsPresenter.ClearRealization()
 public override void MicroSugar.Mxui.DrawControls.DrawingTreeDataGridSource<TModel>.Dispose()
 public override void MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCellRenderer.CommitEdit(MicroSugar.Mxui.DrawControls.DrawingControl! editor)
-public override void MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCellRenderer.RenderContent(MicroSugar.Mxui.DrawControls.DrawingControl! owner, MicroSugar.Mxui.Rendering.IDrawingContext! context, object? value, MicroSugar.Mxui.Rect! bounds, bool selected)
+public override void MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCellRenderer.RenderContent(MicroSugar.Mxui.DrawControls.DrawingControl! owner, MicroSugar.Mxui.Rendering.IDrawingContext! context, object? value, MicroSugar.Mxui.Rect bounds, bool selected)
 public readonly readonly struct MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellIndex implements System.IEquatable<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellIndex>
 public readonly readonly struct MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellSelectionModel<TModel>.BatchUpdateOperation implements System.IDisposable
 public readonly readonly struct MicroSugar.Mxui.DrawControls.DrawingTreeDataGridIndexPath implements System.Collections.Generic.IEnumerable<int> implements System.Collections.Generic.IReadOnlyCollection<int> implements System.Collections.Generic.IReadOnlyList<int> implements System.Collections.IEnumerable implements System.IComparable<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridIndexPath> implements System.IEquatable<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridIndexPath>
@@ -696,7 +696,7 @@ public static MicroSugar.Mxui.DrawControls.DrawingFlatTreeDataGridSource<TModel>
 public static MicroSugar.Mxui.DrawControls.DrawingFlatTreeDataGridSource<TModel>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridSourceExtensions.WithCheckBoxColumn<TModel>(this MicroSugar.Mxui.DrawControls.DrawingFlatTreeDataGridSource<TModel>! source, object? header, MicroSugar.Mxui.DrawControls.DrawingTreeDataGridBinding<TModel, bool>! binding, [System.Action<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCheckBoxColumnCreateOptions!>? configure = null])
 public static MicroSugar.Mxui.DrawControls.DrawingFlatTreeDataGridSource<TModel>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridSourceExtensions.WithCheckBoxColumn<TModel>(this MicroSugar.Mxui.DrawControls.DrawingFlatTreeDataGridSource<TModel>! source, object? header, System.Func<TModel, bool>! read, [System.Action<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCheckBoxColumnCreateOptions!>? configure = null])
 public static MicroSugar.Mxui.DrawControls.DrawingFlatTreeDataGridSource<TModel>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridSourceExtensions.WithColumn<TModel>(this MicroSugar.Mxui.DrawControls.DrawingFlatTreeDataGridSource<TModel>! source, MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn! column)
-public static MicroSugar.Mxui.DrawControls.DrawingFlatTreeDataGridSource<TModel>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridSourceExtensions.WithRowHeaderColumn<TModel>(this MicroSugar.Mxui.DrawControls.DrawingFlatTreeDataGridSource<TModel>! source, [object? header = null], [MicroSugar.Mxui.GridLength!? width = null])
+public static MicroSugar.Mxui.DrawControls.DrawingFlatTreeDataGridSource<TModel>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridSourceExtensions.WithRowHeaderColumn<TModel>(this MicroSugar.Mxui.DrawControls.DrawingFlatTreeDataGridSource<TModel>! source, [object? header = null], [MicroSugar.Mxui.GridLength? width = null])
 public static MicroSugar.Mxui.DrawControls.DrawingFlatTreeDataGridSource<TModel>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridSourceExtensions.WithTemplateColumn<TModel>(this MicroSugar.Mxui.DrawControls.DrawingFlatTreeDataGridSource<TModel>! source, object? header, MicroSugar.Mxui.DrawControls.IDrawingDataTemplate! cellTemplate, [MicroSugar.Mxui.DrawControls.IDrawingDataTemplate? editingTemplate = null], [System.Action<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTemplateColumnCreateOptions!>? configure = null])
 public static MicroSugar.Mxui.DrawControls.DrawingFlatTreeDataGridSource<TModel>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridSourceExtensions.WithTemplateColumnFromResourceKeys<TModel>(this MicroSugar.Mxui.DrawControls.DrawingFlatTreeDataGridSource<TModel>! source, object? header, object! cellTemplateResourceKey, [object? cellEditingTemplateResourceKey = null], [System.Action<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTemplateColumnCreateOptions!>? configure = null])
 public static MicroSugar.Mxui.DrawControls.DrawingFlatTreeDataGridSource<TModel>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridSourceExtensions.WithTextColumn<TModel, TValue>(this MicroSugar.Mxui.DrawControls.DrawingFlatTreeDataGridSource<TModel>! source, MicroSugar.Mxui.DrawControls.DrawingTreeDataGridBinding<TModel, TValue>! binding, [System.Action<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumnCreateOptions!>? configure = null])
@@ -718,7 +718,7 @@ public static MicroSugar.Mxui.DrawControls.DrawingHierarchicalTreeDataGridSource
 public static MicroSugar.Mxui.DrawControls.DrawingHierarchicalTreeDataGridSource<TModel>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridSourceExtensions.WithHierarchicalExpanderTextColumn<TModel, TValue>(this MicroSugar.Mxui.DrawControls.DrawingHierarchicalTreeDataGridSource<TModel>! source, System.Func<TModel, TValue>! read, System.Func<TModel, System.Collections.Generic.IEnumerable<TModel>!>! children, [System.Func<TModel, bool>? hasChildren = null], [System.Func<TModel, bool>? isExpanded = null], [System.Action<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridHierarchicalExpanderTextColumnCreateOptions<TModel>!>? configure = null])
 public static MicroSugar.Mxui.DrawControls.DrawingHierarchicalTreeDataGridSource<TModel>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridSourceExtensions.WithHierarchicalExpanderTextColumn<TModel, TValue>(this MicroSugar.Mxui.DrawControls.DrawingHierarchicalTreeDataGridSource<TModel>! source, object? header, MicroSugar.Mxui.DrawControls.DrawingTreeDataGridBinding<TModel, TValue>! binding, MicroSugar.Mxui.DrawControls.DrawingTreeDataGridBinding! childrenBinding, [MicroSugar.Mxui.DrawControls.DrawingTreeDataGridBinding? hasChildrenBinding = null], [MicroSugar.Mxui.DrawControls.DrawingTreeDataGridBinding? isExpandedBinding = null], [System.Action<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridHierarchicalExpanderTextColumnCreateOptions<TModel>!>? configure = null])
 public static MicroSugar.Mxui.DrawControls.DrawingHierarchicalTreeDataGridSource<TModel>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridSourceExtensions.WithHierarchicalExpanderTextColumn<TModel, TValue>(this MicroSugar.Mxui.DrawControls.DrawingHierarchicalTreeDataGridSource<TModel>! source, object? header, System.Func<TModel, TValue>! read, System.Func<TModel, System.Collections.Generic.IEnumerable<TModel>!>! children, [System.Func<TModel, bool>? hasChildren = null], [System.Func<TModel, bool>? isExpanded = null], [System.Action<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridHierarchicalExpanderTextColumnCreateOptions<TModel>!>? configure = null])
-public static MicroSugar.Mxui.DrawControls.DrawingHierarchicalTreeDataGridSource<TModel>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridSourceExtensions.WithRowHeaderColumn<TModel>(this MicroSugar.Mxui.DrawControls.DrawingHierarchicalTreeDataGridSource<TModel>! source, [object? header = null], [MicroSugar.Mxui.GridLength!? width = null])
+public static MicroSugar.Mxui.DrawControls.DrawingHierarchicalTreeDataGridSource<TModel>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridSourceExtensions.WithRowHeaderColumn<TModel>(this MicroSugar.Mxui.DrawControls.DrawingHierarchicalTreeDataGridSource<TModel>! source, [object? header = null], [MicroSugar.Mxui.GridLength? width = null])
 public static MicroSugar.Mxui.DrawControls.DrawingHierarchicalTreeDataGridSource<TModel>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridSourceExtensions.WithTemplateColumn<TModel>(this MicroSugar.Mxui.DrawControls.DrawingHierarchicalTreeDataGridSource<TModel>! source, object? header, MicroSugar.Mxui.DrawControls.IDrawingDataTemplate! cellTemplate, [MicroSugar.Mxui.DrawControls.IDrawingDataTemplate? editingTemplate = null], [System.Action<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTemplateColumnCreateOptions!>? configure = null])
 public static MicroSugar.Mxui.DrawControls.DrawingHierarchicalTreeDataGridSource<TModel>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridSourceExtensions.WithTemplateColumnFromResourceKeys<TModel>(this MicroSugar.Mxui.DrawControls.DrawingHierarchicalTreeDataGridSource<TModel>! source, object? header, object! cellTemplateResourceKey, [object? cellEditingTemplateResourceKey = null], [System.Action<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTemplateColumnCreateOptions!>? configure = null])
 public static MicroSugar.Mxui.DrawControls.DrawingHierarchicalTreeDataGridSource<TModel>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridSourceExtensions.WithTextColumn<TModel, TValue>(this MicroSugar.Mxui.DrawControls.DrawingHierarchicalTreeDataGridSource<TModel>! source, MicroSugar.Mxui.DrawControls.DrawingTreeDataGridBinding<TModel, TValue>! binding, [System.Action<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumnCreateOptions!>? configure = null])
@@ -785,18 +785,18 @@ public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Dra
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellsPresenter!, MicroSugar.Mxui.Media.Brush?>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellsPresenter.LineBrushProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellsPresenter!, MicroSugar.Mxui.Media.Brush?>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellsPresenter.SelectedBackgroundProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellsPresenter!, MicroSugar.Mxui.Media.Brush?>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellsPresenter.SelectedForegroundProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellsPresenter!, MicroSugar.Mxui.Thickness!>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellsPresenter.CellPaddingProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellsPresenter!, MicroSugar.Mxui.Thickness>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellsPresenter.CellPaddingProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellsPresenter!, double>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCellsPresenter.LineThicknessProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCheckBoxCell!, bool>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCheckBoxCell.IsReadOnlyProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCheckBoxCell!, bool>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCheckBoxCell.IsThreeStateProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCheckBoxCell!, bool?>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCheckBoxCell.ValueProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCheckBoxColumn!, bool>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridCheckBoxColumn.IsThreeStateProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn!, MicroSugar.Mxui.DrawControls.DrawingTreeDataGridBeginEditGestures>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn.BeginEditGesturesProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn!, MicroSugar.Mxui.GridLength!>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn.MinWidthProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn!, MicroSugar.Mxui.GridLength!>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn.WidthProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn!, MicroSugar.Mxui.GridLength!?>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn.MaxWidthProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn!, MicroSugar.Mxui.HorizontalAlignment!>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn.HorizontalContentAlignmentProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn!, MicroSugar.Mxui.VerticalAlignment!>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn.VerticalContentAlignmentProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn!, MicroSugar.Mxui.GridLength>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn.MinWidthProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn!, MicroSugar.Mxui.GridLength>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn.WidthProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn!, MicroSugar.Mxui.GridLength?>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn.MaxWidthProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn!, MicroSugar.Mxui.HorizontalAlignment>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn.HorizontalContentAlignmentProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn!, MicroSugar.Mxui.VerticalAlignment>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn.VerticalContentAlignmentProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn!, System.Comparison<object?>?>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn.CompareAscendingProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn!, System.Comparison<object?>?>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn.CompareDescendingProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn!, System.ComponentModel.ListSortDirection!?>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumn.SortDirectionProperty
@@ -829,7 +829,7 @@ public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Dra
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRow!, bool>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRow.IsSelectedProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRow!, int>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRow.RowIndexProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRow!, object?>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRow.ModelProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRowHeaderCell!, MicroSugar.Mxui.Rendering.TextLayoutAlignment!>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRowHeaderCell.TextAlignmentProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRowHeaderCell!, MicroSugar.Mxui.Rendering.TextLayoutAlignment>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRowHeaderCell.TextAlignmentProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRowHeaderCell!, string!>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRowHeaderCell.ValueProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRowsPresenter!, MicroSugar.Mxui.DrawControls.DrawingTreeDataGridColumns?>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRowsPresenter.ColumnsProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRowsPresenter!, double>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridRowsPresenter.EstimatedRowHeightProperty
@@ -843,13 +843,13 @@ public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Dra
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridSource!, int>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridSource.FrozenColumnCountProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTemplateColumn!, MicroSugar.Mxui.DrawControls.IDrawingDataTemplate?>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTemplateColumn.CellEditingTemplateProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTemplateColumn!, MicroSugar.Mxui.DrawControls.IDrawingDataTemplate?>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTemplateColumn.CellTemplateProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCell!, MicroSugar.Mxui.Rendering.TextLayoutAlignment!>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCell.TextAlignmentProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCell!, MicroSugar.Mxui.Rendering.TextLayoutTrimming!>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCell.TextTrimmingProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCell!, MicroSugar.Mxui.Rendering.TextLayoutWrapping!>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCell.TextWrappingProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCell!, MicroSugar.Mxui.Rendering.TextLayoutAlignment>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCell.TextAlignmentProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCell!, MicroSugar.Mxui.Rendering.TextLayoutTrimming>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCell.TextTrimmingProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCell!, MicroSugar.Mxui.Rendering.TextLayoutWrapping>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCell.TextWrappingProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCell!, string!>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextCell.ValueProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn!, MicroSugar.Mxui.Rendering.TextLayoutAlignment!>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn.TextAlignmentProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn!, MicroSugar.Mxui.Rendering.TextLayoutTrimming!>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn.TextTrimmingProperty
-public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn!, MicroSugar.Mxui.Rendering.TextLayoutWrapping!>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn.TextWrappingProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn!, MicroSugar.Mxui.Rendering.TextLayoutAlignment>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn.TextAlignmentProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn!, MicroSugar.Mxui.Rendering.TextLayoutTrimming>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn.TextTrimmingProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn!, MicroSugar.Mxui.Rendering.TextLayoutWrapping>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn.TextWrappingProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn!, System.Globalization.CultureInfo!>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn.CultureProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn!, bool>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn.IsTextSearchEnabledProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn!, bool>! MicroSugar.Mxui.DrawControls.DrawingTreeDataGridTextColumn.UseDrawnCellsProperty

@@ -10,5 +10,9 @@
 		<PackageReference Include="System.Memory" />
 	</ItemGroup>
 
+  <ItemGroup Condition="'$(_MxuiPublishedPackagesFile)' != ''">
+    <None Update="Mxui.Core.targets" Pack="true" PackagePath="buildTransitive/" />
+    <None Include="$(_MxuiPublishedPackagesFile).core.props" Pack="true" PackagePath="buildTransitive/Mxui.Core.props" />
+  </ItemGroup>
   <Import Project="../../Shared/ProjectCssColorShared/ProjectCssColorShared.projitems" Label="Shared" />
 </Project>

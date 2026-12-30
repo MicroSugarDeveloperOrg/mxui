@@ -10,12 +10,14 @@ public static class GalleryPageKeys
     public const string Overview = "overview";
     public const string Button = "button";
     public const string Effects = "effects";
+    public const string Shaders = "shader-effects";
     public const string Composition = "composition";
     public const string SoundWave = "sound-wave";
     public const string ThinkingOrbs = "thinking-orbs";
     public const string Scanning = "scanning";
     public const string CameraScanning = "camera-scanning";
     public const string CssColors = "css-colors";
+    public const string FrozenTable = "frozen-table";
     public const string BindingPaths = "binding-paths";
     public const string DesignVerification = "design-verification";
 }
@@ -103,6 +105,8 @@ public static class GalleryCatalog
                 return new OverviewPageViewModel();
             case GalleryPageKeys.Button:
                 return new ButtonPageViewModel();
+            case GalleryPageKeys.Shaders:
+                return new ShaderEffectsPageViewModel();
             case GalleryPageKeys.Effects:
                 return new EffectsPageViewModel();
             case GalleryPageKeys.Composition:
@@ -113,6 +117,8 @@ public static class GalleryCatalog
                 return new ThinkingOrbsPageViewModel();
             case GalleryPageKeys.CssColors:
                 return new CssColorPageViewModel();
+            case GalleryPageKeys.FrozenTable:
+                return new FrozenTablePageViewModel();
             case GalleryPageKeys.BindingPaths:
                 return new BindingPathsPageViewModel();
             case GalleryPageKeys.DesignVerification: return new DesignVerificationPageViewModel();
@@ -261,10 +267,12 @@ public static class GalleryCatalog
             new(GalleryPageKeys.SoundWave, "SoundWave", "声波动画", "多层波形、脉冲线与环形装饰动画", "wave · pulse · ring · animation", isImplemented: true),
             new(GalleryPageKeys.ThinkingOrbs, "ThinkingOrbs", "思考粒子", "九种粒子状态动画，支持行内尺寸和暂停", "thinking · particles · loading · animation", isImplemented: true),
             new(GalleryPageKeys.Effects, "Effect", "阴影与效果", "圆角边框、投影、模糊、透明度、裁剪与多卡片性能观察", "shadow · blur · opacity · clip", isImplemented: true),
+            new(GalleryPageKeys.Shaders, "ShaderEffect", "着色器效果", "调色、波纹、溶解与两图过渡", "mxshader · GPU · shader", isImplemented: true),
             new(GalleryPageKeys.DesignVerification, "Design Verification", "设计校验与令牌", "视觉回归样本与动态主题度量，包含禁用及加载状态", "DPI · visual · tokens · metrics", isImplemented: true),
             new(GalleryPageKeys.CssColors, "CSS Color / Gradient", "CSS 颜色与渐变", "多层背景、calc 与 em/rem、色相插值和 currentColor 动态示例", "linear-gradient · radial-gradient · conic-gradient · repeating · color-mix · hsl · oklch · calc · em · rem · currentColor", isImplemented: true),
             new("mobile-form", "Mobile Form", "移动端表单", "同一表单随视口切换单双列，保留输入和操作状态", "adaptive · touch · keyboard", isImplemented: true),
             new("business-workflow", "Business Workflow", "订单查询与编辑", "查询、分页、编辑抽屉、校验、异步保存与失败重试", "MVVM · cancel · retry", isImplemented: true),
+            new(GalleryPageKeys.FrozenTable, "Frozen Table", "冻结表格", "冻结首行和首列，点按单元格编辑", "inline · editor · frozen-table", isImplemented: true),
             new(GalleryPageKeys.BindingPaths, "Binding Paths", "集合索引与绑定写法", "集合索引、字典键、当前 DataContext 与布尔取反", "Items[0] · dictionary · ! · binding", isImplemented: true),
             new("style-binding", "Style / Binding", "样式与绑定", "父级、命名控件、索引器与普通 MVVM 数据绑定", "$parent · #name · typed-binding"),
             new("color-view", "ColorView", "颜色视图", "色板与自定义颜色输入", "palette · custom"),

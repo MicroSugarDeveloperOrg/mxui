@@ -1,0 +1,519 @@
+{
+  "schemaVersion": 2,
+  "packageVersion": "1.0.0-rc.3",
+  "extensionsVersion": "1.0.0-rc.3",
+  "extensionVersions": { "Mxui.HarmonyOS.Render3D.Vulkan": "0.1.0-preview.11" },
+  "dotnetSdk": "11.0.100",
+  "sdkRollForward": "latestFeature",
+  "consumerSdks": {
+    "net10.0": "10.0.404",
+    "net11.0": "11.0.100"
+  },
+  "requiredPackages": [
+    "MicroSugar.Mxui.Drawing.Style.Compiler",
+    "MicroSugar.Mxui.Templates",
+    "Mxui.Android.Render.OpenGLES",
+    "Mxui.Controls",
+    "Mxui.Core",
+    "Mxui.CSharpMarkup",
+    "Mxui.DrawControls",
+    "Mxui.DrawControls.Styles",
+    "Mxui.GTK.Render.OpenGL",
+    "Mxui.GTK4.Render.OpenGL",
+    "Mxui.HarmonyOS",
+    "Mxui.HarmonyOS.Render",
+    "Mxui.HarmonyOS.Render.OpenGLES",
+    "Mxui.Headless",
+    "Mxui.Render.Gdi",
+    "Mxui.Render.OpenGLES",
+    "Mxui.Render.Win2D",
+    "Mxui.Runtime.OpenSSL.HarmonyOS",
+    "Mxui.Sdk",
+    "Mxui.WinUI.Render.Win2D"
+  ],
+  "packages": [
+    {
+      "id": "MicroSugar.Mxui.Drawing.Style.Compiler",
+      "project": "Source/Tools/Mxui.Drawing.Css.Compiler/Mxui.Drawing.Css.Compiler.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "MicroSugar.Mxui.Templates",
+      "project": "Source/Tools/Mxui.Templates/Mxui.Templates.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.Android",
+      "project": "Source/Bridges/Mxui.Android/Mxui.Android.csproj",
+      "producer": "Android-Software"
+    },
+    {
+      "id": "Mxui.Android.Render",
+      "project": "Source/Bridges/Mxui.Android.Render/Mxui.Android.Render.csproj",
+      "producer": "Android-Software"
+    },
+    {
+      "id": "Mxui.Android.Render.OpenGLES",
+      "project": "Source/Bridges/Mxui.Android.Render.OpenGLES/Mxui.Android.Render.OpenGLES.csproj",
+      "producer": "Android-NativeGpu"
+    },
+    {
+      "id": "Mxui.Controls",
+      "project": "Source/Core/Controls/Controls.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.Core",
+      "project": "Source/Core/Core/Core.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.CSharpMarkup",
+      "project": "Source/Core/Mxui.CSharpMarkup/Mxui.CSharpMarkup.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.Dbus.StatusNotifier",
+      "project": "Source/Bridges/Mxui.Dbus.StatusNotifier/Mxui.Dbus.StatusNotifier.csproj",
+      "producer": "GTK3-Software"
+    },
+    {
+      "id": "Mxui.Dbus.SystemTheme",
+      "project": "Source/Bridges/Mxui.Dbus.SystemTheme/Mxui.Dbus.SystemTheme.csproj",
+      "producer": "GTK3-Software"
+    },
+    {
+      "id": "Mxui.DrawControls",
+      "project": "Source/Core/DrawControls/DrawControls.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.DrawControls.Styles",
+      "project": "Source/Core/DrawControls.Styles/DrawControls.Styles.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.DrawControls.TreeDataGrid",
+      "project": "Source/Core/DrawControls.TreeDataGrid/DrawControls.TreeDataGrid.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.DrawControls.TreeDataGrid.Styles",
+      "project": "Source/Core/DrawControls.TreeDataGrid.Styles/DrawControls.TreeDataGrid.Styles.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.GTK.Native",
+      "project": "Source/Bridges/Mxui.GTK.Native/Mxui.GTK.Native.csproj",
+      "producer": "GTK3-Software"
+    },
+    {
+      "id": "Mxui.GTK",
+      "project": "Source/Bridges/Mxui.GTK/Mxui.GTK.csproj",
+      "producer": "GTK3-Software"
+    },
+    {
+      "id": "Mxui.GTK.Render",
+      "project": "Source/Bridges/Mxui.GTK.Render/Mxui.GTK.Render.csproj",
+      "producer": "GTK3-Software"
+    },
+    {
+      "id": "Mxui.GTK.Render.OpenGL",
+      "project": "Source/Bridges/Mxui.GTK.Render.OpenGL/Mxui.GTK.Render.OpenGL.csproj",
+      "producer": "GTK3-NativeGpu"
+    },
+    {
+      "id": "Mxui.GTK4",
+      "project": "Source/Bridges/Mxui.GTK4/Mxui.GTK4.csproj",
+      "producer": "GTK4-Software"
+    },
+    {
+      "id": "Mxui.GTK4.Render",
+      "project": "Source/Bridges/Mxui.GTK4.Render/Mxui.GTK4.Render.csproj",
+      "producer": "GTK4-Software"
+    },
+    {
+      "id": "Mxui.GTK4.Render.OpenGL",
+      "project": "Source/Bridges/Mxui.GTK4.Render.OpenGL/Mxui.GTK4.Render.OpenGL.csproj",
+      "producer": "GTK4-NativeGpu"
+    },
+    {
+      "id": "Mxui.HotReload",
+      "project": "Source/Core/Mxui.HotReload/Mxui.HotReload.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.iOS",
+      "project": "Source/Bridges/Mxui.iOS/Mxui.iOS.csproj",
+      "producer": "iOS-Software"
+    },
+    {
+      "id": "Mxui.iOS.Render",
+      "project": "Source/Bridges/Mxui.iOS.Render/Mxui.iOS.Render.csproj",
+      "producer": "iOS-Software"
+    },
+    {
+      "id": "Mxui.macOS",
+      "project": "Source/Bridges/Mxui.macOS/Mxui.macOS.csproj",
+      "producer": "macOS-Software"
+    },
+    {
+      "id": "Mxui.macOS.Render",
+      "project": "Source/Bridges/Mxui.macOS.Render/Mxui.macOS.Render.csproj",
+      "producer": "macOS-Software"
+    },
+    {
+      "id": "Mxui.Render",
+      "project": "Source/Core/Render/Render.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.Render.Composition.Gpu",
+      "project": "Source/Core/Render.Composition.Gpu/Render.Composition.Gpu.csproj",
+      "producer": "GTK3-Software"
+    },
+    {
+      "id": "Mxui.Render.Composition.Windows",
+      "project": "Source/Core/Render.Composition.Windows/Render.Composition.Windows.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.Render.Direct2D",
+      "project": "Source/Core/Render.Direct2D/Render.Direct2D.csproj",
+      "producer": "WinForms-NativeGpu"
+    },
+    {
+      "id": "Mxui.Render.Direct3D11",
+      "project": "Source/Core/Render.Direct3D11/Render.Direct3D11.csproj",
+      "producer": "WinForms-NativeGpu"
+    },
+    {
+      "id": "Mxui.Render.Win2D",
+      "project": "Source/Core/Render.Win2D/Render.Win2D.csproj",
+      "producer": "WinUI-NativeGpu"
+    },
+    {
+      "id": "Mxui.Sdk",
+      "project": "Source/Tools/Mxui.Sdk/Mxui.Sdk.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.Wasm",
+      "project": "Source/Bridges/Mxui.Wasm/Mxui.Wasm.csproj",
+      "producer": "Wasm-Software"
+    },
+    {
+      "id": "Mxui.Wasm.Render",
+      "project": "Source/Bridges/Mxui.Wasm.Render/Mxui.Wasm.Render.csproj",
+      "producer": "Wasm-Software"
+    },
+    {
+      "id": "Mxui.Wasm.Render.Skia",
+      "project": "Source/Bridges/Mxui.Wasm.Render.Skia/Mxui.Wasm.Render.Skia.csproj",
+      "producer": "Wasm-SkiaGpu"
+    },
+    {
+      "id": "Mxui.Wasm.Render.WebGL2",
+      "project": "Source/Bridges/Mxui.Wasm.Render.WebGL2/Mxui.Wasm.Render.WebGL2.csproj",
+      "producer": "Wasm-NativeGpu"
+    },
+    {
+      "id": "Mxui.WinForms",
+      "project": "Source/Bridges/Mxui.WinForms/Mxui.WinForms.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.WinForms.Render",
+      "project": "Source/Bridges/Mxui.WinForms.Render/Mxui.WinForms.Render.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.WinForms.Render.Direct2D",
+      "project": "Source/Bridges/Mxui.WinForms.Render.Direct2D/Mxui.WinForms.Render.Direct2D.csproj",
+      "producer": "WinForms-NativeGpu"
+    },
+    {
+      "id": "Mxui.WinUI",
+      "project": "Source/Bridges/Mxui.WinUI/Mxui.WinUI.csproj",
+      "producer": "WinUI-Software"
+    },
+    {
+      "id": "Mxui.WinUI.Render",
+      "project": "Source/Bridges/Mxui.WinUI.Render/Mxui.WinUI.Render.csproj",
+      "producer": "WinUI-Software"
+    },
+    {
+      "id": "Mxui.WinUI.Render.Win2D",
+      "project": "Source/Bridges/Mxui.WinUI.Render.Win2D/Mxui.WinUI.Render.Win2D.csproj",
+      "producer": "WinUI-NativeGpu"
+    },
+    {
+      "id": "Mxui.Imaging",
+      "project": "Source/Core/Mxui.Imaging/Mxui.Imaging.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.Markups",
+      "project": "Source/Core/Mxui.Markups/Mxui.Markups.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.Android.Render3D",
+      "project": "Source/Bridges/Mxui.Android.Render3D/Mxui.Android.Render3D.csproj",
+      "producer": "Android-Software"
+    },
+    {
+      "id": "Mxui.GTK.Render3D",
+      "project": "Source/Bridges/Mxui.GTK.Render3D/Mxui.GTK.Render3D.csproj",
+      "producer": "GTK3-Software"
+    },
+    {
+      "id": "Mxui.GTK4.Render3D",
+      "project": "Source/Bridges/Mxui.GTK4.Render3D/Mxui.GTK4.Render3D.csproj",
+      "producer": "GTK4-Software"
+    },
+    {
+      "id": "Mxui.Wasm.Render3D",
+      "project": "Source/Bridges/Mxui.Wasm.Render3D/Mxui.Wasm.Render3D.csproj",
+      "producer": "Wasm-NativeGpu"
+    },
+    {
+      "id": "Mxui.WinForms.Render3D",
+      "project": "Source/Bridges/Mxui.WinForms.Render3D/Mxui.WinForms.Render3D.csproj",
+      "producer": "WinForms-NativeGpu"
+    },
+    {
+      "id": "Mxui.WinUI.Render3D",
+      "project": "Source/Bridges/Mxui.WinUI.Render3D/Mxui.WinUI.Render3D.csproj",
+      "producer": "WinUI-NativeGpu"
+    },
+    {
+      "id": "Mxui.iOS.Render.Metal",
+      "project": "Source/Bridges/Mxui.iOS.Render.Metal/Mxui.iOS.Render.Metal.csproj",
+      "producer": "iOS-Software"
+    },
+    {
+      "id": "Mxui.iOS.Render3D",
+      "project": "Source/Bridges/Mxui.iOS.Render3D/Mxui.iOS.Render3D.csproj",
+      "producer": "iOS-Software"
+    },
+    {
+      "id": "Mxui.macOS.Render.Metal",
+      "project": "Source/Bridges/Mxui.macOS.Render.Metal/Mxui.macOS.Render.Metal.csproj",
+      "producer": "macOS-Software"
+    },
+    {
+      "id": "Mxui.macOS.Render3D",
+      "project": "Source/Bridges/Mxui.macOS.Render3D/Mxui.macOS.Render3D.csproj",
+      "producer": "macOS-Software"
+    },
+    {
+      "id": "Mxui.Render.Gdi",
+      "project": "Source/Core/Render.Gdi/Render.Gdi.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.Render.OpenGL",
+      "project": "Source/Core/Render.OpenGL/Render.OpenGL.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.Render.OpenGLES",
+      "project": "Source/Core/Render.OpenGLES/Render.OpenGLES.csproj",
+      "producer": "Android-NativeGpu"
+    },
+    {
+      "id": "Mxui.Render.Shaders",
+      "project": "Source/Core/Render.Shaders/Render.Shaders.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.Render3D.Direct3D11",
+      "project": "Source/Core/Render3D.Direct3D11/Render3D.Direct3D11.csproj",
+      "producer": "WinForms-NativeGpu"
+    },
+    {
+      "id": "Mxui.Render3D.OpenGL",
+      "project": "Source/Core/Render3D.OpenGL/Render3D.OpenGL.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.Render3D",
+      "project": "Source/Core/Render3D/Render3D.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.HarmonyOS",
+      "version": "0.1.0-preview.11",
+      "project": "Source/Bridges/Mxui.HarmonyOS/Mxui.HarmonyOS.csproj",
+      "producer": "HarmonyOS-Software"
+    },
+    {
+      "id": "Mxui.HarmonyOS.Native",
+      "version": "0.1.0-preview.11",
+      "project": "Source/Bridges/Mxui.HarmonyOS.Native/Mxui.HarmonyOS.Native.csproj",
+      "producer": "HarmonyOS-Software"
+    },
+    {
+      "id": "Mxui.HarmonyOS.Render",
+      "version": "0.1.0-preview.11",
+      "project": "Source/Bridges/Mxui.HarmonyOS.Render/Mxui.HarmonyOS.Render.csproj",
+      "producer": "HarmonyOS-Software"
+    },
+    {
+      "id": "Mxui.HarmonyOS.Render.OpenGLES",
+      "version": "0.1.0-preview.11",
+      "project": "Source/Bridges/Mxui.HarmonyOS.Render.OpenGLES/Mxui.HarmonyOS.Render.OpenGLES.csproj",
+      "producer": "HarmonyOS-NativeGpu"
+    },
+    {
+      "id": "Mxui.Runtime.OpenSSL.HarmonyOS",
+      "project": "Build/HarmonyOS/openssl/Mxui.Runtime.OpenSSL.HarmonyOS.csproj",
+      "producer": "HarmonyOS-Software",
+      "versionProperty": "MxuiHarmonyOSOpenSslVersion",
+      "publishOnce": true
+    },
+    {
+      "id": "Mxui.Headless",
+      "project": "Source/Core/Mxui.Headless/Mxui.Headless.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.Headless.MSTest",
+      "project": "Source/Core/Mxui.Headless.MSTest/Mxui.Headless.MSTest.csproj",
+      "producer": "WinForms-Software"
+    },
+    {
+      "id": "Mxui.Headless.XUnit",
+      "project": "Source/Core/Mxui.Headless.XUnit/Mxui.Headless.XUnit.csproj",
+      "producer": "WinForms-Software"
+    }
+  ],
+  "extensionPackages": [
+    "Mxui.Android.Render.Skia",
+    "Mxui.Android.Render3D.Vulkan",
+    "Mxui.GTK.Render.Skia",
+    "Mxui.GTK.Render3D.Vulkan",
+    "Mxui.GTK4.Render.Skia",
+    "Mxui.GTK4.Render3D.Vulkan",
+    "Mxui.HarmonyOS.Render3D.Vulkan",
+    "Mxui.Wasm.Render.SkiaSoftware",
+    "Mxui.WinForms.Render.Skia",
+    "Mxui.WinForms.Render3D.Vulkan",
+    "Mxui.WinUI.Render.Skia",
+    "Mxui.WinUI.Render3D.Vulkan",
+    "Mxui.iOS.Render.Skia",
+    "Mxui.iOS.Render3D.Vulkan",
+    "Mxui.macOS.Render.Skia",
+    "Mxui.macOS.Render3D.Vulkan"
+  ],
+  "matrix": [
+    {
+      "profile": "WinForms",
+      "mode": "Software",
+      "architecture": "x64",
+      "runner": "windows-latest"
+    },
+    {
+      "profile": "WinForms",
+      "mode": "NativeGpu",
+      "architecture": "x64",
+      "runner": "windows-latest"
+    },
+    {
+      "profile": "WinUI",
+      "mode": "Software",
+      "architecture": "x64",
+      "runner": "windows-latest"
+    },
+    {
+      "profile": "WinUI",
+      "mode": "NativeGpu",
+      "architecture": "x64",
+      "runner": "windows-latest"
+    },
+    {
+      "profile": "GTK3",
+      "mode": "Software",
+      "architecture": "platform-default",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "profile": "GTK3",
+      "mode": "NativeGpu",
+      "architecture": "platform-default",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "profile": "GTK4",
+      "mode": "Software",
+      "architecture": "platform-default",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "profile": "GTK4",
+      "mode": "NativeGpu",
+      "architecture": "platform-default",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "profile": "Android",
+      "mode": "Software",
+      "architecture": "platform-default",
+      "runner": "windows-latest"
+    },
+    {
+      "profile": "Android",
+      "mode": "NativeGpu",
+      "architecture": "platform-default",
+      "runner": "windows-latest"
+    },
+    {
+      "profile": "macOS",
+      "mode": "Software",
+      "architecture": "platform-default",
+      "runner": "macos-latest"
+    },
+    {
+      "profile": "iOS",
+      "mode": "Software",
+      "architecture": "platform-default",
+      "runner": "macos-latest"
+    },
+    {
+      "profile": "Wasm",
+      "mode": "Software",
+      "architecture": "platform-default",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "profile": "Wasm",
+      "mode": "NativeGpu",
+      "architecture": "platform-default",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "profile": "Wasm",
+      "mode": "SkiaGpu",
+      "architecture": "platform-default",
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "profile": "HarmonyOS",
+      "mode": "Software",
+      "architecture": "platform-default",
+      "runner": "windows-latest"
+    },
+    {
+      "profile": "HarmonyOS",
+      "mode": "NativeGpu",
+      "architecture": "platform-default",
+      "runner": "windows-latest"
+    }
+  ],
+  "deferred": [
+    "Public NuGet publishing",
+    "IDE extension release",
+    "Package runtime, NativeAOT and performance evidence is recorded separately"
+  ]
+}

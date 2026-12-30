@@ -31,12 +31,12 @@ internal sealed class LanguageEditing(LanguageWorkspace workspace)
         if(target.Kind=="element")
         {
             var analysis=workspace.Analyze(doc);var namescope=Scope(analysis,target.Start);
-            candidates=candidates.Where(o=>o.Document.Uri==doc.Uri&&Scope(analysis,o.Start)==namescope).ToArray();
+            candidates=candidates.Where(o=>DocumentUris.Instance.Equals(o.Document.Uri, doc.Uri)&&Scope(analysis,o.Start)==namescope).ToArray();
         }
         var definitions=candidates.Count(o=>o.Declaration);
         if(definitions==0||target.Kind!="style-class"&&definitions!=1)throw new ArgumentException("The symbol is unresolved or has shadowed / ambiguous definitions. Rename was not applied.");
         if(name==target.Name)return Plan([]);
-        if(all.Any(o=>o.Declaration&&o.Kind==target.Kind&&o.Name==name&&(target.Kind!="element"||o.Document.Uri==doc.Uri&&Scope(workspace.Analyze(doc),o.Start)==Scope(workspace.Analyze(doc),target.Start))))throw new ArgumentException("The destination name already exists.");
+        if(all.Any(o=>o.Declaration&&o.Kind==target.Kind&&o.Name==name&&(target.Kind!="element"||DocumentUris.Instance.Equals(o.Document.Uri, doc.Uri)&&Scope(workspace.Analyze(doc),o.Start)==Scope(workspace.Analyze(doc),target.Start))))throw new ArgumentException("The destination name already exists.");
         if(target.Kind is "element" or "resource" or "style-class")
             foreach(var source in workspace.ProjectModel.SourceTexts.Where(p=>projects.Count==0||projects.Any(project=>LanguageWorkspace.Inside(Path.GetDirectoryName(project)!,p.Key))))
             {
@@ -65,8 +65,8 @@ internal sealed class LanguageEditing(LanguageWorkspace workspace)
                 foreach(var child in Directory.EnumerateDirectories(directory))if(Path.GetFileName(child) is not (".git" or ".vs" or "Binary" or "bin" or "obj" or "node_modules" or ".idea")&&!LanguageWorkspace.HasLink(root,child))pending.Push(child);
             }
         }
-        indexed.RemoveAll(d=>d.Uri==current.Uri);indexed.Add(current);
-        foreach(var doc in workspace.OpenDocuments.Values)if(indexed.All(d=>d.Uri!=doc.Uri))indexed.Add(doc);
+        indexed.RemoveAll(d=>DocumentUris.Instance.Equals(d.Uri, current.Uri));indexed.Add(current);
+        foreach(var doc in workspace.OpenMarkupDocuments)if(indexed.All(d=>!DocumentUris.Instance.Equals(d.Uri, doc.Uri)))indexed.Add(doc);
         if(indexed.Any(d=>workspace.Analyze(d).Tokens.Count>=100000||workspace.Analyze(d).Issues.Any(i=>i.Code=="MXUIL1001")))throw new ArgumentException("Fix markup syntax errors before workspace rename.");
         return indexed.ToArray();
     }
@@ -91,15 +91,15 @@ internal sealed class LanguageEditing(LanguageWorkspace workspace)
     {if(Math.Abs(a.Length-b.Length)>2)return 3;var prev=Enumerable.Range(0,b.Length+1).ToArray();for(int i=0;i<a.Length;i++){var row=new int[b.Length+1];row[0]=i+1;for(int j=0;j<b.Length;j++)row[j+1]=Math.Min(Math.Min(row[j]+1,prev[j+1]+1),prev[j]+(a[i]==b[j]?0:1));prev=row;}return prev[b.Length];}
     internal JsonObject Plan(IEnumerable<(TextDocument Document,int Start,int Length,string Text)> changes)
     {
-        var edits=new JsonArray();var snapshots=new JsonArray();var groups=changes.GroupBy(c=>c.Document.Uri).ToArray();if(groups.Length>64)throw new ArgumentException("Refactoring exceeds 64 source files; narrow the workspace.");
+        var edits=new JsonArray();var snapshots=new JsonArray();var groups=changes.GroupBy(c=>c.Document.Uri, DocumentUris.Instance).ToArray();if(groups.Length>64)throw new ArgumentException("Refactoring exceeds 64 source files; narrow the workspace.");
         foreach(var group in groups)
         {
             var doc=group.First().Document;var ordered=group.OrderBy(c=>c.Start).DistinctBy(c=>(c.Start,c.Length,c.Text)).ToArray();int end=-1;
             foreach(var c in ordered){if(c.Start<end)throw new ArgumentException("Refactoring produced overlapping changes.");end=c.Start+c.Length;}
-            var uri=new Uri(doc.Uri);if(!uri.IsFile||!workspace.Roots.Any(root=>LanguageWorkspace.Inside(root,uri.LocalPath)&&!LanguageWorkspace.HasLink(root,uri.LocalPath)))throw new ArgumentException("Refactoring needs a trusted workspace file.");
-            if(File.Exists(uri.LocalPath)&&(File.GetAttributes(uri.LocalPath)&FileAttributes.ReadOnly)!=0)throw new ArgumentException("A target source file is read-only.");
+            var uri=new Uri(doc.Uri);if(!uri.IsFile||!workspace.Roots.Any(root=>LanguageWorkspace.Inside(root,DocumentUris.LocalPath(uri))&&!LanguageWorkspace.HasLink(root,DocumentUris.LocalPath(uri))))throw new ArgumentException("Refactoring needs a trusted workspace file.");
+            if(File.Exists(DocumentUris.LocalPath(uri))&&(File.GetAttributes(DocumentUris.LocalPath(uri))&FileAttributes.ReadOnly)!=0)throw new ArgumentException("A target source file is read-only.");
             var open=workspace.OpenDocuments.ContainsKey(doc.Uri);
-            if(!open&&(!File.Exists(uri.LocalPath)||File.ReadAllText(uri.LocalPath)!=doc.Text))throw new ArgumentException("A source file changed during refactoring. Try again.");
+            if(!open&&(!File.Exists(DocumentUris.LocalPath(uri))||File.ReadAllText(DocumentUris.LocalPath(uri))!=doc.Text))throw new ArgumentException("A source file changed during refactoring. Try again.");
             edits.Add(Json.Object("textDocument",Json.Object("uri",doc.Uri,"version",open?Json.Node(doc.Version):null),"edits",Json.Array(ordered.Select(c=>(JsonNode)Json.Object("range",doc.Range(c.Start,c.Length).ToJson(),"newText",c.Text)))));
             snapshots.Add(Json.Object("uri",doc.Uri,"text",doc.Text));
         }

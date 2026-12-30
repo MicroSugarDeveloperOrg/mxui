@@ -37,6 +37,13 @@ public sealed partial class HeadlessSceneHost : IDisposable
         _timestamp = () => Stopwatch.Frequency + (long)(Time.TotalSeconds * Stopwatch.Frequency);
         using var clock = Enter();
         _renderer.Attach(_surface);
+        if (scene.CompositionDispatcher is null)
+        {
+            // Animations complete in the frame that ends them, on the mounting thread. The scene would post completions to
+            // its application or to the context of this thread, and a test runner's context may run them on a worker.
+            scene.Animations.CompletionDispatcher = null;
+            if (scene.Compositor is { } compositor) compositor.CompletionDispatcher = null;
+        }
         try
         {
             scene.Invalidated += Request;

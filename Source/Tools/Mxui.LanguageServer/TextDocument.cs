@@ -17,6 +17,8 @@ public sealed class TextDocument
     private int[] _lines = [0];
     public string Uri { get; }
     public string Language { get; }
+    internal bool IsShader => Language == "mxui-shader";
+    internal JsonArray? ShaderDiagnostics { get; set; }
     public int Version { get; private set; }
     public string Text { get; private set; }
     public Analysis? Analysis { get; set; }
@@ -30,6 +32,7 @@ public sealed class TextDocument
         for (var i=0;i<text.Length;i++) if (text[i]=='\r') { if (i+1<text.Length&&text[i+1]=='\n') i++; lines.Add(i+1); } else if(text[i]=='\n') lines.Add(i+1);
         _lines = lines.ToArray();
         Analysis = null;
+        ShaderDiagnostics = null;
     }
     public int Offset(Position p)
     {

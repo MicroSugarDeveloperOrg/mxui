@@ -15,6 +15,9 @@ internal sealed partial class WinUISurfaceInput : IRenderSurfaceInputFeature, IR
 {
     internal static double ProxyLeft(double drawn, double nativeOffset) => drawn - nativeOffset;
 
+    internal static double CompositionTop(double top, double previousY, double currentY)
+        => top + (currentY - previousY);
+
     private nint KeyboardWindow => _disposed ? 0 : WinUISoftKeyboard.WindowFor(_inputRoot.XamlRoot);
     public SoftKeyboardCapabilities SoftKeyboardCapabilities => Platform.WindowsInputPane.Capabilities(KeyboardWindow);
     public SoftKeyboardResult SetSoftKeyboardVisible(bool visible)
@@ -180,7 +183,7 @@ internal sealed partial class WinUISurfaceInput : IRenderSurfaceInputFeature, IR
         private string _lastProxyText = string.Empty;
         private int _inputEpoch;
         private Rect _caret;
-        private bool _alignQueued;
+        private bool _alignQueued, _compositionLayoutQueued;
 
         internal bool CaretActive => _caretActive;
         internal bool IsComposing => !_disposed && _composingNow;
@@ -312,6 +315,15 @@ internal sealed partial class WinUISurfaceInput : IRenderSurfaceInputFeature, IR
             });
         }
 
+        private void NotifyCompositionLayout()
+        {
+            _compositionLayoutQueued = false;
+            if (_disposed || !_composingNow || !_caretActive || !IsFocused) return;
+            _editor.UpdateLayout();
+            if (!_disposed && _composingNow && _caretActive && IsFocused)
+                WinUIImeLayout.NotifyLayoutChanged();
+        }
+
         private void AlignCaret()
         {
             var x = _editor.Padding.Left + _editor.BorderThickness.Left;
@@ -337,8 +349,20 @@ internal sealed partial class WinUISurfaceInput : IRenderSurfaceInputFeature, IR
             _caretActive = bounds is not null;
             if (bounds is Rect caret)
             {
+                var previous = _caret;
                 _caret = caret;
                 if (!_composingNow) AlignCaret();
+                else if (caret.Y != previous.Y)
+                {
+                    // Follow the line while preserving the IME's horizontal composition anchor.
+                    var margin = _editor.Margin;
+                    margin.Top = CompositionTop(margin.Top, previous.Y, caret.Y);
+                    _editor.Margin = margin;
+                    if (!_compositionLayoutQueued)
+                    {
+                        _compositionLayoutQueued = _editor.DispatcherQueue.TryEnqueue(NotifyCompositionLayout);
+                    }
+                }
                 if (_owner._inputRoot.FocusState != FocusState.Unfocused) Focus();
             }
             else if (_editor.FocusState != FocusState.Unfocused)

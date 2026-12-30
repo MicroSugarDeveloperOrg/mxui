@@ -287,6 +287,11 @@ public sealed unsafe partial class OpenGlDrawingBackend : IGlDrawingBackend
         ReleaseTriangles(_abandoned);
         if (!_abandoned)
         {
+            if (_pendingShaders is not null)
+                foreach (var handle in _pendingShaders.Values) Gl.DeleteProgram(handle);
+            if (_shaders is not null)
+                foreach (var program in _shaders.Values)
+                    if (program is not null) Gl.DeleteProgram(program.Handle);
             ReleaseTarget(Root);
             foreach (var texture in _textures.ToArray()) ReleaseTexture(texture);
             foreach (var handle in _filters.Select(x => x.Program).Concat([Program, GradientProgram, StencilProgram, ProjectionProgram])) if (handle != 0) Gl.DeleteProgram(handle);
@@ -313,11 +318,16 @@ public sealed unsafe partial class OpenGlDrawingBackend : IGlDrawingBackend
             string[] names = values == 0 ? ["image", "stepSize", "offset", "sigma", "tint", "shadow"] : ["image", "conversion", values == 20 ? "rows[0]" : "lut[0]"];
             filter = (program, names.ToDictionary(name => name, name => Gl.Location(program, name)));
         }
-        if (FilterVao != 0) return filter;
+        EnsureFilterVertices();
+        return filter;
+    }
+
+    internal void EnsureFilterVertices()
+    {
+        if (FilterVao != 0) return;
         CreateVertices(out FilterVao, out FilterBuffer, [2], 2);
         Gl.BindVertexArray(FilterVao); Gl.BindBuffer(0x8892, FilterBuffer);
         float[] vertices = [-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1];
         fixed (float* p = vertices) Gl.BufferData(0x8892, vertices.Length * sizeof(float), p, 0x88e4);
-        return filter;
     }
 }

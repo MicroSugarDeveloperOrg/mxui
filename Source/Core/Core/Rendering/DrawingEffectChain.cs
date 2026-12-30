@@ -51,6 +51,7 @@ internal sealed class DrawingEffectSnapshot : IDrawingEffectChain
 public abstract class DrawingEffect : IDrawingEffect
 {
     private protected DrawingEffect() { }
+    internal virtual Type? HandlerFamily => null;
 }
 
 /// <summary>Isolates the subtree and applies one group-opacity factor.</summary>

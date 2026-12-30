@@ -2,7 +2,7 @@
 	<PropertyGroup>
 		<TargetFramework>net10.0</TargetFramework>
 		<PackageId>Mxui.Sdk</PackageId>
-		<Version Condition="'$(Version)' == ''">0.1.12</Version>
+		<Version Condition="'$(Version)' == ''">1.0.0-rc.3</Version>
 		<PackageType>MSBuildSdk</PackageType>
 		<Description>Opt-in Mxui single-project build SDK. Platform selection, sources, resources and references.</Description>
 		<IncludeBuildOutput>false</IncludeBuildOutput>

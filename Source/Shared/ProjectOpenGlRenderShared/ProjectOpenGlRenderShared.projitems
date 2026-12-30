@@ -22,6 +22,7 @@
     <Compile Condition="'$(GlSupportOnly)' != 'true'" Include="$(MSBuildThisFileDirectory)OpenGlDrawingBackend.cs" />
     <Compile Condition="'$(GlSupportOnly)' != 'true'" Include="$(MSBuildThisFileDirectory)OpenGlDrawingSession.cs" />
     <Compile Condition="'$(GlSupportOnly)' != 'true'" Include="$(MSBuildThisFileDirectory)OpenGlDrawingSession.Effects.cs" />
+    <Compile Condition="'$(GlSupportOnly)' != 'true'" Include="$(MSBuildThisFileDirectory)OpenGlDrawingSession.Shaders.cs" />
     <Compile Condition="'$(GlSupportOnly)' != 'true'" Include="$(MSBuildThisFileDirectory)OpenGlDrawingSession.Projection.cs" />
     <Compile Condition="'$(GlSupportOnly)' != 'true'" Include="$(MSBuildThisFileDirectory)OpenGlDrawingSession.BlendLayer.cs" />
     <Compile Condition="'$(GlSupportOnly)' != 'true'" Include="$(MSBuildThisFileDirectory)OpenGlDrawingSession.CachedLayer.cs" />

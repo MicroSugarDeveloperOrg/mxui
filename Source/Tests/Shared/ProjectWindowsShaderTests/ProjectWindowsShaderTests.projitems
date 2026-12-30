@@ -1,0 +1,7 @@
+<Project>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)WindowsShaderTests.cs" />
+    <MxuiShader Include="../Shared/ShaderEffects/*.mxshader;../Core.ContractTests/ShaderMath.mxshader" />
+  </ItemGroup>
+  <Import Project="$(MSBuildThisFileDirectory)../../../Tools/Mxui.Sdk/Sdk/ShaderEffects.targets" />
+</Project>

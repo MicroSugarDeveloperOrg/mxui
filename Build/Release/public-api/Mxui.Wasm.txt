@@ -17,7 +17,7 @@ protected override MicroSugar.Mxui.PlatformView<System.Runtime.InteropServices.J
 protected override MicroSugar.Mxui.PlatformView<System.Runtime.InteropServices.JavaScript.JSObject!>! MicroSugar.Mxui.Wasm.TextBoxHandler.CreatePlatformElement()
 protected override MicroSugar.Mxui.PlatformView<System.Runtime.InteropServices.JavaScript.JSObject!>! MicroSugar.Mxui.Wasm.WindowHandler.CreatePlatformElement()
 protected override MicroSugar.Mxui.SystemUiPreferencesSnapshot! MicroSugar.Mxui.Wasm.SystemUiPreferencesProvider.ReadCurrent()
-protected override System.Threading.Tasks.Task<MicroSugar.Mxui.ExternalOpenResult!>! MicroSugar.Mxui.Wasm.ExternalOpenProvider.OpenCoreAsync(MicroSugar.Mxui.ExternalOpenRequest! request, System.Threading.CancellationToken cancellationToken)
+protected override System.Threading.Tasks.Task<MicroSugar.Mxui.ExternalOpenResult>! MicroSugar.Mxui.Wasm.ExternalOpenProvider.OpenCoreAsync(MicroSugar.Mxui.ExternalOpenRequest! request, System.Threading.CancellationToken cancellationToken)
 protected override string? MicroSugar.Mxui.Wasm.SystemLanguageProvider.ReadLanguage()
 protected override void MicroSugar.Mxui.Wasm.AdaptiveEnvironmentProvider.StartCore(long version)
 protected override void MicroSugar.Mxui.Wasm.AdaptiveEnvironmentProvider.StopCore()
@@ -52,17 +52,17 @@ protected override void MicroSugar.Mxui.Wasm.TrayIconHandler.ConnectHandler(Micr
 protected override void MicroSugar.Mxui.Wasm.TrayIconHandler.DisconnectHandler(MicroSugar.Mxui.ITrayIcon! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Wasm.TrayNotificationPlatform!>! platformView)
 protected override void MicroSugar.Mxui.Wasm.WindowHandler.ConnectHandler(MicroSugar.Mxui.IWindow! virtualView, MicroSugar.Mxui.PlatformView<System.Runtime.InteropServices.JavaScript.JSObject!>! platformView)
 protected override void MicroSugar.Mxui.Wasm.WindowHandler.DisconnectHandler(MicroSugar.Mxui.IWindow! virtualView, MicroSugar.Mxui.PlatformView<System.Runtime.InteropServices.JavaScript.JSObject!>! platformView)
-public MicroSugar.Mxui.ClipboardCapabilities! MicroSugar.Mxui.Wasm.ClipboardPlatform.Capabilities { get; }
+public MicroSugar.Mxui.ClipboardCapabilities MicroSugar.Mxui.Wasm.ClipboardPlatform.Capabilities { get; }
 public MicroSugar.Mxui.Display? MicroSugar.Mxui.Wasm.DisplayProvider.FromPoint(double logicalX, double logicalY)
 public MicroSugar.Mxui.IApplicationStateSource! MicroSugar.Mxui.Wasm.ApplicationLifeCycle.ApplicationStateSource { get; }
-public MicroSugar.Mxui.Input.SoftKeyboardCapabilities! MicroSugar.Mxui.Wasm.TextBoxHandler.SoftKeyboardCapabilities { get; }
-public MicroSugar.Mxui.Input.SoftKeyboardResult! MicroSugar.Mxui.Wasm.TextBoxHandler.SetSoftKeyboardVisible(bool visible)
+public MicroSugar.Mxui.Input.SoftKeyboardCapabilities MicroSugar.Mxui.Wasm.TextBoxHandler.SoftKeyboardCapabilities { get; }
+public MicroSugar.Mxui.Input.SoftKeyboardResult MicroSugar.Mxui.Wasm.TextBoxHandler.SetSoftKeyboardVisible(bool visible)
 public MicroSugar.Mxui.KeyboardProvider.KeyboardProvider()
-public MicroSugar.Mxui.Point!? MicroSugar.Mxui.Wasm.WindowHandler.ScreenToLocal(double screenX, double screenY)
+public MicroSugar.Mxui.Point? MicroSugar.Mxui.Wasm.WindowHandler.ScreenToLocal(double screenX, double screenY)
 public MicroSugar.Mxui.PointerMonitorMode MicroSugar.Mxui.Wasm.PointerMonitorProvider.Mode { get; }
 public MicroSugar.Mxui.PointerState? MicroSugar.Mxui.Wasm.PointerMonitorProvider.Poll()
-public MicroSugar.Mxui.Size! MicroSugar.Mxui.Wasm.ImageMeasurer.Measure(MicroSugar.Mxui.ImageSource! source)
-public MicroSugar.Mxui.Size! MicroSugar.Mxui.Wasm.TextMeasurer.Measure(MicroSugar.Mxui.Rendering.TextLayoutRequest! request)
+public MicroSugar.Mxui.Size MicroSugar.Mxui.Wasm.ImageMeasurer.Measure(MicroSugar.Mxui.ImageSource! source)
+public MicroSugar.Mxui.Size MicroSugar.Mxui.Wasm.TextMeasurer.Measure(MicroSugar.Mxui.Rendering.TextLayoutRequest! request)
 public MicroSugar.Mxui.SystemTheme? MicroSugar.Mxui.Wasm.SystemThemeProvider.GetCurrentTheme()
 public MicroSugar.Mxui.Wasm.AdaptiveEnvironmentProvider.AdaptiveEnvironmentProvider(MicroSugar.Mxui.IMxuiApplication! application)
 public MicroSugar.Mxui.Wasm.ApplicationLifeCycle.ApplicationLifeCycle([string! moduleUrl = "/Mxui.Wasm/mxui.js"])
@@ -103,7 +103,7 @@ public System.Threading.Tasks.Task<MicroSugar.Mxui.ClipboardImage?>! MicroSugar.
 public System.Threading.Tasks.Task<MicroSugar.Mxui.DataTransferPackage?>! MicroSugar.Mxui.Wasm.ClipboardPlatform.GetDataAsync(System.Collections.Generic.IReadOnlyList<string!>! formats, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
 public System.Threading.Tasks.Task<MicroSugar.Mxui.FileDialogResult?>! MicroSugar.Mxui.Wasm.FileDialogHandler.ShowAsync(MicroSugar.Mxui.IVirtualView? owner)
 public System.Threading.Tasks.Task<MicroSugar.Mxui.FileImportBatch?>! MicroSugar.Mxui.Wasm.ClipboardPlatform.GetFileImportsAsync([System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
-public System.Threading.Tasks.Task<MicroSugar.Mxui.MessageBoxResult!?>! MicroSugar.Mxui.Wasm.MessageBoxHandler.ShowAsync(MicroSugar.Mxui.IVirtualView? owner)
+public System.Threading.Tasks.Task<MicroSugar.Mxui.MessageBoxResult?>! MicroSugar.Mxui.Wasm.MessageBoxHandler.ShowAsync(MicroSugar.Mxui.IVirtualView? owner)
 public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.Wasm.ApplicationLifeCycle.OnStarting()
 public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.Wasm.ApplicationLifeCycle.OnStopped()
 public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.Wasm.ApplicationLifeCycle.OnStopping()
@@ -168,7 +168,7 @@ public sealed class MicroSugar.Mxui.Wasm.SystemThemeProvider implements MicroSug
 public sealed class MicroSugar.Mxui.Wasm.SystemUiPreferencesProvider base MicroSugar.Mxui.SystemUiPreferencesProviderBase
 public sealed class MicroSugar.Mxui.Wasm.TrayIconHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.ITrayIcon!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Wasm.TrayNotificationPlatform!>!> implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITrayIcon!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.Wasm.TrayNotificationPlatform!>!>
 public sealed class MicroSugar.Mxui.Wasm.TrayNotificationPlatform implements System.IDisposable
-public static (double Left, double Top, string! Transform) MicroSugar.Mxui.Wasm.PopupGeometry.ComputePosition(MicroSugar.Mxui.PopupPlacement! placement, double[]! anchorRect, double dx, double dy)
+public static (double Left, double Top, string! Transform) MicroSugar.Mxui.Wasm.PopupGeometry.ComputePosition(MicroSugar.Mxui.PopupPlacement placement, double[]! anchorRect, double dx, double dy)
 public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.Wasm.WasmApplicationRegistration.UseWasm(this MicroSugar.Mxui.ApplicationBuilder! builder, [string! moduleUrl = "/Mxui.Wasm/mxui.js"])
 public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.Wasm.WasmApplicationRegistration.UseWasmCore(this MicroSugar.Mxui.ApplicationBuilder! builder, [string! moduleUrl = "/Mxui.Wasm/mxui.js"])
 public static MicroSugar.Mxui.ApplicationInitialization! MicroSugar.Mxui.Wasm.WasmApplicationRegistration.CoreInitialization([string! moduleUrl = "/Mxui.Wasm/mxui.js"])

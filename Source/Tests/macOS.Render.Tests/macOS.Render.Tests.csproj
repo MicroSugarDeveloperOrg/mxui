@@ -33,4 +33,9 @@
 		<Compile Include="../Shared/AppleRenderTestProgram.cs" Link="AppleRenderTestProgram.cs" />
 		<!-- MacNativeColorTests.cs (this folder) is picked up by default globbing and uses Mxui.macOS internals (MacColors). -->
 	</ItemGroup>
+	<ItemGroup Condition="'$(MxuiTestMetalEffects)' == 'true'">
+		<MxuiShader Include="../Shared/ShaderEffects/*.mxshader" />
+		<Compile Include="../Shared/AppleShaderTests.cs" />
+	</ItemGroup>
+	<Import Project="../../Tools/Mxui.Sdk/Sdk/ShaderEffects.targets" Condition="'$(MxuiTestMetalEffects)' == 'true'" />
 </Project>

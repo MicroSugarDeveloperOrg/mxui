@@ -48,6 +48,7 @@ internal sealed unsafe partial class OpenGlDrawingSession : ICachedLayerDrawingC
         if (checked((long)(width * height) * 4 * (_device.Hdr ? 2 : 1)) > budgetBytes) throw new InvalidOperationException("OpenGL cached layer budget exceeded.");
         return _states.Save(() =>
         {
+            var pending = _pendingShaderLayers;
             Flush(); var parent = _target; var state = _state;
             var target = _device.CreateTarget(new Rect(0, 0, width, height)); _layers.Add(target); _target = target;
             // Local (bounds.X, bounds.Y) maps to the target origin under the device scale.
@@ -59,9 +60,14 @@ internal sealed unsafe partial class OpenGlDrawingSession : ICachedLayerDrawingC
                 _target = parent; _state = state; _device.BatchMask = null; Bind();
                 _layers.Remove(target);
                 if (_aborted) { _device.ReleaseTarget(target); return; }
-                var cached = new CachedTarget(_device, target);
-                CachedLayers.Set(key, ScaleKey(sx, sy), cached);
-                Quad(bounds, White, 6, texture: target.Texture, flipY: true); Flush(); _device.BatchTexture = null;
+                bool retain = pending == _pendingShaderLayers;
+                if (retain) CachedLayers.Set(key, ScaleKey(sx, sy), new CachedTarget(_device, target));
+                try { Quad(bounds, White, 6, texture: target.Texture, flipY: true); Flush(); }
+                finally
+                {
+                    _device.BatchTexture = null;
+                    if (!retain) _device.ReleaseTarget(target);
+                }
             };
         });
     }

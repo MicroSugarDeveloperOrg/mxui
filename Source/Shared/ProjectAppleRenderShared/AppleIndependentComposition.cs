@@ -104,12 +104,18 @@ internal sealed class AppleIndependentComposition : IRenderSurfaceIndependentCom
     private IRenderSurface _surface => _host.Surface;
     private readonly CALayer _parent;
     internal bool HasLayers => _layers.Count != 0;
-    private readonly Func<RenderSurfaceInfo, Action<IDrawingContext>, IOSurface.IOSurface>? _capture;
+    private readonly Func<RenderSurfaceInfo, Action<IDrawingContext>, (IOSurface.IOSurface Image, bool Pending)>? _capture;
     private readonly NSString? _contentsKey;
     internal AppleIndependentComposition(IRenderSurfaceHost host, CALayer parent,
-        Func<RenderSurfaceInfo, Action<IDrawingContext>, IOSurface.IOSurface> capture, Action<Action> post)
+        Func<RenderSurfaceInfo, Action<IDrawingContext>, (IOSurface.IOSurface Image, bool Pending)> capture, Action<Action> post)
         : this(host, parent, (Func<RenderSurfaceInfo, Action<CGImage>, IDrawingSession>)((_, _) => throw new NotSupportedException()), post)
     { _capture = capture; _contentsKey = new NSString("contents"); }
+
+    internal void RefreshPendingShaders()
+    {
+        if (_disposed) return;
+        foreach (var layer in _layers.ToArray()) layer.RefreshPendingShader();
+    }
 
     private readonly Func<RenderSurfaceInfo, Action<CGImage>, IDrawingSession> _draw;
     private readonly Action<Action> _post;
@@ -372,6 +378,17 @@ internal sealed class AppleIndependentComposition : IRenderSurfaceIndependentCom
             else if (property == CompositionVisual.RotationAngleYProperty) { _angleY = value; factor = Math.PI / 180; ApplyProjection(); }
             using var key = new NSString(Key(property)); using var number = NSNumber.FromDouble(value * factor); _pixels.SetValueForKeyPath(number, key);
         }
+        // Only a committed snapshot may be retried. Replacing its contents also
+        // replaces this callback, without restarting its Core Animation timeline.
+        private Action<IDrawingContext>? _pendingShaderPainter;
+        internal void RefreshPendingShader()
+        {
+            if (IsDisposed || _pendingShaderPainter is not { } painter) return;
+            _pendingShaderPainter = null;
+            try { UpdateContent(painter); }
+            catch (Exception error) { Console.Error.WriteLine($"Metal snapshot refresh: {error.Message}"); }
+        }
+
         public void Update(Rect bounds, Action<IDrawingContext> painter)
             => UpdateCore(bounds, painter, false);
         public void UpdateContent(Action<IDrawingContext> painter) => UpdateCore(Bounds, painter, true);
@@ -383,13 +400,14 @@ internal sealed class AppleIndependentComposition : IRenderSurfaceIndependentCom
             var bytes = checked((long)info.PixelWidth * info.PixelHeight * 4);
             if (_owner._bytes + 2 * bytes > Budget) throw new InvalidOperationException("Independent pixel budget exceeded.");
             CGImage? next = null;
+            var pending = false;
             IOSurface.IOSurface? surface = null;
             var previous = _owner._capture == null ? _pixels.Contents?.Clone() : null;
             var oldSurface = _owner._capture == null ? null : _pixels.ValueForKey(_owner._contentsKey!); var previousScale = _pixels.ContentsScale;
             _owner._bytes += 2 * bytes; _updating = true;
             return new(() =>
                 {
-                    if (_owner._capture is { } capture) { surface = capture(info, update.Painter); return; }
+                    if (_owner._capture is { } capture) { (surface, pending) = capture(info, update.Painter); return; }
                     var painted = false;
                     using var session = _owner._draw(info, image => { if (painted) next = image.Clone(); });
                     update.Painter(session.Context); Check(); painted = true;
@@ -397,7 +415,7 @@ internal sealed class AppleIndependentComposition : IRenderSurfaceIndependentCom
                 () => { Check(); if (next is null && surface is null) throw new InvalidOperationException("Painter produced no image."); },
                 () => { if (surface != null) _pixels.SetValueForKey(surface, _owner._contentsKey!); else _pixels.Contents = next; _pixels.ContentsScale = (System.Runtime.InteropServices.NFloat)info.ScaleX; _versionMarker.ZPosition = (System.Runtime.InteropServices.NFloat)(double)NextVersion; },
                 () => { if (oldSurface != null) _pixels.SetValueForKey(oldSurface, _owner._contentsKey!); else _pixels.Contents = previous; _pixels.ContentsScale = previousScale; _versionMarker.ZPosition = (System.Runtime.InteropServices.NFloat)(double)ContentVersion; },
-                () => { _owner._bytes += bytes - _bytes; _bytes = bytes; RasterScale = density; RecordContent(); },
+                () => { _owner._bytes += bytes - _bytes; _bytes = bytes; RasterScale = density; _pendingShaderPainter = pending ? update.Painter : null; RecordContent(); },
                 () => DrawingSessionCleanup.Run(() => next?.Dispose(), () => previous?.Dispose(), () => surface?.Dispose(),
                     () => { _owner._bytes -= 2 * bytes; _updating = false; }));
         }
@@ -416,7 +434,8 @@ internal sealed class AppleIndependentComposition : IRenderSurfaceIndependentCom
             try
             {
                 var painted = false;
-                using var surface = _owner._capture?.Invoke(info, painter);
+                var result = _owner._capture?.Invoke(info, painter);
+                using var surface = result?.Image;
                 if (surface == null)
                 using (var session = _owner._draw(info, image => { if (painted) next = image.Clone(); }))
                 { painter(session.Context); Check(); painted = true; }
@@ -427,7 +446,9 @@ internal sealed class AppleIndependentComposition : IRenderSurfaceIndependentCom
                     PlacePixels(bounds);
                     _pixels.ContentsScale = (System.Runtime.InteropServices.NFloat)info.ScaleX; if (surface != null) _pixels.SetValueForKey(surface, _owner._contentsKey!); else _pixels.Contents = next; _versionMarker.ZPosition = (System.Runtime.InteropServices.NFloat)(double)NextVersion;
                 });
-                _owner._bytes -= bytes + _bytes; reserved = false; _bytes = bytes; Bounds = bounds; RasterScale = density; RecordContent();
+                _owner._bytes -= bytes + _bytes; reserved = false; _bytes = bytes; Bounds = bounds; RasterScale = density;
+                _pendingShaderPainter = result?.Pending == true ? painter : null;
+                RecordContent();
             }
             finally { if (reserved) _owner._bytes -= 2 * bytes; next?.Dispose(); _updating = false; }
         }
@@ -530,6 +551,7 @@ internal sealed class AppleIndependentComposition : IRenderSurfaceIndependentCom
         public void Dispose()
         {
             Thread(); if (IsDisposed) return; IsDisposed = true;
+            _pendingShaderPainter = null;
             _owner._layers.Remove(this); _owner._bytes -= _bytes; _bytes = 0;
             var children = _owner._layers.Where(layer => ReferenceEquals(layer._parentLayer, this)).ToArray();
             _owner._tree = _owner._tree.Where(node => !node.Layer.IsDisposed).ToArray();

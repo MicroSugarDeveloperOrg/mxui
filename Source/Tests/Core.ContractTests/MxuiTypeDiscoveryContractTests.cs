@@ -11,6 +11,55 @@ namespace MicroSugar.Mxui.ContractTests;
 public partial class MxuiTypeDiscoveryContractTests
 {
     [TestMethod]
+    [DataRow("Position", "Name")]
+    [DataRow("Row", "Name")]
+    [DataRow("ValueRow", "Name")]
+    [DataRow("Derived", "Name")]
+    [DataRow("Parent", "Child.Name")]
+    [DataRow("GetterOnly", "Name")]
+    public void ReadOnlyBindingPathsRespectTargetDefault(string type, string path)
+    {
+        using var inputs = new Inputs();
+        const string source = """
+            namespace Example;
+            public class GetterOnly { public string Name => "test"; }
+            public record Position(string Name);
+            public class Row { public required string Name { get; init; } }
+            public readonly record struct ValueRow(string Name);
+            public class Derived : Row { }
+            public class Parent { public Row Child { get; } = new Row { Name = "test" }; }
+            """;
+        File.WriteAllText(inputs.Source, source);
+        foreach (var mode in new[] { "", ", Mode=OneWay", ", Mode=TwoWay", ", Mode=OneWayToSource" })
+        {
+            var binding = $"{{Binding {path}{mode}}}";
+            const string declarations = "xmlns=\"http://www.microsugar.com/mxui\" xmlns:x=\"http://schemas.microsoft.com/winfx/2006/xaml\" xmlns:e=\"using:Example\"";
+            foreach (var (xaml, defaultsToTwoWay) in new[]
+            {
+                ($"<DrawingDataGrid {declarations}><DrawingDataGrid.Columns><DrawingDataGridTextColumn x:DataType=\"e:{type}\" Binding=\"{binding}\"/></DrawingDataGrid.Columns></DrawingDataGrid>", false),
+                ($"<DrawingTextBox {declarations} x:DataType=\"e:{type}\" Text=\"{binding}\"/>", true)
+            })
+            {
+                var result = BuiltInCompilerMetadataContractTests.Compile(xaml, discoveryContext: inputs.Context);
+                var implicitWrite = defaultsToTwoWay && mode.Length == 0;
+                if (implicitWrite || mode is ", Mode=TwoWay" or ", Mode=OneWayToSource")
+                {
+                    Assert.AreNotEqual(0, result.Code, xaml);
+                    StringAssert.Contains(result.Errors, $"Binding path '{path}' requires a public setter.");
+                    const string hint = "Write Mode=OneWay to display it only.";
+                    Assert.AreEqual(implicitWrite, result.Errors.Contains(hint, StringComparison.Ordinal), result.Errors);
+                    StringAssert.Contains(result.Errors, "Input.mxaml(1,");
+                }
+                else
+                {
+                    Assert.AreEqual(0, result.Code, result.Errors);
+                    inputs.AssertCompiles(result.Generated, source);
+                }
+            }
+        }
+    }
+
+    [TestMethod]
     [DataRow("local", true)]
     [DataRow("external", false)]
     public void LocalStyleChecksOnlyKnownResourceTypes(string key, bool mismatch)

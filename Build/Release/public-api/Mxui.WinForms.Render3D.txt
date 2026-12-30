@@ -2,7 +2,7 @@ package Mxui.WinForms.Render3D
 assembly lib/net10.0-windows7.0/Mxui.WinForms.Render3D.dll
 protected override void MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsDirect3D11SurfaceHost.DisposeNative()
 protected override void MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsGlSurfaceHost.DisposeNative()
-public MicroSugar.Mxui.Rendering.Composition.GpuBackend! MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsDirect3D11SurfaceHost.GpuBackend { get; }
+public MicroSugar.Mxui.Rendering.Composition.GpuBackend MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsDirect3D11SurfaceHost.GpuBackend { get; }
 public MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease! MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsDirect3D11SurfaceHost.CreateGpuSurface(int pixelWidth, int pixelHeight)
 public MicroSugar.Mxui.Rendering.GpuMeshUploadDiagnostics! MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsDirect3D11SurfaceHost.MeshDiagnostics { get; }
 public MicroSugar.Mxui.Rendering.GpuMeshUploadDiagnostics! MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsGlSurfaceHost.MeshDiagnostics { get; }
@@ -11,7 +11,7 @@ public MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsDirect3D11SurfaceHost.W
 public MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsGlSurfaceHost.WinFormsGlSurfaceHost()
 public System.Guid MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsDirect3D11SurfaceHost.DeviceId { get; }
 public bool MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsDirect3D11SurfaceHost.CanImport(MicroSugar.Mxui.Rendering.Composition.GpuSurfaceDescriptor! descriptor)
-public bool MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsDirect3D11SurfaceHost.TryPresent(MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease! surface, MicroSugar.Mxui.Rect! destination)
+public bool MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsDirect3D11SurfaceHost.TryPresent(MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease! surface, MicroSugar.Mxui.Rect destination)
 public long MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsDirect3D11SurfaceHost.PresentedFrames { get; }
 public override bool MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsDirect3D11SurfaceHost.RequestFocus()
 public override bool MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsGlSurfaceHost.RequestFocus()
@@ -19,10 +19,10 @@ public override string! MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsDirect
 public override string! MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsGlSurfaceHost.Backend { get; }
 public override void MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsDirect3D11SurfaceHost.ReleasePointer()
 public override void MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsDirect3D11SurfaceHost.RequestFrame()
-public override void MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsDirect3D11SurfaceHost.SetFrame(MicroSugar.Mxui.Rect! rect)
+public override void MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsDirect3D11SurfaceHost.SetFrame(MicroSugar.Mxui.Rect rect)
 public override void MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsGlSurfaceHost.ReleasePointer()
 public override void MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsGlSurfaceHost.RequestFrame()
-public override void MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsGlSurfaceHost.SetFrame(MicroSugar.Mxui.Rect! rect)
+public override void MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsGlSurfaceHost.SetFrame(MicroSugar.Mxui.Rect rect)
 public sealed class MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsDirect3D11SurfaceHost base MicroSugar.Mxui.Rendering.ThreeD.NativeRender3DSurfaceHost implements MicroSugar.Mxui.Rendering.ICompositionSurfaceInteropFeature implements MicroSugar.Mxui.Rendering.IGpuMeshDiagnosticsFeature implements MicroSugar.Mxui.Rendering.IGpuSurfacePresentationFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceGpuFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceGraphicsDeviceFeature
 public sealed class MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsGlSurfaceHost base MicroSugar.Mxui.Rendering.ThreeD.NativeRender3DSurfaceHost implements MicroSugar.Mxui.Rendering.IGpuMeshDiagnosticsFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature
 public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.WinForms.Rendering.ThreeD.WinFormsRender3DBuilderExtensions.UseRender3D(this MicroSugar.Mxui.ApplicationBuilder! builder)

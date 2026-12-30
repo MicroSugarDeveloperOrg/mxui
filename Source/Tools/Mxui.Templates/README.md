@@ -5,7 +5,7 @@ IDE item templates and `dotnet new` use the same sources in `content/`. These ar
 ## Install
 
 ```powershell
-dotnet new install MicroSugar.Mxui.Templates::1.0.0-rc.2
+dotnet new install MicroSugar.Mxui.Templates::1.0.0-rc.3
 dotnet new list mxui
 ```
 

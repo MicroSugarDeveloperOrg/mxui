@@ -15,6 +15,7 @@
 	<Import Project="$(BuildToolsDirectory)Directory.build.common.test.props" />
 
 	<Import Project="../Shared/TestSnapshots.projitems" />
+	<Import Project="../../Tools/Shared/ProjectShaderCompilerShared/ProjectShaderCompilerShared.projitems" Label="Shared" />
 
 	<ItemGroup>
 		<Compile Include="../Shared/ThemeParts.cs" Link="Shared/ThemeParts.cs" />
@@ -162,4 +163,7 @@
         <MxuiXaml Include="ThirdPartyBadge.mxaml" Namespace="MicroSugar.Mxui.ThirdPartyBadgeTests" ClassName="ThirdPartyBadge" />
     </ItemGroup>
     <Import Project="../../../Build/Mxui.Drawing.Style.targets" />
+    <ItemGroup>
+        <MxuiShader Include="../Shared/ShaderEffects/*.mxshader" />
+    </ItemGroup>
 </Project>

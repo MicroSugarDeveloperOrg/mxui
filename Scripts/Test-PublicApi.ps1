@@ -5,11 +5,23 @@ $root = Join-Path ([IO.Path]::GetTempPath()) ('mxui-api-' + [guid]::NewGuid())
 $check = Join-Path $PSScriptRoot 'check-public-api.ps1'
 $null = New-Item -ItemType Directory $root
 try {
-    '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable></PropertyGroup></Project>' |
+    # Put the dependency later in the feed to verify that file order does not matter.
+    $null = New-Item -ItemType Directory "$root/obj/types"
+    '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup></Project>' |
+        Set-Content "$root/obj/types/Types.csproj"
+    'namespace Shared; public struct Point { } public struct Pair<T> { } public class Label { }' | Set-Content "$root/obj/types/Types.cs"
+    dotnet pack "$root/obj/types/Types.csproj" -c Release -o "$root/feed" -p:NuGetAudit=false --nologo -v:q
+    if ($LASTEXITCODE) { throw 'Dependency pack failed.' }
+    '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable></PropertyGroup><ItemGroup><ProjectReference Include="obj/types/Types.csproj" /></ItemGroup></Project>' |
         Set-Content "$root/Fixture.csproj"
     $body = @'
 using System.ComponentModel;
 public class Contract {
+    public Shared.Label Combine(Shared.Pair<int> pair, string suffix = "Point!") => new();
+    public Shared.Label Drag(Shared.Point point) => new();
+    public Shared.Point? Optional { get; }
+    public Shared.Point Move(Shared.Point value) => value;
+    public Shared.Label Echo(Shared.Label label) => label;
     [EditorBrowsable(EditorBrowsableState.Never)]
     protected string? Read(string? key = "A") => key;
     public int Existing { get; protected set; }
@@ -25,6 +37,11 @@ public class Contract {
     Pack $body
     & $check @options -Mode write
     $lines = Get-Content "$root/api/Fixture.txt" -Raw
+    if (!$lines.Contains('Shared.Pair<int> pair') -or !$lines.Contains('suffix = "Point!"') -or
+        !$lines.Contains('Shared.Label! Contract.Drag(Shared.Point point)') -or
+        !$lines.Contains('Shared.Point? Contract.Optional') -or
+        !$lines.Contains('Shared.Point Contract.Move(Shared.Point value)') -or
+        !$lines.Contains('Shared.Label! Contract.Echo(Shared.Label! label)')) { throw "Incorrect cross-package types: $lines" }
     if (!$lines.Contains('[EditorBrowsable(Never)] protected string?') -or !$lines.Contains('key = "A"') -or
         !$lines.Contains('protected set;') -or $lines.Contains('Hidden')) { throw "Incomplete inventory: $lines" }
     Pack ($body.Replace('Hidden','InternalDetail'))

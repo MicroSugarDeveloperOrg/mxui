@@ -304,22 +304,47 @@ internal sealed unsafe class GlApi : IDisposable
         var error = GetError();
         if (error != 0) throw new InvalidOperationException($"OpenGL drawing failed: 0x{error:x}.");
     }
-    internal uint Program(string vertex, string fragment)
+    internal bool HasParallelCompile()
     {
-        var vs = Shader(0x8b31, vertex); uint fs = 0, program = 0;
+        var get = (delegate* unmanaged<uint, uint, nint>)Resolve("glGetStringi");
+        if (get == null) return false;
+        int count = Integer(0x821d);
+        for (uint i = 0; i < count; i++)
+            if (Marshal.PtrToStringAnsi(get(0x1f03, i)) == "GL_KHR_parallel_shader_compile") return true;
+        return false;
+    }
+
+    internal bool LinkComplete(uint program)
+    {
+        int done;
+        GetProgramiv(program, 0x91b1, &done); // GL_COMPLETION_STATUS_KHR
+        if (done == 0) return false;
+        CheckLink(program);
+        return true;
+    }
+
+    private void CheckLink(uint program)
+    {
+        int okay;
+        GetProgramiv(program, 0x8b82, &okay);
+        if (okay == 0) throw new InvalidOperationException("OpenGL link: " + Log(program, false));
+    }
+
+    internal uint Program(string vertex, string fragment, bool defer = false)
+    {
+        var vs = Shader(0x8b31, vertex, defer); uint fs = 0, program = 0;
         try
         {
-            fs = Shader(0x8b30, fragment); program = CreateProgram();
+            fs = Shader(0x8b30, fragment, defer); program = CreateProgram();
             if (program == 0) throw new InvalidOperationException("OpenGL program allocation failed.");
             AttachShader(program, vs); AttachShader(program, fs); LinkProgram(program);
-            int okay; GetProgramiv(program, 0x8b82, &okay);
-            if (okay == 0) throw new InvalidOperationException("OpenGL link: " + Log(program, false));
+            if (!defer) CheckLink(program);
             return program;
         }
         catch { if (program != 0) DeleteProgram(program); throw; }
         finally { DeleteShader(vs); if (fs != 0) DeleteShader(fs); }
     }
-    private uint Shader(uint type, string source)
+    private uint Shader(uint type, string source, bool defer)
     {
         var shader = CreateShader(type);
         if (shader == 0) throw new InvalidOperationException("OpenGL shader allocation failed.");
@@ -327,7 +352,9 @@ internal sealed unsafe class GlApi : IDisposable
         {
             var bytes = Encoding.UTF8.GetBytes(source); var length = bytes.Length;
             fixed (byte* p = bytes) { var text = p; ShaderSource(shader, 1, &text, &length); }
-            CompileShader(shader); int okay; GetShaderiv(shader, 0x8b81, &okay);
+            CompileShader(shader);
+            if (defer) return shader;
+            int okay; GetShaderiv(shader, 0x8b81, &okay);
             if (okay == 0) throw new InvalidOperationException("OpenGL compile: " + Log(shader, true));
             return shader;
         }

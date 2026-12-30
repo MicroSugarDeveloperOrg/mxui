@@ -10,7 +10,7 @@ internal static class DesignerContext
     internal static JsonObject Create(LanguageWorkspace workspace, string uri)
     {
         var source = new Uri(uri); if (!source.IsFile) throw new ArgumentException("Save the design document first.");
-        workspace.DiscoverRoot(uri); var entry = Path.GetFullPath(source.LocalPath);
+        workspace.DiscoverRoot(uri); var entry = DocumentUris.LocalPath(source);
         var root = workspace.Roots.OrderByDescending(r => r.Length).FirstOrDefault(r => Inside(r, entry)) ?? throw new ArgumentException("Design source must be inside an open workspace.");
         MicroSugar.Mxui.Tools.Preview.DesignDocumentContext.CheckPath(root,entry);
         var layoutEntry=entry.EndsWith(".mxcss",StringComparison.OrdinalIgnoreCase)&&File.Exists(Path.ChangeExtension(entry,".mxaml"))?Path.ChangeExtension(entry,".mxaml"):entry;

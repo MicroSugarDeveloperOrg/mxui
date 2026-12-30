@@ -17,7 +17,7 @@ protected override MicroSugar.Mxui.PlatformView<Gtk.Popover!>! MicroSugar.Mxui.G
 protected override MicroSugar.Mxui.PlatformView<Gtk.ScrolledWindow!>! MicroSugar.Mxui.GTK4.ScrollViewerHandler.CreatePlatformElement()
 protected override MicroSugar.Mxui.PlatformView<Gtk.Window!>! MicroSugar.Mxui.GTK4.WindowHandler.CreatePlatformElement()
 protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.StatusNotifier.StatusNotifierPlatform!>! MicroSugar.Mxui.GTK4.TrayIconHandler.CreatePlatformElement()
-protected override System.Threading.Tasks.Task<MicroSugar.Mxui.ExternalOpenResult!>! MicroSugar.Mxui.GTK4.ExternalOpenProvider.OpenCoreAsync(MicroSugar.Mxui.ExternalOpenRequest! request, System.Threading.CancellationToken cancellationToken)
+protected override System.Threading.Tasks.Task<MicroSugar.Mxui.ExternalOpenResult>! MicroSugar.Mxui.GTK4.ExternalOpenProvider.OpenCoreAsync(MicroSugar.Mxui.ExternalOpenRequest! request, System.Threading.CancellationToken cancellationToken)
 protected override string? MicroSugar.Mxui.PlatformPreferences.GtkSystemLanguageSource.ReadLanguage()
 protected override string? MicroSugar.Mxui.PlatformPreferences.WindowsSystemLanguageSource.ReadLanguage()
 protected override void MicroSugar.Mxui.GTK4.ButtonHandler.ConnectHandler(MicroSugar.Mxui.IButton! virtualView, MicroSugar.Mxui.PlatformView<Gtk.Button!>! platformView)
@@ -55,7 +55,7 @@ protected override void MicroSugar.Mxui.PlatformPreferences.GtkSystemLanguageSou
 protected override void MicroSugar.Mxui.PlatformPreferences.WindowsSystemLanguageSource.StartCore()
 protected override void MicroSugar.Mxui.PlatformPreferences.WindowsSystemLanguageSource.StopCore()
 public Gtk.Box! MicroSugar.Mxui.GTK4.Layout.Widget { get; }
-public MicroSugar.Mxui.ClipboardCapabilities! MicroSugar.Mxui.GTK4.Gtk4ClipboardPlatform.Capabilities { get; }
+public MicroSugar.Mxui.ClipboardCapabilities MicroSugar.Mxui.GTK4.Gtk4ClipboardPlatform.Capabilities { get; }
 public MicroSugar.Mxui.Display? MicroSugar.Mxui.GTK4.DisplayProvider.FromPoint(double logicalX, double logicalY)
 public MicroSugar.Mxui.GTK4.ApplicationLifeCycle.ApplicationLifeCycle()
 public MicroSugar.Mxui.GTK4.ButtonHandler.ButtonHandler()
@@ -93,11 +93,11 @@ public MicroSugar.Mxui.PlatformPreferences.GtkSystemLanguageSource.GtkSystemLang
 public MicroSugar.Mxui.PlatformPreferences.WindowsSystemLanguageSource.WindowsSystemLanguageSource()
 public MicroSugar.Mxui.PointerMonitorMode MicroSugar.Mxui.GTK4.PointerMonitorProvider.Mode { get; }
 public MicroSugar.Mxui.PointerState? MicroSugar.Mxui.GTK4.PointerMonitorProvider.Poll()
-public MicroSugar.Mxui.Size! MicroSugar.Mxui.GTK4.ImageMeasurer.Measure(MicroSugar.Mxui.ImageSource! source)
-public MicroSugar.Mxui.Size! MicroSugar.Mxui.GTK4.TextMeasurer.Measure(MicroSugar.Mxui.Rendering.TextLayoutRequest! request)
+public MicroSugar.Mxui.Size MicroSugar.Mxui.GTK4.ImageMeasurer.Measure(MicroSugar.Mxui.ImageSource! source)
+public MicroSugar.Mxui.Size MicroSugar.Mxui.GTK4.TextMeasurer.Measure(MicroSugar.Mxui.Rendering.TextLayoutRequest! request)
 public MicroSugar.Mxui.SystemTheme? MicroSugar.Mxui.GTK4.SystemThemeProvider.GetCurrentTheme()
-public MicroSugar.Mxui.SystemUiPreferenceCapabilities! MicroSugar.Mxui.GTK4.SystemUiPreferencesProvider.Capabilities { get; }
-public MicroSugar.Mxui.SystemUiPreferenceCapabilities! MicroSugar.Mxui.GTK4.SystemUiPreferencesProvider.NotificationCapabilities { get; }
+public MicroSugar.Mxui.SystemUiPreferenceCapabilities MicroSugar.Mxui.GTK4.SystemUiPreferencesProvider.Capabilities { get; }
+public MicroSugar.Mxui.SystemUiPreferenceCapabilities MicroSugar.Mxui.GTK4.SystemUiPreferencesProvider.NotificationCapabilities { get; }
 public MicroSugar.Mxui.SystemUiPreferencesSnapshot! MicroSugar.Mxui.GTK4.SystemUiPreferencesProvider.Current { get; }
 public MicroSugar.Mxui.SystemUiPreferencesSnapshot! MicroSugar.Mxui.GTK4.SystemUiPreferencesProvider.Refresh()
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Display!>! MicroSugar.Mxui.GTK4.DisplayProvider.GetAllDisplays()
@@ -105,12 +105,12 @@ public System.Collections.Generic.IReadOnlyList<string!>! MicroSugar.Mxui.GTK4.D
 public System.IDisposable? MicroSugar.Mxui.GTK4.DragDropProvider.BindDragSource(MicroSugar.Mxui.IPlatformView! view, MicroSugar.Mxui.ISystemDragSource! source)
 public System.Threading.Tasks.Task<MicroSugar.Mxui.ClipboardImage?>! MicroSugar.Mxui.GTK4.Gtk4ClipboardPlatform.GetImageAsync()
 public System.Threading.Tasks.Task<MicroSugar.Mxui.ClipboardReadResult!>! MicroSugar.Mxui.GTK4.Gtk4ClipboardPlatform.ReadAsync(MicroSugar.Mxui.ClipboardRequest! request, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
-public System.Threading.Tasks.Task<MicroSugar.Mxui.ClipboardStatus!>! MicroSugar.Mxui.GTK4.Gtk4ClipboardPlatform.ClearAsync([System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
-public System.Threading.Tasks.Task<MicroSugar.Mxui.ClipboardStatus!>! MicroSugar.Mxui.GTK4.Gtk4ClipboardPlatform.WriteAsync(MicroSugar.Mxui.ClipboardOffer! offer, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<MicroSugar.Mxui.ClipboardStatus>! MicroSugar.Mxui.GTK4.Gtk4ClipboardPlatform.ClearAsync([System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<MicroSugar.Mxui.ClipboardStatus>! MicroSugar.Mxui.GTK4.Gtk4ClipboardPlatform.WriteAsync(MicroSugar.Mxui.ClipboardOffer! offer, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
 public System.Threading.Tasks.Task<MicroSugar.Mxui.DataTransferPackage?>! MicroSugar.Mxui.GTK4.Gtk4ClipboardPlatform.GetDataAsync(System.Collections.Generic.IReadOnlyList<string!>! formats, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
 public System.Threading.Tasks.Task<MicroSugar.Mxui.FileDialogResult?>! MicroSugar.Mxui.GTK4.FileDialogHandler.ShowAsync(MicroSugar.Mxui.IVirtualView? owner)
 public System.Threading.Tasks.Task<MicroSugar.Mxui.FileImportBatch?>! MicroSugar.Mxui.GTK4.Gtk4ClipboardPlatform.GetFileImportsAsync([System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
-public System.Threading.Tasks.Task<MicroSugar.Mxui.MessageBoxResult!?>! MicroSugar.Mxui.GTK4.MessageBoxHandler.ShowAsync(MicroSugar.Mxui.IVirtualView? owner)
+public System.Threading.Tasks.Task<MicroSugar.Mxui.MessageBoxResult?>! MicroSugar.Mxui.GTK4.MessageBoxHandler.ShowAsync(MicroSugar.Mxui.IVirtualView? owner)
 public System.Threading.Tasks.Task<MicroSugar.Mxui.PickedFile?>! MicroSugar.Mxui.GTK4.PickedFileBookmarkProvider.RestoreAsync(MicroSugar.Mxui.PickedFileBookmark! bookmark, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
 public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.GTK4.Gtk4ClipboardPlatform.SetDataAsync(MicroSugar.Mxui.DataTransferPackage! data, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
 public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.GTK4.Gtk4ClipboardPlatform.SetFilesAsync(MicroSugar.Mxui.FileExportBatch! files, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
@@ -200,7 +200,7 @@ public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.ITextBlock!, Micro
 public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.PlatformView<Gtk.Entry!>!>!>! MicroSugar.Mxui.GTK4.TextBoxHandler.TextBoxMapper
 public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.PlatformView<Gtk.Window!>!>!>! MicroSugar.Mxui.GTK4.WindowHandler.WindowMapper
 public static MicroSugar.Mxui.Input.PointerEventArgs! MicroSugar.Mxui.GTK4.GtkScrollInput.Create(Gtk.Widget! widget, Gtk.EventControllerScroll! controller, double dx, double dy)
-public static MicroSugar.Mxui.Input.PointerEventArgs! MicroSugar.Mxui.GTK4.GtkScrollInput.Create(Gtk.Widget! widget, Gtk.EventControllerScroll! controller, double dx, double dy, MicroSugar.Mxui.Point!? widgetPosition)
+public static MicroSugar.Mxui.Input.PointerEventArgs! MicroSugar.Mxui.GTK4.GtkScrollInput.Create(Gtk.Widget! widget, Gtk.EventControllerScroll! controller, double dx, double dy, MicroSugar.Mxui.Point? widgetPosition)
 public static System.NotSupportedException? MicroSugar.Mxui.GTK4.Gtk4GlContext.GetError(Gtk.GLArea! area)
 public static class MicroSugar.Mxui.GTK4.GTK4ApplicationRegistration
 public static class MicroSugar.Mxui.GTK4.Gtk4GlContext
@@ -222,8 +222,8 @@ public static readonly MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.ITrayIcon
 public static string? MicroSugar.Mxui.GTK4.GtkFonts.CssFamilyList(MicroSugar.Mxui.Typography.FontDescriptor! style)
 public static string? MicroSugar.Mxui.GTK4.GtkFonts.FamilyList(MicroSugar.Mxui.Typography.FontDescriptor! style)
 public static void MicroSugar.Mxui.GTK4.Gtk4GlContext.Configure(Gtk.GLArea! area)
-public static void MicroSugar.Mxui.GTK4.GtkViewLayout.ApplyFrame(Gtk.Widget! view, MicroSugar.Mxui.Rect! frame)
-public static void MicroSugar.Mxui.GTK4.NativeViewLayout.SetFrame(Gtk.Widget! view, MicroSugar.Mxui.Rect! frame)
+public static void MicroSugar.Mxui.GTK4.GtkViewLayout.ApplyFrame(Gtk.Widget! view, MicroSugar.Mxui.Rect frame)
+public static void MicroSugar.Mxui.GTK4.NativeViewLayout.SetFrame(Gtk.Widget! view, MicroSugar.Mxui.Rect frame)
 public string! MicroSugar.Mxui.GTK4.PickedFileBookmarkProvider.ProviderId { get; }
 public void MicroSugar.Mxui.GTK4.DisplayProvider.Dispose()
 public void MicroSugar.Mxui.GTK4.DisplayProvider.StartWatching()

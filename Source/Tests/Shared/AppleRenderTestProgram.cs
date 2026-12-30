@@ -40,6 +40,7 @@ internal sealed partial class AppleRenderTestRunner
 #if MXUI_TEST_METAL_EFFECTS
         Check(image.MetalColorFilters);
         Check(image.MetalPixelEffects);
+        Check(AppleShaderTests.Run);
         Check(image.MetalEffectsFollowElementTransform);
 #endif
         Check(image.ImageAndBrushKeepTopAndBottomRowsWhenCroppedAndScaled);

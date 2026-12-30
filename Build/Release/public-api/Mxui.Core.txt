@@ -1831,6 +1831,7 @@ T? MicroSugar.Mxui.IPlatformView<T>.View { get; }
 TCapability! MicroSugar.Mxui.ICapabilityRegistry.Get<TCapability>() where TCapability : class!
 TPlatformView MicroSugar.Mxui.IViewHandler<TVirtualView, TPlatformView>.PlatformView { get; }
 TVirtualView MicroSugar.Mxui.IViewHandler<TVirtualView, TPlatformView>.VirtualView { get; }
+[EditorBrowsable(Never)] public MicroSugar.Mxui.Rendering.DrawingShader.DrawingShader(string! name, int valueCount, int imageCount, System.Collections.Generic.IReadOnlyDictionary<string!, string!>! sources)
 bool MicroSugar.Mxui.Animations.IAnimationController.IsCanceled { get; }
 bool MicroSugar.Mxui.Animations.IAnimationController.IsCompleted { get; }
 bool MicroSugar.Mxui.Animations.IAnimationController.IsPaused { get; }
@@ -4088,6 +4089,7 @@ public System.Collections.Generic.IList<MicroSugar.Mxui.PickedFile!>! MicroSugar
 public System.Collections.Generic.IList<string!>! MicroSugar.Mxui.FileTypeFilter.ContentTypes { get; }
 public System.Collections.Generic.IList<string!>! MicroSugar.Mxui.FileTypeFilter.Extensions { get; }
 public System.Collections.Generic.IList<string!>! MicroSugar.Mxui.FileTypeFilter.MimeTypes { get; }
+public System.Collections.Generic.IReadOnlyDictionary<string!, string!>! MicroSugar.Mxui.Rendering.DrawingShader.Sources { get; }
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Animations.IAnimationController!>! MicroSugar.Mxui.Animations.AnimationGroup.Children { get; }
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.ClipboardObjectKey!>? MicroSugar.Mxui.ClipboardRequest.Objects { get; init; }
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Data.DataValidationError!>! MicroSugar.Mxui.BindableObject.ValidationErrors { get; }
@@ -6457,6 +6459,7 @@ public sealed class MicroSugar.Mxui.Rendering.DrawingDropShadowEffect base Micro
 public sealed class MicroSugar.Mxui.Rendering.DrawingEffectChain implements MicroSugar.Mxui.Rendering.IDrawingEffectChain implements System.Collections.Generic.IEnumerable<MicroSugar.Mxui.Rendering.DrawingEffect!> implements System.Collections.Generic.IEnumerable<MicroSugar.Mxui.Rendering.IDrawingEffect!> implements System.Collections.Generic.IReadOnlyCollection<MicroSugar.Mxui.Rendering.DrawingEffect!> implements System.Collections.Generic.IReadOnlyCollection<MicroSugar.Mxui.Rendering.IDrawingEffect!> implements System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.DrawingEffect!> implements System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.IDrawingEffect!> implements System.Collections.IEnumerable
 public sealed class MicroSugar.Mxui.Rendering.DrawingEffectRegistry
 public sealed class MicroSugar.Mxui.Rendering.DrawingOpacityEffect base MicroSugar.Mxui.Rendering.DrawingEffect
+public sealed class MicroSugar.Mxui.Rendering.DrawingShader
 public sealed class MicroSugar.Mxui.Rendering.MatrixTransform base MicroSugar.Mxui.Rendering.Transform
 public sealed class MicroSugar.Mxui.Rendering.RichTextDocument
 public sealed class MicroSugar.Mxui.Rendering.Rotate3DTransform base MicroSugar.Mxui.Rendering.Transform
@@ -7626,6 +7629,7 @@ public string! MicroSugar.Mxui.Media.ColorPaletteEntry.Name { get; }
 public string! MicroSugar.Mxui.PickedFile.Name { get; }
 public string! MicroSugar.Mxui.PickedFileBookmark.Data { get; }
 public string! MicroSugar.Mxui.PickedFileBookmark.ProviderId { get; }
+public string! MicroSugar.Mxui.Rendering.DrawingShader.Name { get; }
 public string! MicroSugar.Mxui.Rendering.RichTextDocument.Text { get; }
 public string! MicroSugar.Mxui.Rendering.RichTextRun.Text { get; }
 public string! MicroSugar.Mxui.Rendering.TextLayoutRequest.Text { get; }

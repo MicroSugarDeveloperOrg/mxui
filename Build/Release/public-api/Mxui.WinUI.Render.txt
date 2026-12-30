@@ -7,10 +7,10 @@ protected override MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.WinUI
 public MicroSugar.Mxui.IPlatformView! MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost.PlatformView { get; }
 public MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease? MicroSugar.Mxui.WinUI.Rendering.Win2DGpuDiagnosticProducer.Render(MicroSugar.Mxui.Rendering.RenderFrame! frame)
 public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionCapabilities! MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost.IndependentCapabilities { get; }
-public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionGroupGuarantees! MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost.GroupGuarantees { get; }
+public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionGroupGuarantees MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost.GroupGuarantees { get; }
 public MicroSugar.Mxui.Rendering.Composition.NativeCompositionLayerRegistry! MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost.NativeLayers { get; }
 public MicroSugar.Mxui.Rendering.IDrawingSession! MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost.BeginDraw()
-public MicroSugar.Mxui.Rendering.IIndependentCompositionLayer! MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost.CreateLayer(MicroSugar.Mxui.Rect! bounds, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
+public MicroSugar.Mxui.Rendering.IIndependentCompositionLayer! MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost.CreateLayer(MicroSugar.Mxui.Rect bounds, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter)
 public MicroSugar.Mxui.Rendering.IRenderSurface! MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost.Surface { get; }
 public MicroSugar.Mxui.Rendering.IRenderSurfaceRenderer! MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost.DecorateRenderer(MicroSugar.Mxui.Rendering.IRenderSurfaceRenderer! renderer)
 public MicroSugar.Mxui.Rendering.RasterPipelineMetrics! MicroSugar.Mxui.WinUI.Rendering.Win2DRasterRenderer.Metrics { get; }
@@ -64,8 +64,8 @@ public void MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost.CancelFrame()
 public void MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost.Dispose()
 public void MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost.PresentCanvas(Microsoft.Graphics.Canvas.CanvasRenderTarget! target, MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
 public void MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost.RequestFrame()
-public void MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost.SetCursor(MicroSugar.Mxui.Input.CursorShape! shape)
-public void MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost.SetFrame(MicroSugar.Mxui.Rect! rect)
+public void MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost.SetCursor(MicroSugar.Mxui.Input.CursorShape shape)
+public void MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost.SetFrame(MicroSugar.Mxui.Rect rect)
 public void MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost.SetSemanticRoot(MicroSugar.Mxui.Rendering.IDrawingContent? content)
 public void MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost.SetTree(MicroSugar.Mxui.Rendering.Composition.IndependentCompositionTree! tree)
 public void MicroSugar.Mxui.WinUI.Rendering.WinUIRenderSurfaceHost.UpdateContents(System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.Composition.IndependentCompositionContentUpdate!>! updates)

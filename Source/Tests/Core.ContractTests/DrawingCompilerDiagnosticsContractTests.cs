@@ -409,6 +409,8 @@ public class DrawingCompilerDiagnosticsContractTests
                     "buildTransitive/Mxui.Drawing.Style.DefaultItems.targets",
                     "buildTransitive/Mxui.Drawing.Style.props",
                     "buildTransitive/Mxui.Drawing.Style.targets",
+                    "buildTransitive/ShaderEffects.targets",
+                    "buildTransitive/Tasks/MxuiCompileShader.cs",
                     "buildTransitive/Tasks/MxuiReadMarkupClasses.cs"
                 }, archive.Entries.Where(entry => entry.FullName.StartsWith("buildTransitive/", StringComparison.Ordinal))
                     .Select(entry => entry.FullName).OrderBy(name => name, StringComparer.Ordinal).ToArray());
@@ -504,6 +506,7 @@ public class DrawingCompilerDiagnosticsContractTests
             var consumerDirectory = Path.Combine(directory, "consumer");
             Directory.CreateDirectory(consumerDirectory);
             var consumer = Path.Combine(consumerDirectory, "consumer.csproj");
+            File.WriteAllText(Path.Combine(consumerDirectory, "Tint.mxshader"), "float4 Main(float2 uv) { return Source(uv); }");
             File.Copy(source, Path.Combine(consumerDirectory, "style.mxcss"));
             File.WriteAllText(Path.Combine(consumerDirectory, "custom.mxaml"),
                 "<c:AliasHost xmlns:c=\"urn:sample:drawing\"><c:FancyButton width=\"24\" /></c:AliasHost>");
@@ -578,9 +581,13 @@ public class DrawingCompilerDiagnosticsContractTests
             Assert.IsTrue(File.Exists(Path.Combine(consumerDirectory, "obj", "Debug", "net10.0", "PackageObject.g.cs")));
             Assert.IsTrue(File.Exists(Path.Combine(consumerDirectory, "obj", "Debug", "net10.0", "PackageTemplate.g.cs")));
             var sdkOutput = Path.Combine(consumerDirectory, "obj", "Debug", "net10.0", "PackageStyle.g.cs");
+            var shader = Path.Combine(consumerDirectory, "obj", "Debug", "net10.0", "shaders", "Tint.g.cs");
+            Assert.IsTrue(File.Exists(shader));
+            var shaderWriteTime = File.GetLastWriteTimeUtc(shader);
             var sdkWriteTime = File.GetLastWriteTimeUtc(sdkOutput);
             var unchangedBuild = RunDotnet(["build", consumer, "--no-restore", "-v:q"], isolatedAppData);
             Assert.AreEqual(0, unchangedBuild.ExitCode, unchangedBuild.Output);
+            Assert.AreEqual(shaderWriteTime, File.GetLastWriteTimeUtc(shader));
             Assert.AreEqual(sdkWriteTime, File.GetLastWriteTimeUtc(sdkOutput),
                 "The SDK consumer must skip unchanged generated sources.");
             File.SetLastWriteTimeUtc(symbols, sdkWriteTime.AddSeconds(2));
