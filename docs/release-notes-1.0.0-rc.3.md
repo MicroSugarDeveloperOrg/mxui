@@ -49,8 +49,10 @@ rc.2 的说明没有写清楚：`Mxui.Interactivity` 和两个 `Mxui.Composition
 
 除上面已修复的，与 [1.0.0-rc.2](release-notes-1.0.0-rc.2.md) 相同。
 
-- **着色器只在 GPU 绘制时有效果**。软件绘制照常显示控件，只是没有效果；需要时可以改用 `DrawingPixelEffect`。
+- **着色器在软件绘制时没有效果**，控件照常显示；需要时可以改用 `DrawingPixelEffect`。WinUI 例外：它的 `Software` 模式使用 Win2D，着色器有效果。
 - **带着色器的内容不能独立播放动画**，只有 macOS 和 iOS 的原生 GPU 绘制可以；其他平台自动用普通播放。
+- **iOS 应用引用 `Mxui.DrawingDocuments.CodeAnalysis` 时，以 .NET 10 为目标的 Release 编译非常慢**：实测 34 分钟仍未完成，模拟器和真机目标都会遇到。原因在它使用的 Roslyn（`Microsoft.CodeAnalysis`），单独引用 Roslyn 也一样，以前的版本也有。不需要编译器级的代码着色就不要引用它；需要时加 `-p:TrimMode=full`，实测约 6 分钟，着色正常，但它会裁剪整个应用，请先测试应用的全部功能；也可以以 .NET 11 为目标，约 1 分钟。
+- **iOS 和浏览器的 Release 构建**引用 `Mxui.DrawingDocuments.CodeAnalysis` 时，可能出现一条来自 `Microsoft.CodeAnalysis` 的 `IL2104` 警告，C# 着色显示正常。
 - **输入中文时滚动页面**，GTK 3（IBus）和 WinForms 的候选栏要到下一次按键才跟上，这是系统输入法的行为。
 - **Windows 相机**：拍照时预览停约 1.5 秒；录成 AAC 只支持 44.1 和 48 kHz。外接相机、变焦、手电和闪光没有在真实设备上验证过。
 - **下面的相机和麦克风包能编译，但从来没有在真实设备上运行过，可能不能用**，用之前请先自己试，有问题欢迎开 issue：
