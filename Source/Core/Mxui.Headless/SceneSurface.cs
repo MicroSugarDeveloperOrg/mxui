@@ -31,7 +31,8 @@ internal sealed class SceneSurface(RenderSurfaceInfo info) : IRenderSurface, IDr
     }
 
     private class LayoutContext : IDrawingSession, IDrawingContext, IDrawingState, ITextLayoutContext, IImageSamplingDrawingContext,
-        IRasterEffectLayerDrawingContext, IColorFilterLayerDrawingContext,
+        IRasterEffectLayerDrawingContext, IColorFilterLayerDrawingContext, IBlendLayerDrawingContext, IPixelEffectLayerDrawingContext,
+        IBrushDrawingContext, IStyledStrokeDrawingContext, ITextStrokeDrawingContext,
         IPathClipDrawingContext, IRoundedRectangleClipDrawingContext, IOpacityLayerDrawingContext
     {
         public IDrawingContext Context => this;
@@ -44,6 +45,14 @@ internal sealed class SceneSurface(RenderSurfaceInfo info) : IRenderSurface, IDr
         public bool TryClipRoundedRectangle(Rect bounds, CornerRadius corners) => true;
         public void FillRectangle(Rect bounds, Color color) { }
         // Layout frames issue no paint commands. CaptureFrame uses the actual backend for all layers.
+        // Controls throw when a backend lacks a capability that they need, so this context has every one of them.
+        public bool SupportsBlendMode(DrawingBlendMode mode) => true;
+        public IDrawingState PushBlendLayer(double opacity, DrawingBlendMode blendMode, Rect? sourceBounds, long budgetBytes) => this;
+        public IDrawingState PushPixelEffect(DrawingPixelEffect effect, Rect? layerBounds, long budgetBytes) => this;
+        public void FillRectangle(Rect bounds, Brush brush) { }
+        public void FillPath(DrawingPath path, Rect brushBounds, Brush brush, DrawingFillRule fillRule = DrawingFillRule.NonZero) { }
+        public void StrokePath(DrawingPath path, Color color, DrawingStrokeStyle style) { }
+        public void StrokeTextLayout(TextLayout layout, Point origin, Color color, DrawingStrokeStyle style) { }
         public IDrawingState PushBlur(double sigma, long budgetBytes) => this;
         public IDrawingState PushDropShadow(double sigma, double x, double y, Color color, long budgetBytes) => this;
         public IDrawingState PushColorMatrix(DrawingColorMatrix matrix, DrawingColorInterpolation interpolation,

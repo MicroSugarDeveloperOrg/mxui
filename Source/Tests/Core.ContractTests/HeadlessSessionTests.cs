@@ -147,4 +147,40 @@ public class HeadlessSessionTests
             return Task.CompletedTask;
         });
     }
+
+    private sealed class WaitingApp : MxuiApplication
+    {
+        internal static TaskCompletionSource<bool> Stopping = new();
+        protected override Task<bool> OnStarting() => Task.FromResult(true);
+        protected override Task<IVirtualView?> OnCreating() => Task.FromResult<IVirtualView?>(new Window());
+        protected override Task<bool> OnStopping() => Stopping.Task;
+        protected override Task<bool> OnStopped() => Task.FromResult(true);
+    }
+
+    [TestMethod]
+    [Timeout(30000)]
+    public async Task ASessionThatDoesNotStopReportsTheFirstErrorAndDoesNotBlockLaterSessions()
+    {
+        var timeout = HeadlessSession.StopTimeout;
+        HeadlessSession.StopTimeout = TimeSpan.FromMilliseconds(500);
+        WaitingApp.Stopping = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        try
+        {
+            var session = HeadlessSession.Start<WaitingApp>();
+            var first = new InvalidOperationException("first");
+            Assert.AreSame(first, await Assert.ThrowsExactlyAsync<InvalidOperationException>(() => session.Dispatch(() => throw first)));
+            var error = await Assert.ThrowsExactlyAsync<TimeoutException>(() => session.DisposeAsync().AsTask());
+            Assert.AreSame(first, error.InnerException);
+            Assert.ThrowsExactly<InvalidOperationException>(() => HeadlessSession.Start<App>());
+            WaitingApp.Stopping.SetResult(true);
+            await session.DisposeAsync();
+            await using var next = HeadlessSession.Start<App>();
+            Assert.AreEqual(1, next.Windows.Count);
+        }
+        finally
+        {
+            WaitingApp.Stopping.TrySetResult(true);
+            HeadlessSession.StopTimeout = timeout;
+        }
+    }
 }

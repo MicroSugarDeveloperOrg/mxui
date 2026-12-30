@@ -11,6 +11,50 @@ namespace MicroSugar.Mxui.ContractTests;
 public sealed class HeadlessSceneHostTests
 {
     [TestMethod]
+    public void FramesAcceptEveryDrawingCapabilityThatControlsRequire()
+    {
+        using var scene = new DrawingScene();
+        var painter = new CapabilityPainter { Effects = new DrawingEffectChain(new InvertEffect()) };
+        scene.Content = painter;
+        using var host = new HeadlessSceneHost(scene, new Size(100, 40));
+        painter.InvalidateVisual();
+        host.RunFrame();
+        Assert.IsTrue(painter.Painted);
+    }
+
+    private sealed class InvertEffect : DrawingPixelEffect
+    {
+        protected override void Process(DrawingPixelEffectContext context) => Assert.Fail("Layout frames have no pixels.");
+    }
+
+    // The calls that controls make when a backend without the capability is an error. SVG and Lottie live in mxui-extensions.
+    private sealed class CapabilityPainter : DrawingControl
+    {
+        internal bool Painted { get; private set; }
+        protected override void OnDraw(IDrawingContext context)
+        {
+            var bounds = new Rect(0, 0, 100, 40);
+            var path = DrawingRoundedRectangle.GetPath(bounds, new CornerRadius(4));
+            var brush = new LinearGradientBrush(Colors.Red, Colors.Blue);
+            var stroke = new DrawingStrokeStyle(2);
+            var brushes = (IBrushDrawingContext)context;
+            brushes.FillRectangle(bounds, brush);
+            brushes.FillPath(path, bounds, brush);
+            var layers = (IBlendLayerDrawingContext)context;
+            foreach (var mode in Enum.GetValues<DrawingBlendMode>())
+            {
+                Assert.IsTrue(layers.SupportsBlendMode(mode));
+                using var layer = layers.PushBlendLayer(.5, mode, bounds, 1024);
+            }
+            ((IStyledStrokeDrawingContext)context).StrokePath(path, Colors.Red, stroke);
+            var text = (ITextStrokeDrawingContext)context;
+            using var layout = text.CreateTextLayout(new TextLayoutRequest("text", new MicroSugar.Mxui.Typography.FontDescriptor(), new Size(100, 40), TextLayoutWrapping.NoWrap));
+            text.StrokeTextLayout(layout, new Point(0, 0), Colors.Red, stroke);
+            Painted = true;
+        }
+    }
+
+    [TestMethod]
     [DataRow(false)]
     [DataRow(true)]
     public void AnimationsCompleteOnTheMountingThreadWithAWorkerContext(bool application)

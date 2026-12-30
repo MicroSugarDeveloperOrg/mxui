@@ -8,9 +8,12 @@
 |---|---|
 | 基座的包，包括 `Mxui.Sdk`、模板和样式编译器 | `1.0.0-rc.3` |
 | 扩展包（Skia、Vulkan、媒体、相机、截图、打印等） | `1.0.0-rc.3`。接口在 `1.0.0` 之前仍可能调整 |
+| `Mxui.Interactivity`、`Mxui.Composition`、`Mxui.Composition.Mxui` | `1.0.0-rc.3`，从这一版起与基座用同一个版本号，原来是 `0.1.0-preview.7` |
 | 鸿蒙的包 `Mxui.HarmonyOS…`，包括扩展里的 | `0.1.0-preview.11`，接口仍可能变化 |
 
 从 rc.2 升级时，把 `Mxui.Sdk`、`MxuiVersion` 和直接引用的扩展包都改成 `1.0.0-rc.3`。以前写过 `MxuiExtensionsVersion` 的应用，删掉它或改成 `1.0.0-rc.3`。
+
+rc.2 的说明没有写清楚：`Mxui.Interactivity` 和两个 `Mxui.Composition` 包没有 `1.0.0-rc.2`，配合 rc.2 时请用 `0.1.0-preview.7`。
 
 ## 新增
 
@@ -34,6 +37,7 @@
 - **用 NuGet 包编译 `LinuxDrm` 不再报 MXUISDK012**。rc.1 和 rc.2 的 `Mxui.Sdk` 漏登记了 `Mxui.Linux.Drm`。暂时不能升级时，在应用工程里写 `<MxuiExtensionsVersion Condition="'$(MxuiPlatform)' == 'LinuxDrm'">$(MxuiVersion)</MxuiExtensionsVersion>` 可以绕开（rc.1 请写 `0.1.0-preview.9`）。
 - **应用用到的基座包统一到同一个版本**：以前引用较早的扩展包时，部分基座包会停在旧版本。
 - **`Mxui.Headless` 的动画总在推进时间的那个线程上完成**。以前运行测试的线程带有会转到其他线程的同步上下文时，偶尔会在别的线程上完成，弹出层关不掉，测试时过时不过。
+- **`Mxui.Headless` 可以推进含有带遮罩的 Lottie、渐变或描边文字的 SVG，以及 `DrawingPixelEffect` 的界面**，以前第一帧就抛 `NotSupportedException`。应用 30 秒内停不下来时，释放会话会抛出 `TimeoutException` 并带上测试里先发生的异常，不再一直等待。
 
 ### 扩展包
 

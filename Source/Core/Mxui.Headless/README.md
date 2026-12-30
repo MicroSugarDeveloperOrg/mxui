@@ -47,6 +47,8 @@ window.KeyTextInput("你好");
 
 不用测试框架的特性时，用 `HeadlessSession.Start<App>()` 启动应用，用 `session.Dispatch(...)` 在界面线程上执行，用 `session.Advance(...)` 推进时间。
 
+释放会话时会先正常退出应用。30 秒内没有退出就抛出 `TimeoutException`，内部异常是 `Dispatch` 里第一个抛出的异常。常见原因是在 `OnStopping` 里等待还要用界面线程的任务，真实应用里这样写也会卡住。
+
 ## 只测一个自绘界面
 
 不需要应用。

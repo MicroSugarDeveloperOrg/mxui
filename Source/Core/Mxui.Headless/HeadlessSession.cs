@@ -21,6 +21,10 @@ public sealed class HeadlessSession : IAsyncDisposable
     }
 
     private static readonly SemaphoreSlim Gate = new(1, 1);
+    // A session that did not stop still owns the application of the process. Later sessions report it instead of waiting.
+    private static HeadlessSession? _stuck;
+    internal static TimeSpan StopTimeout { get; set; } = TimeSpan.FromSeconds(30);
+    private Exception? _firstError;
     private static readonly TimeSpan Step = TimeSpan.FromTicks((TimeSpan.TicksPerSecond + 30) / 60);
     private readonly Loop _loop = new();
     private readonly TaskCompletionSource<bool> _ready = new(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -56,7 +60,13 @@ public sealed class HeadlessSession : IAsyncDisposable
 
     private void Run(Func<ApplicationBuilder> create)
     {
-        Gate.Wait();
+        while (!Gate.Wait(100))
+            if (Volatile.Read(ref _stuck) != null)
+            {
+                _ready.TrySetException(new InvalidOperationException("An earlier headless session of this process did not stop. See the TimeoutException of its DisposeAsync."));
+                _ended.TrySetResult(true);
+                return;
+            }
         var previous = MxuiApplication.SharedApplication;
         Exception? failure = null;
         try
@@ -89,6 +99,7 @@ public sealed class HeadlessSession : IAsyncDisposable
         {
             if (_application != null) _application.TimestampProvider = null;
             MxuiApplication.SharedApplication = previous;
+            Interlocked.CompareExchange(ref _stuck, null, this);
             Gate.Release();
             if (failure != null)
             {
@@ -114,7 +125,11 @@ public sealed class HeadlessSession : IAsyncDisposable
                 result.TrySetResult(await action());
             }
             catch (OperationCanceledException) { result.TrySetCanceled(); }
-            catch (Exception error) { result.TrySetException(error); }
+            catch (Exception error)
+            {
+                _firstError ??= error;
+                result.TrySetException(error);
+            }
         }, null);
         if (await Task.WhenAny(result.Task, _ended.Task).ConfigureAwait(false) == _ended.Task && !result.Task.IsCompleted)
         {
@@ -163,6 +178,20 @@ public sealed class HeadlessSession : IAsyncDisposable
                 catch (Exception error) { _ended.TrySetException(error); }
                 finally { _loop.Stop(); }
             }, null);
-        return new ValueTask(_ended.Task);
+        return new ValueTask(WaitForEnd());
+    }
+
+    private async Task WaitForEnd()
+    {
+        if (!Debugger.IsAttached && await Task.WhenAny(_ended.Task, Task.Delay(StopTimeout)).ConfigureAwait(false) != _ended.Task)
+        {
+            Volatile.Write(ref _stuck, this);
+            if (_ended.Task.IsCompleted) Interlocked.CompareExchange(ref _stuck, null, this);
+            else
+                throw new TimeoutException($"The application did not stop within {StopTimeout.TotalSeconds:0} seconds. " +
+                    "OnStopping and OnStopped run after the message loop has ended: they must not wait for the dispatcher, nor for work that does." +
+                    (_firstError == null ? "" : " The inner exception is the first error of the session."), _firstError);
+        }
+        await _ended.Task.ConfigureAwait(false);
     }
 }
