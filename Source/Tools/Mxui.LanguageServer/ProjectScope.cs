@@ -13,16 +13,50 @@ internal sealed class ProjectScope
         if(root is null){Error="File is outside the trusted workspace.";return;}
         Folder=root;var project=NearestProject(path);if(project is null)return;Visit(project,0);
     }
+    internal ProjectScope ForRename(TextDocument document, Dictionary<string, ProjectScope> directories)
+    {
+        if (!Uri.TryCreate(document.Uri, UriKind.Absolute, out var uri) || !uri.IsFile)
+            return _workspace.Scope(document);
+
+        var path = DocumentUris.LocalPath(uri);
+        var directory = Path.GetDirectoryName(path);
+        if (directory is null) return _workspace.Scope(document);
+        if (directories.TryGetValue(directory, out var cached) &&
+            cached.Folder is { } root && LanguageWorkspace.Inside(root, path) &&
+            !LanguageWorkspace.HasLink(root, path))
+            return cached;
+
+        var scope = _workspace.Scope(document);
+        if (scope.Error is null) directories[directory] = scope;
+        return scope;
+    }
+
+    // Scope objects live for a single query. Never cache the workspace trust
+    // check: a linked file can have the same parent as an ordinary file.
+    private readonly Dictionary<string, string[]> _projectsByDirectory = new(StringComparer.Ordinal);
+
     private string? NearestProject(string path)
     {
-        for(var dir=Path.GetDirectoryName(path);dir is not null&&_workspace.Roots.Any(root=>LanguageWorkspace.Inside(root,dir));dir=Path.GetDirectoryName(dir))
+        for (var dir = Path.GetDirectoryName(path);
+             dir is not null && _workspace.Roots.Any(root => LanguageWorkspace.Inside(root, dir));
+             dir = Path.GetDirectoryName(dir))
         {
-            var projects=Directory.EnumerateFiles(dir,"*.csproj").Concat(Directory.EnumerateFiles(dir,"*.shproj")).Take(3).ToArray();
-            if(projects.Length>1){Error="Several project contexts own this directory; select an unambiguous project before refactoring.";return null;}
-            if(projects.Length==1)return Path.GetFullPath(projects[0]);
+            if (!_projectsByDirectory.TryGetValue(dir, out var projects))
+            {
+                projects = Directory.EnumerateFiles(dir, "*.csproj")
+                    .Concat(Directory.EnumerateFiles(dir, "*.shproj")).Take(2).ToArray();
+                _projectsByDirectory.Add(dir, projects);
+            }
+            if (projects.Length > 1)
+            {
+                Error = "Several project contexts own this directory; select an unambiguous project before refactoring.";
+                return null;
+            }
+            if (projects.Length == 1) return Path.GetFullPath(projects[0]);
         }
         return null;
     }
+
     private void Visit(string file,int depth)
     {
         if(Projects.Contains(file))return;if(Projects.Count>=128||depth>32){Error="Project graph exceeds its inspection budget.";return;}

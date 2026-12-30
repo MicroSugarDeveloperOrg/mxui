@@ -180,6 +180,47 @@ function Test-IndependentPackageVersions {
 }
 Test-IndependentPackageVersions
 
+# The checks above use an invented list. This one reads the list of each candidate, which is what applications get.
+# Mxui.Sdk refuses a default package that the list does not have (MXUISDK012).
+function Test-PublishedLists {
+    . (Join-Path $repo 'Scripts/verification/preview-packages.ps1')
+    $root = Join-Path ([IO.Path]::GetTempPath()) "mxui-lists-$([guid]::NewGuid())"
+    $settings = Get-Content "$repo/Build/Release/preview.json" -Raw | ConvertFrom-Json -AsHashtable
+    $current = $settings.packageVersion
+    $cases = @(foreach ($platform in $platforms + 'LinuxDrm') {
+        $profile = $settings.profiles[$platform] ?? @{ bridge = 'Mxui.LinuxDrm'; gpu = ''; modes = @('Software') }
+        foreach ($mode in $profile.modes | Where-Object { $_ -ne 'Dom' }) {
+            foreach ($vulkan in $mode -eq 'NativeGpu' -and $platform -ne 'Wasm' ? @('false','true') : @('false')) {
+                foreach ($version in $platform -eq 'LinuxDrm' ? @('1.0.0-rc.1','1.0.0-rc.2',$current) : @($current)) {
+                    [pscustomobject]@{ Version=$version; Platform=$platform; Mode=$mode; Vulkan=$vulkan; Bridge=$profile.bridge; Gpu=$profile.gpu }
+                }
+            }
+        }
+    })
+    try {
+        $null = New-Item -ItemType Directory $root
+        Copy-Item "$PSScriptRoot/Sdk" "$root/Sdk" -Recurse
+        Write-PreviewPublishedPackages "$repo/Build/Release" "$root/Sdk/PublishedPackages.props" $current
+        '<Project />' | Set-Content "$root/Directory.Packages.props"
+        '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup><Import Project="Sdk/References.targets" /></Project>' |
+            Set-Content "$root/App.csproj"
+        $missing = @($cases | ForEach-Object -ThrottleLimit 6 -Parallel {
+            $name = "$($_.Version) $($_.Platform) $($_.Mode) Vulkan=$($_.Vulkan)"
+            $raw = & dotnet msbuild "$using:root/App.csproj" -nologo -nr:false "-p:MxuiVersion=$($_.Version)" "-p:MxuiPlatform=$($_.Platform)" "-p:MxuiRenderMode=$($_.Mode)" "-p:MxuiEnableVulkan=$($_.Vulkan)" "-p:_MxuiBridge=$($_.Bridge)" "-p:_MxuiGpuSuffix=$($_.Gpu)" -getProperty:_MxuiPublishedPackages '-getItem:_MxuiExtension,_MxuiFoundation' 2>&1
+            if ($LASTEXITCODE) { "${name}: $raw"; return }
+            $result = $raw -join "`n" | ConvertFrom-Json -AsHashtable
+            $listed = $result.Properties._MxuiPublishedPackages.Split(';')
+            $wanted = @($result.Items._MxuiExtension.Identity) + @($result.Items._MxuiFoundation.Identity) | Where-Object { $_ }
+            if ($wanted.Count -lt 3) { "${name}: only $wanted" }
+            $absent = @($wanted | Where-Object { $_ -cnotin $listed })
+            if ($absent) { "${name}: $($absent -join ', ')" }
+        })
+        Check ($missing.Count -eq 0) "Default packages are missing from the published lists:`n$($missing -join "`n")"
+        Write-Host "The published lists have the default packages of $($cases.Count) selections."
+    } finally { Remove-Item $root -Recurse -Force }
+}
+Test-PublishedLists
+
 # VS chooses its project system from the project body, before SDK evaluation.
 # Directory.Build.props supplies the root; the SDK only adds isolation below it.
 $defaultPaths = Probe @('-p:Platform=WinForms-x64-Software')

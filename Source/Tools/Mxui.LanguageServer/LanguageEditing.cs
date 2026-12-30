@@ -23,8 +23,22 @@ internal sealed class LanguageEditing(LanguageWorkspace workspace)
         // Include consumers of a shared project as well as its dependencies.
         if(projects.Count>0)
         {
-            bool changed;do{changed=false;foreach(var other in documents){var next=workspace.Scope(other);if(next.Projects.Overlaps(projects)){if(next.Error is not null)throw new ArgumentException(next.Error);foreach(var project in next.Projects)changed|=projects.Add(project);}}}while(changed);
-            documents=documents.Where(d=>workspace.Scope(d).Projects.Overlaps(projects)).ToArray();
+            // Reuse the graph only for this request. Project files may change between edits.
+            var directories = new Dictionary<string, ProjectScope>(StringComparer.Ordinal);
+            var indexed = documents.Select(d => (Document: d, Scope: scope.ForRename(d, directories))).ToArray();
+            bool changed;
+            do
+            {
+                changed = false;
+                foreach (var (_, next) in indexed)
+                {
+                    if (!next.Projects.Overlaps(projects)) continue;
+                    if (next.Error is not null) throw new ArgumentException(next.Error);
+                    foreach (var project in next.Projects) changed |= projects.Add(project);
+                }
+            } while (changed);
+            documents = indexed.Where(item => item.Scope.Projects.Overlaps(projects))
+                .Select(item => item.Document).ToArray();
         }
         else documents=documents.Where(d=>scope.ContainsPath(d.Uri)).ToArray();
         var all=Occurrences(documents);var candidates=all.Where(o=>o.Kind==target.Kind&&o.Name==target.Name).ToArray();

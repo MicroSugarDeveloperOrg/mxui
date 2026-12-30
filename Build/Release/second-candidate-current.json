@@ -397,6 +397,7 @@
     "Mxui.GTK4.Render.Skia",
     "Mxui.GTK4.Render3D.Vulkan",
     "Mxui.HarmonyOS.Render3D.Vulkan",
+    "Mxui.Linux.Drm",
     "Mxui.Wasm.Render.SkiaSoftware",
     "Mxui.WinForms.Render.Skia",
     "Mxui.WinForms.Render3D.Vulkan",

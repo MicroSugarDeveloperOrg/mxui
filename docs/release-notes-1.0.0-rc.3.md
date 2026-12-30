@@ -31,6 +31,7 @@
 ## 修复和改进
 
 - **WinUI 自绘输入框**：输入中文时滚动页面，候选栏跟着光标移动。
+- **用 NuGet 包编译 `LinuxDrm` 不再报 MXUISDK012**。rc.1 和 rc.2 的 `Mxui.Sdk` 漏登记了 `Mxui.Linux.Drm`。暂时不能升级时，在应用工程里写 `<MxuiExtensionsVersion Condition="'$(MxuiPlatform)' == 'LinuxDrm'">$(MxuiVersion)</MxuiExtensionsVersion>` 可以绕开（rc.1 请写 `0.1.0-preview.9`）。
 - **应用用到的基座包统一到同一个版本**：以前引用较早的扩展包时，部分基座包会停在旧版本。
 - **`Mxui.Headless` 的动画总在推进时间的那个线程上完成**。以前运行测试的线程带有会转到其他线程的同步上下文时，偶尔会在别的线程上完成，弹出层关不掉，测试时过时不过。
 
