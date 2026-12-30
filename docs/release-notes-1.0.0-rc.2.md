@@ -1,6 +1,6 @@
-# Mxui 1.0.0-rc.2 发布说明（草稿）
+# Mxui 1.0.0-rc.2 发布说明
 
-1.0 的第二个候选版，以修问题为主。从 rc.1 升级只要改版本号，不需要改代码。**扩展包从这一版起与基座用同一个版本号。**
+2026-12-29 发布。1.0 的第二个候选版，以修问题为主。从 rc.1 升级只要改版本号，不需要改代码。**扩展包从这一版起与基座用同一个版本号。**
 
 ## 版本
 
@@ -9,6 +9,8 @@
 | 基座的包，包括 `Mxui.Sdk`、模板和样式编译器 | `1.0.0-rc.2` |
 | 鸿蒙的包 `Mxui.HarmonyOS…`，包括扩展里的 | `0.1.0-preview.10`，接口仍可能变化 |
 | 扩展包（Skia、Vulkan、媒体、截图、打印等） | `1.0.0-rc.2`，原来是 `0.1.0-preview.9`。接口在 `1.0.0` 之前仍可能调整 |
+
+从 rc.1 升级时，把 `Mxui.Sdk`、`MxuiVersion` 和扩展包的版本都改成 `1.0.0-rc.2`。以前写过 `MxuiExtensionsVersion` 的应用，删掉它或改成 `1.0.0-rc.2`。
 
 ## 修复
 
@@ -40,9 +42,11 @@
 
 除上面已修复的，与 [1.0.0-rc.1](release-notes-1.0.0-rc.1.md) 相同。
 
+- **WinForms 播放视频**：引用 `Mxui.WinForms.Media` 时，应用的目标框架要写成 `net10.0-windows10.0.19041.0`，否则报 NU1202。
+- **绑定到只有 `init` 的属性（例如 `record` 的成员）**：`DrawingDataGridTextColumn` 和 `DrawingTextBox.Text` 这类默认双向的绑定会编译失败（CS8852）。写成 `{Binding Name, Mode=OneWay}` 即可；1.0.0-rc.3 修复。
 - Linux 的视频（GTK 3、GTK 4）只用软件绘制验证过，GPU 绘制没有验证过；浏览器的视频只在 Chromium 上验证过。
 - 安卓的截图、录屏和视频，iOS 的视频，只在模拟器上验证过。macOS 录屏时的麦克风没有验证过。
-- **下面的扩展包能编译，但从来没有在目标系统上真正运行过，可能不能用**，用之前请先自己试，有问题欢迎开 issue（封存前按验证结果更新）：
+- **下面的扩展包能编译，但从来没有在目标系统上真正运行过，可能不能用**，用之前请先自己试，有问题欢迎开 issue：
   - iOS 的截图和录屏：`Mxui.iOS.Capture`。开始时的崩溃已修，但模拟器不提供画面，还没有在实体设备上录过。
   - Linux 的截图和录屏：`Mxui.Linux.Capture`、`Mxui.GTK.Capture`、`Mxui.GTK4.Capture`。
   - FFmpeg 解码：`Mxui.Android.Media.FFmpeg`、`Mxui.Linux.Media.FFmpeg`、`Mxui.Apple.Media.FFmpeg`；Windows 的 `Mxui.Media.FFmpeg` 只验证过能建立会话。
