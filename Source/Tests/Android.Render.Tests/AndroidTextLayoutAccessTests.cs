@@ -40,6 +40,33 @@ public sealed class AndroidTextLayoutAccessTests
         return Task.CompletedTask;
     });
 
+    [TestMethod]
+    public Task DuplicateEditorRequestKeepsTheServedConnectionUntilFocusChanges() => OnUiThread(() =>
+    {
+        var activity = AndroidContext.CurrentActivity!;
+        using var host = new AndroidRenderSurfaceHost(activity, enableDrawing: true);
+        var input = host.GetFeature<IRenderSurfaceTextInputFeature>()!;
+        var view = ((global::Android.Views.ViewGroup)host.PlatformView.View!).GetChildAt(0)!;
+        int count = 0;
+        using var binding = input.BindTextInput(_ => count++, _ => { });
+        var caret = new Rect(2, 2, 1, 20);
+        input.SetCaretBounds(caret);
+        using var firstInfo = new global::Android.Views.InputMethods.EditorInfo();
+        using var nextInfo = new global::Android.Views.InputMethods.EditorInfo();
+        using var first = view.OnCreateInputConnection(firstInfo)!;
+        using var next = view.OnCreateInputConnection(nextInfo)!;
+        using var value = new Java.Lang.String("中");
+        // Android may ask twice but keep serving the first connection.
+        Assert.IsTrue(first.CommitText(value, 1));
+        Assert.AreEqual(1, count);
+        input.SetCaretBounds(null);
+        input.SetCaretBounds(caret);
+        Assert.IsFalse(first.CommitText(value, 1));
+        Assert.IsFalse(next.CommitText(value, 1));
+        Assert.AreEqual(1, count);
+        return Task.CompletedTask;
+    });
+
     private static Task OnUiThread(Func<Task> test)
     {
         var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);

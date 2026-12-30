@@ -14,7 +14,7 @@ internal static class LineNavigation
 
     private static KeyEventArgs KeyFor(RoutedCommand command)
     {
-        var gesture = TextEditingGestures.For().Single(binding => binding.Command == command).Gesture;
+        var gesture = TextEditingGestures.For().Single(binding => binding.Command == command && binding.Gesture.Key is Key.Home or Key.End).Gesture;
         return new KeyEventArgs(gesture.Key, gesture.Modifiers);
     }
 }

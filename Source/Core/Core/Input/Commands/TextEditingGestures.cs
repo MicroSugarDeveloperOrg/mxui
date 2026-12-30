@@ -93,6 +93,10 @@ public static class TextEditingGestures
             Move(EditingCommands.MoveToLineEnd, EditingCommands.SelectToLineEnd, Key.Right, Cmd);
             Move(EditingCommands.MoveToDocumentStart, EditingCommands.SelectToDocumentStart, Key.Up, Cmd);
             Move(EditingCommands.MoveToDocumentEnd, EditingCommands.SelectToDocumentEnd, Key.Down, Cmd);
+            Move(EditingCommands.MoveToLineStart, EditingCommands.SelectToLineStart, Key.Home);
+            Move(EditingCommands.MoveToLineEnd, EditingCommands.SelectToLineEnd, Key.End);
+            Move(EditingCommands.MoveToDocumentStart, EditingCommands.SelectToDocumentStart, Key.Home, Cmd);
+            Move(EditingCommands.MoveToDocumentEnd, EditingCommands.SelectToDocumentEnd, Key.End, Cmd);
             Add(EditingCommands.DeletePreviousWord, Key.Backspace, Alt);
             Add(EditingCommands.DeleteNextWord, Key.Delete, Alt);
         }

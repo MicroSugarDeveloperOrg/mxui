@@ -8,7 +8,7 @@ namespace MicroSugar.Mxui.DrawControls;
 /// <summary>Lookless scene overlay with viewport placement, dismissal and modal keyboard focus.</summary>
 [DrawingTemplateContract]
 [DrawingTemplatePart("PART_CloseButton", typeof(DrawingButton), DrawingTemplatePartRequirement.Optional)]
-public class DrawingOverlayPopup : DrawingPopup, IDrawingViewportPopupPresentation, IDrawingPresentationClip
+public partial class DrawingOverlayPopup : DrawingPopup, IDrawingViewportPopupPresentation, IDrawingPresentationClip
 {
     private Rect? _viewportClip;
     internal void SetViewportClip(Rect? viewport)
@@ -68,6 +68,7 @@ public class DrawingOverlayPopup : DrawingPopup, IDrawingViewportPopupPresentati
     {
         MatchTargetWidth = false; MaxPopupHeight = double.MaxValue;
         Opened += (_, _) => { if (IsModal) FocusInitial(); };
+        Closed += (_, _) => ResetMove();
     }
     public bool Show(IDrawingElement target)
     {
@@ -107,6 +108,7 @@ public class DrawingOverlayPopup : DrawingPopup, IDrawingViewportPopupPresentati
     public override bool DismissFromKey(KeyEventArgs args)
     {
         if (args.Handled || args.IsComposing) return false;
+        if (args.Key == Key.Escape && args.Modifiers == ModifierKeys.None && CancelMove()) return true;
         if (TryDismissBinding(args)) { args.Handled = true; return true; }
         if (IsModal && args.Key == Key.Tab && (args.Modifiers & ~ModifierKeys.Shift) == 0)
         {
@@ -147,6 +149,8 @@ public class DrawingOverlayPopup : DrawingPopup, IDrawingViewportPopupPresentati
     protected override void OnDispose()
     {
         if (Title is IDrawingElement title) title.Disposed -= TitleDisposed;
+        ResetMove();
+        DetachMoveHandlers();
         base.OnDispose();
     }
 }

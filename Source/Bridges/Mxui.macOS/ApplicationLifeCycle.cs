@@ -7,7 +7,6 @@ public class ApplicationLifeCycle : IBlockingLifeCycle, IApplicationStateLifeCyc
     private bool _running;
     public bool TrySetMainWindow(IWindow window) => _running && window.Handler?.PlatformView?.View is NSWindow;
     public IApplicationStateSource ApplicationStateSource { get; } = new MacApplicationStateSource();
-    private NSObject? _didBecomeKeyObserver;
 
     Task<bool> IBlockingLifeCycle.RunMessageLoop(IVirtualView mainView, Action? onRunning)
     {
@@ -28,24 +27,31 @@ public class ApplicationLifeCycle : IBlockingLifeCycle, IApplicationStateLifeCyc
 
         // No initial-window WillClose -> Terminate observer: Core owns current-root shutdown policy.
 
-        // 在窗口首次成为 Key 窗口后触发 OnRunning
-        if (onRunning is not null)
+        // A background launch may never make the main window key. Keep the early
+        // key notification, but also signal readiness when AppKit finishes launching.
+        NSObject? keyObserver = null, launchObserver = null;
+        void StopObserving()
+        {
+            keyObserver?.Dispose();
+            launchObserver?.Dispose();
+            keyObserver = launchObserver = null;
+        }
+        void Ready(NSNotification notification)
         {
             var running = onRunning;
-            _didBecomeKeyObserver = center.AddObserver(
-                NSWindow.DidBecomeKeyNotification,
-                _ =>
-                {
-                    _didBecomeKeyObserver?.Dispose();
-                    _didBecomeKeyObserver = null;
-                    running.Invoke();
-                },
-                window);
+            onRunning = null;
+            StopObserving();
+            running?.Invoke();
         }
 
         _running = true;
         try
         {
+            if (onRunning is not null)
+            {
+                keyObserver = center.AddObserver(NSWindow.DidBecomeKeyNotification, Ready, window);
+                launchObserver = center.AddObserver(NSApplication.DidFinishLaunchingNotification, Ready);
+            }
             if (mainView is IWindow sizing) WindowHandler.PrepareFirstShow(window, sizing);
             if (platformView.IsDisposed || window.Handle == IntPtr.Zero) return Task.FromResult(false);
             window.MakeKeyAndOrderFront(null);
@@ -56,8 +62,7 @@ public class ApplicationLifeCycle : IBlockingLifeCycle, IApplicationStateLifeCyc
         finally
         {
             _running = false;
-            _didBecomeKeyObserver?.Dispose();
-            _didBecomeKeyObserver = null;
+            StopObserving();
         }
 
         return Task.FromResult(true);

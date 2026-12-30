@@ -53,6 +53,7 @@ public class ButtonHandler : ViewHandler<IButton, PlatformView<Button>>, IButton
 
     protected override void DisconnectHandler(IButton virtualView, PlatformView<Button> platformView)
     {
+        CancelPendingMeasure();
         if (platformView.View is { } button) button.Click -= Button_Click;
     }
 
@@ -295,7 +296,59 @@ public class ButtonHandler : ViewHandler<IButton, PlatformView<Button>>, IButton
         size = Size.Zero;
         if (PlatformView?.View is not { } button) return false;
 
-        return IntrinsicMeasureHost.TryMeasure(
-            button, button.Content, VirtualView?.TextStyle ?? new FontDescriptor(), out size);
+        var measured = IntrinsicMeasureHost.TryMeasure(
+            button, button.Content, VirtualView?.TextStyle ?? new FontDescriptor(), out size, out var missingRoot);
+
+        // The window's initial layout may reuse this button's cached zero size.
+        // Retry only a measurement that ran before the button joined its XAML tree.
+        if (!missingRoot) CancelPendingMeasure();
+        else if (_pendingMeasure is null)
+        {
+            _pendingMeasure = button;
+            (s_waiting ??= new()).Add(new(this));
+            button.Loaded += OnMeasureReady;
+        }
+        return measured;
+    }
+
+    private Button? _pendingMeasure;
+
+    // Weak, because a button that never joins a window has no other end of its wait.
+    [ThreadStatic] private static List<WeakReference<ButtonHandler>>? s_waiting;
+
+    private void CancelPendingMeasure()
+    {
+        if (_pendingMeasure is not { } button) return;
+        _pendingMeasure = null;
+        button.Loaded -= OnMeasureReady;
+    }
+
+    // Every invalidation runs a whole layout at once. The first button of a XAML tree that is
+    // loaded therefore retries all waiting buttons of that tree, in one layout before the first frame.
+    private void OnMeasureReady(object sender, Microsoft.UI.Xaml.RoutedEventArgs args)
+    {
+        if (!ReferenceEquals(sender, _pendingMeasure)) return;
+        var tree = ((Button)sender).XamlRoot;
+        CancelPendingMeasure();
+        if (VirtualView is not { } first) return;
+
+        var views = new List<IView> { first };
+        for (var i = (s_waiting?.Count ?? 0) - 1; i >= 0; i--)
+        {
+            if (s_waiting![i].TryGetTarget(out var handler) && handler._pendingMeasure is { } pending)
+            {
+                if (!ReferenceEquals(pending.XamlRoot, tree)) continue;
+                handler.CancelPendingMeasure();
+                if (handler.VirtualView is { } view) views.Add(view);
+            }
+            s_waiting.RemoveAt(i);
+        }
+
+        object root = first;
+        while (root is IVirtualView { Parent: IView parent }) root = parent;
+        var batch = root as View;
+        batch?.BeginInit();
+        try { foreach (var view in views) view.InvalidateMeasure(); }
+        finally { batch?.EndInit(); }
     }
 }

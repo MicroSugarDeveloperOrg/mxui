@@ -215,7 +215,23 @@ public sealed partial class DrawingPopupHost : IDisposable
                         else if (scene.HasWindowLayoutFeatures) region = scene.AvoidPopupInputPanes(region);
                     }
                     var bounds = viewport.PlaceInViewport(new Size(region.Width, region.Height), offset);
-                    if (region != hostBounds) bounds = FitPopupToRegion(bounds, region);
+                    if (popup is DrawingOverlayPopup dialog && dialog.UsesMovePlacement)
+                        bounds = dialog.PlaceWithOffset(bounds, region);
+                    else if (region != hostBounds) bounds = FitPopupToRegion(bounds, region);
+                    // PlacementChanged publishes this same edge to input-pane avoidance.
+                    // Two separately rasterized fractional edges can expose the window underneath.
+                    if (isInputPane && _root is DrawingScene paneScene && !bounds.IsEmpty)
+                    {
+                        var paneScale = paneScene.LayoutScale.Y;
+                        var edgePx = bounds.Top * paneScale;
+                        // Never shrink the viewport. Even recomputing an already aligned
+                        // height can introduce a tiny scroll range through subtraction.
+                        if (Math.Abs(edgePx - Math.Round(edgePx)) > 1e-6)
+                        {
+                            var paneTop = Math.Max(region.Top, Math.Floor(edgePx) / paneScale);
+                            bounds = new Rect(bounds.X, paneTop, bounds.Width, bounds.Bottom - paneTop);
+                        }
+                    }
                     if (popup.IsDisposed || !IsPresented(popup) || !ReferenceEquals(popup.VisualParent, layer)) continue;
                     var previousBounds = popup.LayoutRect;
                     DrawingFlowLayout.ArrangePhysical(popup, bounds);
@@ -389,7 +405,7 @@ public sealed partial class DrawingPopupHost : IDisposable
         return target;
     }
 
-    private static Rect FitPopupToRegion(Rect local, Rect region)
+    internal static Rect FitPopupToRegion(Rect local, Rect region)
     {
         var width = Math.Min(local.Width, region.Width);
         var height = Math.Min(local.Height, region.Height);

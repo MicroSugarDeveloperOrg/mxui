@@ -11,6 +11,11 @@
         </d:DrawingBorder>
       </d:DrawingSoftKeyboardViewportPresenter>
     </ControlTemplate></Setter>
+    <Style Selector="^.soft-keyboard-docked">
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BackgroundSizing" Value="OuterBorderEdge" />
+    </Style>
     <Style Selector="^[IsOpen=False]"><Setter Property="IsVisible" Value="False" /></Style>
   </ControlTheme>
 </ResourceDictionary>

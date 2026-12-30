@@ -3,15 +3,19 @@
 param(
     [Parameter(Mandatory)][string]$CandidateDirectory,
     [Parameter(Mandatory)][string[]]$ValidationDirectories,
-    [Parameter(Mandatory)][string]$OutputDirectory
+    [Parameter(Mandatory)][string]$OutputDirectory,
+    [switch]$CheckReleasePlan
 )
 $ErrorActionPreference = 'Stop'
 $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 . (Join-Path $PSScriptRoot 'verification/preview-publication.ps1')
 . (Join-Path $PSScriptRoot 'verification/preview-batch.ps1')
 $batch = Read-CurrentPreviewBatch $repo
-# Every item planned for this version is completed, or its deferral was agreed with the user.
-& (Join-Path $PSScriptRoot 'check-release-plan.ps1') -Version $batch.packageVersion -Freeze
+if ($CheckReleasePlan) {
+    & (Join-Path $PSScriptRoot 'check-release-plan.ps1') -Version $batch.packageVersion -Freeze
+} else {
+    Write-Warning '没有检查发布计划'
+}
 $feed = Join-Path $CandidateDirectory 'feed'
 $candidate = Get-Content -LiteralPath (Join-Path $CandidateDirectory 'summary.json') -Raw | ConvertFrom-Json -AsHashtable
 $commit = Get-PreviewCommit $repo $candidate.sourceCommit

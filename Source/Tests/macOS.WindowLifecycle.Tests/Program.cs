@@ -12,9 +12,22 @@ internal sealed class WindowLifecycleApplication : MxuiApplication
 {
     private Observation? _closedWindow;
 
+    private int _running;
+    private int _stopping;
+    protected override void OnRunning() => _running++;
+
     protected override Task<bool> OnStarting() => Task.FromResult(true);
-    protected override Task<bool> OnStopping() => Task.FromResult(true);
-    protected override Task<bool> OnStopped() => Task.FromResult(true);
+    protected override Task<bool> OnStopping()
+    {
+        _stopping++;
+        return Task.FromResult(true);
+    }
+    protected override Task<bool> OnStopped()
+    {
+        Console.WriteLine($"OnRunning={_running} OnStopping={_stopping} OnStopped");
+        if (_running != 1 || _stopping != 1) Environment.Exit(1);
+        return Task.FromResult(true);
+    }
 
     protected override Task<IVirtualView?> OnCreating()
     {
@@ -56,14 +69,14 @@ internal sealed class WindowLifecycleApplication : MxuiApplication
         _ = CloseNativeWindowAsync(_closedWindow);
     }
 
-    private static async Task CloseNativeWindowAsync(Observation sample)
+    private async Task CloseNativeWindowAsync(Observation sample)
     {
         await Task.Delay(450).ConfigureAwait(false);
         NSApplication.SharedApplication.BeginInvokeOnMainThread(() => CloseNativeWindow(sample));
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
-    private static void CloseNativeWindow(Observation sample)
+    private void CloseNativeWindow(Observation sample)
     {
         if (!sample.Native.TryGetTarget(out var window) || !window.IsVisible)
         {
@@ -83,7 +96,7 @@ internal sealed class WindowLifecycleApplication : MxuiApplication
             sample.Closed = true;
     }
 
-    private static async Task CheckClosedAsync(Observation sample)
+    private async Task CheckClosedAsync(Observation sample)
     {
         for (var pass = 1; pass <= 10; pass++)
         {
@@ -95,7 +108,15 @@ internal sealed class WindowLifecycleApplication : MxuiApplication
             Console.WriteLine($"pass={pass} closed={sample.Closed} {alive}");
             if (sample.Closed && !alive.Any)
             {
-                NSApplication.SharedApplication.BeginInvokeOnMainThread(() => NSApplication.SharedApplication.Terminate(null));
+                NSApplication.SharedApplication.BeginInvokeOnMainThread(() =>
+                {
+                    if (_running != 1)
+                    {
+                        Console.Error.WriteLine($"Expected OnRunning once before quit, got {_running}.");
+                        Environment.Exit(1);
+                    }
+                    NSApplication.SharedApplication.Terminate(null);
+                });
                 return;
             }
         }

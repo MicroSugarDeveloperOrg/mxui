@@ -266,7 +266,11 @@ public partial class WindowHandler : ViewHandler<IWindow, PlatformView<GtkWindow
         if (request.Action == WindowChromeAction.Settings)
         {
             if (Gtk.Settings.GetDefault() is { } settings)
-            { request.DoubleClickMilliseconds = settings.GtkDoubleClickTime; request.DoubleClickDistance = settings.GtkDoubleClickDistance; }
+            {
+                request.DoubleClickMilliseconds = settings.GtkDoubleClickTime;
+                request.DoubleClickDistance = settings.GtkDoubleClickDistance;
+                request.DragDistance = settings.GtkDndDragThreshold;
+            }
             request.TrySetResult(true); return;
         }
         if (request.Pointer.NativeEvent is not Gdk.Event pointer) return;

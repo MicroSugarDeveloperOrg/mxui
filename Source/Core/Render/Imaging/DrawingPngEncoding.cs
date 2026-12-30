@@ -16,6 +16,9 @@ public static class DrawingPngEncoding
     /// <summary>Write at the current position; never flush or close the destination.
     /// Stores straight alpha and sRGB. Does not retain or mutate the source pixels.</summary>
     public static void SavePng(this DrawingImage image, Stream destination)
+        => image.SavePng(destination, CompressionLevel.Optimal);
+
+    internal static void SavePng(this DrawingImage image, Stream destination, CompressionLevel compression)
     {
         if(image is null)throw new ArgumentNullException(nameof(image));
         if(destination is null)throw new ArgumentNullException(nameof(destination));
@@ -35,7 +38,7 @@ public static class DrawingPngEncoding
         uint a=1,b=0;
         var stride=checked(image.PixelWidth*4);var row=new byte[checked(stride+1)];
         var pixels=image.PixelsForReadOnlyUse;
-        using(var deflate=new DeflateStream(compressed,CompressionLevel.Optimal,leaveOpen:true))
+        using(var deflate=new DeflateStream(compressed,compression,leaveOpen:true))
         {
             for(var y=0;y<image.PixelHeight;y++)
             {

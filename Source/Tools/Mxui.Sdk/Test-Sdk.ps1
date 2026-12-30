@@ -24,6 +24,14 @@ if ($PublishedSdkTestDirectory) {
   <Import Project="Sdk/Sdk.targets" />
 </Project>
 '@ | Set-Content -LiteralPath $consumer -Encoding utf8
+    foreach ($case in @(@('1.0.0-rc.2','0.1.0-preview.10'), @('1.0.0-rc.3','1.0.0-rc.3'))) {
+        $raw = & dotnet msbuild $consumer -nologo -p:MxuiVersion=1.0.0-rc.2 -p:MxuiPlatform=HarmonyOS -p:MxuiRenderMode=NativeGpu -p:MxuiEnableVulkan=true "-p:MxuiExtensionsVersion=$($case[0])" -getItem:PackageReference 2>&1
+        Check ($LASTEXITCODE -eq 0) "HarmonyOS Vulkan evaluation failed: $raw"
+        $references = ($raw -join "`n" | ConvertFrom-Json -AsHashtable).Items.PackageReference
+        $vulkan = @($references | Where-Object Identity -EQ 'Mxui.HarmonyOS.Render3D.Vulkan')
+        Check ($vulkan.Count -eq 1 -and $vulkan[0].Version -ceq $case[1]) "HarmonyOS Vulkan with $($case[0]) resolved to '$($vulkan.Version)', expected $($case[1])."
+        Write-Host "HarmonyOS Vulkan with $($case[0]) resolved to $($vulkan.Version)"
+    }
 
     foreach ($version in @('0.1.0-preview.2','0.1.0-preview.3')) {
         foreach ($platform in @('GTK3','GTK4')) {
@@ -50,7 +58,9 @@ if ($PublishedSdkTestDirectory) {
         @('0.1.0-preview.7','WinForms','SkiaGpu','Mxui.WinForms.Render','0.1.0-preview.7','Mxui.WinForms.Render.Skia','0.1.0-preview.7'),
         @('0.1.0-preview.7','HarmonyOS','NativeGpu','Mxui.Controls','0.1.0-preview.7','Mxui.HarmonyOS.Render','0.1.0-preview.7'),
         @('1.0.0-rc.1','WinForms','SkiaGpu','Mxui.WinForms.Render','1.0.0-rc.1','Mxui.WinForms.Render.Skia','0.1.0-preview.9'),
-        @('1.0.0-rc.1','HarmonyOS','NativeGpu','Mxui.Controls','1.0.0-rc.1','Mxui.HarmonyOS.Render','0.1.0-preview.8'))) {
+        @('1.0.0-rc.1','HarmonyOS','NativeGpu','Mxui.Controls','1.0.0-rc.1','Mxui.HarmonyOS.Render','0.1.0-preview.8'),
+        @('1.0.0-rc.2','WinForms','SkiaGpu','Mxui.WinForms.Render','1.0.0-rc.2','Mxui.WinForms.Render.Skia','1.0.0-rc.2'),
+        @('1.0.0-rc.2','HarmonyOS','NativeGpu','Mxui.Controls','1.0.0-rc.2','Mxui.HarmonyOS.Render','0.1.0-preview.10'))) {
         $raw = & dotnet msbuild $consumer -nologo "-p:MxuiVersion=$($case[0])" "-p:MxuiPlatform=$($case[1])" "-p:MxuiRenderMode=$($case[2])" -getItem:PackageReference 2>&1
         Check ($LASTEXITCODE -eq 0) "Package versions of $($case[0]) failed: $raw"
         $references = ((($raw -join "`n") | ConvertFrom-Json -AsHashtable).Items).PackageReference
@@ -72,16 +82,16 @@ if ($PublishedSdkTestDirectory) {
             Check ($versions.Count -eq 1 -and $versions[0].Version -match '^\[\d+(\.\d+){2,3}\]$') "The OpenSSL package version is not pinned for $($case -join ' / ')."
         }
     }
-    Write-Host 'Published SDK scope: 8 early Skia restore rejections, 2 Wasm selections, 3 unpublished and 3 published GPU backends, 4 version lists and 1 source selection passed.'
+    Write-Host 'Published SDK scope: 8 early Skia restore rejections, 2 Wasm selections, 3 unpublished and 3 published GPU backends, 6 version lists and 1 source selection passed.'
 }
 # Restore against a private synthetic feed. Read NuGet's graph, not just evaluated MSBuild items.
 function Test-IndependentPackageVersions {
     . (Join-Path $repo 'Scripts/verification/preview-packages.ps1')
     $root = Join-Path ([IO.Path]::GetTempPath()) "mxui-version-$([guid]::NewGuid())"
-    $foundation = '1.0.0-rc.1'
-    $extension = '0.1.0-preview.9'
-    $harmony = '0.1.0-preview.8'
-    $upgrade = '0.1.0-preview.10'
+    $foundation = '1.0.0-rc.2'
+    $extension = '1.0.0-rc.2'
+    $harmony = '0.1.0-preview.10'
+    $upgrade = '1.0.0-rc.3'
     $ids = 'Mxui.Controls','Mxui.DrawControls.Styles','Mxui.GTK','Mxui.GTK.Render','Mxui.Wasm','Mxui.Wasm.Render','Mxui.HarmonyOS','Mxui.HarmonyOS.Render'
     $extras = 'Mxui.GTK.Render.Skia','Mxui.GTK.Render3D.Vulkan','Mxui.Wasm.Render.SkiaSoftware','Mxui.Linux.Drm'
     function Add-TestPackage($id, $version) {

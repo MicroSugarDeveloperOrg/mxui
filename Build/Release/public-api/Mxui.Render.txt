@@ -927,6 +927,7 @@ public System.Guid MicroSugar.Mxui.Rendering.GraphicsDeviceIdentity.QueueId { ge
 public System.IDisposable! MicroSugar.Mxui.Rendering.Composition.CompositionPresentationObserver.Observe(System.Action! callback)
 public System.IDisposable! MicroSugar.Mxui.Rendering.Composition.MxuiCompositor.BeginUpdate()
 public System.IDisposable! MicroSugar.Mxui.Rendering.PresentedTextInputFeature.BindCaret(System.Func<MicroSugar.Mxui.Rect!?>! readPresentedCaret, [System.Func<bool>? needsPresentationUpdates = null])
+public System.IO.Compression.CompressionLevel MicroSugar.Mxui.Rendering.DrawingImageEncodeOptions.PngCompression { get; set; }
 public System.Numerics.Matrix4x4 MicroSugar.Mxui.Rendering.GpuLineDraw.World { get; }
 public System.Numerics.Matrix4x4 MicroSugar.Mxui.Rendering.GpuPointDraw.World { get; }
 public System.Numerics.Matrix4x4 MicroSugar.Mxui.Rendering.GpuTriangleBatch.NormalTransform { get; }

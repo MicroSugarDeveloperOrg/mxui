@@ -141,6 +141,53 @@ public class DrawingBoxShadowContractTests
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new DrawingBoxShadowRasterCache.SharedCache(0));
     }
 
+    [TestMethod]
+    public void ExpansionIsLocalAndOnlyRebuiltForNewSizes()
+    {
+        var shared = new DrawingBoxShadowRasterCache.SharedCache();
+        var shadows = new DrawingBoxShadowCollection(new DrawingBoxShadow(0, 2, 5), new DrawingBoxShadow(1, 3, 6));
+        var creates = 0;
+        var expands = 0;
+        using var subscription = RenderPerformanceDiagnostics.Subscribe(sample =>
+        {
+            if (sample.Stage == "Effects.BoxShadow.Create") creates++;
+            if (sample.Stage == "Effects.BoxShadow.Expand") expands++;
+        });
+        DrawingImage Render(DrawingBoxShadowRasterCache cache, int width)
+        {
+            var context = new ShadowImages();
+            cache.Draw(context, new Rect(0, 0, width, 1200), new CornerRadius(12), 0, shadows,
+                Colors.Black, 1, 256L << 20, false, shared);
+            Assert.AreEqual(2, context.Images.Count);
+            Assert.AreEqual(width + 16, context.Images.Last().Image.PixelWidth);
+            return context.Images.Last().Image;
+        }
+
+        var first = new DrawingBoxShadowRasterCache();
+        var image = Render(first, 1800);
+        Assert.AreSame(image, Render(first, 1800));
+        Assert.AreNotSame(image, Render(new DrawingBoxShadowRasterCache(), 1800));
+        Assert.AreNotSame(image, Render(first, 1900));
+        Assert.AreEqual(2, creates);
+        Assert.AreEqual(6, expands);
+    }
+
+    [TestMethod]
+    public void ExpansionAndMaskShareTheLayerBudget()
+    {
+        // No blur or corners. A 2,048 x 1,280 image reduces to 8 x 8.
+        const long bytes = 2048L * 1280 * 4 + 8 * 8 * 4 * 12;
+        int Count(long budget)
+        {
+            var context = new ShadowImages();
+            new DrawingBoxShadowRasterCache().Draw(context, new Rect(0, 0, 2048, 1280), CornerRadius.Zero, 0,
+                new(new DrawingBoxShadow(0, 0)), Colors.Black, 1, budget, false);
+            return context.Images.Count;
+        }
+        Assert.AreEqual(0, Count(bytes - 1));
+        Assert.AreEqual(1, Count(bytes));
+    }
+
     private sealed class ShadowImages : IDrawingContext, IImageDrawingContext
     {
         public List<(DrawingImage Image, Rect Bounds)> Images { get; } = new();

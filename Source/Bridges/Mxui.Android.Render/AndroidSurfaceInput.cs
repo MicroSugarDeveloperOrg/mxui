@@ -274,7 +274,10 @@ internal sealed partial class AndroidSurfaceInput : IRenderSurfaceInputFeature, 
             editor.InitialSelStart = EditingState?.Selection.Start ?? 0;
             editor.InitialSelEnd = EditingState?.Selection.End ?? 0;
             _extractedTextMonitorToken = null;
-            return new Connection(_owner._view, this, ++_connectionVersion);
+            // Android can request multiple connections for the same editor and
+            // keep serving an earlier one during an IME switch. Advance the
+            // generation on editor/options changes or caret loss, not requests.
+            return new Connection(_owner._view, this, _connectionVersion);
         }
 
         internal static ExtractedText Extract(TextEditingState state) => new()

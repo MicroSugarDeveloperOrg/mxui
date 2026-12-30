@@ -80,15 +80,20 @@ static class IntrinsicMeasureHost
     /// 量的却是宿主里那个干净的探针，所以落帧写到活跃按钮上的宽高不会回声进来。
     /// </para>
     /// </summary>
-    public static bool TryMeasure(FrameworkElement anchor, object? content, FontDescriptor style, out Size size)
+    public static bool TryMeasure(FrameworkElement anchor, object? content, FontDescriptor style, out Size size, out bool missingRoot)
     {
         size = Size.Zero;
+        missingRoot = false;
 
         try
         {
             // 没有窗口 / 尚未进树 ⇒ 答"答不出"。行为与上一版（离场副本恒失败）一致：
             // Core 退回 0，不抛。
-            if (anchor.XamlRoot is not { } xamlRoot) return false;
+            if (anchor.XamlRoot is not { } xamlRoot)
+            {
+                missingRoot = true;
+                return false;
+            }
 
             // 内容根不是 Panel 就挂不上宿主（本桥的两种情形都是 Panel：根 Canvas、
             // 或自定义标题栏那层包裹 Grid）。真的挂不上时也只能答"答不出"，

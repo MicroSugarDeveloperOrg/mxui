@@ -94,3 +94,9 @@ MXAML／XAML 中的颜色和 Brush 属性、资源、渐变色标、颜色动画
 - 局部原生绘制到达时，**不要清除尚未完成的整幅失效**。原生裁剪没有覆盖全部可见的失效区域时，要在本帧之后重新调度。
 - GTK3 Windows 的软件绘制与父窗口共享表面，另有一个只接收输入的 GDK 子窗口。不要改回独立的软件绘图子窗口，那会造成画面更新延迟。需要原生独立合成时才创建单独的子窗口。
 - 解除 GTK 信号前先用 `g_signal_handler_is_connected` 检查，`destroy` 回调中要立即解除订阅并释放引用。
+
+### 在窗口内移动对话框
+
+将 `DrawingOverlayPopup.CanMove` 设为 `true` 后，可以用鼠标左键、触摸或笔拖动默认标题行。`DrawingOverlayMessageBox` 也支持此选项。默认关闭。自定义模板或内容需要在可拖动的区域设置 `DrawingOverlayPopup.IsMoveHandle="True"`，区域里的按钮和输入框仍可操作。拖动中按 Esc 恢复原位，关闭后重新打开会回到默认位置。
+
+偏移相对于默认位置，方向跟随指针。窗口缩小或软键盘出现时对话框会退回可用区域，空间恢复时回到拖动位置。要移到窗口外，请用独立窗口的 `ShowDialog`。`DrawingDrawer`、`DrawingMessage`、`DrawingNotification` 和 `DrawingImagePreview` 忽略此选项。

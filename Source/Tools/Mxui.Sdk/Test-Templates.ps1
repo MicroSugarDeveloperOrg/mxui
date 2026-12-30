@@ -8,7 +8,7 @@ New-Item -ItemType Directory -Force -Path $run | Out-Null
 function Checked([scriptblock]$Command) { & $Command; if ($LASTEXITCODE -ne 0) { throw "Command failed: $LASTEXITCODE" } }
 Checked { dotnet pack (Join-Path $repo 'Source/Tools/Mxui.Sdk/Mxui.Sdk.csproj') -o $packageFeed --no-restore -m:1 -nr:false -v:q -p:NuGetAudit=false }
 Checked { dotnet pack (Join-Path $repo 'Source/Tools/Mxui.Templates/Mxui.Templates.csproj') -o $packageFeed --no-restore -m:1 -nr:false -v:q -p:NuGetAudit=false }
-$templateVersion = ([xml](Get-Content -LiteralPath "$repo/Source/Tools/Mxui.Templates/Mxui.Templates.csproj" -Raw)).Project.PropertyGroup.Version
+$templateVersion = ([xml](Get-Content -LiteralPath "$repo/Source/Tools/Mxui.Templates/Mxui.Templates.csproj" -Raw)).Project.PropertyGroup.Version.InnerText
 $templatePackage = Join-Path $packageFeed "MicroSugar.Mxui.Templates.$templateVersion.nupkg"
 Checked { dotnet new install $templatePackage --debug:custom-hive $hive }
 $created = Join-Path $run 'CreatedSdkApp'
@@ -25,7 +25,7 @@ if ($app.Contains('MxuiSingleProject') -or !(Test-Path -LiteralPath (Join-Path $
 $feed = [Security.SecurityElement]::Escape($packageFeed)
 "<configuration><packageSources><clear/><add key='MxuiLocal' value='$feed'/></packageSources><config><add key='globalPackagesFolder' value='./package-cache'/></config></configuration>" | Set-Content -LiteralPath (Join-Path $created 'NuGet.Config')
 $project = Join-Path $created 'CreatedSdkApp.csproj'
-$sdkVersion = ([xml](Get-Content -LiteralPath "$repo/Source/Tools/Mxui.Sdk/Mxui.Sdk.csproj" -Raw)).Project.PropertyGroup.Version
+$sdkVersion = ([xml](Get-Content -LiteralPath "$repo/Source/Tools/Mxui.Sdk/Mxui.Sdk.csproj" -Raw)).Project.PropertyGroup.Version.InnerText
 if (([xml](Get-Content -LiteralPath $project -Raw)).Project.Sdk -ne "Mxui.Sdk/$sdkVersion") { throw 'Generated SDK version differs from the freshly packed SDK.' }
 $raw = & dotnet msbuild $project -nologo -p:MxuiPlatform=WinForms "-p:MxuiSourceRoot=$repo" -getProperty:UsingMxuiSdk,TargetFramework,RootNamespace -getItem:Compile 2>&1
 if ($LASTEXITCODE -ne 0) { throw ($raw -join "`n") }

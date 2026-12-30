@@ -16,11 +16,11 @@ internal sealed class ThemedSceneHarness : IDisposable
     internal MxuiApplication App { get; } = new Application();
     internal DrawingScene Scene { get; }
 
-    internal ThemedSceneHarness(IDrawingContext drawing, double width = 1100, double height = 1000)
+    internal ThemedSceneHarness(IDrawingContext drawing, double width = 1100, double height = 1000, double scale = 1)
     {
         Scene = new DrawingScene(App) { RequestedThemeVariant = ThemeVariant.Light };
         _theme = AntDesignStyles.Attach(Scene);
-        _surface = new(drawing, new Size(width, height));
+        _surface = new(drawing, new Size(width, height), scale);
         _renderer = Scene.CreateRenderer();
         _renderer.Attach(_surface);
         _renderer.Resize(_surface.Info);
@@ -83,12 +83,12 @@ internal sealed class ThemedSceneHarness : IDisposable
         protected override Task<bool> OnStopped() => Task.FromResult(true);
     }
 
-    private sealed class Surface(IDrawingContext drawing, Size size) : IRenderSurface, IDrawingSurfaceFeature
+    private sealed class Surface(IDrawingContext drawing, Size size, double scale) : IRenderSurface, IDrawingSurfaceFeature
     {
         public bool IsAvailable => true;
-        public RenderSurfaceInfo Info { get; private set; } = Describe(size);
-        internal void SetSize(Size value) => Info = Describe(value);
-        private static RenderSurfaceInfo Describe(Size value) => new(value, (int)value.Width, (int)value.Height, 1, 1, 1);
+        public RenderSurfaceInfo Info { get; private set; } = Describe(size, scale);
+        internal void SetSize(Size value) => Info = Describe(value, scale);
+        private static RenderSurfaceInfo Describe(Size value, double scale) => new(value, (int)(value.Width * scale), (int)(value.Height * scale), scale, scale, 1);
         public TFeature? GetFeature<TFeature>() where TFeature : class, IRenderSurfaceFeature => this as TFeature;
         public IDrawingSession BeginDraw() => new Session(drawing);
         private sealed class Session(IDrawingContext context) : IDrawingSession

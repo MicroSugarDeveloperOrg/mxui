@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Windows.Input;
 using MicroSugar.Mxui.Data;
 using MicroSugar.Mxui.Input;
@@ -110,7 +110,20 @@ public class WindowCommandContractTests
     }
 
     [TestMethod]
-    public void NativeEditorReservesEditingKeysButAllowsExplicitNonEditingShortcut()
+    [DataRow(false)]
+    [DataRow(true)]
+    public void NativeEditorReservesEditingKeysButAllowsExplicitNonEditingShortcut(bool apple)
+    {
+        var saved = KeyboardConventions.Current;
+        try
+        {
+            KeyboardConventions.Current = apple ? KeyboardConvention.Apple : KeyboardConvention.Standard;
+            ReservesEditingKeys(apple);
+        }
+        finally { KeyboardConventions.Current = saved; }
+    }
+
+    private static void ReservesEditingKeys(bool apple)
     {
         using var window = new Window(); using var editor = new TextBox(); window.Content = editor; editor.Focus();
         var executed = 0;
@@ -119,7 +132,9 @@ public class WindowCommandContractTests
             var parsed = KeyGesture.Parse(gesture);
             window.InputBindings.Add(Binding(() => executed++, gesture: gesture));
             var args = Press(parsed.Key, parsed.Modifiers); window.OnKeyDown(args);
-            Assert.IsTrue(args.IsTextInputReserved, gesture); Assert.IsFalse(args.Handled, gesture);
+            Assert.IsTrue(args.IsTextInputReserved, gesture);
+            // On Apple the editor moves the caret for Home itself, because AppKit only scrolls.
+            Assert.AreEqual(apple && gesture == "Home", args.Handled, gesture);
         }
         window.InputBindings.Add(Binding(() => executed++)); window.OnKeyDown(Press()); Assert.AreEqual(1, executed);
     }

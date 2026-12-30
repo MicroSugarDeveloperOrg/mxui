@@ -1014,9 +1014,11 @@ set this property in the application project and run `dotnet restore` again.
 
 ```xml
 <PropertyGroup>
-  <MxuiExtensionsVersion>0.1.0-preview.9</MxuiExtensionsVersion>
+  <MxuiExtensionsVersion>1.0.0-rc.2</MxuiExtensionsVersion>
 </PropertyGroup>
 ```
+When upgrading from preview.9, remove an old MxuiExtensionsVersion override to follow the SDK default or update it to 1.0.0-rc.2. HarmonyOS packages remain on 0.1.0-preview.10.
+
 
 An explicit extension version lets NuGet resolve extension names absent from
 the SDK list. MXUISDK012 still checks the foundation. Direct package references

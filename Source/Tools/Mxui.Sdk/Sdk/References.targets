@@ -25,6 +25,7 @@
   <ItemGroup Condition="'$(MxuiEnableDefaultReferences)' != 'false' and '$(MxuiSourceRoot)' == ''">
     <_MxuiAutomatic Include="@(_MxuiFoundation);@(_MxuiExtension)" Exclude="@(PackageReference)">
       <ResolvedVersion Condition="'%(Repository)' == 'Extensions'">$(MxuiExtensionsVersion)</ResolvedVersion>
+      <ResolvedVersion Condition="'%(Identity)' == 'Mxui.HarmonyOS.Render3D.Vulkan' and '$(_MxuiHarmonyVersion)' != '' and '$(MxuiExtensionsVersion)' == '$(_MxuiDefaultExtensionsVersion)'">$(_MxuiHarmonyVersion)</ResolvedVersion>
       <ResolvedVersion Condition="'%(Repository)' != 'Extensions' and '%(ResolvedVersion)' == ''">$(MxuiVersion)</ResolvedVersion>
     </_MxuiAutomatic>
     <PackageReference Include="@(_MxuiAutomatic)" Version="%(ResolvedVersion)" Condition="'$(ManagePackageVersionsCentrally)' != 'true'" />

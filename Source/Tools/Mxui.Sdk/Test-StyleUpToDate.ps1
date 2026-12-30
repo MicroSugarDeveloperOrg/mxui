@@ -1,5 +1,5 @@
 # Run against the GTK3 Software feed produced by verify-preview -SkipConsumers.
-param([Parameter(Mandatory)][string]$Feed, [string]$Version = '1.0.0-rc.1')
+param([Parameter(Mandatory)][string]$Feed, [string]$Version = '1.0.0-rc.2')
 $ErrorActionPreference = 'Stop'
 $root = [IO.Path]::Combine([IO.Path]::GetTempPath(), "mxui-fast-$([guid]::NewGuid())")
 $oldPackages = $env:NUGET_PACKAGES

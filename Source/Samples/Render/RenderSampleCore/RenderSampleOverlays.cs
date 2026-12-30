@@ -29,6 +29,9 @@ public sealed class RenderSampleOverlays : DrawingStack
         var lightModal = new DrawingOverlayPopup { Title = "可轻关闭模态", IsCloseButtonVisible = false,
             IsLightDismissEnabled = true, Width = 320, Content = "按 Escape 或点击遮罩关闭。" };
         openLightModal.Command = new Command(() => lightModal.Show(openLightModal));
+        var move = new DrawingCheckBox { Content = "允许拖动对话框标题" };
+        move.Command = new Command(() => lightModal.CanMove = move.IsChecked == true);
+        Children.Add(move);
         Children.Add(openLightModal);
         _body = new DrawingStack { Spacing = 16 };
         _body.Children.Add(new DrawingTextBlock { Text = "保留当前页面上下文，可以在抽屉内编辑。", Wrapping = TextLayoutWrapping.Wrap });

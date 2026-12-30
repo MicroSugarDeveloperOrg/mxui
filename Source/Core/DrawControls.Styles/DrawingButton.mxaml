@@ -372,10 +372,11 @@
     <Style Selector="^.soft-keyboard-key">
       <Setter Property="Padding" Value="{OnWidth Breakpoint=600, Default={DynamicResource antd.control-padding}, Below='2,0'}" />
       <Setter Property="MinWidth" Value="0" />
-      <Setter Property="HorizontalAlignment" Value="{OnWidth Breakpoint=600, Default=Left, Below=Stretch}" />
-      <Setter Property="VerticalAlignment" Value="{OnWidth Breakpoint=600, Default=Top, Below=Stretch}" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
     </Style>
     <Style Selector="^.soft-keyboard-long-label">
+      <Setter Property="Padding" Value="{OnWidth Breakpoint=680, Default={DynamicResource antd.control-padding}, Below='2,0'}" />
       <Setter Property="FontSize" Value="{OnWidth Breakpoint=410, Default={DynamicResource antd.font-size}, Below=10}" />
     </Style>
   </ControlTheme>

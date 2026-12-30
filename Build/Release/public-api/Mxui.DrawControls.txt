@@ -3866,6 +3866,7 @@ public bool MicroSugar.Mxui.DrawControls.DrawingOverlayMessageBox.IsCentered { g
 public bool MicroSugar.Mxui.DrawControls.DrawingOverlayMessageBox.IsNoVisible { get; }
 public bool MicroSugar.Mxui.DrawControls.DrawingOverlayMessageBox.IsOkVisible { get; }
 public bool MicroSugar.Mxui.DrawControls.DrawingOverlayMessageBox.IsYesVisible { get; }
+public bool MicroSugar.Mxui.DrawControls.DrawingOverlayPopup.CanMove { get; set; }
 public bool MicroSugar.Mxui.DrawControls.DrawingOverlayPopup.IsCloseButtonVisible { get; set; }
 public bool MicroSugar.Mxui.DrawControls.DrawingOverlayPopup.IsModal { get; set; }
 public bool MicroSugar.Mxui.DrawControls.DrawingOverlayPopup.Show(MicroSugar.Mxui.DrawControls.IDrawingElement! target)
@@ -5421,7 +5422,7 @@ public object? MicroSugar.Mxui.DrawControls.DrawingTreeSelect.SelectedItem { get
 public object? MicroSugar.Mxui.DrawControls.DrawingTreeView.SelectedItem { get; set; }
 public object? MicroSugar.Mxui.DrawControls.TransitionBase.DurationResourceKey { get; set; }
 public override MicroSugar.Mxui.DrawControls.DrawingItemRange! MicroSugar.Mxui.DrawControls.DrawingVirtualizingWrapPanel.GetRealizationRange(MicroSugar.Mxui.DrawControls.DrawingItemsLayoutContext! context)
-public override MicroSugar.Mxui.DrawControls.DrawingPopupPresentationMode MicroSugar.Mxui.DrawControls.DrawingOverlayPopup.PresentationMode { get; set; }
+public override MicroSugar.Mxui.DrawControls.DrawingPopupPresentationMode! MicroSugar.Mxui.DrawControls.DrawingOverlayPopup.PresentationMode { get; set; }
 public override MicroSugar.Mxui.DrawControls.DrawingSemanticRangeState! MicroSugar.Mxui.DrawControls.DrawingSlider.SemanticRangeState { get; }
 public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingCheckBox.SemanticRole { get; }
 public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingRadioButton.SemanticRole { get; }
@@ -6197,6 +6198,7 @@ public static bool MicroSugar.Mxui.DrawControls.DrawingItemsViewportHitTesting.T
 public static bool MicroSugar.Mxui.DrawControls.DrawingLength.operator !=(MicroSugar.Mxui.DrawControls.DrawingLength left, MicroSugar.Mxui.DrawControls.DrawingLength right)
 public static bool MicroSugar.Mxui.DrawControls.DrawingLength.operator ==(MicroSugar.Mxui.DrawControls.DrawingLength left, MicroSugar.Mxui.DrawControls.DrawingLength right)
 public static bool MicroSugar.Mxui.DrawControls.DrawingNotificationCard.GetCloseOnClick(MicroSugar.Mxui.DrawControls.DrawingElement! element)
+public static bool MicroSugar.Mxui.DrawControls.DrawingOverlayPopup.GetIsMoveHandle(MicroSugar.Mxui.DrawControls.DrawingElement! element)
 public static bool MicroSugar.Mxui.DrawControls.DrawingPopup.GetDockToViewportBottom(MicroSugar.Mxui.DrawControls.DrawingElement! element)
 public static bool MicroSugar.Mxui.DrawControls.DrawingRelativePanel.GetAlignBottomWithPanel(MicroSugar.Mxui.DrawControls.DrawingElement! e)
 public static bool MicroSugar.Mxui.DrawControls.DrawingRelativePanel.GetAlignHorizontalCenterWithPanel(MicroSugar.Mxui.DrawControls.DrawingElement! e)
@@ -6921,6 +6923,7 @@ public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Dra
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingElement!, bool>! MicroSugar.Mxui.DrawControls.DrawingGrid.IsSharedSizeScopeProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingElement!, bool>! MicroSugar.Mxui.DrawControls.DrawingInputMethod.IsInputMethodEnabledProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingElement!, bool>! MicroSugar.Mxui.DrawControls.DrawingNotificationCard.CloseOnClickProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingElement!, bool>! MicroSugar.Mxui.DrawControls.DrawingOverlayPopup.IsMoveHandleProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingElement!, bool>! MicroSugar.Mxui.DrawControls.DrawingPopup.DockToViewportBottomProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingElement!, bool>! MicroSugar.Mxui.DrawControls.DrawingRelativePanel.AlignBottomWithPanelProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingElement!, bool>! MicroSugar.Mxui.DrawControls.DrawingRelativePanel.AlignHorizontalCenterWithPanelProperty
@@ -7285,6 +7288,7 @@ public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Dra
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingOverlayMessageBox!, string!>! MicroSugar.Mxui.DrawControls.DrawingOverlayMessageBox.YesTextProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingOverlayPopup!, MicroSugar.Mxui.DrawControls.IDrawingDataTemplate?>! MicroSugar.Mxui.DrawControls.DrawingOverlayPopup.TitleTemplateProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingOverlayPopup!, MicroSugar.Mxui.Media.Brush?>! MicroSugar.Mxui.DrawControls.DrawingOverlayPopup.MaskBrushProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingOverlayPopup!, bool>! MicroSugar.Mxui.DrawControls.DrawingOverlayPopup.CanMoveProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingOverlayPopup!, bool>! MicroSugar.Mxui.DrawControls.DrawingOverlayPopup.IsCloseButtonVisibleProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingOverlayPopup!, bool>! MicroSugar.Mxui.DrawControls.DrawingOverlayPopup.IsModalProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingOverlayPopup!, object?>! MicroSugar.Mxui.DrawControls.DrawingOverlayPopup.TitleProperty
@@ -8201,6 +8205,7 @@ public static void MicroSugar.Mxui.DrawControls.DrawingKeyboardNavigation.SetTab
 public static void MicroSugar.Mxui.DrawControls.DrawingMultiSelectPresenter.SetSlot(MicroSugar.Mxui.DrawControls.DrawingElement! element, MicroSugar.Mxui.DrawControls.DrawingMultiSelectSlot value)
 public static void MicroSugar.Mxui.DrawControls.DrawingNavigationView.SetHeader(MicroSugar.Mxui.DrawControls.DrawingElement! page, object? value)
 public static void MicroSugar.Mxui.DrawControls.DrawingNotificationCard.SetCloseOnClick(MicroSugar.Mxui.DrawControls.DrawingElement! element, bool value)
+public static void MicroSugar.Mxui.DrawControls.DrawingOverlayPopup.SetIsMoveHandle(MicroSugar.Mxui.DrawControls.DrawingElement! element, bool value)
 public static void MicroSugar.Mxui.DrawControls.DrawingPaint.DrawLine(this MicroSugar.Mxui.Rendering.IDrawingContext! context, MicroSugar.Mxui.Point! start, MicroSugar.Mxui.Point! end, MicroSugar.Mxui.DrawControls.DrawingPen! pen)
 public static void MicroSugar.Mxui.DrawControls.DrawingPaint.FillEllipse(this MicroSugar.Mxui.Rendering.IDrawingContext! context, MicroSugar.Mxui.Rect! bounds, MicroSugar.Mxui.Media.Brush! brush)
 public static void MicroSugar.Mxui.DrawControls.DrawingPaint.FillPath(this MicroSugar.Mxui.Rendering.IDrawingContext! context, MicroSugar.Mxui.Rendering.DrawingPath! path, MicroSugar.Mxui.Media.Brush! brush, [MicroSugar.Mxui.Rendering.DrawingFillRule! fillRule = 0])
@@ -8505,7 +8510,7 @@ public virtual MicroSugar.Mxui.DrawControls.IDrawingSemanticSelectionItemElement
 public virtual MicroSugar.Mxui.DrawControls.IStyleable? MicroSugar.Mxui.DrawControls.DrawingControl.StyleParent { get; }
 public virtual MicroSugar.Mxui.Input.TextSelection! MicroSugar.Mxui.DrawControls.DrawingTextBlock.Selection { get; set; }
 public virtual MicroSugar.Mxui.Point!? MicroSugar.Mxui.DrawControls.DrawingPopup.PlacementAnchor { get; }
-public virtual MicroSugar.Mxui.Rect MicroSugar.Mxui.DrawControls.DrawingOverlayPopup.PlaceInViewport(MicroSugar.Mxui.Size viewport, double stackOffset)
+public virtual MicroSugar.Mxui.Rect! MicroSugar.Mxui.DrawControls.DrawingOverlayPopup.PlaceInViewport(MicroSugar.Mxui.Size! viewport, double stackOffset)
 public virtual MicroSugar.Mxui.Rect! MicroSugar.Mxui.DrawControls.DrawingVirtualizingStackPanel.GetItemBounds(MicroSugar.Mxui.DrawControls.DrawingItemsLayoutContext! context, int index)
 public virtual System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.DrawControls.DrawingTemplatePart!>! MicroSugar.Mxui.DrawControls.DrawingTemplatedControl.TemplateParts { get; }
 public virtual System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.DrawControls.IDrawingElement!>! MicroSugar.Mxui.DrawControls.DrawingElement.LogicalChildren { get; }

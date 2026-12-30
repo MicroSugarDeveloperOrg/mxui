@@ -13,6 +13,7 @@ public sealed class WindowChromeRequest(WindowChromeAction action, WindowChromeR
     public WindowChromeAction Action { get; } = action;
     public WindowChromeRole Role { get; } = role;
     public PointerEventArgs Pointer { get; } = pointer;
+    internal double DragDistance { get; set; } = 4;
     public double DoubleClickMilliseconds { get; set; } = 500;
     public double DoubleClickDistance { get; set; } = 4;
 }

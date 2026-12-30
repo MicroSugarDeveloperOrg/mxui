@@ -244,7 +244,11 @@ public sealed partial class DrawingScene : DrawingElement, IDrawingImageResource
         {
             // Passive visuals can specify their own cursor only outside capture.
             for (var element = MouseCaptureTarget is null && _cursorPosition is Point point ? HitTestCore(point, forCursor: true) : _hovered; element != null; element = element.VisualParent)
+            {
                 if (element.Cursor.HasValue) { cursor = element.Cursor; break; }
+                if (element is DrawingElement handle && DrawingOverlayPopup.GetIsMoveHandle(handle) &&
+                    DrawingOverlayPopup.MoveOwner(_hovered) is not null) { cursor = CursorShape.SizeAll; break; }
+            }
             cursor ??= Cursor;
         }
         if (CurrentCursor == cursor) return;

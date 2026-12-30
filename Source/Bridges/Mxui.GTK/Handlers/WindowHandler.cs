@@ -300,6 +300,7 @@ public partial class WindowHandler : ViewHandler<IWindow, PlatformView<Native.Gt
         {
             using var settings = new Native.Settings();
             request.DoubleClickMilliseconds = settings.DoubleClickTime;
+            request.DragDistance = settings.DragDistance;
             request.DoubleClickDistance = settings.DoubleClickDistance;
             request.TrySetResult(true);
             return;

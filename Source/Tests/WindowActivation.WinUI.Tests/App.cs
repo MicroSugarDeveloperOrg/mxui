@@ -11,7 +11,7 @@ using XamlWindow = Microsoft.UI.Xaml.Window;
 
 namespace MicroSugar.Mxui.WindowActivationProbe.WinUI;
 
-// Usage: WindowActivation.WinUI.Tests.exe <hide-dispose|hide-close|sibling|toggle|animations|all> [--gpu] [--graceful] [--log path]
+// Usage: WindowActivation.WinUI.Tests.exe <buttons|hide-dispose|hide-close|sibling|toggle|animations|all> [--gpu] [--graceful] [--log path]
 public partial class App : XamlApplication
 {
     private string _log = Path.Combine(AppContext.BaseDirectory, "activation-probe.log");
@@ -29,18 +29,25 @@ public partial class App : XamlApplication
         Write($"START scenario={scenario} backend={(gpu ? "NativeGpu" : "Software")} pid={Environment.ProcessId}");
         try
         {
-            var builder = ApplicationBuilder.UseMxuiApp<ProbeApplication>().UseWinUI().UseRender();
-            if (gpu) builder.UseNativeGPURender();
-            await builder.Build().RunAsync();
-            await Task.Delay(800);
-            var owner = (MxWindow)MxuiApplication.SharedApplication.MainView;
-            if (scenario is "hide-dispose" or "all") await HideThenDispose(owner, close: false);
-            if (scenario is "hide-close" or "all") await HideThenDispose(owner, close: true);
-            if (scenario is "sibling" or "all") await SiblingTopMost(owner);
-            if (scenario is "toggle" or "all") await ToggleCanActivate(owner);
-            if (scenario is "animations" or "all") await IndependentAnimations(owner);
-            // Give deferred native work (composition, swap chains, queued messages) time to run.
-            for (var i = 0; i < 20; i++) await Task.Delay(100);
+            if (scenario == "buttons")
+            {
+                await VerifyButtons();
+            }
+            else
+            {
+                var builder = ApplicationBuilder.UseMxuiApp<ProbeApplication>().UseWinUI().UseRender();
+                if (gpu) builder.UseNativeGPURender();
+                await builder.Build().RunAsync();
+                await Task.Delay(800);
+                var owner = (MxWindow)MxuiApplication.SharedApplication.MainView;
+                if (scenario is "hide-dispose" or "all") await HideThenDispose(owner, close: false);
+                if (scenario is "hide-close" or "all") await HideThenDispose(owner, close: true);
+                if (scenario is "sibling" or "all") await SiblingTopMost(owner);
+                if (scenario is "toggle" or "all") await ToggleCanActivate(owner);
+                if (scenario is "animations" or "all") await IndependentAnimations(owner);
+                // Give deferred native work (composition, swap chains, queued messages) time to run.
+                for (var i = 0; i < 20; i++) await Task.Delay(100);
+            }
         }
         catch (Exception error) { Write("EXCEPTION " + error); _failures += 100; }
         Write($"EXIT {_failures}");
@@ -49,6 +56,83 @@ public partial class App : XamlApplication
         // by disposed windows runs here. A native crash replaces the exit code.
         Environment.ExitCode = _failures;
         Exit();
+    }
+
+    private async Task VerifyButtons()
+    {
+        var app = ApplicationBuilder.UseMxuiApp<ButtonApplication>().UseWinUI().Build();
+        app.ExitMode = AppExitMode.Never;
+        var panel = ButtonApplication.Panel;
+        var before = panel.Measures;
+        await app.RunAsync();
+        using var window = (MxWindow)MxuiApplication.SharedApplication.MainView;
+        var buttons = panel.Children.Cast<Button>().ToArray();
+        await NextLayout();
+        // One retry for each button would measure the panel at least once per button.
+        Check($"{buttons.Length} buttons took {panel.Measures - before} layouts", panel.Measures - before < buttons.Length / 2);
+        var initial = buttons.Select(SizeOf).ToArray();
+        window.Width += 80;
+        await Frames();
+        for (int i = 0; i < 2; i++)
+        {
+            var resized = SizeOf(buttons[i]);
+            Check($"button {i} first {initial[i]} resized {resized}",
+                initial[i].Width > 0 && initial[i].Height > 0 && initial[i] == resized);
+        }
+        using var second = new MxWindow { Width = 480, Height = 300, CanActivate = false };
+        panel.Children.Remove(buttons[0]);
+        second.Content = new StackPanel { Children = { buttons[0] } };
+        second.Show();
+        await Frames();
+        Check("button in second window", SizeOf(buttons[0]) == initial[0]);
+        second.Close();
+        window.Close();
+        Write("buttons verified");
+
+        static (double Width, double Height) SizeOf(Button button)
+        {
+            var view = (Microsoft.UI.Xaml.Controls.Button)button.Handler!.PlatformView!.View!;
+            return (view.ActualWidth, view.ActualHeight);
+        }
+
+        static Task NextLayout()
+        {
+            var rendered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            void Rendering(object? sender, object args)
+            {
+                Microsoft.UI.Xaml.Media.CompositionTarget.Rendering -= Rendering;
+                rendered.SetResult();
+            }
+            Microsoft.UI.Xaml.Media.CompositionTarget.Rendering += Rendering;
+            return rendered.Task;
+        }
+    }
+
+    private sealed class ButtonApplication : MxuiApplication
+    {
+        protected override Task<bool> OnStarting() => Task.FromResult(true);
+        protected override Task<bool> OnStopping() => Task.FromResult(true);
+        protected override Task<bool> OnStopped() => Task.FromResult(true);
+        protected override Task<IVirtualView?> OnCreating() => Task.FromResult<IVirtualView?>(new MxWindow
+        {
+            Width = 480, Height = 300, CanActivate = false,
+            Content = Panel
+        });
+
+        internal static readonly CountingPanel Panel = Create();
+        private static CountingPanel Create()
+        {
+            var panel = new CountingPanel { Children = { new Button { Content = "One" }, new Button { Content = "Second button" } } };
+            // Their size is known in the end, yet Content is set first and cannot be measured: they wait as well.
+            for (var i = 0; i < 38; i++) panel.Children.Add(new Button { Content = "Button " + i, Width = 100, Height = 4 });
+            return panel;
+        }
+    }
+
+    private sealed class CountingPanel : StackPanel
+    {
+        internal int Measures;
+        protected override Size MeasureOverride(Size constraint) { Measures++; return base.MeasureOverride(constraint); }
     }
 
     private async Task HideThenDispose(MxWindow owner, bool close)

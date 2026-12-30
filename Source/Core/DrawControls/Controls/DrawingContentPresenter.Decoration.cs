@@ -28,19 +28,34 @@ public partial class DrawingContentPresenter
         _ => Thickness.Zero,
     };
     private DrawingBoxShadowRasterCache? _boxShadowCache;
-    private double ShadowScale => Math.Max((VisualRoot as DrawingScene)?.SurfaceInfo?.ScaleX ?? 1, (VisualRoot as DrawingScene)?.SurfaceInfo?.ScaleY ?? 1);
+    private DrawingScene? ShadowScene
+    {
+        get
+        {
+            if (VisualRoot is DrawingScene scene) return scene;
+            // Offscreen trees have visual parents even before root attachment.
+            for (var parent = VisualParent; parent != null; parent = parent.VisualParent)
+                if (parent is DrawingScene owner) return owner;
+            return null;
+        }
+    }
+    private static double ShadowScale(DrawingScene? scene)
+    {
+        var info = scene?.SurfaceInfo;
+        return Math.Max(info?.ScaleX ?? 1, info?.ScaleY ?? 1);
+    }
     /// <summary>Whether this painter declares its box-shadow extent as its own ink bounds.</summary>
     private protected virtual bool DeclaresShadowInk => BoxShadow.Count != 0;
     protected override Rect? DefaultLocalInkBounds => DeclaresShadowInk
-        ? DrawingBoxShadowRasterCache.GetInkBounds(new Rect(0, 0, LayoutRect.Width, LayoutRect.Height), BoxShadow, ShadowScale)
+        ? DrawingBoxShadowRasterCache.GetInkBounds(new Rect(0, 0, LayoutRect.Width, LayoutRect.Height), BoxShadow, ShadowScale(ShadowScene))
         : base.DefaultLocalInkBounds;
     protected override void DrawBackground(IDrawingContext context)
     {
         if (BoxShadow.Count == 0) { base.DrawBackground(context); return; }
         var bounds = new Rect(0, 0, LayoutRect.Width, LayoutRect.Height);
         if (bounds.IsEmpty) return;
-        var scene = VisualRoot as DrawingScene;
-        var scale = ShadowScale;
+        var scene = ShadowScene;
+        var scale = ShadowScale(scene);
         var color = Foreground is { } ink ? DrawingTextBrush.SolidColor(ink) : Colors.Black;
         var cache = _boxShadowCache ??= new DrawingBoxShadowRasterCache();
         var budget = scene?.LayerBudgetBytes ?? 64L * 1024 * 1024;

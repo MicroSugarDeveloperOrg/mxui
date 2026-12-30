@@ -13,6 +13,8 @@ namespace MicroSugar.Mxui.WinUI.Rendering;
 internal sealed partial class WinUISurfaceInput : IRenderSurfaceInputFeature, IRenderSurfaceDirectInputFeature,
     IRenderSurfaceTextInputFeature, IDisposable, IKeyboardCompositionSource, ISoftKeyboardController
 {
+    internal static double ProxyLeft(double drawn, double nativeOffset) => drawn - nativeOffset;
+
     private nint KeyboardWindow => _disposed ? 0 : WinUISoftKeyboard.WindowFor(_inputRoot.XamlRoot);
     public SoftKeyboardCapabilities SoftKeyboardCapabilities => Platform.WindowsInputPane.Capabilities(KeyboardWindow);
     public SoftKeyboardResult SetSoftKeyboardVisible(bool visible)
@@ -177,6 +179,8 @@ internal sealed partial class WinUISurfaceInput : IRenderSurfaceInputFeature, IR
         private bool _disposed, _composingNow, _awaitingCompositionCommit, _suppress, _caretActive;
         private string _lastProxyText = string.Empty;
         private int _inputEpoch;
+        private Rect _caret;
+        private bool _alignQueued;
 
         internal bool CaretActive => _caretActive;
         internal bool IsComposing => !_disposed && _composingNow;
@@ -203,6 +207,7 @@ internal sealed partial class WinUISurfaceInput : IRenderSurfaceInputFeature, IR
                 VerticalAlignment = Microsoft.UI.Xaml.VerticalAlignment.Top
             };
             ((Grid)owner._inputRoot.Child).Children.Add(_editor);
+            _editor.SelectionChanged += SelectionChanged;
             _editor.Loaded += Loaded;
             _editor.TextChanging += TextChanging;
             _editor.TextCompositionStarted += CompositionStarted;
@@ -225,6 +230,7 @@ internal sealed partial class WinUISurfaceInput : IRenderSurfaceInputFeature, IR
         }
         private void Loaded(object sender, RoutedEventArgs e)
         {
+            QueueAlignment();
             if (_caretActive && _owner._inputRoot.FocusState != FocusState.Unfocused)
                 Focus();
         }
@@ -251,6 +257,7 @@ internal sealed partial class WinUISurfaceInput : IRenderSurfaceInputFeature, IR
             // turning the first phonetic letters into ordinary committed input.
             var inserted = InsertedText(_lastProxyText, sender.Text);
             _lastProxyText = sender.Text;
+            QueueAlignment();
             if (inserted.Length == 0) return;
             var epoch = _inputEpoch;
             _editor.DispatcherQueue.TryEnqueue(() =>
@@ -272,6 +279,7 @@ internal sealed partial class WinUISurfaceInput : IRenderSurfaceInputFeature, IR
         {
             _composingNow = false;
             _awaitingCompositionCommit = true;
+            QueueAlignment();
             _composing(new TextCompositionEventArgs(string.Empty));
         }
         private static string InsertedText(string previous, string current)
@@ -290,6 +298,36 @@ internal sealed partial class WinUISurfaceInput : IRenderSurfaceInputFeature, IR
             => start >= 0 && length > 0 && start <= value.Length && length <= value.Length - start
                 ? value.Substring(start, length) : string.Empty;
 
+        private void SelectionChanged(object sender, RoutedEventArgs e) => QueueAlignment();
+
+        // Text and selection notifications can precede the native caret update.
+        // Coalesce them and read the final position after the input callback.
+        private void QueueAlignment()
+        {
+            if (_disposed || !_caretActive || _composingNow || _alignQueued) return;
+            _alignQueued = _editor.DispatcherQueue.TryEnqueue(() =>
+            {
+                _alignQueued = false;
+                if (!_disposed && _caretActive && !_composingNow) AlignCaret();
+            });
+        }
+
+        private void AlignCaret()
+        {
+            var x = _editor.Padding.Left + _editor.BorderThickness.Left;
+            var y = _editor.Padding.Top + _editor.BorderThickness.Top;
+            var index = _editor.SelectionStart;
+            if (_editor.IsLoaded && index > 0 && index <= _editor.Text.Length)
+            {
+                var local = _editor.GetRectFromCharacterIndex(index - 1, true);
+                // The native character rectangle is relative to the text content.
+                x += local.X;
+                y += local.Y;
+            }
+            _editor.Margin = new Microsoft.UI.Xaml.Thickness(ProxyLeft(_caret.X, x), _caret.Y - y, 0, 0);
+            _editor.Height = Math.Max(1, _caret.Height);
+        }
+
         internal void SetCaretBounds(Rect? bounds)
         {
             if (bounds is Rect rect && (!double.IsFinite(rect.X) || !double.IsFinite(rect.Y) ||
@@ -299,8 +337,8 @@ internal sealed partial class WinUISurfaceInput : IRenderSurfaceInputFeature, IR
             _caretActive = bounds is not null;
             if (bounds is Rect caret)
             {
-                _editor.Margin = new Microsoft.UI.Xaml.Thickness(Math.Max(0, caret.X), Math.Max(0, caret.Y), 0, 0);
-                _editor.Height = Math.Max(1, caret.Height);
+                _caret = caret;
+                if (!_composingNow) AlignCaret();
                 if (_owner._inputRoot.FocusState != FocusState.Unfocused) Focus();
             }
             else if (_editor.FocusState != FocusState.Unfocused)
@@ -317,6 +355,7 @@ internal sealed partial class WinUISurfaceInput : IRenderSurfaceInputFeature, IR
             _editor.TextCompositionStarted -= CompositionStarted;
             _editor.TextCompositionChanged -= CompositionChanged;
             _editor.TextCompositionEnded -= CompositionEnded;
+            _editor.SelectionChanged -= SelectionChanged;
             _editor.Loaded -= Loaded;
             _editor.GotFocus -= GotFocus;
             _editor.LostFocus -= LostFocus;

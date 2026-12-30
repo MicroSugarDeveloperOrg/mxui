@@ -7,7 +7,7 @@
       <ControlTemplate>
         <a:AntDesignOverlayBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
           <d:DrawingGrid RowDefinitions="Auto,*,Auto">
-            <d:DrawingGrid ColumnDefinitions="*,Auto" Margin="0,0,0,8">
+            <d:DrawingGrid d:DrawingOverlayPopup.IsMoveHandle="True" Background="Transparent" ColumnDefinitions="*,Auto" Margin="0,0,0,8">
               <d:DrawingContentPresenter Content="{TemplateBinding Title}" ContentTemplate="{TemplateBinding TitleTemplate}" Foreground="{TemplateBinding Foreground}" FontSize="{DynamicResource antd.overlay.title-font-size}" VerticalContentAlignment="Center" />
               <d:DrawingButton x:Name="PART_CloseButton" DrawingGrid.Column="1" Content="×" d:DrawingControlText.AutomationNameKey="Common.Close" Classes="text" Width="32" Height="32" Padding="0" BorderThickness="0" FontSize="22" IsVisible="{TemplateBinding IsCloseButtonVisible}" />
             </d:DrawingGrid>

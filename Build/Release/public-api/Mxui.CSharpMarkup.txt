@@ -762,6 +762,7 @@ public static MicroSugar.Mxui.DrawControls.DrawingOverlayMessageBox! MicroSugar.
 public static MicroSugar.Mxui.DrawControls.DrawingOverlayMessageBox! MicroSugar.Mxui.CSharpMarkup.UI.OkText(this MicroSugar.Mxui.DrawControls.DrawingOverlayMessageBox! control, string! value)
 public static MicroSugar.Mxui.DrawControls.DrawingOverlayMessageBox! MicroSugar.Mxui.CSharpMarkup.UI.OverlayMessageBox()
 public static MicroSugar.Mxui.DrawControls.DrawingOverlayMessageBox! MicroSugar.Mxui.CSharpMarkup.UI.YesText(this MicroSugar.Mxui.DrawControls.DrawingOverlayMessageBox! control, string! value)
+public static MicroSugar.Mxui.DrawControls.DrawingOverlayPopup! MicroSugar.Mxui.CSharpMarkup.UI.CanMove(this MicroSugar.Mxui.DrawControls.DrawingOverlayPopup! control, bool value)
 public static MicroSugar.Mxui.DrawControls.DrawingOverlayPopup! MicroSugar.Mxui.CSharpMarkup.UI.IsCloseButtonVisible(this MicroSugar.Mxui.DrawControls.DrawingOverlayPopup! control, bool value)
 public static MicroSugar.Mxui.DrawControls.DrawingOverlayPopup! MicroSugar.Mxui.CSharpMarkup.UI.IsModal(this MicroSugar.Mxui.DrawControls.DrawingOverlayPopup! control, bool value)
 public static MicroSugar.Mxui.DrawControls.DrawingOverlayPopup! MicroSugar.Mxui.CSharpMarkup.UI.MaskBrush(this MicroSugar.Mxui.DrawControls.DrawingOverlayPopup! control, MicroSugar.Mxui.Media.Brush? value)

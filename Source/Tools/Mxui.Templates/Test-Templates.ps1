@@ -9,7 +9,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../..'))
-if (!$Package) { $templateVersion = ([xml](Get-Content -LiteralPath "$PSScriptRoot/Mxui.Templates.csproj" -Raw)).Project.PropertyGroup.Version; $Package = Join-Path $repo "Binary/packages/MicroSugar.Mxui.Templates.$templateVersion.nupkg" }
+if (!$Package) { $templateVersion = ([xml](Get-Content -LiteralPath "$PSScriptRoot/Mxui.Templates.csproj" -Raw)).Project.PropertyGroup.Version.InnerText; $Package = Join-Path $repo "Binary/packages/MicroSugar.Mxui.Templates.$templateVersion.nupkg" }
 if (!$ScratchRoot) { $ScratchRoot = Join-Path $repo 'Binary/ide/checks/templates' }
 $run = Join-Path $ScratchRoot ('run-' + [Guid]::NewGuid().ToString('N'))
 $hive = Join-Path $run 'hive'
@@ -22,11 +22,13 @@ function Invoke-Template([string[]]$Arguments) {
 }
 function Test-MultiProjectVersions {
     . (Join-Path $repo 'Scripts/verification/preview-packages.ps1')
-    $release = @{ packageVersion = '1.0.0-rc.1'; extensionsVersion = '0.1.0-preview.9' }
+    $release = @{ packageVersion = '1.0.0-rc.2'; extensionsVersion = '1.0.0-rc.2' }
     $root = Join-Path $run 'versions'
     $hive = Join-Path $root 'hive'
     $feed = Join-Path $root 'feed'
     $null = New-Item -ItemType Directory -Path $feed
+    # Match a standalone consumer outside the repository central package hierarchy.
+    Set-Content "$root/Directory.Packages.props" "<Project />"
     [IO.Compression.ZipFile]::ExtractToDirectory([IO.Path]::GetFullPath($Package), "$root/template")
     $app = "$root/template/content/app"
     Set-PreviewMultiProjectDefaults "$app/Directory.Build.props" $release

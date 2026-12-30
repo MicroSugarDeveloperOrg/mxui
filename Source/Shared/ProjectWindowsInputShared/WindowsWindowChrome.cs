@@ -9,6 +9,7 @@ internal static class WindowsWindowChrome
         if (request.Action == WindowChromeAction.Settings)
         {
             request.DoubleClickMilliseconds = GetDoubleClickTime();
+            request.DragDistance = Math.Max(GetSystemMetrics(68), GetSystemMetrics(69)) / Math.Max(1, scale);
             request.DoubleClickDistance = Math.Max(GetSystemMetrics(36), GetSystemMetrics(37)) / Math.Max(1, scale);
             request.TrySetResult(true); return;
         }

@@ -85,6 +85,7 @@ public class DrawingSoftKeyboardViewportPresenter : DrawingDecorator, IDrawingSo
     {
         context.Changed -= Changed;
         if (!ReferenceEquals(_context, context)) return;
+        ClearWidth();
         _context = null;
         try { ReturnInline(); } finally { var lease = _presenterLease; _presenterLease = null; lease?.Dispose(); }
     }
@@ -94,6 +95,7 @@ public class DrawingSoftKeyboardViewportPresenter : DrawingDecorator, IDrawingSo
     {
         ReturnInline(restore: false);
         var lease = _presenterLease; _presenterLease = null; lease?.Dispose();
+        ClearWidth();
         base.OnChildChanging();
     }
     protected override void OnChildChanged()
@@ -150,6 +152,7 @@ public class DrawingSoftKeyboardViewportPresenter : DrawingDecorator, IDrawingSo
                 { Present(null); _popup.Project(Child); }
                 _popup.PlacementTarget = _context is DrawingSoftKeyboard.Context { IsAutomaticKeyboard: true, InputTarget: IDrawingElement editor }
                     ? editor : this;
+                SetDocked(true);
                 _popup.IsOpen = true;
                 if (_popup.MountedHost is not null) _scene?.SetDrawingInputPane(this, _popup.LayoutRect);
             } while (_refreshPending && !IsDisposed);
@@ -158,6 +161,7 @@ public class DrawingSoftKeyboardViewportPresenter : DrawingDecorator, IDrawingSo
     }
     private void ReturnInline(bool restore = true)
     {
+        SetDocked(false);
         _scene?.SetDrawingInputPane(this, null);
         if (_popup is { } popup)
         {
@@ -166,12 +170,52 @@ public class DrawingSoftKeyboardViewportPresenter : DrawingDecorator, IDrawingSo
         }
         if (restore && !IsDisposed && Child is { IsDisposed: false } child && child.VisualParent is null) Present(child);
     }
+    private double? _contentWidth;
+    private DrawingSoftKeyboard? _dockedKeyboard;
+
+    private void SetDocked(bool docked)
+    {
+        var keyboard = docked ? TemplatedParent as DrawingSoftKeyboard : null;
+        if (ReferenceEquals(keyboard, _dockedKeyboard)) return;
+        _dockedKeyboard?.StyleClasses.Remove("soft-keyboard-docked");
+        _dockedKeyboard = keyboard;
+        keyboard?.StyleClasses.Add("soft-keyboard-docked");
+    }
+
+    // Only descendants adapt to the keyboard allocation. Dock selection still observes the window.
+    private void PublishWidth(double width)
+    {
+        if (Child is not BindableObject child || !DrawingRangeBase.Finite(width) || width == _contentWidth) return;
+        _contentWidth = width;
+        child.SetValueFromProvider(Adaptive.ViewportWidthProperty, width, BindableValuePriority.Theme, this);
+    }
+
+    private void ClearWidth()
+    {
+        if (_contentWidth is null) return;
+        _contentWidth = null;
+        if (Child is BindableObject child && !Child.IsDisposed)
+            child.ClearValueFromProvider(Adaptive.ViewportWidthProperty, this);
+    }
+
     protected override Size MeasureOverride(Size constraint)
-        => ActualPresentationMode == SoftKeyboardPresentationMode.ViewportBottom && CanDock ? Size.Zero : base.MeasureOverride(constraint);
+    {
+        if (ActualPresentationMode == SoftKeyboardPresentationMode.ViewportBottom && CanDock) return Size.Zero;
+        PublishWidth(constraint.Width);
+        return base.MeasureOverride(constraint);
+    }
+
     protected override void ArrangeOverride(Size size)
-    { Synchronize(); if (_popup?.IsOpen != true) base.ArrangeOverride(size); }
+    {
+        Synchronize();
+        if (_popup?.IsOpen == true) return;
+        PublishWidth(size.Width);
+        base.ArrangeOverride(size);
+    }
+
     protected override void OnDispose()
     {
+        ClearWidth();
         if (_context is { } context) Detach(context);
         ReturnInline(restore: false);
         var popup = _popup; _popup = null;
@@ -238,6 +282,7 @@ public class DrawingSoftKeyboardViewportPresenter : DrawingDecorator, IDrawingSo
         public Rect PlaceInViewport(Size viewport, double stackOffset)
         {
             if (_projection is not null) _projection.Padding = new Thickness(0, 0, 0, _owner.SafeBottom(viewport));
+            _owner.PublishWidth(viewport.Width);
             var budget = viewport.Height * _owner.MaxViewportHeightRatio;
             _viewport?.Measure(viewport.Width, budget);
             var height = Math.Min(budget, _viewport?.ExtentHeight ?? 0);

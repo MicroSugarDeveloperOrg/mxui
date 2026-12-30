@@ -170,6 +170,14 @@ public class CommandRoutingContractTests
         Assert.IsTrue(Has(apple, EditingCommands.MoveLeftByWord, Key.Left, ModifierKeys.Alt));
         Assert.IsTrue(Has(apple, EditingCommands.MoveToLineStart, Key.Left, ModifierKeys.Cmd));
         Assert.IsTrue(Has(apple, EditingCommands.SelectToDocumentEnd, Key.Down, ModifierKeys.Cmd | ModifierKeys.Shift));
+        Assert.IsTrue(Has(apple, EditingCommands.MoveToLineStart, Key.Home, ModifierKeys.None));
+        Assert.IsTrue(Has(apple, EditingCommands.MoveToLineEnd, Key.End, ModifierKeys.None));
+        Assert.IsTrue(Has(apple, EditingCommands.SelectToLineStart, Key.Home, ModifierKeys.Shift));
+        Assert.IsTrue(Has(apple, EditingCommands.SelectToLineEnd, Key.End, ModifierKeys.Shift));
+        Assert.IsTrue(Has(apple, EditingCommands.MoveToDocumentStart, Key.Home, ModifierKeys.Cmd));
+        Assert.IsTrue(Has(apple, EditingCommands.MoveToDocumentEnd, Key.End, ModifierKeys.Cmd));
+        Assert.IsTrue(Has(apple, EditingCommands.SelectToDocumentStart, Key.Home, ModifierKeys.Cmd | ModifierKeys.Shift));
+        Assert.IsTrue(Has(apple, EditingCommands.SelectToDocumentEnd, Key.End, ModifierKeys.Cmd | ModifierKeys.Shift));
         Assert.IsTrue(Has(apple, ApplicationCommands.Copy, Key.C, ModifierKeys.Cmd));
         Assert.IsFalse(Has(apple, EditingCommands.MoveLeftByWord, Key.Left, ModifierKeys.Ctrl), "Control+arrow belongs to the system on a Mac");
         Assert.IsTrue(Has(standard, EditingCommands.MoveLeftByWord, Key.Left, ModifierKeys.Ctrl));
@@ -177,6 +185,35 @@ public class CommandRoutingContractTests
         Assert.IsTrue(Has(standard, ApplicationCommands.Paste, Key.Insert, ModifierKeys.Shift));
         foreach (var table in new[] { apple, standard })
             Assert.AreEqual(table.Count, table.Select(entry => entry.Gesture.ToString()).Distinct().Count(), "one command per gesture");
+    }
+
+    [TestMethod]
+    public void AppleNativeHomeAndEndMoveTheCaretInsteadOfScrolling()
+    {
+        var saved = KeyboardConventions.Current;
+        try
+        {
+            KeyboardConventions.Current = KeyboardConvention.Apple;
+            using var window = new Window();
+            using var box = new TextBox { Text = "abcdef" };
+            box.Handler = new EditingHandler(box);
+            window.Content = box;
+            Assert.IsTrue(box.Focus());
+            foreach (var modifiers in new[] { ModifierKeys.None, ModifierKeys.Cmd })
+            foreach (var key in new[] { Key.Home, Key.End })
+            foreach (var shift in new[] { ModifierKeys.None, ModifierKeys.Shift })
+            {
+                box.Select(2, 0);
+                var input = new KeyEventArgs(key, modifiers | shift);
+                window.OnKeyDown(input);
+                Assert.IsTrue(input.Handled);
+                Assert.IsFalse(input.IsLeftToPlatform);
+                var edge = key == Key.Home ? 0 : 6;
+                var anchor = shift == ModifierKeys.Shift ? 2 : edge;
+                Assert.AreEqual((Math.Min(edge, anchor), Math.Abs(edge - anchor)), (box.SelectionStart, box.SelectionLength));
+            }
+        }
+        finally { KeyboardConventions.Current = saved; }
     }
 
     private sealed class EditingHandler(TextBox editor) : IViewHandler

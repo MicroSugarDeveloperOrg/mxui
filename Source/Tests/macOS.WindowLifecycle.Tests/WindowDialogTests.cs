@@ -117,9 +117,17 @@ internal static class WindowDialogTests
         menu.AddItem(new NSMenuItem("Quit", new Selector("terminate:"), "q") { Target = App });
         if (quit)
         {
+            // AppKit asks Core to close the dialog before posting WillTerminate.
+            var quitRequested = false;
             NSNotificationCenter.DefaultCenter.AddObserver(NSApplication.WillTerminateNotification,
-                _ => Check(!task.IsCompleted, "Cmd+Q reached termination during modal wait"));
-            Dispatcher.Post(() => menu.PerformKeyEquivalent(Key(dialog.Native, "q", 12, NSEventModifierMask.CommandKeyMask)));
+                _ => Check(quitRequested && task.IsCompletedSuccessfully,
+                    "Cmd+Q completed the dialog before termination"));
+            Dispatcher.Post(() =>
+            {
+                Check(!task.IsCompleted, "Cmd+Q requested during modal wait");
+                quitRequested = true;
+                menu.PerformKeyEquivalent(Key(dialog.Native, "q", 12, NSEventModifierMask.CommandKeyMask));
+            });
             Dispatcher.PushFrame(new DispatcherFrame());
             return;
         }

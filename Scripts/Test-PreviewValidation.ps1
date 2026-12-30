@@ -24,6 +24,20 @@ function Rejects([string]$Name, [scriptblock]$Action, [string]$Expected) {
     if (!$caught -or $caught -notlike "*$Expected*") { throw "$Name did not reject as expected: $caught" }
     $script:passed++; Write-Host "PASS $Name"
 }
+# Public exports omit the internal plan. Omitting the switch must be explicit
+# and must still reach the normal candidate checks.
+$sealScript = Join-Path $PSScriptRoot 'seal-shared-preview-candidate.ps1'
+$sealWarnings = [Collections.Generic.List[string]]::new()
+$sealError = $null
+try {
+    & $sealScript -CandidateDirectory $root -ValidationDirectories @($root) -OutputDirectory (Join-Path $root 'sealed') 3>&1 |
+        ForEach-Object { if ($_ -is [System.Management.Automation.WarningRecord]) { $sealWarnings.Add($_.Message) } }
+} catch { $sealError = $_ }
+if ($sealWarnings -notcontains '没有检查发布计划' -or $sealError.TargetObject -notlike '*summary.json') {
+    throw "Expected an explicit plan warning and a missing candidate summary. Warnings: $sealWarnings. Error: $sealError"
+}
+$passed++; Write-Host 'PASS public sealing reports the omitted release plan and checks the candidate'
+
 # SDK minimums select the newest installed stable SDK of the same release line.
 foreach ($case in @(
     @('11.0.100','latestFeature',$true), @('11.0.101','latestFeature',$true), @('11.0.200','latestFeature',$true),
@@ -181,7 +195,8 @@ if ($result.Count -ne 2) { throw 'Valid closure did not preserve both packages.'
 Rejects 'missing expected package' { Test-PreviewPackageSet $feed $version @('Mxui.Missing') } 'Missing candidate package'
 $missing = Join-Path $root 'missing'; Package $missing 'Mxui.One' 'Mxui.Two'
 Rejects 'missing internal dependency' { Test-PreviewPackageSet $missing $version @('Mxui.One') } 'Missing internal dependency'
-$compat = 'Mxui.Imaging'
+# This synthetic producer only needs a dependency on a real cross-cell package.
+$compat = 'Mxui.Fixture.CrossCell'
 $ios = 'Mxui.macOS'
 $windows = @{Batch=$batch; ProducerCell='WinForms-Software'}
 $appleFeed = Join-Path $root 'missing-apple'
@@ -200,7 +215,7 @@ $files = @(Get-PreviewFeedFiles $appleFeed)
 $candidate = @{schemaVersion=2; packageStructure='passed'; sourceCommit='fixture'; version=$version
     sdk=$batch.dotnetSdk; whitelistSha256=$batch.sha256; feedFiles=$files; feedSha256=(Get-PreviewFeedHash $files)}
 $subset = $batch.Clone()
-$subset.packages = @($batch.packages | Where-Object id -In @($compat,$ios))
+$subset.packages = @(@{id=$compat;project='Source/Fixture.CrossCell.csproj'}) + @($batch.packages | Where-Object id -EQ $ios)
 $candidate.projects = $subset.packages
 Rejects 'shared missing listed runtime' { Assert-SharedPreviewCandidate $candidate $subset $appleFeed 'fixture' } "Missing candidate package: $ios"
 $subset.packages = @($subset.packages | Where-Object id -EQ $compat)
@@ -212,6 +227,24 @@ $wrong = Join-Path $root 'version'; Package $wrong 'Mxui.One' -PackageVersion '1
 Rejects 'wrong candidate version' { Test-PreviewPackageSet $wrong $version @() } 'Wrong version'
 $readme = Join-Path $root 'readme'; Package $readme 'Mxui.One' -NoReadme
 Rejects 'missing README' { Test-PreviewPackageSet $readme $version @() } 'Missing packaged README'
+foreach ($case in @(
+    @{ name='invalid UTF-8'; bytes=[byte[]](0xC3,0x28); expected='Invalid UTF-8' },
+    @{ name='control character'; bytes=[byte[]](65,0,66); expected='Control character' },
+    @{ name='duplicate entry'; expected='Duplicate package entry' }
+)) {
+    $bad = Join-Path $root $case.name
+    if ($case.bytes) {
+        Package $bad 'Mxui.One' -NoReadme
+        $zip = [IO.Compression.ZipFile]::Open((Get-ChildItem $bad -Filter '*.nupkg').FullName, 'Update')
+        try {
+            $stream = $zip.CreateEntry('README.md').Open()
+            try { $stream.Write($case.bytes, 0, $case.bytes.Length) } finally { $stream.Dispose() }
+        } finally { $zip.Dispose() }
+    } else {
+        Package $bad 'Mxui.One' -Extra @('lib/repeated.dll','lib/repeated.dll')
+    }
+    Rejects $case.name { Test-PreviewPackageSet $bad $version @() } $case.expected
+}
 $unsafe = Join-Path $root 'unsafe'; Package $unsafe 'Mxui.One' -Extra '../outside.dll'
 Rejects 'unsafe archive path' { Test-PreviewPackageSet $unsafe $version @() } 'Unsafe package entry'
 $development = Join-Path $root 'development'; Package $development 'Mxui.One' -Extra 'Tests/Test.cs'
@@ -234,8 +267,16 @@ Rejects 'missing version default' { Set-PreviewPropertyDefault $properties 'Miss
 Rejects 'ambiguous version default' { Set-PreviewPropertyDefault $properties 'Version' $version } 'Ambiguous property default'
 $winuiMissing = Join-Path $root 'winui-missing'; Package $winuiMissing 'Mxui.WinUI'
 Rejects 'missing WinUI publish rules' { Test-PreviewPackageSet $winuiMissing $version @() } 'Missing WinUI publish targets'
-$winuiValid = Join-Path $root 'winui-valid'; Package $winuiValid 'Mxui.WinUI' -Extra 'buildTransitive/Mxui.WinUI.targets'
-$null = Test-PreviewPackageSet $winuiValid $version @('Mxui.WinUI'); $passed++; Write-Host 'PASS WinUI publish rules packaged'
+# WinUI's target rule requires the real ID. Use a pre-inventory version for the
+# structure-only fixture and verify the current version rejects a missing DLL.
+$fixtureVersion = '0.0.0-fixture'
+$winuiValid = Join-Path $root 'winui-valid'
+Package $winuiValid 'Mxui.WinUI' -PackageVersion $fixtureVersion -Extra 'buildTransitive/Mxui.WinUI.targets'
+$null = Test-PreviewPackageSet $winuiValid $fixtureVersion @('Mxui.WinUI')
+$passed++; Write-Host 'PASS WinUI publish rules packaged'
+$winuiEmpty = Join-Path $root 'winui-missing-assembly'
+Package $winuiEmpty 'Mxui.WinUI' -Extra 'buildTransitive/Mxui.WinUI.targets'
+Rejects 'registered package lost its assembly' { Test-PreviewPackageSet $winuiEmpty $version @('Mxui.WinUI') } 'API inventory mismatch'
 function Pdb-Fixture([string]$Feed, [string]$Document, [string]$SourceLinkKey) {
     # Minimal portable PDB: one document plus an optional module-level SourceLink record.
     $metadata = [System.Reflection.Metadata.Ecma335.MetadataBuilder]::new()

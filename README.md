@@ -10,7 +10,7 @@
 
 Mxui is a UI framework for .NET 10 and later. If you know WPF or Avalonia, its markup, bindings, styles and control templates will look familiar.
 
-> **1.0.0-rc.1 is a release candidate.** The public interface is meant to stay as it is until 1.0.0. The HarmonyOS packages are a preview.
+> **1.0.0-rc.2 is a release candidate.** The public interface is meant to stay as it is until 1.0.0. The HarmonyOS packages are a preview.
 
 ## What it offers
 
@@ -26,7 +26,7 @@ Mxui is a UI framework for .NET 10 and later. If you know WPF or Avalonia, its m
 You need the .NET SDK 10.0.4xx or 11.
 
 ```powershell
-dotnet new install MicroSugar.Mxui.Templates::1.0.0-rc.1
+dotnet new install MicroSugar.Mxui.Templates::1.0.0-rc.2
 dotnet new mxui.single -n MyApp
 cd MyApp
 dotnet run

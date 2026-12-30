@@ -21,17 +21,23 @@ public partial class TextBox
         EditingCommands.Backspace, EditingCommands.Delete, EditingCommands.DeletePreviousWord, EditingCommands.DeleteNextWord,
     };
 
+    // AppKit can scroll on Home/End without moving the caret. Execute these aliases
+    // through the selection API, leaving the native Command/Option arrows untouched.
+    private static bool LeaveEditingToPlatform(RoutedCommand command, KeyEventArgs key)
+        => !(KeyboardConventions.Current == KeyboardConvention.Apple && key.Key is Key.Home or Key.End)
+            && TextEditingGestures.IsPlatformGesture(command, key);
+
     private static void OnEditingCanExecute(object? sender, CanExecuteRoutedEventArgs e)
     {
         if (!ReferenceEquals(e.Source, e.Target) || e.Source is not TextBox box) { e.ContinueRouting = true; return; }
-        if (e.Key is { } key && TextEditingGestures.IsPlatformGesture(e.Command, key)) return;
+        if (e.Key is { } key && LeaveEditingToPlatform(e.Command, key)) return;
         e.CanExecute = !box.IsDisposed && !(box.IsReadOnly && ModifyingCommands.Contains(e.Command)) && box.CanPerformEditing(e.Command);
     }
 
     private static void OnEditingExecuted(object? sender, ExecutedRoutedEventArgs e)
     {
         var box = (TextBox)e.Source;
-        if (e.Key is { } key && TextEditingGestures.IsPlatformGesture(e.Command, key)) { key.LeaveToPlatform(); return; }
+        if (e.Key is { } key && LeaveEditingToPlatform(e.Command, key)) { key.LeaveToPlatform(); return; }
         e.Handled = box.PerformEditing(e.Command);
     }
 

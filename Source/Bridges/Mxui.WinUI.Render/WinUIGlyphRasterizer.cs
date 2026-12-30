@@ -18,7 +18,21 @@ public sealed partial class WinUIRenderSurfaceHost
 internal sealed class WinUIGlyphRasterizer : IMultilineDrawingGlyphRasterizer, IDrawingGlyphLayoutValidator, IDrawingGlyphStrokeRasterizer, IDrawingColorGlyphRasterizer, Typography.IFontCoverageSource, IDisposable
 {
     Typography.IFontCoverage Typography.IFontCoverageSource.FontCoverage => WinUIRenderSurfaceHost.DetachedCoverage;
-    private readonly CanvasDevice _device = new();
+    private readonly CanvasDevice _device = new(forceSoftwareRenderer: true);
+    private CanvasRenderTarget? _target;
+    private int _targetWidth, _targetHeight;
+    private CanvasRenderTarget EnsureTarget(int width, int height)
+    {
+        if (_target is not null && width <= _targetWidth && height <= _targetHeight) return _target;
+        var nextWidth = Math.Max(_targetWidth, width);
+        var nextHeight = Math.Max(_targetHeight, height);
+        var next = new CanvasRenderTarget(_device, nextWidth, nextHeight, 96);
+        _target?.Dispose();
+        _target = next;
+        _targetWidth = nextWidth;
+        _targetHeight = nextHeight;
+        return next;
+    }
     private static WinUITextLayout Native(TextLayout layout) => layout as WinUITextLayout ?? throw new ArgumentException("The layout belongs to another text backend.");
     public TextLayout Create(TextLayoutRequest request, object owner, long generation)
     {
@@ -50,7 +64,7 @@ internal sealed class WinUIGlyphRasterizer : IMultilineDrawingGlyphRasterizer, I
         if (!double.IsFinite(w) || !double.IsFinite(h) || w <= 0 || h <= 0 || w > 1024 + 1e-7 || h > 1024 + 1e-7)
             throw new ArgumentOutOfRangeException(nameof(region));
         var width = Math.Min(1024, checked((int)Math.Ceiling(w))); var height = Math.Min(1024, checked((int)Math.Ceiling(h)));
-        using var target = new CanvasRenderTarget(_device, width, height, 96);
+        var target = EnsureTarget(width, height);
         using (var drawing = target.CreateDrawingSession())
         {
             drawing.Clear(Windows.UI.Color.FromArgb(0, 0, 0, 0)); drawing.TextAntialiasing = CanvasTextAntialiasing.Grayscale;
@@ -58,7 +72,7 @@ internal sealed class WinUIGlyphRasterizer : IMultilineDrawingGlyphRasterizer, I
             var ink = foreground ?? new Media.Color(255, 255, 255, 255);
             Native(layout).DrawTo(drawing, _device, owner, generation, Point.Zero, ink, stroke);
         }
-        var bytes = target.GetPixelBytes();
+        var bytes = target.GetPixelBytes(0, 0, width, height);
         for (var i = 0; i < bytes.Length; i += 4)
         {
             if (foreground is null)
@@ -79,5 +93,10 @@ internal sealed class WinUIGlyphRasterizer : IMultilineDrawingGlyphRasterizer, I
     private static byte Unpremultiply(byte channel, int alpha)
         => alpha == 0 ? (byte)0 : (byte)Math.Min(255, (channel * 255 + alpha / 2) / alpha);
 
-    public void Dispose() => _device.Dispose();
+    public void Dispose()
+    {
+        var target = _target; _target = null; _targetWidth = 0; _targetHeight = 0;
+        try { target?.Dispose(); }
+        finally { _device.Dispose(); }
+    }
 }

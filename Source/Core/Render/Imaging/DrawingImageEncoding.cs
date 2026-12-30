@@ -1,3 +1,4 @@
+using System.IO.Compression;
 using System.IO;
 using MicroSugar.Mxui.Media;
 using Color = MicroSugar.Mxui.Media.Color;
@@ -9,6 +10,20 @@ public enum DrawingImageEncoding { Png, Jpeg }
 /// <summary>Encoder options. JPEG composites straight-alpha pixels onto Background before encoding.</summary>
 public sealed class DrawingImageEncodeOptions
 {
+    private CompressionLevel _pngCompression = CompressionLevel.Optimal;
+
+    /// <summary>Lossless PNG compression level. Defaults to Optimal. Ignored for JPEG.</summary>
+    public CompressionLevel PngCompression
+    {
+        get => _pngCompression;
+        set
+        {
+            // SmallestSize (3) exists on modern runtimes but not in the netstandard2.0 reference.
+            if ((uint)value > 3) throw new ArgumentOutOfRangeException(nameof(value));
+            _pngCompression = value;
+        }
+    }
+
     public DrawingImageEncoding Format { get; }
     public int Quality { get; }
     public Color Background { get; }
@@ -36,13 +51,15 @@ public static class DrawingImageEncoder
 
     /// <summary>Write at the stream's current position. Does not flush, close or own the destination.</summary>
     public static void Save(this DrawingImage image, Stream destination, DrawingImageEncodeOptions? options = null)=>Save(image,destination,options,null);
+    /// <summary>Writes to the borrowed stream. PNG uses the built-in lossless writer and ignores
+    /// <paramref name="encoder"/>. Other formats use the supplied or registered encoder.</summary>
     public static void Save(this DrawingImage image, Stream destination, DrawingImageEncodeOptions? options, IDrawingImageEncoder? encoder)
     {
         if (image is null) throw new ArgumentNullException(nameof(image));
         if (destination is null) throw new ArgumentNullException(nameof(destination));
         if (!destination.CanWrite) throw new ArgumentException("Destination must be writable.", nameof(destination));
         options ??= new DrawingImageEncodeOptions();
-        if (options.Format == DrawingImageEncoding.Png) { image.SavePng(destination); return; }
+        if (options.Format == DrawingImageEncoding.Png) { image.SavePng(destination, options.PngCompression); return; }
         (encoder ?? DrawingImageCodecs.GetEncoder()).Save(image, destination, options);
     }
 }

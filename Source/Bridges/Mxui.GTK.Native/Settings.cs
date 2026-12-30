@@ -71,6 +71,7 @@ internal sealed unsafe class Settings : IDisposable
     }
 
     internal int DoubleClickTime => GetInt("gtk-double-click-time");
+    internal int DragDistance => GetInt("gtk-dnd-drag-threshold");
     internal int DoubleClickDistance => GetInt("gtk-double-click-distance");
     internal string? TitlebarDoubleClick => GetString("gtk-titlebar-double-click");
     internal string? FontName => GetString("gtk-font-name");

@@ -20,4 +20,11 @@
     <Compile Include="../../Bridges/Mxui.WinUI/User32Interop.cs" Link="Platform/User32Interop.cs" />
     <Compile Include="../../Bridges/Mxui.WinUI/ShcoreInterop.cs" Link="Platform/ShcoreInterop.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../WindowActivation.WinUI.Tests/WindowActivation.WinUI.Tests.csproj"
+                      ReferenceOutputAssembly="false" OutputItemType="WinUIHost" />
+  </ItemGroup>
+  <Target Name="WriteWinUIHostPath" AfterTargets="Build">
+    <WriteLinesToFile File="$(TargetDir)WinUIHost.path" Lines="@(WinUIHost->'%(RootDir)%(Directory)%(Filename).exe')" Overwrite="true" />
+  </Target>
 </Project>

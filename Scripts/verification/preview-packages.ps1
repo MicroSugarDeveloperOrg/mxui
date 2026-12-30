@@ -18,6 +18,7 @@ function Write-PreviewPublishedPackages([string]$ReleaseDirectory, [string]$Path
         $releases.Add($release.packageVersion, @{
             names = ';' + ($ids -join ';') + ';'
             extensions = Get-PreviewExtensionsVersion $release
+            harmonyVulkan = $release.extensionVersions.'Mxui.HarmonyOS.Render3D.Vulkan'
             versions = $versions
         })
     }
@@ -36,6 +37,9 @@ function Write-PreviewPublishedPackages([string]$ReleaseDirectory, [string]$Path
             $writer.WriteElementString('_MxuiHasPublishedPackageList', 'true')
             $writer.WriteElementString('_MxuiPublishedPackages', $release.Value.names)
             $writer.WriteElementString('_MxuiDefaultExtensionsVersion', $release.Value.extensions)
+            if ($release.Value.harmonyVulkan) {
+                $writer.WriteElementString('_MxuiHarmonyVersion', $release.Value.harmonyVulkan)
+            }
             $writer.WriteEndElement()
             $writer.WriteStartElement('ItemGroup')
             $writer.WriteAttributeString('Condition', $condition)
@@ -56,7 +60,11 @@ function Read-PreviewPackage([string]$Path) {
     try {
         $files = @($archive.Entries.FullName)
         if (@($files | Where-Object { $_ -match '(^|[/\\])\.\.([/\\]|$)|^[\\/]|^[A-Za-z]:' }).Count) { throw "Unsafe package entry: $Path" }
+        $names = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
         foreach ($entry in $archive.Entries) {
+            if (!$names.Add($entry.FullName.Replace('\', '/'))) {
+                throw "Duplicate package entry '$($entry.FullName)' in '$Path'"
+            }
             if ($entry.Name -notlike '*.xml') { continue }
             $stream = $entry.Open()
             try {
@@ -75,6 +83,17 @@ function Read-PreviewPackage([string]$Path) {
         try { $xml = [xml]::new(); $xml.XmlResolver = $null; $xml.LoadXml($reader.ReadToEnd()) } finally { $reader.Dispose() }
         $meta = $xml.SelectSingleNode('/*[local-name()="package"]/*[local-name()="metadata"]')
         function Value([string]$Name) { $node = $meta.SelectSingleNode('*[local-name()="' + $Name + '"]'); if ($node) { $node.InnerText } else { '' } }
+        $readme = Value 'readme'
+        if ($readme) {
+            $entry = $archive.GetEntry($readme)
+            if (!$entry) { throw "Missing packaged README: $Path" }
+            # Disable BOM-based encoding detection so UTF-16 cannot bypass strict UTF-8 decoding.
+            $reader = [IO.StreamReader]::new($entry.Open(), [Text.UTF8Encoding]::new($false, $true), $false)
+            try { $text = $reader.ReadToEnd() }
+            catch [Text.DecoderFallbackException] { throw "Invalid UTF-8 in '$readme' in '$Path'" }
+            finally { $reader.Dispose() }
+            if ($text -match '[\p{Cc}-[\t\r\n]]') { throw "Control character in '$readme' in '$Path'" }
+        }
         $dependencies = @($meta.SelectNodes('*[local-name()="dependencies"]//*[local-name()="dependency"]') | ForEach-Object { @{ id=$_.GetAttribute('id'); version=$_.GetAttribute('version') } })
         function Attribute([string]$Element, [string]$Name) {
             $node = $meta.SelectSingleNode('*[local-name()="' + $Element + '"]')
@@ -85,7 +104,7 @@ function Read-PreviewPackage([string]$Path) {
             projectUrl=(Value 'projectUrl'); tags=(Value 'tags'); releaseNotes=(Value 'releaseNotes')
             repository=(Attribute 'repository' 'url'); repositoryType=(Attribute 'repository' 'type')
             repositoryBranch=(Attribute 'repository' 'branch'); repositoryCommit=(Attribute 'repository' 'commit')
-            license=(Value 'license'); licenseType=(Attribute 'license' 'type'); readme=(Value 'readme')
+            license=(Value 'license'); licenseType=(Attribute 'license' 'type'); readme=$readme
             dependencies=$dependencies; files=$files; path=$Path
             sha256=(Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
         }
@@ -162,7 +181,7 @@ function Get-PreviewReleaseVersions([string]$Version) {
         if ($release.packageVersion -cne $Version) { continue }
         if (++$found -gt 1) { throw "More than one release list for $Version" }
         foreach ($package in $release.packages) { if ($package.version) { $versions[$package.id] = $package.version } }
-        foreach ($id in $release.extensionPackages) { $versions[$id] = Get-PreviewExtensionsVersion $release }
+        foreach ($id in $release.extensionPackages) { $versions[$id] = $release.extensionVersions.$id ?? (Get-PreviewExtensionsVersion $release) }
     }
     return $PreviewReleaseVersions[$Version] = $versions
 }
