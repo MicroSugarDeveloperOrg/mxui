@@ -26,8 +26,14 @@
 - **行内文字的绑定可以使用页面资源里的转换器。** `DrawingRun` 等以前会在运行时抛 `KeyNotFoundException`。
 - **没有资源管理器的 Windows 桌面上，WinUI 的对话框和浮层窗口也能打开**，例如只运行一个程序的专用设备。
 - **表格表头的列宽拖动区域不再是一条粗灰条。** 平时只显示 1 像素细线，鼠标移上去和拖动时显示 2 像素的主题色线，可拖动的宽度不变；`DrawingDataGrid` 和树形表格相同。颜色可以用普通样式改：线的颜色是 `PART_ResizeThumb` 的 `BorderBrush`；`DrawingDataGrid` 的细线用表头的 `AreSeparatorsVisible` 关闭。
+- **三种小号控件的文字不再被裁掉**：按钮样式的单选（`.button.small`）、显示文字的颜色选择和多选框，以前文字的底部会缺一截。小号多选框没有选择时的高度恢复为 24；它的标签和“+1”默认改用 12 号字，自己设了字号的不受影响。
 - **菜单里的分隔线恢复成 1 像素细线**，以前画成一条粗的灰条。
 - **绑定的 `AncestorType` 可以写页面自己的类型**，例如 `{x:Type m:MethodListView}`。以前编译报 MXUI1099，只能写 `DrawingUserControl`。
+
+### 扩展包
+
+- **Linux 的 GNOME X11 桌面上可以授权屏幕了**，`Mxui.Linux.Capture` 的截图、录屏和预览以前在这种桌面上都会失败。它现在也接受普通内存里的画面，能用显卡直接共享时仍然优先用。
+- 在系统的授权窗口里点“取消”，现在返回空，以前会抛 `TaskCanceledException`。
 
 ### `Mxui.Composition`
 
@@ -56,5 +62,5 @@
 
 除上面已修复的，与 [1.0.0-rc.3](release-notes-1.0.0-rc.3.md) 相同。另外：
 
-- **Linux 的 GNOME X11 会话里不能授权屏幕**，`Mxui.Linux.Capture` 的截图、录屏和预览都用不了；它现在只接受显卡直接共享的画面。计划在 1.1.0 解决。
+- **Linux 的截图和录屏只在 GNOME X11 桌面上实测过**，Wayland 还没有实测。4K 录屏约 26 帧/秒。
 - **设了 `Trimming` 的文字不画下划线和 `Run` 的背景色**，文字没有被截断也一样。计划在 1.1.0 解决。

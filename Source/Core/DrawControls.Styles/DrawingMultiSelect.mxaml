@@ -7,13 +7,17 @@
     <Setter Property="Foreground" Value="{DynamicResource antd.text}" /><Setter Property="Background" Value="{DynamicResource antd.fill-tertiary}" />
     <Setter Property="HorizontalAlignment" Value="Left" /><Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="Template"><ControlTemplate>
-      <d:DrawingBorder Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+      <d:DrawingBorder x:Name="PART_Border" Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
         <d:DrawingDockPanel>
           <d:DrawingButton x:Name="PART_CloseButton" d:DrawingDockPanel.Dock="Right" Theme="{x:Null}" Template="{StaticResource AntDesignMultiSelectTokenClose}" Width="12" Height="12" Margin="4,0,0,0" Padding="0" BorderThickness="0" Background="Transparent" Foreground="{TemplateBinding Foreground}" Focusable="False" Cursor="Hand" IsVisible="{TemplateBinding IsClosable}" Command="{Binding CloseAction, RelativeSource={RelativeSource TemplatedParent}}" d:DrawingControlText.AutomationNameKey="Common.Close" />
           <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Foreground="{TemplateBinding Foreground}" VerticalContentAlignment="Center" IsHitTestVisible="False" />
         </d:DrawingDockPanel>
       </d:DrawingBorder>
     </ControlTemplate></Setter>
+    <Style Selector="^.compact"><Setter Property="ClipToBounds" Value="False" /></Style>
+    <Style Selector="^.compact /template/ d|DrawingBorder#PART_Border"><Setter Property="ClipToBounds" Value="False" /></Style>
+    <Style Selector="^.compact /template/ d|DrawingContentPresenter#PART_ContentPresenter"><Setter Property="Margin" Value="0,-3" /><Setter Property="ClipToBounds" Value="False" /></Style>
+    <Style Selector="^.compact /template/ d|DrawingContentPresenter#PART_ContentPresenter d|DrawingTextBlock"><Setter Property="ClipToBounds" Value="False" /></Style>
     <Style Selector="^:disabled"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /></Style>
   </ControlTheme>
   <ControlTheme x:Key="{x:Type d:DrawingMultiSelect}" TargetType="{x:Type d:DrawingMultiSelect}">
@@ -31,8 +35,8 @@
         <a:AntDesignMultiSelectPresenter x:Name="PART_SelectionPresenter" ClipToBounds="False" TokenTheme="{StaticResource AntDesignMultiSelectToken}">
           <d:DrawingTextBox x:Name="PART_EditableTextBox" d:DrawingMultiSelectPresenter.Slot="Editor" Theme="{x:Null}" Template="{StaticResource AntDesignMultiSelectEditor}" IsVisible="{TemplateBinding IsSearchEnabled}" MinWidth="40" Background="Transparent" BorderThickness="0" Padding="0" CornerRadius="0" Foreground="{TemplateBinding Foreground}" CaretBrush="{DynamicResource antd.caret}" SelectionBrush="{DynamicResource antd.selection}" />
           <d:DrawingTextBlock x:Name="PART_Placeholder" d:DrawingMultiSelectPresenter.Slot="Placeholder" Text="{TemplateBinding PlaceholderText}" IsVisible="{Binding IsPlaceholderVisible, RelativeSource={RelativeSource TemplatedParent}}" IsHitTestVisible="False" VerticalAlignment="Center" Trimming="CharacterEllipsis" />
-          <d:DrawingBorder d:DrawingMultiSelectPresenter.Slot="Overflow" Background="{DynamicResource antd.fill-tertiary}" CornerRadius="4" Padding="4,0" VerticalAlignment="Center">
-            <d:DrawingTextBlock Text="{Binding OverflowText, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type d:DrawingMultiSelectPresenter}}}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" />
+          <d:DrawingBorder x:Name="PART_Overflow" d:DrawingMultiSelectPresenter.Slot="Overflow" Background="{DynamicResource antd.fill-tertiary}" CornerRadius="4" Padding="4,0" VerticalAlignment="Center">
+            <d:DrawingTextBlock x:Name="PART_OverflowText" Text="{Binding OverflowText, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type d:DrawingMultiSelectPresenter}}}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" />
           </d:DrawingBorder>
         </a:AntDesignMultiSelectPresenter>
         <d:DrawingButton x:Name="PART_ClearButton" Theme="{x:Null}" Template="{StaticResource AntDesignMultiSelectClear}" Focusable="False" Width="14" Height="14" BorderThickness="0" Padding="0" Background="Transparent" Cursor="Hand" Command="{Binding ClearCommand, RelativeSource={RelativeSource TemplatedParent}}" d:DrawingControlText.AutomationNameKey="Common.Clear" />

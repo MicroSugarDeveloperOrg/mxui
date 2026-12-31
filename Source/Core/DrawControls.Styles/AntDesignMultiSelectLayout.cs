@@ -16,7 +16,8 @@ public sealed class AntDesignMultiSelectLayout : DrawingPanel
     private AntDesignMultiSelectPresenter? _selection;
     private DrawingTextBox? _editor;
     private DrawingButton? _clear, _toggle;
-    private DrawingTextBlock? _placeholder;
+    private DrawingTextBlock? _placeholder, _overflowText;
+    private DrawingBorder? _overflow;
     private bool _dirty = true, _updating, _unloaded;
     private bool _lastFocused, _lastEnabled, _lastHover;
     private static readonly string[] TokenNames = { "surface", "surface-disabled", "text", "text-disabled", "border", "primary", "primary-hover", "error", "warning", "placeholder", "fill-tertiary" };
@@ -52,6 +53,7 @@ public sealed class AntDesignMultiSelectLayout : DrawingPanel
     {
         if (e.PropertyName is nameof(DrawingMultiSelect.Selection) or nameof(DrawingMultiSelect.SelectedItems) or nameof(DrawingMultiSelect.Candidates) or nameof(DrawingMultiSelect.SelectedValues) or nameof(DrawingMultiSelect.SelectionCount)) return;
         if (_updating) return; _dirty = true; Update();
+        if (e.PropertyName is nameof(FontSize)) _selection?.Synchronize();
         if (e.PropertyName is "MultiSelectSize" or nameof(DrawingMultiSelect.Padding) or nameof(FontSize)) InvalidateMeasure();
     }
     private void StateChanged(object? sender, EventArgs e)
@@ -67,12 +69,18 @@ public sealed class AntDesignMultiSelectLayout : DrawingPanel
         if (!_values.Any(entry => ReferenceEquals(entry.Target, target) && ReferenceEquals(entry.Property, property))) _values.Add((target, property));
         target.SetValueFromProvider(property, value, part ? BindableValuePriority.StyleTrigger : BindableValuePriority.ThemeTrigger, _appearance);
     }
+    private void Clear(DrawingElement target, BindableProperty property)
+    {
+        if (!target.IsDisposed) target.ClearValueFromProvider(property, _appearance);
+    }
     private void Update()
     {
         if (!_dirty || _updating || _owner is not { IsDisposed: false } owner || owner.TemplateNameScope is not { } names) return;
         _chrome = names.Find<AntDesignInteractionBorder>("PART_Chrome"); _selection = names.Find<AntDesignMultiSelectPresenter>("PART_SelectionPresenter");
         _editor = names.Find<DrawingTextBox>("PART_EditableTextBox"); _clear = names.Find<DrawingButton>("PART_ClearButton"); _toggle = names.Find<DrawingButton>("PART_DropDownButton");
         _placeholder = names.Find<DrawingTextBlock>("PART_Placeholder");
+        _overflow = names.Find<DrawingBorder>("PART_Overflow");
+        _overflowText = names.Find<DrawingTextBlock>("PART_OverflowText");
         if (_chrome is null || _selection is null || _editor is null || _clear is null || _toggle is null || _placeholder is null) return;
         _updating = true;
         try
@@ -81,6 +89,7 @@ public sealed class AntDesignMultiSelectLayout : DrawingPanel
             var size = MultiSelectAssist.GetSize(owner); var variant = MultiSelectAssist.GetVariant(owner);
             var status = owner.HasValidationErrors ? InputStatus.Error : MultiSelectAssist.GetStatus(owner);
             var h = GetValue(AntDesignSelectMetrics.Height) * AntDesignSelectMetrics.SizeScale(size); var tokenHeight = h - 8;
+            var compact = tokenHeight <= 16d;
             Set(owner, MinHeightProperty, h); Set(owner, FontSizeProperty, AntDesignSelectMetrics.FontSize(this, size));
             Set(owner, DrawingMultiSelect.PaddingProperty, GetValue(AntDesignSelectMetrics.MultiplePadding));
             Set(owner, CornerRadiusProperty, AntDesignSelectMetrics.Corners(this, size, variant));
@@ -99,9 +108,56 @@ public sealed class AntDesignMultiSelectLayout : DrawingPanel
             Set(_chrome, AntDesignInteractionBorder.HaloEnabledProperty, enabled && variant is InputVariant.Outlined or InputVariant.Filled, true);
             Set(_chrome, AntDesignInteractionBorder.HaloBrushProperty, accent, true);
             Set(_selection, AntDesignMultiSelectPresenter.TokenHeightProperty, tokenHeight, true);
-            Set(_editor, HeightProperty, tokenHeight, true); Set(_editor, FontSizeProperty, owner.FontSize, true);
-            Set(_editor, DrawingTextBox.LineHeightProperty, (double?)(size == InputSize.Small ? 16d : 22d), true);
+            Set(_editor, FontSizeProperty, owner.FontSize, true);
             Set(_placeholder, DrawingTextBlock.ForegroundProperty, Token("placeholder"), true);
+            if (compact)
+            {
+                var editorHeight = Math.Max(tokenHeight, h - 2);
+                var bleed = Math.Max(0d, (editorHeight - tokenHeight) / 2d);
+                var bleedMargin = bleed > 0 ? new Thickness(0, -bleed, 0, -bleed) : Thickness.Zero;
+                var compactTagFontSize = !HasExplicitFontSize(owner) ? 12d : owner.FontSize;
+                Set(_editor, HeightProperty, editorHeight, true);
+                Set(_editor, MarginProperty, bleedMargin, true);
+                Set(_editor, DrawingTextBox.LineHeightProperty, (double?)null, true);
+                Set(_placeholder, ClipToBoundsProperty, false, true);
+                Set(_placeholder, FontSizeProperty, owner.FontSize, true);
+                Set(_placeholder, MarginProperty, bleedMargin, true);
+                Set(_placeholder, DrawingTextBlock.LineHeightProperty, (double?)null, true);
+                if (_overflow is not null)
+                {
+                    Set(_overflow, ClipToBoundsProperty, false, true);
+                    Set(_overflow, HeightProperty, tokenHeight, true);
+                }
+                if (_overflowText is not null)
+                {
+                    Set(_overflowText, ClipToBoundsProperty, false, true);
+                    Set(_overflowText, FontSizeProperty, compactTagFontSize, true);
+                    Set(_overflowText, MarginProperty, bleedMargin, true);
+                    Set(_overflowText, DrawingTextBlock.LineHeightProperty, (double?)null, true);
+                }
+            }
+            else
+            {
+                Set(_editor, HeightProperty, tokenHeight, true);
+                Clear(_editor, MarginProperty);
+                Set(_editor, DrawingTextBox.LineHeightProperty, (double?)22d, true);
+                Clear(_placeholder, ClipToBoundsProperty);
+                Clear(_placeholder, FontSizeProperty);
+                Clear(_placeholder, MarginProperty);
+                Clear(_placeholder, DrawingTextBlock.LineHeightProperty);
+                if (_overflow is not null)
+                {
+                    Clear(_overflow, ClipToBoundsProperty);
+                    Clear(_overflow, HeightProperty);
+                }
+                if (_overflowText is not null)
+                {
+                    Clear(_overflowText, ClipToBoundsProperty);
+                    Clear(_overflowText, FontSizeProperty);
+                    Clear(_overflowText, MarginProperty);
+                    Clear(_overflowText, DrawingTextBlock.LineHeightProperty);
+                }
+            }
             Set(_clear, DrawingContentControl.ForegroundProperty, Token("placeholder"), true);
             Set(_toggle, DrawingContentControl.ForegroundProperty, Token(enabled ? "placeholder" : "text-disabled"), true);
             Set(_clear, IsVisibleProperty, MultiSelectAssist.GetAllowClear(owner) && owner.CanClear && (hover || focused), true);
@@ -110,6 +166,8 @@ public sealed class AntDesignMultiSelectLayout : DrawingPanel
         }
         finally { _updating = false; }
     }
+    internal static bool HasExplicitFontSize(DrawingElement element)
+        => element.GetValueSource(FontSizeProperty) is ValueSource.Local or ValueSource.Binding or ValueSource.Style or ValueSource.StyleTrigger or ValueSource.Template or ValueSource.Animation;
     protected override void OnBindablePropertyValueChanged(BindableProperty property, object? oldValue, object? newValue)
     { base.OnBindablePropertyValueChanged(property, oldValue, newValue); if (Tokens.Contains(property) || AntDesignSelectMetrics.Contains(property)) { _dirty = true; Update(); } }
     protected override Size MeasureOverride(Size constraint)

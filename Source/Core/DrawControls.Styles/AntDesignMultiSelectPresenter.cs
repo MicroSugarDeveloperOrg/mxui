@@ -16,8 +16,14 @@ public sealed class AntDesignMultiSelectPresenter : DrawingMultiSelectPresenter
     {
         if (TokenTheme is { } theme) tag.SetValueFromProvider(DrawingControl.ThemeProperty, theme, BindableValuePriority.ThemeTrigger, _appearance);
         else tag.ClearValueFromProvider(DrawingControl.ThemeProperty, _appearance);
+        var compact = TokenHeight <= 16d;
+        if (compact) { if (!tag.StyleClasses.Contains("compact")) tag.StyleClasses.Add("compact"); }
+        else tag.StyleClasses.Remove("compact");
+        var scope = Context?.Scope as DrawingElement;
+        var tagFontSize = compact && (scope is null || !AntDesignMultiSelectLayout.HasExplicitFontSize(scope)) ? 12d : scope?.FontSize ?? 14d;
         tag.SetValueFromProvider(HeightProperty, TokenHeight, BindableValuePriority.ThemeTrigger, _appearance);
-        tag.SetValueFromProvider(FontSizeProperty, (Context?.Scope as DrawingElement)?.FontSize ?? 14d, BindableValuePriority.ThemeTrigger, _appearance);
+        tag.SetValueFromProvider(FontSizeProperty, tagFontSize, BindableValuePriority.ThemeTrigger, _appearance);
+        tag.ClearValueFromProvider(DrawingTextElement.LineHeightProperty, _appearance);
         tag.SetValueFromProvider(DrawingContentControl.PaddingProperty, new Thickness(4, 0), BindableValuePriority.ThemeTrigger, _appearance);
         tag.SetValueFromProvider(BorderThicknessProperty, Thickness.Zero, BindableValuePriority.ThemeTrigger, _appearance);
     }

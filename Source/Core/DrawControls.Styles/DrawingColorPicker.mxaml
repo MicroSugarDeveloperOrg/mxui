@@ -1,6 +1,6 @@
 <ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <ControlTemplate x:Key="AntDesignColorTrigger" TargetType="{x:Type d:DrawingButton}">
-    <d:DrawingContentPresenter Content="{TemplateBinding Content}" Padding="4" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" />
+    <d:DrawingContentPresenter Content="{TemplateBinding Content}" Padding="{TemplateBinding Padding}" VerticalContentAlignment="Stretch" HorizontalContentAlignment="Center" />
   </ControlTemplate>
   <ControlTheme x:Key="{x:Type d:DrawingColorPicker}" TargetType="{x:Type d:DrawingColorPicker}">
     <Setter Property="Template"><ControlTemplate>
@@ -15,11 +15,11 @@
         </a:AntDesignInteractionBorder>
         <d:DrawingButton x:Name="PART_DropDownButton" d:DrawingControlText.AutomationNameKey="Color.Select" IsEnabled="{TemplateBinding CanOpenDropDown}"
             Height="{TemplateBinding Height}" MinHeight="{TemplateBinding MinHeight}" VerticalAlignment="Center"
-            HorizontalAlignment="Stretch" Padding="4" BorderThickness="0" Background="Transparent" Foreground="{TemplateBinding Foreground}" Template="{StaticResource AntDesignColorTrigger}">
+            HorizontalAlignment="Stretch" Padding="4,1" BorderThickness="0" Background="Transparent" Foreground="{TemplateBinding Foreground}" Template="{StaticResource AntDesignColorTrigger}">
           <d:DrawingButton.Content>
             <d:DrawingGrid ColumnDefinitions="Auto">
-              <d:DrawingStack x:Name="PART_DefaultContent" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                <a:AntDesignColorSwatch x:Name="PART_ColorSwatch" Fill="{TemplateBinding PreviewBrush}" IsCleared="{TemplateBinding IsCleared}" />
+              <d:DrawingStack x:Name="PART_DefaultContent" Orientation="Horizontal" Spacing="8" VerticalAlignment="Stretch">
+                <a:AntDesignColorSwatch x:Name="PART_ColorSwatch" VerticalAlignment="Center" Fill="{TemplateBinding PreviewBrush}" IsCleared="{TemplateBinding IsCleared}" />
                 <d:DrawingContentPresenter x:Name="PART_Description" Content="{TemplateBinding Text}" Foreground="{TemplateBinding Foreground}" VerticalContentAlignment="Center" />
               </d:DrawingStack>
               <d:DrawingContentPresenter x:Name="PART_CustomContent" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
