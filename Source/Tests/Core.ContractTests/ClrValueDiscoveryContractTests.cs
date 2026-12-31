@@ -511,6 +511,21 @@ public class ClrValueDiscoveryContractTests
     }
     private const string Composite = "brush(rgba(22,119,255,0.5)), thickness(1,2,3,4), grid-length(2*), corner-radius(4,8), font-family(embedded(\"body\"), \"Example Sans\", system), font-weight(bold), font-style(italic), image-source(asset(\"badge, (v1).png\"))";
     [TestMethod]
+    public void ZeroStarCompositeParameterCompilesInXamlAndCss()
+    {
+        using var inputs = new Inputs();
+        var literal = Composite.Replace("grid-length(2*)", "grid-length(0*)", StringComparison.Ordinal);
+        var xaml = BuiltInCompilerMetadataContractTests.Compile($"<Meter xmlns='using:Example' Appearance='{literal}'/>", discoveryContext: inputs.Context);
+        var css = BuiltInCompilerMetadataContractTests.Compile($"Meter {{ appearance: appearance({literal}); }}", extension: ".mxcss", discoveryContext: inputs.Context);
+        foreach (var result in new[] { xaml, css })
+        {
+            Assert.AreEqual(0, result.Code, result.Errors);
+            StringAssert.Contains(result.Generated, "GridLength.Star(0d)");
+            inputs.AssertCompiles(result.Generated);
+        }
+    }
+
+    [TestMethod]
     [DataRow(false)]
     [DataRow(true)]
     public void SharedCompositeArgumentsCompileFromSourceAndReferences(bool referenceLibrary)
@@ -579,7 +594,6 @@ public class ClrValueDiscoveryContractTests
     [DataRow("thickness(1,2,3,4)", "thickness(1,2,3)")]
     [DataRow("thickness(1,2,3,4)", "thickness(NaN)")]
     [DataRow("thickness(1,2,3,4)", "null")]
-    [DataRow("grid-length(2*)", "grid-length(0*)")]
     [DataRow("grid-length(2*)", "grid-length(-1)")]
     [DataRow("grid-length(2*)", "grid-length(1e999)")]
     [DataRow("corner-radius(4,8)", "corner-radius(Infinity)")]

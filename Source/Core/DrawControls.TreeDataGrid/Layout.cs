@@ -97,7 +97,7 @@ internal sealed class TreeGridColumnLayout
             var column = snapshot[i];
             if (!column.IsVisible)
                 continue;
-            if (column.Width.IsStar)
+            if (column.Width is { IsStar: true, Value: > 0 })
                 weight += column.Width.Value;
             else
             {
@@ -111,7 +111,7 @@ internal sealed class TreeGridColumnLayout
         for (var i = 0; i < snapshot.Length; i++)
         {
             var column = snapshot[i];
-            if (column.IsVisible && column.Width.IsStar)
+            if (column.IsVisible && column.Width is { IsStar: true, Value: > 0 })
                 widths[i] = Clamp(column, weight > 0 ? remaining * column.Width.Value / weight : 0);
             offsets[i] = x;
             x += widths[i];

@@ -102,7 +102,12 @@ public class DrawingStepsItem : DrawingContentControl, IDrawingPointerInputOwner
         SetIfChanged(TitleKey, state.Info.Title); SetIfChanged(DescriptionKey, state.Info.Description); SetIfChanged(SubTitleKey, state.Info.SubTitle);
         SetIfChanged(IconKey, state.Info.Icon); SetIfChanged(IconTemplateKey, owner.IconTemplate);
         SetIfChanged(StatusKey, state.Status); SetIfChanged(ConnectorStatusKey, state.ConnectorStatus); SetIfChanged(IsCurrentKey, state.IsCurrent);
-        SetIfChanged(CanNavigateKey, state.CanNavigate); SetIfChanged(IsLastKey, state.IsLast); SetIfChanged(IsStepEnabledKey, state.Info.IsEnabled);
+        SetIfChanged(CanNavigateKey, state.CanNavigate); SetIfChanged(IsLastKey, state.IsLast);
+        if (IsStepEnabled != state.Info.IsEnabled)
+        {
+            SetValue(IsStepEnabledKey, state.Info.IsEnabled);
+            NotifyDescendantInputStateChanged();
+        }
         SetIfChanged(SizeKey, owner.Size); SetIfChanged(TypeKey, owner.Type); SetIfChanged(VariantKey, owner.Variant);
         SetIfChanged(HasCustomContentKey, template is not null); SetIfChanged(HasIconKey, state.Info.Icon is not null);
         SetIfChanged(HasDescriptionKey, !string.IsNullOrEmpty(state.Info.Description)); SetIfChanged(HasSubTitleKey, !string.IsNullOrEmpty(state.Info.SubTitle));

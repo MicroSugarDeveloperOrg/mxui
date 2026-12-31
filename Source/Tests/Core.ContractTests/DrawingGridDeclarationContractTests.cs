@@ -119,8 +119,19 @@ public class DrawingGridDeclarationContractTests
     }
 
     [TestMethod]
+    public void ZeroStarCompilesInBothForms()
+    {
+        var result = BuiltInCompilerMetadataContractTests.Compile("""
+            <DrawingGrid xmlns="urn:mxui:drawing" ColumnDefinitions="*,0*">
+              <DrawingGrid.RowDefinitions><RowDefinition Height="0*"/></DrawingGrid.RowDefinitions>
+            </DrawingGrid>
+            """);
+        Assert.AreEqual(0, result.Code, result.Errors);
+        StringAssert.Contains(result.Generated, "GridLength.Star(0d)");
+    }
+
+    [TestMethod]
     [DataRow("-1")]
-    [DataRow("0*")]
     [DataRow("-2*")]
     [DataRow("NaN")]
     [DataRow("Infinity")]

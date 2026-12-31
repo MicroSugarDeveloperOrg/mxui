@@ -285,6 +285,45 @@ internal static class DrawingXamlInlineThemeCompiler
         return modes;
     }
 
+    internal sealed record InlineControlTemplate(string Factory);
+
+    internal static void PrepareControlProperties(XDocument document, string ns, string className,
+        IReadOnlyDictionary<string, DrawingXamlObjectSymbol> objects, Action<XElement, string> compile)
+    {
+        var index = 0;
+        // Compile property templates with the same factory as keyed resources, without
+        // leaking a synthetic resource key into the owner's lookup scope.
+        foreach (var section in document.Descendants().Where(e => e.Name.LocalName.EndsWith(".Template", StringComparison.Ordinal)
+            && e.Elements().Any(child => child.Name.LocalName == "ControlTemplate")).ToArray())
+        {
+            if (section.Ancestors().Any(a => a != document.Root && a.Name.LocalName is ("ControlTheme" or "ControlTemplate"))) continue;
+            if (section.Parent is not { } owner || section.Name != owner.Name.Namespace + (owner.Name.LocalName + ".Template") ||
+                !DrawingXamlObjectCompiler.TryResolveObject(owner.Name, objects, out var control) ||
+                !control.Properties.Contains("Template") || section.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
+                section.Elements().Count() != 1)
+                throw new FormatException("Expected one ControlTemplate on a templated control.");
+            DrawingXamlStyleCompiler.RequireWhitespaceOnly(section);
+            var entry = section.Elements().Single();
+            if (entry.Attribute(Xaml + "Key") is not null)
+                throw new FormatException("An inline ControlTemplate cannot declare x:Key.");
+            var template = CopyWithNamespaces(entry);
+            if (template.Attribute("TargetType") is not { } target)
+            {
+                var prefix = owner.GetPrefixOfNamespace(owner.Name.Namespace);
+                template.SetAttributeValue("TargetType", string.IsNullOrEmpty(prefix) ? owner.Name.LocalName : prefix + ":" + owner.Name.LocalName);
+            }
+            else if (!DrawingXamlTemplateCompiler.TryResolveTarget(template, target.Value, objects, out var declared) ||
+                declared.TypeName != control.TypeName && control.AssignableTypes?.Contains(declared.TypeName) != true)
+                throw new FormatException("Incompatible ControlTemplate.TargetType: " + target.Value);
+            var name = className + "_InlineTemplate" + index++;
+            template.Attribute("xmlns")?.Remove();
+            template.Name = XName.Get("ControlTemplate", DrawingXamlTemplateCompiler.XmlNamespace);
+            compile(template, name);
+            section.RemoveNodes();
+            section.AddAnnotation(new InlineControlTemplate("global::" + ns + "." + name + ".Create"));
+        }
+    }
+
     internal static IReadOnlyDictionary<string, DrawingXamlFactoryResourceSymbol> PrepareObjectResources(
         XDocument document, string ns, string className,
         IReadOnlyDictionary<string, DrawingXamlObjectSymbol> objects,
@@ -357,6 +396,19 @@ internal static class DrawingXamlInlineThemeCompiler
                 dictionary.ReplaceWith(dictionary.Elements().Select(CopyWithNamespaces).ToArray());
             }
         }
+        PrepareControlProperties(document, ns, className, objects, CompileTemplate);
+
+        void CompileTemplate(XElement template, string name)
+        {
+            template.Attribute("xmlns")?.Remove();
+            template.Attribute(Xaml + "Key")?.Remove();
+            template.Name = XName.Get("ControlTemplate", DrawingXamlTemplateCompiler.XmlNamespace);
+            if (template.Attribute("TargetType") is { } target) target.Value = TypeToken(target.Value);
+            var bindings = DrawingXamlStyleCompiler.CurrentBindings;
+            Append(DrawingXamlTemplateCompiler.Compile(template.ToString(), ns, name, objects, properties,
+                bindings?.Attached, bindings?.Sources, bindings?.Converters, staticMembers: members));
+        }
+
         foreach (var entry in document.Descendants().Where(e => e.Name.LocalName is "ControlTheme" or "ControlTemplate").ToArray())
         {
             if (entry.Ancestors().Any(a => a.Name.LocalName is "ControlTheme" or "ControlTemplate")) continue;
@@ -380,13 +432,7 @@ internal static class DrawingXamlInlineThemeCompiler
             }
             else
             {
-                var template = CopyWithNamespaces(entry);
-                template.Attribute("xmlns")?.Remove(); template.Attribute(Xaml + "Key")!.Remove();
-                template.Name = XName.Get("ControlTemplate", DrawingXamlTemplateCompiler.XmlNamespace);
-                if (template.Attribute("TargetType") is { } target) target.Value = TypeToken(target.Value);
-                var bindings = DrawingXamlStyleCompiler.CurrentBindings;
-                Append(DrawingXamlTemplateCompiler.Compile(template.ToString(), ns, name, objects, properties,
-                    bindings?.Attached, bindings?.Sources, bindings?.Converters, staticMembers: members));
+                CompileTemplate(CopyWithNamespaces(entry), name);
             }
             factories.Add(name, new(isTheme ? "global::MicroSugar.Mxui.DrawControls.DrawingControlTheme" : "global::MicroSugar.Mxui.DrawControls.IDrawingTemplate",
                 "global::" + ns + "." + name + ".Create", RequiresResourceScope: isTheme));

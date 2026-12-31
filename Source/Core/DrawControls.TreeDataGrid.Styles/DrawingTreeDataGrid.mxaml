@@ -133,6 +133,25 @@
       </ControlTemplate>
     </Setter>
   </ControlTheme>
+  <ControlTheme x:Key="AntDesignTreeDataGridResizeThumbTheme" TargetType="{x:Type d:DrawingThumb}">
+    <Setter Property="Width" Value="5" />
+    <Setter Property="Height" Value="Auto" />
+    <Setter Property="Cursor" Value="SizeLeftRight" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource antd.primary}" />
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingGrid>
+        <d:DrawingBorder Background="{TemplateBinding Background}" IsHitTestVisible="False" />
+        <d:DrawingBorder HorizontalAlignment="Right" Width="1" Margin="0,8" Background="{DynamicResource antd.border}" IsHitTestVisible="False" />
+        <d:DrawingBorder x:Name="PART_Line" HorizontalAlignment="Right" Width="2" Background="{TemplateBinding BorderBrush}" Opacity="0" IsHitTestVisible="False" />
+        <d:DrawingFocusAdorner x:Name="PART_FocusAdorner" Opacity="0" IsInset="True" Offset="1" BorderThickness="1" BorderBrush="{DynamicResource antd.focus}" />
+      </d:DrawingGrid>
+    </ControlTemplate></Setter>
+    <Style Selector="^:pointerover /template/ d|DrawingBorder#PART_Line"><Setter Property="Opacity" Value="1" /></Style>
+    <Style Selector="^:dragging /template/ d|DrawingBorder#PART_Line"><Setter Property="Opacity" Value="1" /></Style>
+    <Style Selector="^:focus-visible /template/ d|DrawingFocusAdorner#PART_FocusAdorner"><Setter Property="Opacity" Value="1" /></Style>
+  </ControlTheme>
   <ControlTheme x:Key="{x:Type d:DrawingTreeDataGridColumnHeader}" TargetType="{x:Type d:DrawingTreeDataGridColumnHeader}">
     <Setter Property="Background" Value="{DynamicResource antd.surface-disabled}"/>
     <Setter Property="Foreground" Value="{DynamicResource antd.text}"/>
@@ -144,7 +163,7 @@
           <d:DrawingGrid ColumnDefinitions="*,Auto,Auto">
             <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Padding="{TemplateBinding Padding}" Foreground="{TemplateBinding Foreground}"/>
             <d:DrawingTextBlock x:Name="PART_SortGlyph" DrawingGrid.Column="1" VerticalAlignment="Center"/>
-            <d:DrawingThumb x:Name="PART_ResizeThumb" DrawingGrid.Column="2" Width="5" Cursor="SizeLeftRight" IsVisible="False"/>
+            <d:DrawingThumb x:Name="PART_ResizeThumb" DrawingGrid.Column="2" Theme="{StaticResource AntDesignTreeDataGridResizeThumbTheme}" IsVisible="False" />
           </d:DrawingGrid>
         </d:DrawingBorder>
       </ControlTemplate>

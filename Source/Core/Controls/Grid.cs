@@ -448,7 +448,7 @@ public class Grid : Panel, IGrid, IAttachedPropertyWatcher
         for (int c = 0; c < n; c++)
         {
             var col = _colDefs[c];
-            if (col.Width.IsAbsolute)
+            if (col.Width.IsAbsolute || (!double.IsInfinity(available) && col.Width is { IsStar: true, Value: 0 }))
             {
                 widths[c] = Clamp(col.Width.Value, col.MinWidth, col.MaxWidth);
                 fixedTotal += widths[c];
@@ -512,7 +512,7 @@ public class Grid : Panel, IGrid, IAttachedPropertyWatcher
         for (int r = 0; r < n; r++)
         {
             var row = _rowDefs[r];
-            if (row.Height.IsAbsolute)
+            if (row.Height.IsAbsolute || (!double.IsInfinity(available) && row.Height is { IsStar: true, Value: 0 }))
             {
                 heights[r] = Clamp(row.Height.Value, row.MinHeight, row.MaxHeight);
                 fixedTotal += heights[r];

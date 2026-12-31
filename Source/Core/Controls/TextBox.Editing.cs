@@ -44,6 +44,7 @@ public partial class TextBox
     {
         if (text is null) throw new ArgumentNullException(nameof(text));
         if (IsReadOnly || IsDisposed) return false;
+        if (!IsPassword) text = Input.TextCasing.Convert(text, CharacterCasing);
         return Edit(new TextBoxEditRequest(TextBoxEditOperation.ReplaceSelection, text: text)).Handled;
     }
 

@@ -1,3 +1,5 @@
+using MicroSugar.Mxui.DrawControls.Styles;
+using MicroSugar.Mxui.DrawControls.TreeDataGrid.Styles;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using MicroSugar.Mxui.DrawControls;
@@ -29,7 +31,7 @@ public sealed class TreeDataGridMarkupTests
         Directory.CreateDirectory(root);
         try
         {
-            references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator).Concat(new[] { typeof(DrawingTreeDataGrid).Assembly.Location, typeof(DrawingPanel).Assembly.Location, typeof(MicroSugar.Mxui.BindableObject).Assembly.Location }).Distinct().ToArray();
+            references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator).Concat(new[] { typeof(Markups.MarkupValueFactory).Assembly.Location, typeof(DrawingTreeDataGrid).Assembly.Location, typeof(DrawingPanel).Assembly.Location, typeof(MicroSugar.Mxui.BindableObject).Assembly.Location }).Distinct().ToArray();
             var model = Path.Combine(root, "Model.cs");
             File.WriteAllText(model, Models);
             var context = Path.Combine(root, "types.txt");
@@ -179,5 +181,94 @@ public sealed class TreeDataGridMarkupTests
         Assert.AreEqual("Name", text.Content);
         grid.Columns[0].Header = "Updated";
         Assert.AreEqual("Updated", text.Content);
+    }
+
+    [TestMethod]
+    public void BoundTreeFormatUpdatesRealizedCell()
+    {
+        TestAppContext.EnsureInitialized();
+        var assembly = Compile("""
+            <DrawingTreeDataGrid xmlns="http://www.microsugar.com/mxui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:m="using:TreeMarkup" xmlns:k="using:MicroSugar.Mxui.Markups" x:DataType="m:Model" ItemsSource="{Binding Items}">
+              <DrawingTreeDataGrid.Resources><x:String x:Key="fmt">A {0}</x:String></DrawingTreeDataGrid.Resources>
+              <DrawingTreeDataGridTextColumn Binding="{Binding Name,StringFormat={k:Resource fmt, IsDynamic=True}}"/>
+            </DrawingTreeDataGrid>
+            """);
+        using var grid = (DrawingTreeDataGrid)assembly.GetType("Example.Generated")!.GetMethod("Create")!.Invoke(null, null)!;
+        grid.DataContext = Activator.CreateInstance(assembly.GetType("TreeMarkup.Model")!);
+        Assert.AreEqual("A {0}", ((DrawingTreeDataGridTextColumn)grid.Columns[0]).StringFormat);
+        using var scene = new DrawingScene { AnimationsEnabled = false };
+        scene.Styles.Add(new AntDesignTheme());
+        scene.Styles.Add(new AntDesignTreeDataGridTheme());
+        scene.Content = grid;
+        scene.Measure(960, 640);
+        scene.Arrange(new Rect(0, 0, 960, 640));
+        scene.OnLoaded();
+        string Text()
+        {
+            scene.UpdateLayout();
+            var row = grid.RowsPresenter!.GetRealizedElements().Cast<DrawingTreeDataGridRow>().First();
+            return ((DrawingTreeDataGridTextCell)row.TryGetCell(0)!).Value;
+        }
+        Assert.AreEqual("A row", Text());
+        grid.Resources["fmt"] = "B {0}";
+        Assert.AreEqual("B row", Text());
+    }
+
+    [TestMethod]
+    [DataRow("""<DrawingTextBlock Text="{Binding Text, Source={x:Reference Chips}}"/>""")]
+    [DataRow("""<DrawingTextBlock><DrawingTextBlock.Text><Binding Path="Text" Source="{x:Reference Chips}"/></DrawingTextBlock.Text></DrawingTextBlock>""")]
+    [DataRow("""<DrawingTextBlock><DrawingTextBlock.Text><MultiBinding><Binding Path="Text" Source="{x:Reference Chips}"/></MultiBinding></DrawingTextBlock.Text></DrawingTextBlock>""")]
+
+    [DataRow("""<DrawingTreeDataGrid><DrawingTreeDataGridTextColumn Header="{Binding Text, Source={x:Reference Chips}}"/></DrawingTreeDataGrid>""")]
+    [DataRow("template")]
+    public void ReferenceMatchesForwardElementName(string body)
+    {
+        const string target = "<DrawingTextBlock x:Name='Chips' Text='label'/>";
+        var page = body == "template"
+            ? "<DrawingButton><DrawingButton.Template><ControlTemplate><DrawingStack><DrawingTextBlock Text='{Binding Text, Source={x:Reference Chips}}'/>" + target +
+                "</DrawingStack></ControlTemplate></DrawingButton.Template></DrawingButton>"
+            : body + target;
+        var xml = "<DrawingStack xmlns='http://www.microsugar.com/mxui' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml'>" + page + "</DrawingStack>";
+        var direct = CompileMarkup(xml.Replace("Source={x:Reference Chips}", "ElementName=Chips")
+            .Replace("Source=\"{x:Reference Chips}\"", "ElementName=\"Chips\""), out _);
+        Assert.AreEqual(0, direct.Code, direct.Errors);
+        var reference = CompileMarkup(xml, out var references);
+        Assert.AreEqual(0, reference.Code, reference.Errors);
+        // Temporary input path, hash and character offsets differ between the two documents.
+        static string[] Operations(string generated) => generated.Split('\n')
+            .Where(line => !line.Contains("Input.mxaml", StringComparison.Ordinal)).ToArray();
+        CollectionAssert.AreEqual(Operations(direct.Generated), Operations(reference.Generated));
+        var compilation = CSharpCompilation.Create("ForwardReference",
+            [CSharpSyntaxTree.ParseText(Models), CSharpSyntaxTree.ParseText(reference.Generated)],
+            references.Select(path => MetadataReference.CreateFromFile(path)),
+            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+        var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
+        Assert.AreEqual(0, errors.Length, string.Join("\n", errors.Select(error => error.ToString())));
+    }
+
+    [TestMethod]
+    public void ReferenceInDataGridColumn() => ReferenceMatchesForwardElementName("""
+        <DrawingDataGrid><DrawingDataGrid.Columns>
+          <DrawingDataGridTextColumn Header="{Binding Text, Source={x:Reference Chips}}"/>
+        </DrawingDataGrid.Columns></DrawingDataGrid>
+        """);
+
+    [TestMethod]
+    public void ReferenceDiagnosticsUseTheElementNameScope()
+    {
+        static string Error(string options)
+        {
+            var result = CompileMarkup("<DrawingTextBlock xmlns='http://www.microsugar.com/mxui' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' Text='{Binding Text, " + options + "}'/>", out _);
+            Assert.AreNotEqual(0, result.Code);
+            return result.Errors.Split("error ").Last().Trim();
+        }
+        const string reference = "Source={x:Reference Chips}";
+        Assert.AreEqual(Error("ElementName=Chips"), Error(reference));
+        foreach (var other in new[] { "ElementName=Chips", "RelativeSource={RelativeSource Self}", "Source={StaticResource vm}" })
+        {
+            Error(reference + "," + other);
+            Error(other + "," + reference);
+        }
     }
 }

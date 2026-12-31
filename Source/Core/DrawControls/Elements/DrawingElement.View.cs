@@ -410,6 +410,18 @@ public abstract partial class DrawingElement
     public void UpdateLayout()
     {
         if (_updatingLayout || IsDisposed || !IsVisible) return;
+        // Layout can run before painting, including from hit tests and frame callbacks.
+        // Only mark failures that actually escape layout, not the entire caller.
+        try { UpdateLayoutCore(); }
+        catch (Exception error)
+        {
+            RenderSurfaceController.MarkContentError(error);
+            throw;
+        }
+    }
+
+    private void UpdateLayoutCore()
+    {
         ResolveDeferredMeasure();
         if (!_layoutSubtreeDirty) return;
         using var layoutBatch = this is DrawingScene scene ? scene.EnterLayoutBatch() : null;

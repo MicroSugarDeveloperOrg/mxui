@@ -37,7 +37,10 @@ if ($PublishedSdkTestDirectory) {
         @('1.0.0-rc.2','1.0.0-rc.2','0.1.0-preview.10'),
         @('1.0.0-rc.3','','0.1.0-preview.11'),
         @('1.0.0-rc.3','1.0.0-rc.3','0.1.0-preview.11'),
-        @('1.0.0-rc.3','1.0.0-rc.4','1.0.0-rc.4'))) {
+        @('1.0.0-rc.3','1.0.0-rc.4','1.0.0-rc.4'),
+        @('1.0.0-rc.4','','0.1.0-preview.12'),
+        @('1.0.0-rc.4','1.0.0-rc.4','0.1.0-preview.12'),
+        @('1.0.0-rc.4','1.0.0-rc.5','1.0.0-rc.5'))) {
         $options = @("-p:MxuiVersion=$($case[0])",'-p:MxuiPlatform=HarmonyOS','-p:MxuiRenderMode=NativeGpu','-p:MxuiEnableVulkan=true')
         if ($case[1]) { $options += "-p:MxuiExtensionsVersion=$($case[1])" }
         $raw = & dotnet msbuild $consumer -nologo @options -getItem:PackageReference 2>&1

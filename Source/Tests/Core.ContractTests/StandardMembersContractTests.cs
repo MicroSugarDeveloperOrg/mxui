@@ -52,8 +52,10 @@ public sealed class StandardMembersContractTests
         var header = new DrawingDataGridColumnHeader { Content = "Name" };
         scene.Children.Add(header); header.Arrange(new Rect(0, 0, 120, 32)); header.UpdateLayout();
         var separator = DrawingTemplatedControl.EnumerateGeneratedTree(header).OfType<DrawingBorder>().Single(border => border.Width == 1);
-        Assert.IsFalse(separator.IsVisible, "Separators are off by default.");
+        Assert.IsTrue(separator.IsVisible, "Separators are on by default.");
         Assert.IsNotNull(header.SeparatorBrush, "The theme supplies the separator brush.");
+        header.AreSeparatorsVisible = false;
+        Assert.IsFalse(separator.IsVisible);
         header.AreSeparatorsVisible = true;
         Assert.IsTrue(separator.IsVisible);
         var clicks = 0; header.LeftClick += (_, _) => clicks++;

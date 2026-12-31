@@ -16,6 +16,34 @@ public partial class TextBoxHandler
 {
     private (int Start, int Length, bool? AtStart) _reportedSelection;
 
+    private CharacterCasing _casing;
+    private (int Start, int Length) _replacement;
+
+    private static void MapCasing(IViewHandler<ITextBox, PlatformView<Field>> handler, ITextBox view)
+    {
+        if (handler is TextBoxHandler owner)
+            owner._casing = (view as ITextInputCasing)?.CharacterCasing ?? CharacterCasing.Normal;
+    }
+
+    // Preserve the actual marked range, even when the IME commits the same text.
+    // Only the value reported to the model is cased while the IME owns the range.
+    private string ProjectMarkedText(string text, int start, int length)
+    {
+        if (start < 0 || length <= 0 || start > text.Length - length) return text;
+        _replacement = (start, length);
+        return text[..start] + TextCasing.Convert(text.Substring(start, length), _casing) + text[(start + length)..];
+    }
+
+    // Anchor the suffix at the caret so inserting "a" before an existing "a" leaves the latter intact.
+    private (int Start, string Value)? ConvertedEdit(Editor editor, ITextBox view, string text)
+    {
+        var old = view.Text ?? string.Empty;
+        var selection = _replacement;
+        _replacement = default;
+        if (UndoHistory(editor) is { IsUndoing: true } or { IsRedoing: true }) return null;
+        return TextCasing.ConvertedEdit(old, text, selection, ReadSelection(editor)?.Start ?? text.Length, _casing);
+    }
+
     private static string LimitInsertion(string text, int room)
     {
         if (room >= text.Length) return text;
@@ -27,6 +55,20 @@ public partial class TextBoxHandler
     {
         if (ReadSelection(editor) is not { } current || current == _reportedSelection) return;
         _reportedSelection = current;
+        if (_casing != CharacterCasing.Normal && VirtualView is { IsPassword: false } view)
+        {
+#if IOS
+            var native = editor.Text;
+#else
+            var native = editor.Value;
+#endif
+#if IOS
+            bool composing = editor.MarkedTextRange is not null;
+#else
+            bool composing = editor.HasMarkedText;
+#endif
+            if (!composing && native == view.Text) _replacement = (current.Start, current.Length);
+        }
         VirtualView?.OnSelectionChanged();
     }
 

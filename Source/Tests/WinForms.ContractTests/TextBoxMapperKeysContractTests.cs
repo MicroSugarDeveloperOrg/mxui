@@ -27,6 +27,7 @@ public class TextBoxMapperKeysContractTests
     static readonly string[] ExpectedKeys =
     [
         nameof(ITextBox.Text),
+        nameof(MicroSugar.Mxui.Input.ITextInputCasing.CharacterCasing),
         nameof(ITextBox.Placeholder),
         nameof(ITextBox.IsReadOnly),
         nameof(ITextBox.IsPassword),

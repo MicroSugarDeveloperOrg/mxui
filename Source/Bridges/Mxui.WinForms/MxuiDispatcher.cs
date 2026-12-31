@@ -111,13 +111,22 @@ public sealed class MxuiDispatcher : MxuiDispatcherBase, IApplicationInitializat
             Application.DoEvents();
             // A request to exit stays posted for the loops around this one.
             if (!frame.Continue || PeekMessageW(out _, 0, WM_QUIT, WM_QUIT, PM_NOREMOVE)) return;
-            if (!WaitMessage()) throw new System.ComponentModel.Win32Exception();
+            WaitForInput();
         }
     }
 
+    internal static void WaitForInput()
+    {
+        // Even a WM_QUIT-only peek can mark a post made after DoEvents as seen.
+        // WaitMessage then waits for a newer message. Include the input still in the queue.
+        const uint INFINITE = uint.MaxValue, QS_ALLINPUT = 0x04FF, MWMO_INPUTAVAILABLE = 0x0004;
+        const uint WAIT_FAILED = uint.MaxValue;
+        if (MsgWaitForMultipleObjectsEx(0, 0, INFINITE, QS_ALLINPUT, MWMO_INPUTAVAILABLE) == WAIT_FAILED)
+            throw new System.ComponentModel.Win32Exception();
+    }
+
     [System.Runtime.InteropServices.DllImport("user32.dll", SetLastError = true)]
-    [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)]
-    private static extern bool WaitMessage();
+    private static extern uint MsgWaitForMultipleObjectsEx(uint count, nint handles, uint milliseconds, uint wakeMask, uint flags);
 
     private const uint WM_QUIT = 0x12, PM_NOREMOVE = 0;
 

@@ -177,7 +177,7 @@ public MicroSugar.Mxui.Rendering.ThreeD.Material3D! MicroSugar.Mxui.Rendering.Th
 public MicroSugar.Mxui.Rendering.ThreeD.Material3D! MicroSugar.Mxui.Rendering.ThreeD.Material3D.WithOutline(System.Numerics.Vector4? color, [float width = 2])
 public MicroSugar.Mxui.Rendering.ThreeD.Material3D! MicroSugar.Mxui.Rendering.ThreeD.Scene3DCompiledInstancedMesh.Material { get; }
 public MicroSugar.Mxui.Rendering.ThreeD.Material3D! MicroSugar.Mxui.Rendering.ThreeD.Scene3DCompiledMesh.Material { get; }
-public MicroSugar.Mxui.Rendering.ThreeD.Material3D.Material3D([MicroSugar.Mxui.Rendering.ThreeD.MaterialShadingModel shadingModel = MicroSugar.Mxui.Rendering.ThreeD.MaterialShadingModel.BasicLambert], [System.Numerics.Vector4?? baseColor = null], [MicroSugar.Mxui.Rendering.GpuTextureData? baseColorTexture = null], [MicroSugar.Mxui.Rendering.ThreeD.Sampler3D? baseColorSampler = null], [float metallicFactor = 0], [float roughnessFactor = 0.5], [MicroSugar.Mxui.Rendering.GpuTextureData? metallicRoughnessTexture = null], [MicroSugar.Mxui.Rendering.GpuTextureData? normalTexture = null], [float normalScale = 1], [MicroSugar.Mxui.Rendering.GpuTextureData? occlusionTexture = null], [float occlusionStrength = 1], [System.Numerics.Vector3?? emissiveFactor = null], [MicroSugar.Mxui.Rendering.GpuTextureData? emissiveTexture = null], [MicroSugar.Mxui.Rendering.ThreeD.MaterialAlphaMode alphaMode = MicroSugar.Mxui.Rendering.ThreeD.MaterialAlphaMode.Opaque], [float alphaCutoff = 0.5], [MicroSugar.Mxui.Rendering.ThreeD.CullMode3D cullMode = MicroSugar.Mxui.Rendering.ThreeD.CullMode3D.None], [MicroSugar.Mxui.Rendering.ThreeD.PolygonFillMode3D polygonMode = MicroSugar.Mxui.Rendering.ThreeD.PolygonFillMode3D.Fill], [float depthBias = 0], [System.Numerics.Vector4?? wireframeColor = null], [float xRayOpacity = 1], [System.Numerics.Vector4?? outlineColor = null], [float outlineWidth = 0], [float scalarMin = 0], [float scalarMax = 1], [MicroSugar.Mxui.Rendering.ThreeD.ScalarColormap3D colormap = MicroSugar.Mxui.Rendering.ThreeD.ScalarColormap3D.Turbo], [System.Numerics.Vector3?? lightDirection = null], [float lightIntensity = 1], [float ambient = 0.35])
+public MicroSugar.Mxui.Rendering.ThreeD.Material3D.Material3D([MicroSugar.Mxui.Rendering.ThreeD.MaterialShadingModel shadingModel = MicroSugar.Mxui.Rendering.ThreeD.MaterialShadingModel.BasicLambert], [System.Numerics.Vector4? baseColor = null], [MicroSugar.Mxui.Rendering.GpuTextureData? baseColorTexture = null], [MicroSugar.Mxui.Rendering.ThreeD.Sampler3D? baseColorSampler = null], [float metallicFactor = 0], [float roughnessFactor = 0.5], [MicroSugar.Mxui.Rendering.GpuTextureData? metallicRoughnessTexture = null], [MicroSugar.Mxui.Rendering.GpuTextureData? normalTexture = null], [float normalScale = 1], [MicroSugar.Mxui.Rendering.GpuTextureData? occlusionTexture = null], [float occlusionStrength = 1], [System.Numerics.Vector3? emissiveFactor = null], [MicroSugar.Mxui.Rendering.GpuTextureData? emissiveTexture = null], [MicroSugar.Mxui.Rendering.ThreeD.MaterialAlphaMode alphaMode = MicroSugar.Mxui.Rendering.ThreeD.MaterialAlphaMode.Opaque], [float alphaCutoff = 0.5], [MicroSugar.Mxui.Rendering.ThreeD.CullMode3D cullMode = MicroSugar.Mxui.Rendering.ThreeD.CullMode3D.None], [MicroSugar.Mxui.Rendering.ThreeD.PolygonFillMode3D polygonMode = MicroSugar.Mxui.Rendering.ThreeD.PolygonFillMode3D.Fill], [float depthBias = 0], [System.Numerics.Vector4? wireframeColor = null], [float xRayOpacity = 1], [System.Numerics.Vector4? outlineColor = null], [float outlineWidth = 0], [float scalarMin = 0], [float scalarMax = 1], [MicroSugar.Mxui.Rendering.ThreeD.ScalarColormap3D colormap = MicroSugar.Mxui.Rendering.ThreeD.ScalarColormap3D.Turbo], [System.Numerics.Vector3? lightDirection = null], [float lightIntensity = 1], [float ambient = 0.35])
 public MicroSugar.Mxui.Rendering.ThreeD.Material3D? MicroSugar.Mxui.Rendering.ThreeD.InstancedMesh3D.Material { get; set; }
 public MicroSugar.Mxui.Rendering.ThreeD.Material3D? MicroSugar.Mxui.Rendering.ThreeD.Scene3DCompiledPoints.Material { get; }
 public MicroSugar.Mxui.Rendering.ThreeD.Material3D? MicroSugar.Mxui.Rendering.ThreeD.Scene3DNode.Material { get; set; }
@@ -368,9 +368,9 @@ public System.Numerics.Matrix4x4 MicroSugar.Mxui.Rendering.ThreeD.NativeRender3D
 public System.Numerics.Matrix4x4 MicroSugar.Mxui.Rendering.ThreeD.NativeRender3DFrame.ViewProjection { get; }
 public System.Numerics.Matrix4x4 MicroSugar.Mxui.Rendering.ThreeD.Scene3DCompiledFrame.ViewProjection { get; }
 public System.Numerics.Matrix4x4 MicroSugar.Mxui.Rendering.ThreeD.Scene3DCompiledLines.CameraRelativeWorld { get; }
+public System.Numerics.Matrix4x4 MicroSugar.Mxui.Rendering.ThreeD.Scene3DCompiledMesh.CameraRelativeWorld { get; }
 public System.Numerics.Matrix4x4 MicroSugar.Mxui.Rendering.ThreeD.Scene3DCompiledPoints.CameraRelativeWorld { get; }
 public System.Numerics.Matrix4x4? MicroSugar.Mxui.Rendering.ThreeD.MeshPickOptions.ViewProjection { get; }
-public System.Numerics.Matrix4x4? MicroSugar.Mxui.Rendering.ThreeD.Scene3DCompiledMesh.CameraRelativeWorld { get; }
 public System.Numerics.Quaternion MicroSugar.Mxui.Rendering.ThreeD.Quaterniond.ToQuaternion()
 public System.Numerics.Vector2 MicroSugar.Mxui.Rendering.ThreeD.MeshPickResult.TextureCoordinate { get; }
 public System.Numerics.Vector2 MicroSugar.Mxui.Rendering.ThreeD.Scene3DPickResult.TextureCoordinate { get; }
@@ -383,6 +383,8 @@ public System.Numerics.Vector3 MicroSugar.Mxui.Rendering.ThreeD.Camera3D.Target 
 public System.Numerics.Vector3 MicroSugar.Mxui.Rendering.ThreeD.Camera3D.Up { get; }
 public System.Numerics.Vector3 MicroSugar.Mxui.Rendering.ThreeD.Light3D.Color { get; }
 public System.Numerics.Vector3 MicroSugar.Mxui.Rendering.ThreeD.Light3D.Direction { get; }
+public System.Numerics.Vector3 MicroSugar.Mxui.Rendering.ThreeD.Material3D.EmissiveFactor { get; }
+public System.Numerics.Vector3 MicroSugar.Mxui.Rendering.ThreeD.Material3D.LightDirection { get; }
 public System.Numerics.Vector3 MicroSugar.Mxui.Rendering.ThreeD.MeshPickResult.Barycentric { get; }
 public System.Numerics.Vector3 MicroSugar.Mxui.Rendering.ThreeD.MeshPickResult.Normal { get; }
 public System.Numerics.Vector3 MicroSugar.Mxui.Rendering.ThreeD.MeshPickResult.Position { get; }
@@ -395,13 +397,11 @@ public System.Numerics.Vector3 MicroSugar.Mxui.Rendering.ThreeD.Scene3DGraph.Amb
 public System.Numerics.Vector3 MicroSugar.Mxui.Rendering.ThreeD.Scene3DPickResult.Barycentric { get; }
 public System.Numerics.Vector3 MicroSugar.Mxui.Rendering.ThreeD.Scene3DPickResult.WorldNormal { get; }
 public System.Numerics.Vector3 MicroSugar.Mxui.Rendering.ThreeD.Vector3d.ToVector3()
-public System.Numerics.Vector3? MicroSugar.Mxui.Rendering.ThreeD.Material3D.EmissiveFactor { get; }
-public System.Numerics.Vector3? MicroSugar.Mxui.Rendering.ThreeD.Material3D.LightDirection { get; }
 public System.Numerics.Vector4 MicroSugar.Mxui.Rendering.ThreeD.ClipPlane3D.ToCameraRelativeFloat4(MicroSugar.Mxui.Rendering.ThreeD.Vector3d cameraWorldPosition)
+public System.Numerics.Vector4 MicroSugar.Mxui.Rendering.ThreeD.Material3D.BaseColor { get; }
+public System.Numerics.Vector4 MicroSugar.Mxui.Rendering.ThreeD.Material3D.WireframeColor { get; }
 public System.Numerics.Vector4 MicroSugar.Mxui.Rendering.ThreeD.MeshInstance3D.Color { get; }
-public System.Numerics.Vector4? MicroSugar.Mxui.Rendering.ThreeD.Material3D.BaseColor { get; }
-public System.Numerics.Vector4? MicroSugar.Mxui.Rendering.ThreeD.Material3D.WireframeColor { get; }
-public System.Numerics.Vector4?? MicroSugar.Mxui.Rendering.ThreeD.Material3D.OutlineColor { get; }
+public System.Numerics.Vector4? MicroSugar.Mxui.Rendering.ThreeD.Material3D.OutlineColor { get; }
 public System.ReadOnlyMemory<System.Numerics.Vector3> MicroSugar.Mxui.Rendering.ThreeD.LinePrimitive3D.Positions { get; }
 public System.ReadOnlyMemory<System.Numerics.Vector3> MicroSugar.Mxui.Rendering.ThreeD.PointPrimitive3D.Positions { get; }
 public System.ReadOnlyMemory<System.Numerics.Vector4> MicroSugar.Mxui.Rendering.ThreeD.LinePrimitive3D.Colors { get; }
@@ -801,7 +801,7 @@ public static MicroSugar.Mxui.Rendering.ThreeD.VertexLayout3D! MicroSugar.Mxui.R
 public static MicroSugar.Mxui.Rendering.ThreeD.VertexLayout3D! MicroSugar.Mxui.Rendering.ThreeD.VertexLayout3D.SkinnedPbrMesh { get; }
 public static System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! MicroSugar.Mxui.Rendering.ThreeD.Render3DContent.Cube(System.Numerics.Matrix4x4 world)
 public static System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! MicroSugar.Mxui.Rendering.ThreeD.Render3DContent.GetBatches(MicroSugar.Mxui.Rendering.ThreeD.IRender3DContent? content)
-public static System.Numerics.Vector3? MicroSugar.Mxui.Rendering.ThreeD.Material3D.EvaluateColormap(MicroSugar.Mxui.Rendering.ThreeD.ScalarColormap3D map, float normalized)
+public static System.Numerics.Vector3 MicroSugar.Mxui.Rendering.ThreeD.Material3D.EvaluateColormap(MicroSugar.Mxui.Rendering.ThreeD.ScalarColormap3D map, float normalized)
 public static bool MicroSugar.Mxui.Rendering.ThreeD.Matrix4x4d.TryInvert(MicroSugar.Mxui.Rendering.ThreeD.Matrix4x4d m, out MicroSugar.Mxui.Rendering.ThreeD.Matrix4x4d result)
 public static bool MicroSugar.Mxui.Rendering.ThreeD.Matrix4x4d.operator !=(MicroSugar.Mxui.Rendering.ThreeD.Matrix4x4d a, MicroSugar.Mxui.Rendering.ThreeD.Matrix4x4d b)
 public static bool MicroSugar.Mxui.Rendering.ThreeD.Matrix4x4d.operator ==(MicroSugar.Mxui.Rendering.ThreeD.Matrix4x4d a, MicroSugar.Mxui.Rendering.ThreeD.Matrix4x4d b)
@@ -832,7 +832,7 @@ public static class MicroSugar.Mxui.Rendering.ThreeD.Scene3DSubmissionBuilder
 public static double MicroSugar.Mxui.Rendering.ThreeD.Vector3d.Distance(MicroSugar.Mxui.Rendering.ThreeD.Vector3d a, MicroSugar.Mxui.Rendering.ThreeD.Vector3d b)
 public static double MicroSugar.Mxui.Rendering.ThreeD.Vector3d.Dot(MicroSugar.Mxui.Rendering.ThreeD.Vector3d a, MicroSugar.Mxui.Rendering.ThreeD.Vector3d b)
 public static float[]! MicroSugar.Mxui.Rendering.ThreeD.Render3DCubeMesh.CreateVertices()
-public static void MicroSugar.Mxui.Rendering.ThreeD.Render3DContent.ResolveSceneSubmission(MicroSugar.Mxui.Rendering.ThreeD.IRender3DContent? content, MicroSugar.Mxui.Rendering.ThreeD.Camera3D! camera, float aspect, bool supportsSceneSubmission, out MicroSugar.Mxui.Rendering.GpuScene3DSubmission? sceneSubmission, out System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! legacyBatches, out System.Numerics.Matrix4x4? viewProjection, out MicroSugar.Mxui.Rendering.ThreeD.Scene3DCompiledFrame? compiledFrame)
+public static void MicroSugar.Mxui.Rendering.ThreeD.Render3DContent.ResolveSceneSubmission(MicroSugar.Mxui.Rendering.ThreeD.IRender3DContent? content, MicroSugar.Mxui.Rendering.ThreeD.Camera3D! camera, float aspect, bool supportsSceneSubmission, out MicroSugar.Mxui.Rendering.GpuScene3DSubmission? sceneSubmission, out System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! legacyBatches, out System.Numerics.Matrix4x4 viewProjection, out MicroSugar.Mxui.Rendering.ThreeD.Scene3DCompiledFrame? compiledFrame)
 public static void MicroSugar.Mxui.Rendering.ThreeD.Render3DContent.ResolveSubmission(MicroSugar.Mxui.Rendering.ThreeD.IRender3DContent? content, MicroSugar.Mxui.Rendering.ThreeD.Camera3D! camera, float aspect, out System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.GpuTriangleBatch!>! batches, out System.Numerics.Matrix4x4 viewProjection, out MicroSugar.Mxui.Rendering.ThreeD.Scene3DCompiledFrame? compiledFrame)
 public string! MicroSugar.Mxui.Rendering.ThreeD.Render3DApplication.BackendKey { get; }
 public string! MicroSugar.Mxui.Rendering.ThreeD.Render3DBackendRegistration.Key { get; }

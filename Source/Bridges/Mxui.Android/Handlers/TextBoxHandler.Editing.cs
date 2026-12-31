@@ -1,4 +1,6 @@
 using Android.Widget;
+using Android.Text;
+using Android.Views.InputMethods;
 using Id = global::Android.Resource.Id;
 using ITextBoxHander = MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBox, MicroSugar.Mxui.PlatformView<Android.Widget.EditText>>;
 
@@ -9,10 +11,117 @@ public partial class TextBoxHandler
     private sealed class NativeEditor(global::Android.Content.Context context) : EditText(context)
     {
         internal TextBoxHandler? Owner;
+        internal CharacterCasing Casing;
+        internal bool Restoring;
+        internal (int Start, string Text)? OriginalRegion;
+
+        internal string ConvertInput(int start, string raw)
+        {
+            if (OriginalRegion is not { } region || region.Start != start)
+                return Input.TextCasing.Convert(raw, Casing);
+
+            // Re-marking already committed text is not a replacement selection.
+            var edit = Input.TextCasing.ConvertedEdit(region.Text, raw, default, raw.Length, Casing);
+            return edit is { } change
+                ? raw.Remove(change.Start, change.Value.Length).Insert(change.Start, change.Value)
+                : raw;
+        }
+
+        public override bool OnTextContextMenuItem(int id)
+        {
+            if (id != global::Android.Resource.Id.Undo && id != global::Android.Resource.Id.Redo) return base.OnTextContextMenuItem(id);
+            Restoring = true;
+            try { return base.OnTextContextMenuItem(id); }
+            finally { Restoring = false; }
+        }
+
+        public override IInputConnection? OnCreateInputConnection(EditorInfo? outAttrs)
+        {
+            var connection = base.OnCreateInputConnection(outAttrs);
+            return connection is null ? null : new CommitConnection(connection, this);
+        }
+
         protected override void OnSelectionChanged(int start, int end)
         {
             base.OnSelectionChanged(start, end);
             Owner?.ReportSelection(start, end);
+        }
+    }
+
+    // Filters run before Android records its undo operation. Ignore setText (empty
+    // destination), undo, and IME composing spans; preserve styling on a paste.
+    private sealed class CaseFilter(NativeEditor editor) : Java.Lang.Object, IInputFilter
+    {
+        public Java.Lang.ICharSequence? FilterFormatted(Java.Lang.ICharSequence? source, int start, int end,
+            ISpanned? dest, int dstart, int dend)
+        {
+            if (source is null || start == end || editor.Restoring || editor.Owner?.VirtualView is not { IsPassword: false } ||
+                dest?.Handle != editor.EditableText?.Handle ||
+                source is ISpannable marked && BaseInputConnection.GetComposingSpanStart(marked) >= 0) return null;
+            string raw = source.ToString()![start..end];
+            string value = editor.ConvertInput(dstart, raw);
+            if (raw == value) return null;
+            if (source is not ISpanned styled) return new Java.Lang.String(value);
+            var result = new SpannableString(value);
+            TextUtils.CopySpansFrom(styled, start, end, null, result, 0);
+            return result;
+        }
+    }
+
+    private sealed class CommitConnection(IInputConnection target, NativeEditor editor) : InputConnectionWrapper(target, false)
+    {
+        public override bool SetComposingRegion(int start, int end)
+            => RememberRegion(base.SetComposingRegion(start, end));
+
+        [System.Runtime.Versioning.SupportedOSPlatform("android33.0")]
+        public override bool SetComposingRegion(int start, int end, TextAttribute? attributes)
+            => RememberRegion(base.SetComposingRegion(start, end, attributes));
+
+        private bool RememberRegion(bool accepted)
+        {
+            if (!accepted) return false;
+            editor.OriginalRegion = null;
+            if (editor.Owner?.VirtualView is { IsPassword: false } && editor.EditableText is { } buffer)
+            {
+                int start = BaseInputConnection.GetComposingSpanStart(buffer);
+                int end = BaseInputConnection.GetComposingSpanEnd(buffer);
+                if (start >= 0 && end > start)
+                    editor.OriginalRegion = (start, buffer.ToString()![start..end]);
+            }
+            return true;
+        }
+
+        public override bool FinishComposingText()
+        {
+            try { return FinishRegion(); }
+            finally { editor.OriginalRegion = null; }
+        }
+
+        private bool FinishRegion()
+        {
+            // Some IMEs finish without commitText. Re-submit only a changed marked range.
+            if (editor.Casing != CharacterCasing.Normal && editor.Owner?.VirtualView is { IsPassword: false } &&
+                editor.EditableText is { } buffer)
+            {
+                int start = BaseInputConnection.GetComposingSpanStart(buffer);
+                int end = BaseInputConnection.GetComposingSpanEnd(buffer);
+                if (start >= 0 && end > start)
+                {
+                    string raw = buffer.ToString()![start..end];
+                    string converted = editor.ConvertInput(start, raw);
+                    if (converted != raw)
+                    {
+                        int anchor = editor.SelectionStart, caret = editor.SelectionEnd;
+                        if (!base.CommitText(converted, 1)) return false;
+                        if (anchor >= 0 && caret >= 0 && Math.Max(anchor, caret) <= editor.Length())
+                            editor.SetSelection(anchor, caret);
+                        return true;
+                    }
+                }
+            }
+            var finished = base.FinishComposingText();
+            if (finished && editor.Casing != CharacterCasing.Normal) editor.Owner?.OnEditTextChanged();
+            return finished;
         }
     }
 

@@ -50,6 +50,11 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<JSObjec
 
     public static IPropertyMapper<ITextBox, ITextBoxHander> TextBoxMapper = new PropertyMapper<ITextBox, ITextBoxHander>(ViewHandler.ViewMapper)
     {
+        [nameof(Input.ITextInputCasing.CharacterCasing)] = static (handler, view) =>
+        {
+            if (handler is TextBoxHandler owner)
+                owner._casing = (view as Input.ITextInputCasing)?.CharacterCasing ?? CharacterCasing.Normal;
+        },
         [nameof(ITextBox.Text)] = MapText,
         [nameof(Input.ITextInputKeyboardOptions.UseSystemSoftKeyboard)] = MapUseSystemSoftKeyboard,
         [nameof(Input.ITextInputKeyboardOptions.ReturnKey)] = MapReturnKey,
@@ -79,8 +84,8 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<JSObjec
     };
 
     // input 事件句柄 + 委托（成对保存，Disconnect 时摘除 —— WindowHandler 同一条注释）。
+    private CharacterCasing _casing;
     int _inputHandle;
-    Action? _onInput;
 
     protected override PlatformView<JSObject> CreatePlatformElement()
     {
@@ -98,8 +103,11 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<JSObjec
 
         _onSelection = ReportSelection;
         _selectionHandle = _listeners.On(input, "selectionchange", _onSelection);
-        _onInput = OnInput;
-        _inputHandle = _listeners.On(input, "input", _onInput);
+        var weak = new WeakReference<TextBoxHandler>(this);
+        _inputHandle = _listeners.OnTextEdit(input, (original, text, caret) =>
+            weak.TryGetTarget(out var owner) && owner.VirtualView is ITextBox { IsPassword: false }
+                ? Input.TextCasing.ConvertComposition(original, text, caret, owner._casing) : text,
+            value => { if (weak.TryGetTarget(out var target)) target.OnInput(value); });
     }
 
     protected override void DisconnectHandler(ITextBox virtualView, PlatformView<JSObject> platformView)
@@ -109,17 +117,15 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<JSObjec
             _listeners.Off(_inputHandle);
             _inputHandle = 0;
         }
-        _onInput = null;
         if (_selectionHandle != 0) _listeners.Off(_selectionHandle);
         _selectionHandle = 0;
         _onSelection = null;
     }
 
-    void OnInput()
+    void OnInput(string value)
     {
         if (PlatformView?.View is not { } input) return;
         if (base.VirtualView is not ITextBox textBoxView) return;
-        var value = DomApiInterop.GetProperty(input, "value");
         if (value == textBoxView.Text && textBoxView is not Input.ITextInputPreeditTarget { HasOwnedPreedit: true }) return;
 
         textBoxView.OnTextChanged(new TextChangedEventArgs(value, input, EventArgs.Empty));
@@ -150,6 +156,7 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<JSObjec
         if (input is null) return;
         var text = virtualView.Text ?? string.Empty;
         // value 是 property 不是 attribute（见类型注释 ②）。
+        if (input.HasProperty("mxuiCasingPreview") && DomApiInterop.GetProperty(input, "mxuiCasingPreview") == text) return;
         if (DomApiInterop.GetProperty(input, "value") != text)
             DomApiInterop.SetProperty(input, "value", text);
     }

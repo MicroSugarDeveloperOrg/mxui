@@ -244,6 +244,20 @@ public class CommandRoutingContractTests
     }
 
     [TestMethod]
+    public void NativeReplaceSelectionConvertsOnlyTheInsertedTextExceptInPasswords()
+    {
+        using var box = new TextBox { Text = "abc", CharacterCasing = CharacterCasing.Upper };
+        box.Handler = new EditingHandler(box);
+        box.Select(1, 1);
+        Assert.IsTrue(box.ReplaceSelection("x中"));
+        Assert.AreEqual("aX中c", box.Text);
+        Assert.AreEqual(3, box.CaretIndex);
+        box.IsPassword = true;
+        Assert.IsTrue(box.ReplaceSelection("y"));
+        Assert.AreEqual("aX中yc", box.Text);
+    }
+
+    [TestMethod]
     public void NativeTextBoxEditsProgrammaticallyThroughItsHandler()
     {
         using var box = new TextBox { Text = "alpha beta gamma" }; var handler = new EditingHandler(box); box.Handler = handler;

@@ -25,6 +25,7 @@
 | `Grid`、`Grid.Row`、`Grid.Column` | `DrawingGrid`、`DrawingGrid.Row`、`DrawingGrid.Column` | 行列可直接写 `RowDefinitions="Auto,*"`、`ColumnDefinitions="*,Auto"` |
 | `StackPanel` | `DrawingStack` | `Orientation` 设置方向，`Spacing` 设置项间距 |
 | `Border`、`Button`、`TextBox` | `DrawingBorder`、`DrawingButton`、`DrawingTextBox` | 命令仍绑定 `Command` 和 `CommandParameter` |
+| `TextBox.CharacterCasing` | `TextBox.CharacterCasing`、`DrawingTextBox.CharacterCasing` | `Normal`、`Lower`、`Upper` 只作用于新提交的用户输入，密码、代码赋值和组字原文保持不变 |
 | `TextBlock.TextWrapping`、`TextBlock.TextTrimming` | `DrawingTextBlock.Wrapping`、`DrawingTextBlock.Trimming` | 例如 `Wrap`、`CharacterEllipsis`，可用 `MaxLines` 限制行数 |
 | `Visibility` 加 `BooleanToVisibilityConverter` | `IsVisible="{Binding IsReady}"` | `false` 对应折叠。要保留布局空间，可组合 `Opacity="0"` 与 `IsHitTestVisible="False"`，焦点策略另行处理 |
 | `ListBox`、`DataGrid` | `DrawingListBox`、`DrawingDataGrid` | 保留 `ItemsSource`，列与模板按目标控件的属性重新声明 |
@@ -78,6 +79,10 @@ WPF 的元素排列尺寸小于期望尺寸时，会自动按布局槽裁剪（`
 </DrawingItemsControl>
 ```
 
+### 一次添加很多子元素
+
+往已经显示的页面一次添加很多子元素时，放在 `using (DrawingStyles.BeginUpdate())` 里还能更快，样式只在结束时计算一次；也可以先在页面外建好，再一次放进去。在这个范围结束之前不要读取样式的结果或测量大小。
+
 ### 滚动视口
 
 与 WPF 一致，`DrawingScrollViewer` 横向默认 `Disabled`，纵向为 `Auto`。普通内容在禁用滚动的轴上按视口测量，在 `Auto`、`Visible`、`Hidden` 轴上按无限约束测量。`Hidden` 只隐藏滚动条。
@@ -124,6 +129,10 @@ mxaml 里的 `Name` 和 `x:Name` 都会登记到名称域，生成的元素也�
 
 绑定路径按 `x:DataType` 编译。在一个元素上切换 `DataContext` 时，同时声明新上下文的 `x:DataType`，其后的路径用这个类型编译。命令仍属于外层模型时，通过祖先、命名元素或另一个静态源读取。[右键菜单](#右键菜单命令)的例子同时用到了这两种写法。
 
+- `StringFormat` 可以写本地化标记，例如 `StringFormat={loc:Loc app:Marked.Count}`，切换语言时一起更新。资源里的占位符写 `{0}`。
+- `Source={x:Reference 名称}` 与 `ElementName=名称` 相同。表格的列可以直接写 `ElementName`，不需要 WPF 的 `x:Reference` 写法。
+- 源属性类型是 `object`（例如 `Tag`）、值是字符串时，会转换成目标的枚举、布尔或数字；其他类型仍要转换器。
+
 ### RelativeSource 和祖先查找
 
 `FindAncestor` 和省略模式的 `RelativeSource AncestorType=…` 默认从视觉树查找，采用 WPF 的弹出层边界。显式写 `Tree=Logical` 时按逻辑树查找。
@@ -151,6 +160,8 @@ mxaml 里的 `Name` 和 `x:Name` 都会登记到名称域，生成的元素也�
 - 模板与样式保持各自优先级，本地值优先。
 
 ## 样式和触发器
+
+`ControlTemplate` 可以直接写在元素的 `Template` 里，也可以放进带 `x:Key` 的资源，两种结果相同。直接写时 `TargetType` 可以省略。
 
 ### Trigger 与 MultiTrigger
 
@@ -594,6 +605,17 @@ var fluent = new DrawingListBox()
 
 继续通过 `ICommand.CanExecute` 管理业务可用性，可执行条件变化后发送 `CanExecuteChanged`。按钮的 `IsEnabled` 只表示显式的启用设置；最终是否可用读取 `IsEffectivelyEnabled`，它涵盖命令和祖先。
 
+`ApplicationCommands.Cut` 这类路由命令可以直接写在 `DrawingMenuItem`、`DrawingButton` 和原生 `Button` 的 `Command` 上，目标的规则与 WPF 相同：右键菜单作用于打开菜单前有焦点的元素，菜单栏和工具栏作用于最近有焦点的元素，普通按钮从自己向外找 `CommandBindings`。`ApplicationCommands` 里的命令不用写 `Header`，文字随语言切换；快捷键不会自动显示。
+
+```xml
+<DrawingContextMenu>
+  <DrawingMenuItem Command="{x:Static ApplicationCommands.Cut}" />
+  <DrawingMenuItem Command="{x:Static ApplicationCommands.Copy}" />
+</DrawingContextMenu>
+```
+
+用 Ant 主题时，`DrawingTextBox` 默认就有剪切、复制、粘贴、全选的右键菜单，可选择文字的 `DrawingTextBlock` 有复制和全选。设 `ContextMenu` 换成自己的，设 `ContextMenu="{x:Null}"` 关掉。
+
 ### 事件触发命令
 
 **WPF，Microsoft.Xaml.Behaviors**
@@ -631,6 +653,14 @@ Interaction.GetTriggers(view).Add(new EventTrigger("Loaded")
 {
     Actions = { new InvokeCommandAction { Command = model.LoadedCommand } }
 });
+```
+
+WPF 的 `MouseBinding` 对应 `PointerBinding`，与 `KeyBinding` 写在一起，手势写成 `LeftClick`、`LeftDoubleClick`、`Primary+LeftClick`、`Wheel` 等。原生视图不支持。
+
+```xml
+<DrawingBorder.InputBindings>
+  <PointerBinding Gesture="LeftClick" Command="{Binding OpenCommand}" />
+</DrawingBorder.InputBindings>
 ```
 
 ### Preview 隧道事件
@@ -742,6 +772,8 @@ if (dragInfo.VisualSource is DrawingListBox source)
 ```
 
 ### UI 调度
+
+后台线程可以通过 `INotifyPropertyChanged` 通知单个属性变化。自绘绑定在界面线程读取最新值，连续通知不保证逐个显示中间值。界面线程发出的通知仍同步处理。绑定集合的增删、移动和重置不支持跨线程操作，请在界面线程修改 `ObservableCollection<T>`。
 
 跨线程调用并等待完成用 `await dispatcher.InvokeAsync(...)`。在 UI 线程上 `Invoke` 和 `InvokeAsync` 可能立即内联执行，不能代替 WPF 的 `Dispatcher.BeginInvoke`。如果必须推迟到当前回调之后，在 UI 线程获取平台的 `SynchronizationContext.Current`，用其 `Post` 排队。
 

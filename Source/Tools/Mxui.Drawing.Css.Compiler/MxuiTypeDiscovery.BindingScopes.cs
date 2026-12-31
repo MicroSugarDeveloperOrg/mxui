@@ -13,8 +13,13 @@ public sealed partial class MxuiTypeDiscovery
     {
         var template = element.AncestorsAndSelf().FirstOrDefault(node => node.Name.LocalName == "ControlTemplate");
         if (templateOwner && template is not null)
-            return template.Attribute("TargetType") is { } target
-                ? Resolve(template, target.Value) : BindingTarget(template.Parent ?? template);
+        {
+            if (template.Attribute("TargetType") is { } target) return Resolve(template, target.Value);
+            if (template.Parent is { Parent: { } control } section &&
+                section.Name == control.Name.Namespace + (control.Name.LocalName + ".Template"))
+                return BindingElementType(control);
+            return BindingTarget(template.Parent ?? template);
+        }
 
         var theme = element.AncestorsAndSelf().FirstOrDefault(node => node.Name.LocalName == "ControlTheme");
         var owner = theme?.Attribute("TargetType") is { } ownerTarget ? Resolve(theme, ownerTarget.Value) : null;
@@ -41,11 +46,17 @@ public sealed partial class MxuiTypeDiscovery
     }
 
     private INamedTypeSymbol NamedBindingType(XElement element, string name)
+        => BindingElementType(NamedBindingElement(element, name), name);
+
+    private INamedTypeSymbol BindingElementType(XElement match, string? name = null)
     {
-        var match = NamedBindingElement(element, name);
         if (ReferenceEquals(match, match.Document?.Root) && match.Attribute(Xaml + "Class") is { } generatedClass)
-            return compilation.GetTypeByMetadataName(generatedClass.Value.Trim()) ??
+        {
+            if (compilation.GetTypeByMetadataName(generatedClass.Value.Trim()) is { } page) return page;
+            if (name is not null)
                 throw new FormatException($"Cannot resolve x:Class '{generatedClass.Value}' for ElementName '{name}'.");
+            // A page without code-behind can still match its declared base tag.
+        }
         return Resolve(match, match.GetPrefixOfNamespace(match.Name.Namespace) is { Length: > 0 } prefix
             ? prefix + ":" + match.Name.LocalName : match.Name.LocalName);
     }
@@ -84,8 +95,7 @@ public sealed partial class MxuiTypeDiscovery
         {
             if (parent.Name.LocalName.Contains('.')) continue;
             INamedTypeSymbol candidate;
-            try { candidate = Resolve(parent, parent.GetPrefixOfNamespace(parent.Name.Namespace) is { Length: > 0 } prefix
-                ? prefix + ":" + parent.Name.LocalName : parent.Name.LocalName); }
+            try { candidate = BindingElementType(parent); }
             catch (FormatException) { continue; }
             if (Derives(candidate, type.ToDisplayString()) && --level == 0) return parent;
         }

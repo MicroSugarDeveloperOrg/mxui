@@ -160,15 +160,27 @@ public sealed partial class DrawingIndependentExecutionTests
             fixture.Render(); fixture.Wait(() => animation.State != DrawingDecorationState.AwaitingPresentation); Assert.AreEqual(DrawingDecorationState.Native, animation.State, animation.Reason);
             var selection = ((ITextEditingStateSource)fixture.Scene).EditingState?.Selection;
             fixture.Wait(() => fixture.Host.CaretWrites > 1);
-            animation.Pause(); fixture.Wait(() => Nullable.Equals(fixture.Scene.CaretBounds, fixture.Host.Caret));
-            Assert.AreEqual(selection, ((ITextEditingStateSource)fixture.Scene).EditingState?.Selection);
+            animation.Pause();
+            fixture.Wait(() =>
+            {
+                var displayed = fixture.Scene.CaretBounds;
+                var native = fixture.Host.Caret;
+                if (displayed is null || !Nullable.Equals(displayed, native)) return false;
+                Assert.AreEqual(selection, ((ITextEditingStateSource)fixture.Scene).EditingState?.Selection);
+                return true;
+            });
             var frames = fixture.Feature.PresentedFrames; fixture.Feature.InvalidatePresentation(); fixture.Wait(() => fixture.Feature.PresentedFrames > frames);
             var oldCaret = fixture.Scene.CaretBounds;
             fixture.Gpu.DropFrames = true;
             fixture.Scene.SelectText(0, 0); fixture.Render();
             Assert.AreEqual(oldCaret, fixture.Scene.CaretBounds, "New caret geometry must wait for its image content version to be submitted.");
             fixture.Gpu.DropFrames = false;
-            fixture.Wait(() => !Nullable.Equals(oldCaret, fixture.Scene.CaretBounds) && Nullable.Equals(fixture.Scene.CaretBounds, fixture.Host.Caret),
+            fixture.Wait(() =>
+            {
+                var displayed = fixture.Scene.CaretBounds;
+                var native = fixture.Host.Caret;
+                return displayed is not null && !Nullable.Equals(oldCaret, displayed) && Nullable.Equals(displayed, native);
+            },
                 () => $"{animation.State}; {animation.Reason}; {animation.LastError}; old={oldCaret}; displayed={fixture.Scene.CaretBounds}; source={editor.CaretBounds}; native={fixture.Host.Caret}");
             binding.Dispose(); Assert.AreEqual(DrawingDecorationState.Shared, animation.State);
         });
@@ -272,8 +284,15 @@ public sealed partial class DrawingIndependentExecutionTests
         internal void Wait(Func<bool> ready, Func<string>? failure = null)
         {
             var deadline = Environment.TickCount64 + 5000;
-            while (!ready() && Environment.TickCount64 < deadline) { while (_callbacks.TryDequeue(out var action)) action(); if (_framePending) Render(); Thread.Sleep(1); }
-            while (_callbacks.TryDequeue(out var action)) action(); Assert.IsTrue(ready(), failure?.Invoke() ?? "Independent execution did not reach the expected state.");
+            while (true)
+            {
+                // Pump before sampling. Draining callbacks after success can advance to another frame.
+                while (_callbacks.TryDequeue(out var action)) action();
+                if (ready()) return;
+                if (Environment.TickCount64 >= deadline) Assert.Fail(failure?.Invoke() ?? "Independent execution did not reach the expected state.");
+                if (_framePending) Render();
+                Thread.Sleep(1);
+            }
         }
         public void Dispose() { _renderer.Detach(); Scene.Dispose(); Feature.Dispose(); Host.Dispose(); }
     }

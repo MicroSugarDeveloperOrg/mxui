@@ -124,7 +124,11 @@ public static class CommandManager
     }
 
     internal static bool Route(RoutedCommand command, object? parameter, ICommandTarget target, bool execute, object? input = null)
+        => Route(command, parameter, target, execute, input, out _);
+
+    internal static bool Route(RoutedCommand command, object? parameter, ICommandTarget target, bool execute, object? input, out bool handled)
     {
+        handled = false;
         var depth = 0;
         for (var element = target; element is not null && ++depth <= 4096; element = element.CommandParent)
         {
@@ -134,8 +138,9 @@ public static class CommandManager
                 var query = new CanExecuteRoutedEventArgs(command, parameter, element, target, input);
                 binding.OnCanExecute(element, query);
                 if (query.ContinueRouting) continue;
-                if (!query.CanExecute) return false;
+                if (!query.CanExecute) { handled = true; return false; }
                 if (!binding.HasExecuted) continue;
+                handled = true;
                 if (!execute) return true;
                 var run = new ExecutedRoutedEventArgs(command, parameter, element, target, input);
                 binding.OnExecuted(element, run);

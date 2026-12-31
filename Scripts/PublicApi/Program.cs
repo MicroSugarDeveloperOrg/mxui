@@ -144,11 +144,12 @@ static string Display(ISymbol symbol, SymbolDisplayFormat format, CSharpCompilat
     var result = new System.Text.StringBuilder();
     for (int i = 0; i < parts.Length; i++)
     {
-        // Only discard Roslyn's synthetic non-null marker on a missing type
-        // now known to be a value type. Never rewrite literals or identifiers.
+        // Only discard Roslyn's synthetic reference annotation on a missing type
+        // now known to be a value type. Nullable<T>'s own '?' follows that marker.
         var part = parts[i];
-        if (part.Kind == SymbolDisplayPartKind.Punctuation && part.ToString() == "!" && i > 0 &&
-            TypeBeforeMarker(parts, i) is IErrorTypeSymbol missing)
+        if (part.Kind == SymbolDisplayPartKind.Punctuation && part.ToString() is "!" or "?" && i > 0 &&
+            TypeBeforeMarker(parts, i) is IErrorTypeSymbol missing &&
+            (part.ToString() == "!" || missing.NullableAnnotation == NullableAnnotation.Annotated))
         {
             var type = missing;
             var name = missing.MetadataName;

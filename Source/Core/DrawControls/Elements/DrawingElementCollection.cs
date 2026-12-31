@@ -6,6 +6,14 @@ using MicroSugar.Mxui.Rendering;
 
 namespace MicroSugar.Mxui.DrawControls;
 
+internal sealed class DrawingMembershipChange(int after, IDrawingElement[] removed, IDrawingElement? added) : EventArgs
+{
+    internal int Before => unchecked(after - 1);
+    internal int After => after;
+    internal IDrawingElement[] Removed => removed;
+    internal IDrawingElement? Added => added;
+}
+
 /// <summary>Borrowed, reference-identity children for an interface-defined container. Parent must delegate to DrawingTree.
 /// Mutations commit before ancestry/invalidation notifications; notification failures do not roll back the tree.
 /// <b>Notifications run outside the structural-mutation window</b>, so a callback (OnLoaded / OnUnloaded /
@@ -15,11 +23,12 @@ public sealed class DrawingElementCollection : Collection<IDrawingElement>, IDra
 {
     /// <summary>Membership changed after the structural mutation committed.</summary>
     public event EventHandler? ContentsChanged;
-    private void NotifyContentsChanged(DrawingNotificationBatch batch)
+    private void NotifyContentsChanged(DrawingNotificationBatch batch, int version, IDrawingElement[] removed, IDrawingElement? added)
     {
         if (ContentsChanged is null) return;
+        var change = new DrawingMembershipChange(version, removed, added);
         foreach (EventHandler handler in ContentsChanged.GetInvocationList())
-            batch.Run((Collection: this, Handler: handler), static state => state.Handler(state.Collection, EventArgs.Empty));
+            batch.Run((Collection: this, Handler: handler, Change: change), static state => state.Handler(state.Collection, state.Change));
     }
     private readonly IDrawingContainer _owner;
     private readonly EventHandler _changedHandler;
@@ -237,9 +246,10 @@ public sealed class DrawingElementCollection : Collection<IDrawingElement>, IDra
             DrawingTree.BeginMutation();
             try { Items.RemoveAt(sourceIndex); Items.Insert(index, item); BumpVersions(); }
             finally { DrawingTree.EndMutation(); }
+            var reorderVersion = StructureVersion;
             _owner.InvalidateMeasure();
             var changed = new DrawingNotificationBatch();
-            NotifyContentsChanged(changed);
+            NotifyContentsChanged(changed, reorderVersion, [], null);
             changed.ThrowIfAny();
             return;
         }
@@ -278,6 +288,8 @@ public sealed class DrawingElementCollection : Collection<IDrawingElement>, IDra
         }
         finally { DrawingTree.EndMutation(); }
 
+        var fromVersion = source.StructureVersion;
+        var toVersion = StructureVersion;
         var visualVersion = DrawingTree.GetVisualVersion(item);
         var logicalVersion = DrawingTree.GetLogicalVersion(item);
         bool CurrentVisual() => ReferenceEquals(item.VisualParent, _owner) &&
@@ -301,12 +313,13 @@ public sealed class DrawingElementCollection : Collection<IDrawingElement>, IDra
         if (CurrentVisual() && _loaded && (rootChanged || !source._loaded)) batch.Run(item.OnLoaded);
         batch.Run(source._owner.InvalidateMeasure);
         batch.Run(_owner.InvalidateMeasure);
-        source.NotifyContentsChanged(batch);
-        NotifyContentsChanged(batch);
+        source.NotifyContentsChanged(batch, fromVersion, [item], null);
+        NotifyContentsChanged(batch, toVersion, [], item);
         batch.ThrowIfAny();
     }
     private void Notify(IDrawingElement[] removed, IDrawingElement? added = null)
     {
+        var committedVersion = StructureVersion;
         using var update = DrawingUpdates.Begin(_owner);
         using var styles = !DrawingStyleUpdateBatch.IsActive ? DrawingStyles.BeginUpdate() : null;
         // Most mutations detach a single template part. Capture its versions
@@ -353,7 +366,7 @@ public sealed class DrawingElementCollection : Collection<IDrawingElement>, IDra
             }
         }
         batch.Run(_owner, static owner => owner.InvalidateMeasure());
-        NotifyContentsChanged(batch);
+        NotifyContentsChanged(batch, committedVersion, removed, added);
         batch.ThrowIfAny();
     }
     private void NotifyRemoved(IDrawingElement item, long visualVersion, long logicalVersion, DrawingNotificationBatch batch)

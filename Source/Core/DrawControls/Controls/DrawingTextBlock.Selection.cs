@@ -9,7 +9,9 @@ public partial class DrawingTextBlock : IDrawingSelectableTextBlock, ITextEditMe
     IDrawingSemanticTextElement, IDrawingSemanticVisibility, IDrawingDataTransferSource, IDrawingDataExportPolicy
 {
     static DrawingTextBlock() => EditingBindings.Register<DrawingTextBlock>(false,
-        static (block, key, operation) => block.SelectionKeyDown(operation, key), static block => block.CanSelect && block.IsFocused);
+        static (block, key, operation) => block.SelectionKeyDown(operation, key), static block => block.CanSelect && block.IsFocused,
+        static (block, op) => block.CanSelect && (op.Key == Key.A ||
+            op.Key == Key.C && block.Selection.Length != 0 && block.SelectionClipboard?.IsTextSupported == true));
     public bool IsDataExportAllowed => CanSelect;
     public static readonly BindableProperty<DrawingTextBlock, bool> IsSelectableProperty =
         BindableProperty<DrawingTextBlock, bool>.Create(nameof(IsSelectable), false,

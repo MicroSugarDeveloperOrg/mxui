@@ -76,7 +76,13 @@ internal static class DrawingXamlDataGridCompiler
         List<string> lines, IReadOnlyDictionary<string, DrawingXamlBindingSourceSymbol>? sources)
     {
         if (!properties.Add(name)) throw new FormatException("Duplicate column property: " + name);
-        if (name == "Binding") { CompileBinding(value, column, lines, sources); return; }
+        if (name == "Binding")
+        {
+            var format = CompileBinding(value, column, lines, sources);
+            if (format is not null && DrawingMarkupCompiler.TryFactory(format, out _))
+                CompileColumnValue(location, "StringFormat", format, column, properties, expressions, lines, sources);
+            return;
+        }
 
         var kind = name switch
         {
@@ -108,7 +114,7 @@ internal static class DrawingXamlDataGridCompiler
         lines.Add($"{column}.{name} = {literal};");
     }
 
-    private static void CompileBinding(string raw, string column, List<string> lines, IReadOnlyDictionary<string, DrawingXamlBindingSourceSymbol>? sources)
+    private static string? CompileBinding(string raw, string column, List<string> lines, IReadOnlyDictionary<string, DrawingXamlBindingSourceSymbol>? sources)
     {
         var binding = DrawingXamlObjectCompiler.ParseBindingExpression(raw);
         if (binding.ElementName is not null || binding.RelativeSource is not null || binding.HasExternalSource || binding.Converter is not null ||
@@ -147,6 +153,8 @@ internal static class DrawingXamlDataGridCompiler
         if (segments.Any(segment => segment.IndexerArgument is not null))
             getter = "try { " + getter + " } catch (global::System.Exception error) when (error is global::System.IndexOutOfRangeException or global::System.ArgumentOutOfRangeException or global::System.Collections.Generic.KeyNotFoundException) { return null; }";
         lines.Add($"{column}.Binding = new global::MicroSugar.Mxui.DrawControls.DrawingDataGridValueAccessor<{source.TypeName}, object?>(static item => {{ {getter} }}, {setter}, {parse}, {DrawingCssCompiler.Quote(DrawingBindingPathSyntax.Notification(segments[0]))}, path: {path});");
-        if (binding.StringFormat is not null) lines.Add($"{column}.StringFormat = {DrawingCssCompiler.Quote(binding.StringFormat)};");
+        if (binding.StringFormat is not null && !binding.StringFormat.StartsWith("{global::", StringComparison.Ordinal))
+            lines.Add($"{column}.StringFormat = {DrawingCssCompiler.Quote(binding.StringFormat)};");
+        return binding.StringFormat;
     }
 }

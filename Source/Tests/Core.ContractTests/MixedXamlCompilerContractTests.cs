@@ -15,6 +15,39 @@ namespace MicroSugar.Mxui.ContractTests;
 [TestClass]
 public class MixedXamlCompilerContractTests
 {
+    private static string CompilePointer(string gesture) => MixedXamlCompiler.Compile($$"""
+        <Window xmlns="urn:mxui:native" xmlns:d="urn:mxui:drawing">
+          <DrawingContentView><d:DrawingScene><d:DrawingButton>
+            <d:DrawingButton.InputBindings>
+              <d:KeyBinding Gesture="Ctrl+K"/>
+              <d:PointerBinding Gesture="{{gesture}}" Command="{StaticResource Run}" IsEnabled="True"/>
+            </d:DrawingButton.InputBindings>
+          </d:DrawingButton></d:DrawingScene></DrawingContentView>
+        </Window>
+        """, "Contract", "Commands", Native, Drawing, new Dictionary<string, DrawingCssPropertySymbol>());
+
+    [TestMethod]
+    public void DrawingPointerDeclarationPreservesOrderAndChecksModifiers()
+    {
+        var code = CompilePointer("Mod+LeftDoubleClick");
+        StringAssert.Contains(code, "PointerGesture.Parse");
+        StringAssert.Contains(code, "ResolveStatic");
+        Assert.IsTrue(code.IndexOf("Input.KeyBinding()", StringComparison.Ordinal) >= 0 &&
+            code.IndexOf("Input.KeyBinding()", StringComparison.Ordinal) < code.IndexOf("Input.PointerBinding()", StringComparison.Ordinal));
+        foreach (var bad in new[] { "LeftDrag", "Any+Ctrl+Wheel", "Primary+Cmd+LeftClick", "Shift+Shift+RightClick" })
+            Assert.ThrowsExactly<FormatException>(() => CompilePointer(bad));
+    }
+
+    [TestMethod]
+    public void NativePointerDeclarationIsRejected()
+    {
+        Assert.ThrowsExactly<FormatException>(() => MixedXamlCompiler.Compile("""
+            <Window xmlns="urn:mxui:native" xmlns:i="using:MicroSugar.Mxui.Input">
+              <Window.InputBindings><i:PointerBinding Gesture="LeftClick"/></Window.InputBindings>
+            </Window>
+            """, "Contract", "Commands", Native, Drawing, new Dictionary<string, DrawingCssPropertySymbol>()));
+    }
+
     [TestMethod]
     public void NativeInputBindingsGenerateStaticDeclarationsAndResolveResourcesAfterAncestryIsBuilt()
     {

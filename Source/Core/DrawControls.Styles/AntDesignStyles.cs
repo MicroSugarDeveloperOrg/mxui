@@ -6,6 +6,23 @@ namespace MicroSugar.Mxui.DrawControls.Styles;
 /// </summary>
 public static class AntDesignStyles
 {
+    private static readonly DrawingDataTemplate TextBoxMenu = new(static _ => CreateMenu(true));
+    private static readonly DrawingDataTemplate TextBlockMenu = new(static _ => CreateMenu(false));
+
+    private static DrawingContextMenu CreateMenu(bool editable)
+    {
+        var menu = new DrawingContextMenu();
+        if (editable) menu.Items.Add(new DrawingMenuItem { Command = Input.ApplicationCommands.Cut });
+        menu.Items.Add(new DrawingMenuItem { Command = Input.ApplicationCommands.Copy });
+        if (editable)
+        {
+            menu.Items.Add(new DrawingMenuItem { Command = Input.ApplicationCommands.Paste });
+            menu.Items.Add(new DrawingSeparator());
+        }
+        menu.Items.Add(new DrawingMenuItem { Command = Input.ApplicationCommands.SelectAll });
+        return menu;
+    }
+
     /// <summary>Create an independent token dictionary so applications can customize a single installation.</summary>
     public static DrawingResourceDictionary CreateResources()
     {
@@ -19,6 +36,8 @@ public static class AntDesignStyles
         foreach (var entry in palette) resources[entry.Key] = entry.Value;
         foreach (var variant in palette.ThemeDictionaries) resources.ThemeDictionaries.Add(variant.Key, variant.Value);
         resources.MergedDictionaries.RemoveAt(0);
+        resources["TextBox.ContextMenu"] = TextBoxMenu;
+        resources["TextBlock.ContextMenu"] = TextBlockMenu;
         resources["DataGrid.DistinctEditor"] = AntDistinctEditor.Selection;
         resources["DataGrid.DistinctMatchesEditor"] = AntDistinctEditor.Matches;
         resources["antd.touch-target.android"] = 48d;

@@ -25,7 +25,17 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
     static DrawingTextBox()
     {
         EditingBindings.Register<DrawingTextBox>(true, static (box, input, operation) => box.HandleKey(input, operation),
-            static box => box.IsFocused && box.IsInputEnabled && box._composition.Length == 0);
+            static box => box.IsFocused && box.IsInputEnabled && box._composition.Length == 0,
+            static (box, op) => box.IsInputEnabled && box._composition.Length == 0 && op.Key switch
+            {
+                Key.A => box.Text.Length != 0,
+                Key.X => box.CanCut && EffectiveClipboard(box.FindScene())?.IsTextSupported == true,
+                Key.C => box.CanCopy && EffectiveClipboard(box.FindScene())?.IsTextSupported == true,
+                Key.V => box.CanPaste && EffectiveClipboard(box.FindScene())?.IsTextSupported == true,
+                Key.Z => box.CanUndo,
+                Key.Y => box.CanRedo,
+                _ => false
+            });
         HorizontalContentAlignmentProperty.OverrideMetadata<DrawingTextBox, HorizontalAlignment>(HorizontalAlignment.Left);
         VerticalContentAlignmentProperty.OverrideMetadata<DrawingTextBox, VerticalAlignment>(VerticalAlignment.Center);
         CursorProperty.OverrideMetadata<DrawingTextBox, CursorShape?>(CursorShape.IBeam);
@@ -77,7 +87,8 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
     public double? LineHeight { get => GetValue(LineHeightProperty); set => SetValue(LineHeightProperty, value); }
     private bool IsMultiline => AcceptsReturn || Wrapping == TextLayoutWrapping.Wrap || Text.IndexOfAny(new[] { '\r', '\n' }) >= 0;
     private double ContentHeight => Math.Max(0, LayoutRect.Height - ContentInset.Vertical);
-    private string InputText(string value) => AcceptsReturn ? value : value.Replace("\r", string.Empty).Replace("\n", string.Empty);
+    private string InputText(string value) => FilterLines(IsPassword ? value : TextCasing.Convert(value, CharacterCasing));
+    private string FilterLines(string value) => AcceptsReturn ? value : value.Replace("\r", string.Empty).Replace("\n", string.Empty);
 
     public static readonly BindableProperty<DrawingTextBox, bool> IsReadOnlyProperty =
         BindableProperty<DrawingTextBox, bool>.Create(nameof(IsReadOnly), false,
@@ -106,6 +117,7 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
     private readonly TextEditHistory _history = new();
     private string _composition = string.Empty;
     private TextSelection _compositionSource;
+    private bool _remarked;
     private int _compositionAnchor, _compositionCaret;
     private bool _internalEdit;
     private long _editingVersion;
@@ -419,7 +431,7 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
         {
             _history.BreakGroup();
             if (HidePromptOnLeave) RefreshPromptDisplay();
-            if (ClearSelectionOnLostFocus && _edit.Selection.Length != 0) _edit.Select(_edit.Caret, _edit.Caret);
+            if (!HasOpenEditorMenu && ClearSelectionOnLostFocus && _edit.Selection.Length != 0) _edit.Select(_edit.Caret, _edit.Caret);
             RestartBlink();
             if (IsPasswordRevealed) IsPasswordRevealed = false;
             _composition = string.Empty;
@@ -694,7 +706,10 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
             e.Handled = true;
             return;
         }
-        var text = InputText(e.Text);
+        var text = _composition.Length != 0 && _remarked && !IsPassword
+            ? FilterLines(TextCasing.ConvertComposition(
+                Text.Substring(_compositionSource.Start, _compositionSource.Length), e.Text, e.Text.Length, CharacterCasing))
+            : InputText(e.Text);
         if (text.Length == 0) return;
         var composing = _composition.Length != 0;
         if (_composition.Length != 0) _edit.Select(_compositionSource.Start, _compositionSource.End);
@@ -804,8 +819,12 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
         // the visible document; those preview offsets cannot be selected in _edit.
         if (e.Text.Length != 0) { CancelPointerSelection(); _navigation.Clear(); }
         _editingVersion++; _ensureCaretVisible = true;
-        if (_composition.Length == 0 && e.Text.Length != 0) _compositionSource = Selection;
-        _composition = InputText(e.Text);
+        if (_composition.Length == 0 && e.Text.Length != 0)
+        {
+            _compositionSource = Selection;
+            _remarked = false;
+        }
+        _composition = FilterLines(e.Text);
         if (_composition.Length != 0)
         {
             var source = _compositionSource;
@@ -827,6 +846,7 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
         low = SnapVisualBoundary(Text, low);
         high = SnapVisualBoundaryForward(Text, high);
         if (low == high) return true;
+        _remarked = true;
         _compositionSource = new TextSelection(low, high - low);
         _composition = Text.Substring(low, high - low);
         _editingVersion++; _ensureCaretVisible = true;
@@ -1044,6 +1064,53 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
 
     // The layout provider is borrowed for this input only. LayoutEditor retains the same
     // layouts as paint, but never opens a drawing session or submits a frame here.
+    private bool _contextHit;
+
+    internal void PrepareContextMenu(Point? location)
+    {
+        Focus();
+        if (IsDisposed) return;
+        ResolvePendingInput();
+        CancelSoftKeyboardComposition();
+        if (_composition.Length != 0) OnTextComposition(new TextCompositionEventArgs(string.Empty));
+        if (location is not { } point) return;
+        _contextHit = true;
+        _pendingPointer = point;
+        try { ResolvePendingInput(); }
+        finally { _contextHit = false; }
+    }
+
+    // A menu temporarily borrows focus. Observe the final destination instead
+    // of committing when the menu opens, or losing the blur on deactivation.
+    internal void AfterMenuFocus(EventHandler lost)
+    {
+        if (DrawingTree.GetVisualRoot(this) is not DrawingScene scene) return;
+        GotFocus += Detach;
+        Unloaded += Detach;
+        scene.LostFocus += Departed;
+        scene.InputFocusChanged += Changed;
+        void Detach(object? sender, EventArgs args)
+        {
+            GotFocus -= Detach;
+            Unloaded -= Detach;
+            scene.LostFocus -= Departed;
+            scene.InputFocusChanged -= Changed;
+        }
+        void Departed(object? sender, EventArgs args)
+        {
+            Detach(sender, args);
+            if (!IsDisposed && !IsFocused) lost(this, args);
+        }
+        void Changed(object? sender, EventArgs args)
+        {
+            if (!HasOpenEditorMenu && scene.FocusedElement is { } next && !ReferenceEquals(next, this))
+                Departed(sender, args);
+        }
+    }
+
+    private bool KeepContextSelection(int hit)
+        => _contextHit && _edit.Selection is { Length: > 0 } selection && hit >= selection.Start && hit <= selection.End;
+
     private void ResolvePendingInput()
     {
         if ((_navigation.Count == 0 && _pendingPointer is null) || IsDisposed || _resolvingInput) return;
@@ -1121,7 +1188,7 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
         {
             if (_pendingPointerAnchor is { } first) _pointerSelectionAnchor = Hit(first);
             var target = Hit(pointer);
-            _edit.Select(_pointerSelectionAnchor ?? target, target);
+            if (!KeepContextSelection(target)) _edit.Select(_pointerSelectionAnchor ?? target, target);
             _pendingPointerAnchor = _pendingPointer = null;
             if (_pointerSelectionId is null) _pointerSelectionAnchor = null;
         }
@@ -1269,8 +1336,11 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
                 }
                 var position = Hit(pointer);
                 var previousSelection = _edit.Selection;
-                _edit.Select(_pointerSelectionAnchor ?? position.TextPosition, position.TextPosition);
-                _caretAffinity = position.Affinity;
+                if (!KeepContextSelection(position.TextPosition))
+                {
+                    _edit.Select(_pointerSelectionAnchor ?? position.TextPosition, position.TextPosition);
+                    _caretAffinity = position.Affinity;
+                }
                 if (_edit.Selection != previousSelection) _editingVersion++;
                 if (_pointerSelectionId is null) _pointerSelectionAnchor = null;
                 selection = Selection; caretIndex = _edit.Caret; _ensureCaretVisible = true;
@@ -1355,7 +1425,7 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
             new TextSelection(Math.Min(_compositionAnchor, _compositionCaret),
                 Math.Abs(_compositionAnchor - _compositionCaret));
         IReadOnlyList<Rect> selectedBounds = Array.Empty<Rect>();
-        if (visualSelection.Length != 0 && (IsFocused || IsInactiveSelectionHighlightEnabled) && (SelectionBrush is not null || _touchSelection))
+        if (visualSelection.Length != 0 && (IsFocused || HasOpenEditorMenu || IsInactiveSelectionHighlightEnabled) && (SelectionBrush is not null || _touchSelection))
         {
             if (text is ITextRangeGeometryContext ranges && visualLayout is not null)
                 selectedBounds = Array.AsReadOnly(ranges.GetTextRangeBounds(visualLayout, visualSelection.Start, visualSelection.Length)

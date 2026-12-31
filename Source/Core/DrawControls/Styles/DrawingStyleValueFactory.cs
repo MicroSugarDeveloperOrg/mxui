@@ -10,8 +10,12 @@ public sealed class DrawingStyleValueFactory : IBindableValueFactory
     public DrawingStyleValueFactory(Func<DrawingElement, BindableProperty, object?> evaluate)
         => _evaluate = evaluate ?? throw new ArgumentNullException(nameof(evaluate));
     public object? Evaluate(BindableObject target, BindableProperty property)
-        => (target as DrawingElement ?? (target as DrawingDataGridColumn)?.DataGrid as DrawingElement) is { } element ? _evaluate(element, property) :
-            throw new ArgumentException("Drawing style values require a DrawingElement.", nameof(target));
+    {
+        var element = target as DrawingElement ?? (target as DrawingDataGridColumn)?.DataGrid as DrawingElement
+            ?? throw new ArgumentException("Drawing style values require a DrawingElement.", nameof(target));
+        var result = _evaluate(element, property);
+        return result is DrawingMultiBinding recipe ? DrawingStyleBinding.Multi(recipe).Evaluate(target, property) : result;
+    }
     /// <summary>Standard Template: content built afresh for every target from a compiled tree factory; the tree inherits the
     /// target's DataContext instead of the template item.</summary>
     public static DrawingStyleValueFactory Template(Func<DrawingElement, DrawingDataTemplate> template)

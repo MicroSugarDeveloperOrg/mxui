@@ -3,8 +3,6 @@
     <Setter Property="Background" Value="{DynamicResource antd.surface}" />
     <Setter Property="BorderBrush" Value="{DynamicResource antd.border}" />
     <Setter Property="BorderThickness" Value="1" /><Setter Property="CornerRadius" Value="{DynamicResource antd.corner-radius}" />
-    <Setter Property="CopyText" Value="复制" /><Setter Property="SelectAllText" Value="全选" />
-    <Setter Property="CutText" Value="剪切" /><Setter Property="PasteText" Value="粘贴" />
     <Setter Property="Template"><ControlTemplate>
       <d:DrawingBorder Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" Padding="4">
         <d:DrawingWrapPanel Orientation="Horizontal" ItemSpacing="4" LineSpacing="4">

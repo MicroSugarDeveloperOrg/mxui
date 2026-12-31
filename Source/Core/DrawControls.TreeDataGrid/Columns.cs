@@ -62,7 +62,7 @@ public abstract class DrawingTreeDataGridColumn : BindableObject
     public static readonly BindableProperty<DrawingTreeDataGridColumn, GridLength> WidthProperty = BindableProperty<DrawingTreeDataGridColumn, GridLength>.Create(nameof(Width), GridLength.Auto, validateValue: static (_, value) => ValidLength(value, true));
     public GridLength Width { get => GetValue(WidthProperty); set => SetValue(WidthProperty, value); }
 
-    private static bool ValidLength(GridLength value, bool allowStar) => !double.IsNaN(value.Value) && !double.IsInfinity(value.Value) && value.Value >= 0 && (!value.IsStar || allowStar && value.Value > 0);
+    private static bool ValidLength(GridLength value, bool allowStar) => !double.IsNaN(value.Value) && !double.IsInfinity(value.Value) && value.Value >= 0 && (!value.IsStar || allowStar);
     public virtual DrawingTreeDataGridCellRenderer? CellRenderer => null;
     internal virtual DrawingTreeDataGridColumn ValueColumn => this;
     internal virtual DrawingTreeDataGridBinding? ValueBinding => null;

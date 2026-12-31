@@ -128,6 +128,7 @@ public partial class DrawingPopup : DrawingContentControl, IDrawingPopupPresenta
     internal bool IsDismissingFromEscape { get; private set; }
     private DrawingPopupClosingEventArgs? _closing;
     private bool _forceClose;
+    internal bool ExitCompleted { get; private set; }
     public bool IsClosing => _closing is not null;
     public override bool IsInputEnabled => !IsClosing && base.IsInputEnabled;
     internal IDrawingPopupHost? MountedHost
@@ -406,6 +407,7 @@ public partial class DrawingPopup : DrawingContentControl, IDrawingPopupPresenta
     }
     private void CancelClose()
     {
+        ExitCompleted = false;
         var closing = _closing; _closing = null; closing?.Cancel();
         if (closing is not null) { InvalidateVisual(); NotifyDescendantInputStateChanged(); }
     }
@@ -470,7 +472,21 @@ public partial class DrawingPopup : DrawingContentControl, IDrawingPopupPresenta
         if (IsClosing) return;
         if (Closing is null) { Unmount(false); return; }
         DrawingPopupClosingEventArgs? args = null;
-        args = new(() => { if (ReferenceEquals(_closing, args) && !IsOpen) Unmount(false); });
+        void Complete()
+        {
+            if (ReferenceEquals(_closing, args) && !IsOpen) Unmount(false);
+        }
+        args = new(() =>
+        {
+            if (RenderSurfaceController.IsDrawingOnCurrentThread && DispatcherProcessing.TryDeferClose(Complete))
+            {
+                // Theme timelines release their values at completion. Keep the
+                // popup and mask transparent until unmount or a new opening.
+                ExitCompleted = true;
+                InvalidateVisual();
+            }
+            else Complete();
+        });
         _closing = args;
         try { Closing.Invoke(this, args); args.Seal(); }
         catch (Exception error)

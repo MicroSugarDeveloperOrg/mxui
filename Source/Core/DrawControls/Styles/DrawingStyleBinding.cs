@@ -50,8 +50,11 @@ public sealed class DrawingStyleBinding : IBindableValueFactory
     {
         var recipe = new DrawingMultiBinding(converter, converterParameter, stringFormat, hasFallbackValue, fallbackValue,
             hasTargetNullValue, targetNullValue, children);
-        return new DrawingStyleBinding(recipe.Observe) { IsMulti = true };
+        return Multi(recipe);
     }
+
+    internal static DrawingStyleBinding Multi(DrawingMultiBinding recipe)
+        => new DrawingStyleBinding(recipe.Observe) { IsMulti = true };
 
     internal IDisposable ObserveChild(DrawingElement target, Action<bool, object?> publish)
         => new Stream(this, target, target, DrawingMultiBinding.ChildSlotProperty).Subscribe(publish);

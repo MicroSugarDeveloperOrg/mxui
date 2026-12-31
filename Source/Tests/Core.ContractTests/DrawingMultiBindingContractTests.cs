@@ -29,6 +29,19 @@ public class DrawingMultiBindingContractTests
         new(null, new DrawingBindingPathSegment(typeof(Person), source => read((Person)source), name));
 
     [TestMethod]
+    public void MultiBindingConvertsRawTextButNotConverterOutput()
+    {
+        using var button = new DrawingButton { DataContext = new Person { First = "12" } };
+        var child = Child(p => p.First, nameof(Person.First));
+        button.SetBinding(DrawingElement.WidthProperty,
+            new DrawingMultiBinding(null, null, null, true, 5d, false, null, child));
+        Assert.AreEqual(12d, button.Width);
+        button.SetBinding(DrawingElement.WidthProperty,
+            new DrawingMultiBinding(new Initials(), null, null, true, 5d, false, null, child));
+        Assert.AreEqual(5d, button.Width);
+    }
+
+    [TestMethod]
     public void StringFormatCombinesAndFollowsChanges()
     {
         using var block = new DrawingTextBlock();

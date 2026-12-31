@@ -410,7 +410,7 @@ MicroSugar.Mxui.DrawControls.WrapPanelItemsAlignment.Start = 0
 MicroSugar.Mxui.ImageSource? MicroSugar.Mxui.DrawControls.IDrawingAvatarImagePresenter.Source { get; set; }
 MicroSugar.Mxui.ImageSource? MicroSugar.Mxui.DrawControls.IDrawingImagePreviewContext.FallbackSource { get; }
 MicroSugar.Mxui.ImageSource? MicroSugar.Mxui.DrawControls.IDrawingImagePreviewContext.Source { get; }
-MicroSugar.Mxui.Point? MicroSugar.Mxui.DrawControls.IDrawingImagePreviewContext.Offset { get; }
+MicroSugar.Mxui.Point MicroSugar.Mxui.DrawControls.IDrawingImagePreviewContext.Offset { get; }
 MicroSugar.Mxui.Rendering.DisplacementSample MicroSugar.Mxui.DrawControls.IGlassEvaluator.Evaluate(in MicroSugar.Mxui.DrawControls.GlassSample sample)
 MicroSugar.Mxui.Rendering.IDrawingImageSourceLoader? MicroSugar.Mxui.DrawControls.IDrawingAvatarImagePresenter.SourceLoader { get; set; }
 MicroSugar.Mxui.Rendering.IDrawingImageSourceLoader? MicroSugar.Mxui.DrawControls.IDrawingImagePreviewContext.SourceLoader { get; }
@@ -420,6 +420,8 @@ System.IDisposable! MicroSugar.Mxui.DrawControls.IDrawingImagePlaceholderPresent
 System.IDisposable! MicroSugar.Mxui.DrawControls.IDrawingImagePreviewPresenter.Attach(MicroSugar.Mxui.DrawControls.IDrawingImagePreviewContext! context)
 System.IDisposable! MicroSugar.Mxui.DrawControls.IDrawingNativeFocusNavigation.Bind(System.Action! focusChanged, System.Func<MicroSugar.Mxui.KeyEventArgs!, bool>! leave)
 System.Threading.Tasks.Task<MicroSugar.Mxui.DrawControls.DistinctValuePage!>! MicroSugar.Mxui.DrawControls.IDistinctValueSource.ReadAsync(MicroSugar.Mxui.DrawControls.DistinctValueQuery! query, System.Threading.CancellationToken cancellation)
+[EditorBrowsable(Never)] public MicroSugar.Mxui.DrawControls.DrawingBindingValueOptions.DrawingBindingValueOptions(MicroSugar.Mxui.Data.IBindableValueFactory! formatFactory, bool hasFallbackValue, object? fallbackValue, bool hasTargetNullValue, object? targetNullValue, [MicroSugar.Mxui.DrawControls.DrawingBindingValueConverter? converter = null], [bool hasConverterParameter = false], [object? converterParameter = null], [MicroSugar.Mxui.Data.BindingMode mode = 0], [MicroSugar.Mxui.Data.UpdateSourceTrigger updateSourceTrigger = 0])
+[EditorBrowsable(Never)] public MicroSugar.Mxui.DrawControls.DrawingMultiBinding.DrawingMultiBinding(bool hasFallbackValue, object? fallbackValue, MicroSugar.Mxui.Data.IBindableValueFactory! formatFactory, MicroSugar.Mxui.Data.IMultiValueConverter? converter, object? converterParameter, bool hasTargetNullValue, object? targetNullValue, params MicroSugar.Mxui.DrawControls.DrawingMultiBindingChild![]! children)
 bool MicroSugar.Mxui.DrawControls.IDrawingAvatarImagePresenter.IsImageReady { get; }
 bool MicroSugar.Mxui.DrawControls.IDrawingAvatarImagePresenter.LoadAsynchronously { get; set; }
 bool MicroSugar.Mxui.DrawControls.IDrawingCommandBarElement.IsCompact { get; set; }
@@ -436,7 +438,7 @@ bool MicroSugar.Mxui.DrawControls.IDrawingNativeFocusNavigation.TryFocus(bool re
 bool MicroSugar.Mxui.DrawControls.IDrawingScrollSnapPointsInfo.AreHorizontalSnapPointsRegular { get; }
 bool MicroSugar.Mxui.DrawControls.IDrawingScrollSnapPointsInfo.AreVerticalSnapPointsRegular { get; }
 double MicroSugar.Mxui.DrawControls.IDrawingImagePreviewContext.Scale { get; }
-double MicroSugar.Mxui.DrawControls.IDrawingScrollSnapPointsInfo.GetRegularSnapPoints(MicroSugar.Mxui.Orientation? orientation, MicroSugar.Mxui.DrawControls.SnapPointsAlignment alignment, out double offset)
+double MicroSugar.Mxui.DrawControls.IDrawingScrollSnapPointsInfo.GetRegularSnapPoints(MicroSugar.Mxui.Orientation orientation, MicroSugar.Mxui.DrawControls.SnapPointsAlignment alignment, out double offset)
 event System.EventHandler? MicroSugar.Mxui.DrawControls.IDrawingAvatarImagePresenter.LoadStateChanged
 event System.EventHandler? MicroSugar.Mxui.DrawControls.IDrawingScrollSnapPointsInfo.HorizontalSnapPointsChanged
 event System.EventHandler? MicroSugar.Mxui.DrawControls.IDrawingScrollSnapPointsInfo.VerticalSnapPointsChanged
@@ -458,23 +460,23 @@ protected MicroSugar.Mxui.DrawControls.DrawingPickerBase.DrawingPickerBase()
 protected MicroSugar.Mxui.DrawControls.DrawingPopup! MicroSugar.Mxui.DrawControls.DrawingPickerBase.Popup { get; }
 protected MicroSugar.Mxui.DrawControls.DrawingRangeBase.DrawingRangeBase()
 protected MicroSugar.Mxui.DrawControls.DrawingShape.DrawingShape()
-protected MicroSugar.Mxui.DrawControls.DrawingStack.DrawingStack(MicroSugar.Mxui.DrawControls.DrawingChildRelationship? relationships)
+protected MicroSugar.Mxui.DrawControls.DrawingStack.DrawingStack(MicroSugar.Mxui.DrawControls.DrawingChildRelationship relationships)
 protected MicroSugar.Mxui.DrawControls.IDrawingMultiSelectPresentationContext? MicroSugar.Mxui.DrawControls.DrawingMultiSelectPresenter.Context { get; }
 protected MicroSugar.Mxui.DrawControls.IDrawingRadioGroup? MicroSugar.Mxui.DrawControls.DrawingRadioGroupPresenter.Owner { get; }
 protected MicroSugar.Mxui.DrawControls.Transition<T>.Transition()
 protected MicroSugar.Mxui.DrawControls.TransitionBase.TransitionBase()
 protected MicroSugar.Mxui.Media.Brush? MicroSugar.Mxui.DrawControls.DrawingElement.GetBackgroundPresentation()
 protected MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingTextBlock.NaturalTextSize { get; }
+protected MicroSugar.Mxui.Thickness MicroSugar.Mxui.DrawControls.DrawingContentPresenter.LayoutBorderThickness { get; }
 protected MicroSugar.Mxui.Thickness MicroSugar.Mxui.DrawControls.DrawingElement.UsedBox(MicroSugar.Mxui.Data.BindableProperty! absolute)
 protected MicroSugar.Mxui.Thickness MicroSugar.Mxui.DrawControls.DrawingElement.UsedBox(MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingElement!, MicroSugar.Mxui.Thickness>! absolute)
-protected MicroSugar.Mxui.Thickness? MicroSugar.Mxui.DrawControls.DrawingContentPresenter.LayoutBorderThickness { get; }
 protected MicroSugar.Mxui.Typography.FontDescriptor! MicroSugar.Mxui.DrawControls.DrawingElement.ScaleTextStyle(MicroSugar.Mxui.Typography.FontDescriptor! font)
 protected System.Collections.Generic.IEnumerable<MicroSugar.Mxui.DrawControls.IDrawingElement!>! MicroSugar.Mxui.DrawControls.DrawingOverlayPopup.FocusableParts()
 protected System.Collections.IEnumerable! MicroSugar.Mxui.DrawControls.DrawingTreeSelect.Source { get; }
 protected System.Collections.IEnumerable? MicroSugar.Mxui.DrawControls.DrawingItemsControl.SourceItems { get; }
 protected System.Collections.IEnumerable? MicroSugar.Mxui.DrawControls.DrawingTreeSelect.ChildrenOf(object? item)
 protected System.IDisposable? MicroSugar.Mxui.DrawControls.DrawingItemsControl.BeginSceneUpdate()
-protected abstract MicroSugar.Mxui.Rendering.DrawingGeometry? MicroSugar.Mxui.DrawControls.DrawingShape.CreateGeometry(MicroSugar.Mxui.Size? size)
+protected abstract MicroSugar.Mxui.Rendering.DrawingGeometry? MicroSugar.Mxui.DrawControls.DrawingShape.CreateGeometry(MicroSugar.Mxui.Size size)
 protected abstract T MicroSugar.Mxui.DrawControls.Transition<T>.Interpolate(double progress, T from, T to)
 protected abstract bool MicroSugar.Mxui.DrawControls.DrawingPickerBase.TryCommitValue(string! text)
 protected abstract bool MicroSugar.Mxui.DrawControls.TransitionBase.Supports(System.Type! propertyType)
@@ -527,54 +529,69 @@ protected override MicroSugar.Mxui.Media.Brush! MicroSugar.Mxui.DrawControls.Bru
 protected override MicroSugar.Mxui.Media.Color MicroSugar.Mxui.DrawControls.ColorTransition.Interpolate(double p, MicroSugar.Mxui.Media.Color a, MicroSugar.Mxui.Media.Color b)
 protected override MicroSugar.Mxui.Point MicroSugar.Mxui.DrawControls.PointTransition.Interpolate(double p, MicroSugar.Mxui.Point a, MicroSugar.Mxui.Point b)
 protected override MicroSugar.Mxui.PopupPlacement MicroSugar.Mxui.DrawControls.DrawingMenuFlyout.DefaultOpenPlacement { get; }
+protected override MicroSugar.Mxui.Rect? MicroSugar.Mxui.DrawControls.DrawingContentPresenter.DefaultLocalInkBounds { get; }
 protected override MicroSugar.Mxui.Rect? MicroSugar.Mxui.DrawControls.DrawingTextBoxPresenter.DefaultLocalInkBounds { get; }
-protected override MicroSugar.Mxui.Rect?? MicroSugar.Mxui.DrawControls.DrawingContentPresenter.DefaultLocalInkBounds { get; }
 protected override MicroSugar.Mxui.Rendering.DrawingBoxShadowCollection! MicroSugar.Mxui.DrawControls.BoxShadowsTransition.Interpolate(double p, MicroSugar.Mxui.Rendering.DrawingBoxShadowCollection! a, MicroSugar.Mxui.Rendering.DrawingBoxShadowCollection! b)
 protected override MicroSugar.Mxui.Rendering.DrawingGeometry! MicroSugar.Mxui.DrawControls.DrawingLine.CreateGeometry(MicroSugar.Mxui.Size size)
-protected override MicroSugar.Mxui.Rendering.DrawingGeometry? MicroSugar.Mxui.DrawControls.DrawingArc.CreateGeometry(MicroSugar.Mxui.Size? size)
-protected override MicroSugar.Mxui.Rendering.DrawingGeometry? MicroSugar.Mxui.DrawControls.DrawingEllipse.CreateGeometry(MicroSugar.Mxui.Size? size)
-protected override MicroSugar.Mxui.Rendering.DrawingGeometry? MicroSugar.Mxui.DrawControls.DrawingPathShape.CreateGeometry(MicroSugar.Mxui.Size? size)
-protected override MicroSugar.Mxui.Rendering.DrawingGeometry? MicroSugar.Mxui.DrawControls.DrawingPolyline.CreateGeometry(MicroSugar.Mxui.Size? size)
-protected override MicroSugar.Mxui.Rendering.DrawingGeometry? MicroSugar.Mxui.DrawControls.DrawingRectangle.CreateGeometry(MicroSugar.Mxui.Size? size)
-protected override MicroSugar.Mxui.Rendering.DrawingGeometry? MicroSugar.Mxui.DrawControls.DrawingSector.CreateGeometry(MicroSugar.Mxui.Size? size)
+protected override MicroSugar.Mxui.Rendering.DrawingGeometry? MicroSugar.Mxui.DrawControls.DrawingArc.CreateGeometry(MicroSugar.Mxui.Size size)
+protected override MicroSugar.Mxui.Rendering.DrawingGeometry? MicroSugar.Mxui.DrawControls.DrawingEllipse.CreateGeometry(MicroSugar.Mxui.Size size)
+protected override MicroSugar.Mxui.Rendering.DrawingGeometry? MicroSugar.Mxui.DrawControls.DrawingPathShape.CreateGeometry(MicroSugar.Mxui.Size size)
+protected override MicroSugar.Mxui.Rendering.DrawingGeometry? MicroSugar.Mxui.DrawControls.DrawingPolyline.CreateGeometry(MicroSugar.Mxui.Size size)
+protected override MicroSugar.Mxui.Rendering.DrawingGeometry? MicroSugar.Mxui.DrawControls.DrawingRectangle.CreateGeometry(MicroSugar.Mxui.Size size)
+protected override MicroSugar.Mxui.Rendering.DrawingGeometry? MicroSugar.Mxui.DrawControls.DrawingSector.CreateGeometry(MicroSugar.Mxui.Size size)
 protected override MicroSugar.Mxui.Rendering.DrawingTransform MicroSugar.Mxui.DrawControls.DrawingTransformTransition.Interpolate(double p, MicroSugar.Mxui.Rendering.DrawingTransform a, MicroSugar.Mxui.Rendering.DrawingTransform b)
 protected override MicroSugar.Mxui.Rendering.IDrawingEffectChain! MicroSugar.Mxui.DrawControls.EffectsTransition.Interpolate(double p, MicroSugar.Mxui.Rendering.IDrawingEffectChain! a, MicroSugar.Mxui.Rendering.IDrawingEffectChain! b)
 protected override MicroSugar.Mxui.Rendering.RelativePoint MicroSugar.Mxui.DrawControls.RelativePointTransition.Interpolate(double p, MicroSugar.Mxui.Rendering.RelativePoint a, MicroSugar.Mxui.Rendering.RelativePoint b)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingAdornerDecorator.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingAdornerLayer.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingBadgePresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingBreadcrumb.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingButtonPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingCanvas.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingCarouselNavigation.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingCarouselPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingCarouselViewport.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingContentPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingDataGrid.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingDataGridColumnDropIndicator.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingDataGridPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingDisclosurePanel.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingDividerLayout.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingDockPanel.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingDropDownPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingFocusAdorner.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingGrid.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingHeaderContentLayout.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingImagePreviewPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingImageView.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingInputPaneAvoidance.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingItemContainer.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingItemsControl.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingItemsPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingLayoutTransformControl.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingListBoxPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingMenuPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingMultiSelect.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingMultiSelectPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingNativeViewHost.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingNotificationManager.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingRadioGroupPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingRangePresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingRelativePanel.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingScene.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingScrollBarLayout.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingScrollContentPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingScrollViewer.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingSegmentedPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingShape.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingSoftKeyboardViewportPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingSpace.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingSpatialItemsControl.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingSplitViewPanel.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingStack.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingStepLayout.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingStepsPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingSwitchPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingTabStripPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingTemplatedControl.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingTextBlock.MeasureOverride(MicroSugar.Mxui.Size constraint)
@@ -585,28 +602,13 @@ protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingTime
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingToolBar.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingToolBarPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingTransitionLayer.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingTreeView.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingUniformGrid.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingUserControl.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingViewbox.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingVirtualizingItemsControl.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingWrapPanel.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.SizeTransition.Interpolate(double p, MicroSugar.Mxui.Size a, MicroSugar.Mxui.Size b)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.DrawingBreadcrumb.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.DrawingCarouselPresenter.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.DrawingCarouselViewport.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.DrawingContentPresenter.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.DrawingDropDownPresenter.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.DrawingImageView.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.DrawingItemContainer.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.DrawingItemsControl.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.DrawingItemsPresenter.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.DrawingLayoutTransformControl.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.DrawingNativeViewHost.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.DrawingRangePresenter.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.DrawingShape.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.DrawingStack.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.DrawingSwitchPresenter.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.DrawingTreeView.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.DrawingVirtualizingItemsControl.MeasureOverride(MicroSugar.Mxui.Size? constraint)
 protected override MicroSugar.Mxui.Thickness MicroSugar.Mxui.DrawControls.ThicknessTransition.Interpolate(double p, MicroSugar.Mxui.Thickness a, MicroSugar.Mxui.Thickness b)
 protected override System.Collections.Generic.IEnumerable<string!>! MicroSugar.Mxui.DrawControls.DrawingButton.GetStyleStates()
 protected override System.Collections.Generic.IEnumerable<string!>! MicroSugar.Mxui.DrawControls.DrawingButtonSpinner.GetStyleStates()
@@ -883,9 +885,9 @@ protected override void MicroSugar.Mxui.DrawControls.DrawingCarousel.OnItemsChan
 protected override void MicroSugar.Mxui.DrawControls.DrawingCarousel.OnSelectionCommitted()
 protected override void MicroSugar.Mxui.DrawControls.DrawingCarouselNavigation.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.DrawingCarouselNavigation.OnDispose()
-protected override void MicroSugar.Mxui.DrawControls.DrawingCarouselPresenter.ArrangeOverride(MicroSugar.Mxui.Size? size)
+protected override void MicroSugar.Mxui.DrawControls.DrawingCarouselPresenter.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.DrawingCarouselPresenter.OnDispose()
-protected override void MicroSugar.Mxui.DrawControls.DrawingCarouselViewport.ArrangeOverride(MicroSugar.Mxui.Size? size)
+protected override void MicroSugar.Mxui.DrawControls.DrawingCarouselViewport.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.DrawingCarouselViewport.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.DrawControls.DrawingCarouselViewport.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.DrawingCascader.FocusPresenter()
@@ -924,7 +926,7 @@ protected override void MicroSugar.Mxui.DrawControls.DrawingCommandBar.OnDispose
 protected override void MicroSugar.Mxui.DrawControls.DrawingCommandBar.OnOverflowItemsChanged()
 protected override void MicroSugar.Mxui.DrawControls.DrawingContentControl.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.DrawControls.DrawingContentControl.OnDispose()
-protected override void MicroSugar.Mxui.DrawControls.DrawingContentPresenter.ArrangeOverride(MicroSugar.Mxui.Size? size)
+protected override void MicroSugar.Mxui.DrawControls.DrawingContentPresenter.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.DrawingContentPresenter.DrawBackground(MicroSugar.Mxui.Rendering.IDrawingContext! context)
 protected override void MicroSugar.Mxui.DrawControls.DrawingContentPresenter.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.DrawControls.DrawingContentPresenter.OnDispose()
@@ -1039,13 +1041,13 @@ protected override void MicroSugar.Mxui.DrawControls.DrawingInputPaneAvoidance.O
 protected override void MicroSugar.Mxui.DrawControls.DrawingItemCollection.InsertItem(int index, object? item)
 protected override void MicroSugar.Mxui.DrawControls.DrawingItemCollection.SetItem(int index, object? item)
 protected override void MicroSugar.Mxui.DrawControls.DrawingItemContainer.OnDispose()
-protected override void MicroSugar.Mxui.DrawControls.DrawingItemsControl.ArrangeOverride(MicroSugar.Mxui.Size? size)
+protected override void MicroSugar.Mxui.DrawControls.DrawingItemsControl.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.DrawingItemsControl.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.DrawingItemsPresenter.OnContainersChanged()
 protected override void MicroSugar.Mxui.DrawControls.DrawingItemsPresenter.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.DrawingItemsPresenter.OnItemsChanged()
 protected override void MicroSugar.Mxui.DrawControls.DrawingLabel.OnDispose()
-protected override void MicroSugar.Mxui.DrawControls.DrawingLayoutTransformControl.ArrangeOverride(MicroSugar.Mxui.Size? size)
+protected override void MicroSugar.Mxui.DrawControls.DrawingLayoutTransformControl.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.DrawingLayoutTransformControl.OnChildChanged()
 protected override void MicroSugar.Mxui.DrawControls.DrawingLayoutTransformControl.OnChildChanging()
 protected override void MicroSugar.Mxui.DrawControls.DrawingLayoutTransformControl.OnDispose()
@@ -1092,7 +1094,7 @@ protected override void MicroSugar.Mxui.DrawControls.DrawingMultiSelect.OnEffect
 protected override void MicroSugar.Mxui.DrawControls.DrawingMultiSelect.OnTemplateRemoving(MicroSugar.Mxui.DrawControls.DrawingTemplateAppliedEventArgs! args)
 protected override void MicroSugar.Mxui.DrawControls.DrawingMultiSelectPresenter.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.DrawingMultiSelectPresenter.OnDispose()
-protected override void MicroSugar.Mxui.DrawControls.DrawingNativeViewHost.ArrangeOverride(MicroSugar.Mxui.Size? size)
+protected override void MicroSugar.Mxui.DrawControls.DrawingNativeViewHost.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.DrawingNativeViewHost.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.DrawingNavigationView.OnApplyTemplate(MicroSugar.Mxui.DrawControls.DrawingTemplateAppliedEventArgs! e)
 protected override void MicroSugar.Mxui.DrawControls.DrawingNavigationView.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
@@ -1150,7 +1152,7 @@ protected override void MicroSugar.Mxui.DrawControls.DrawingRadioGroup.PointerSe
 protected override void MicroSugar.Mxui.DrawControls.DrawingRadioGroupPresenter.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.DrawingRadioGroupPresenter.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.DrawingRangeBase.OnBindablePropertySetCompleted(MicroSugar.Mxui.Data.BindableProperty! property)
-protected override void MicroSugar.Mxui.DrawControls.DrawingRangePresenter.ArrangeOverride(MicroSugar.Mxui.Size? size)
+protected override void MicroSugar.Mxui.DrawControls.DrawingRangePresenter.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.DrawingRangePresenter.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.DrawingRangePresenter.OnDraw(MicroSugar.Mxui.Rendering.IDrawingContext! context)
 protected override void MicroSugar.Mxui.DrawControls.DrawingRefreshContainer.OnApplyTemplate(MicroSugar.Mxui.DrawControls.DrawingTemplateAppliedEventArgs! e)
@@ -1162,7 +1164,7 @@ protected override void MicroSugar.Mxui.DrawControls.DrawingRepeatButton.OnKeyAc
 protected override void MicroSugar.Mxui.DrawControls.DrawingRepeatButton.OnKeyActivationStarted(MicroSugar.Mxui.Input.Key key, bool alreadyActivated)
 protected override void MicroSugar.Mxui.DrawControls.DrawingRepeatButton.OnReleaseDrawingResources()
 protected override void MicroSugar.Mxui.DrawControls.DrawingRepeatButton.OnTemplateRemoving(MicroSugar.Mxui.DrawControls.DrawingTemplateAppliedEventArgs! e)
-protected override void MicroSugar.Mxui.DrawControls.DrawingReversibleStackPanel.ArrangeOverride(MicroSugar.Mxui.Size? size)
+protected override void MicroSugar.Mxui.DrawControls.DrawingReversibleStackPanel.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.DrawingScene.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.DrawingScene.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.DrawingScene.OnInvalidated()
@@ -1192,7 +1194,7 @@ protected override void MicroSugar.Mxui.DrawControls.DrawingSegmented.OnSelectio
 protected override void MicroSugar.Mxui.DrawControls.DrawingSegmented.OnTemplateRemoving(MicroSugar.Mxui.DrawControls.DrawingTemplateAppliedEventArgs! e)
 protected override void MicroSugar.Mxui.DrawControls.DrawingSegmentedPresenter.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.DrawingSegmentedPresenter.OnDispose()
-protected override void MicroSugar.Mxui.DrawControls.DrawingShape.ArrangeOverride(MicroSugar.Mxui.Size? size)
+protected override void MicroSugar.Mxui.DrawControls.DrawingShape.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.DrawingShape.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.DrawControls.DrawingShape.OnDraw(MicroSugar.Mxui.Rendering.IDrawingContext! context)
 protected override void MicroSugar.Mxui.DrawControls.DrawingShape.OnEffectiveInputStateChanged()
@@ -1226,7 +1228,7 @@ protected override void MicroSugar.Mxui.DrawControls.DrawingSplitButton.OnTempla
 protected override void MicroSugar.Mxui.DrawControls.DrawingSplitView.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.DrawingSplitViewPanel.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.DrawingSplitViewPanel.OnDispose()
-protected override void MicroSugar.Mxui.DrawControls.DrawingStack.ArrangeOverride(MicroSugar.Mxui.Size? size)
+protected override void MicroSugar.Mxui.DrawControls.DrawingStack.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.DrawingStepLayout.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.DrawingSteps.OnApplyTemplate(MicroSugar.Mxui.DrawControls.DrawingTemplateAppliedEventArgs! e)
 protected override void MicroSugar.Mxui.DrawControls.DrawingSteps.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
@@ -1241,7 +1243,7 @@ protected override void MicroSugar.Mxui.DrawControls.DrawingSwitch.OnApplyTempla
 protected override void MicroSugar.Mxui.DrawControls.DrawingSwitch.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.DrawingSwitch.OnTemplateRemoving(MicroSugar.Mxui.DrawControls.DrawingTemplateAppliedEventArgs! e)
 protected override void MicroSugar.Mxui.DrawControls.DrawingSwitch.Toggle()
-protected override void MicroSugar.Mxui.DrawControls.DrawingSwitchPresenter.ArrangeOverride(MicroSugar.Mxui.Size? size)
+protected override void MicroSugar.Mxui.DrawControls.DrawingSwitchPresenter.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.DrawingSwitchPresenter.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.DrawControls.DrawingSwitchPresenter.OnDraw(MicroSugar.Mxui.Rendering.IDrawingContext! context)
 protected override void MicroSugar.Mxui.DrawControls.DrawingTabControl.HandleKey(MicroSugar.Mxui.KeyEventArgs! e)
@@ -1322,7 +1324,7 @@ protected override void MicroSugar.Mxui.DrawControls.DrawingToolBarOverflowPrese
 protected override void MicroSugar.Mxui.DrawControls.DrawingToolBarPresenter.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.DrawingToolBarPresenter.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.DrawingToolTip.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
-protected override void MicroSugar.Mxui.DrawControls.DrawingTransitionContentControl.ArrangeOverride(MicroSugar.Mxui.Size? size)
+protected override void MicroSugar.Mxui.DrawControls.DrawingTransitionContentControl.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.DrawingTransitionContentControl.ChangeContent(object? oldContent, object? newContent)
 protected override void MicroSugar.Mxui.DrawControls.DrawingTransitionContentControl.OnApplyTemplate(MicroSugar.Mxui.DrawControls.DrawingTemplateAppliedEventArgs! e)
 protected override void MicroSugar.Mxui.DrawControls.DrawingTransitionContentControl.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
@@ -1360,7 +1362,7 @@ protected override void MicroSugar.Mxui.DrawControls.DrawingViewbox.ArrangeOverr
 protected override void MicroSugar.Mxui.DrawControls.DrawingViewbox.OnChildChanged()
 protected override void MicroSugar.Mxui.DrawControls.DrawingViewbox.OnChildChanging()
 protected override void MicroSugar.Mxui.DrawControls.DrawingViewbox.OnDispose()
-protected override void MicroSugar.Mxui.DrawControls.DrawingVirtualizingItemsControl.ArrangeOverride(MicroSugar.Mxui.Size? size)
+protected override void MicroSugar.Mxui.DrawControls.DrawingVirtualizingItemsControl.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.DrawingVirtualizingItemsControl.OnContainersChanged()
 protected override void MicroSugar.Mxui.DrawControls.DrawingVirtualizingItemsControl.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.DrawingVirtualizingItemsControl.OnItemsChanged()
@@ -1428,8 +1430,8 @@ protected virtual object? MicroSugar.Mxui.DrawControls.DrawingContentPresenter.P
 protected virtual object? MicroSugar.Mxui.DrawControls.DrawingNativeViewHost.CreateNativeViewCore()
 protected virtual string! MicroSugar.Mxui.DrawControls.DrawingTextBlock.DisplayText { get; }
 protected virtual string! MicroSugar.Mxui.DrawControls.DrawingTreeSelect.FormatSelectionLabel()
-protected virtual void MicroSugar.Mxui.DrawControls.DrawingButton.OnKeyActivationEnded(MicroSugar.Mxui.Input.Key? key)
-protected virtual void MicroSugar.Mxui.DrawControls.DrawingButton.OnKeyActivationStarted(MicroSugar.Mxui.Input.Key? key, bool alreadyActivated)
+protected virtual void MicroSugar.Mxui.DrawControls.DrawingButton.OnKeyActivationEnded(MicroSugar.Mxui.Input.Key key)
+protected virtual void MicroSugar.Mxui.DrawControls.DrawingButton.OnKeyActivationStarted(MicroSugar.Mxui.Input.Key key, bool alreadyActivated)
 protected virtual void MicroSugar.Mxui.DrawControls.DrawingContentControl.ChangeContent(object? oldContent, object? newContent)
 protected virtual void MicroSugar.Mxui.DrawControls.DrawingContentControl.OnContentChanged(object? oldContent, object? newContent)
 protected virtual void MicroSugar.Mxui.DrawControls.DrawingContentControl.OnContentChanging(object? oldContent, object? newContent)
@@ -1516,6 +1518,7 @@ public MicroSugar.Mxui.CalendarMode MicroSugar.Mxui.DrawControls.CalendarModeCha
 public MicroSugar.Mxui.CalendarMode MicroSugar.Mxui.DrawControls.CalendarModeChangedEventArgs.OldMode { get; }
 public MicroSugar.Mxui.CalendarMode MicroSugar.Mxui.DrawControls.DrawingCalendar.DisplayMode { get; set; }
 public MicroSugar.Mxui.CalendarSelectionMode MicroSugar.Mxui.DrawControls.DrawingCalendar.SelectionMode { get; set; }
+public MicroSugar.Mxui.CharacterCasing MicroSugar.Mxui.DrawControls.DrawingTextBox.CharacterCasing { get; set; }
 public MicroSugar.Mxui.CornerRadius MicroSugar.Mxui.DrawControls.DrawingElement.CornerRadius { get; set; }
 public MicroSugar.Mxui.Data.BindableProperty! MicroSugar.Mxui.DrawControls.DrawingAnimationEndedEventArgs.Property { get; }
 public MicroSugar.Mxui.Data.BindableProperty! MicroSugar.Mxui.DrawControls.DrawingAnimationOffloadEntry.Property { get; }
@@ -1532,13 +1535,13 @@ public MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Rendering.Rotate3DT
 public MicroSugar.Mxui.Data.BindableProperty? MicroSugar.Mxui.DrawControls.DrawingDataTemplateLayoutBinding.SourceProperty { get; }
 public MicroSugar.Mxui.Data.BindableProperty? MicroSugar.Mxui.DrawControls.TransitionBase.Property { get; set; }
 public MicroSugar.Mxui.Data.BindableValuePriority MicroSugar.Mxui.DrawControls.DrawingStyleRule.Priority { get; }
-public MicroSugar.Mxui.Data.BindingMode? MicroSugar.Mxui.DrawControls.DrawingBindingValueOptions.Mode { get; }
+public MicroSugar.Mxui.Data.BindingMode MicroSugar.Mxui.DrawControls.DrawingBindingValueOptions.Mode { get; }
 public MicroSugar.Mxui.Data.IDataValidationHost? MicroSugar.Mxui.DrawControls.DrawingDataValidationErrors.EffectiveOwner { get; }
 public MicroSugar.Mxui.Data.IDataValidationHost? MicroSugar.Mxui.DrawControls.DrawingDataValidationErrors.Owner { get; set; }
 public MicroSugar.Mxui.Data.IDataValidationHost? MicroSugar.Mxui.DrawControls.DrawingValidationMessage.Target { get; set; }
 public MicroSugar.Mxui.Data.IValueConverter? MicroSugar.Mxui.DrawControls.DrawingDatePicker.TextConverter { get; set; }
 public MicroSugar.Mxui.Data.IValueConverter? MicroSugar.Mxui.DrawControls.DrawingNumericUpDown.TextConverter { get; set; }
-public MicroSugar.Mxui.Data.UpdateSourceTrigger? MicroSugar.Mxui.DrawControls.DrawingBindingValueOptions.UpdateSourceTrigger { get; }
+public MicroSugar.Mxui.Data.UpdateSourceTrigger MicroSugar.Mxui.DrawControls.DrawingBindingValueOptions.UpdateSourceTrigger { get; }
 public MicroSugar.Mxui.DataTransferPackage! MicroSugar.Mxui.DrawControls.DrawingDropRequest.Data { get; init; }
 public MicroSugar.Mxui.DataTransferPackage! MicroSugar.Mxui.DrawControls.DrawingScene.CreateDragData(MicroSugar.Mxui.Point position)
 public MicroSugar.Mxui.DataTransferPackage! MicroSugar.Mxui.DrawControls.DrawingTextBlock.CreateTransferData()
@@ -1549,9 +1552,9 @@ public MicroSugar.Mxui.DateRangeCollection! MicroSugar.Mxui.DrawControls.Drawing
 public MicroSugar.Mxui.DateRangeCollection! MicroSugar.Mxui.DrawControls.DrawingDatePicker.BlackoutDates { get; }
 public MicroSugar.Mxui.DateRangeCollection! MicroSugar.Mxui.DrawControls.DrawingDateRangePicker.BlackoutDates { get; }
 public MicroSugar.Mxui.Dock MicroSugar.Mxui.DrawControls.DrawingButtonSpinner.SpinnerDock { get; }
-public MicroSugar.Mxui.Dock? MicroSugar.Mxui.DrawControls.DrawingTabControl.TabStripPlacement { get; set; }
-public MicroSugar.Mxui.Dock? MicroSugar.Mxui.DrawControls.DrawingTabHeader.TabStripPlacement { get; }
-public MicroSugar.Mxui.Dock? MicroSugar.Mxui.DrawControls.DrawingTabItem.TabStripPlacement { get; }
+public MicroSugar.Mxui.Dock MicroSugar.Mxui.DrawControls.DrawingTabControl.TabStripPlacement { get; set; }
+public MicroSugar.Mxui.Dock MicroSugar.Mxui.DrawControls.DrawingTabHeader.TabStripPlacement { get; }
+public MicroSugar.Mxui.Dock MicroSugar.Mxui.DrawControls.DrawingTabItem.TabStripPlacement { get; }
 public MicroSugar.Mxui.DoubleCollection? MicroSugar.Mxui.DrawControls.DrawingDataGrid.ColumnHeaderLevelHeights { get; set; }
 public MicroSugar.Mxui.DoubleCollection? MicroSugar.Mxui.DrawControls.DrawingSlider.Ticks { get; set; }
 public MicroSugar.Mxui.DoubleCollection? MicroSugar.Mxui.DrawControls.DrawingTickBar.Ticks { get; set; }
@@ -1625,8 +1628,8 @@ public MicroSugar.Mxui.DrawControls.DataGridRowEditEndingEventArgs.DataGridRowEd
 public MicroSugar.Mxui.DrawControls.DataGridRowEventArgs.DataGridRowEventArgs(MicroSugar.Mxui.DrawControls.DrawingDataGridRow! row, int index)
 public MicroSugar.Mxui.DrawControls.DataGridRowGroupHeaderEventArgs.DataGridRowGroupHeaderEventArgs(MicroSugar.Mxui.DrawControls.DrawingDataGridRowGroupHeader! header)
 public MicroSugar.Mxui.DrawControls.DataGridSortingEventArgs.DataGridSortingEventArgs(MicroSugar.Mxui.DrawControls.DrawingDataGridColumn! column)
-public MicroSugar.Mxui.DrawControls.DisclosureIconPlacement? MicroSugar.Mxui.DrawControls.DrawingExpander.IconPlacement { get; set; }
-public MicroSugar.Mxui.DrawControls.DisclosureTrigger? MicroSugar.Mxui.DrawControls.DrawingExpander.Trigger { get; set; }
+public MicroSugar.Mxui.DrawControls.DisclosureIconPlacement MicroSugar.Mxui.DrawControls.DrawingExpander.IconPlacement { get; set; }
+public MicroSugar.Mxui.DrawControls.DisclosureTrigger MicroSugar.Mxui.DrawControls.DrawingExpander.Trigger { get; set; }
 public MicroSugar.Mxui.DrawControls.DistinctSearchBehavior MicroSugar.Mxui.DrawControls.DrawingDataGrid.DistinctSearchBehavior { get; set; }
 public MicroSugar.Mxui.DrawControls.DistinctSearchBehavior.DistinctSearchBehavior()
 public MicroSugar.Mxui.DrawControls.DistinctValue! MicroSugar.Mxui.DrawControls.DistinctValue.<Clone>$()
@@ -1689,7 +1692,7 @@ public MicroSugar.Mxui.DrawControls.DrawingBindingValueConverter.DrawingBindingV
 public MicroSugar.Mxui.DrawControls.DrawingBindingValueConverter.DrawingBindingValueConverter(System.Func<object?, object?>! convert)
 public MicroSugar.Mxui.DrawControls.DrawingBindingValueConverter.DrawingBindingValueConverter(System.Func<object?, object?>! convert, System.Func<object?, object?>! convertBack)
 public MicroSugar.Mxui.DrawControls.DrawingBindingValueConverter? MicroSugar.Mxui.DrawControls.DrawingBindingValueOptions.Converter { get; }
-public MicroSugar.Mxui.DrawControls.DrawingBindingValueOptions.DrawingBindingValueOptions(bool hasFallbackValue, object? fallbackValue, bool hasTargetNullValue, object? targetNullValue, [MicroSugar.Mxui.DrawControls.DrawingBindingValueConverter? converter = null], [bool hasConverterParameter = false], [object? converterParameter = null], [string? stringFormat = null], [MicroSugar.Mxui.Data.BindingMode? mode = 0], [MicroSugar.Mxui.Data.UpdateSourceTrigger? updateSourceTrigger = 0])
+public MicroSugar.Mxui.DrawControls.DrawingBindingValueOptions.DrawingBindingValueOptions(bool hasFallbackValue, object? fallbackValue, bool hasTargetNullValue, object? targetNullValue, [MicroSugar.Mxui.DrawControls.DrawingBindingValueConverter? converter = null], [bool hasConverterParameter = false], [object? converterParameter = null], [string? stringFormat = null], [MicroSugar.Mxui.Data.BindingMode mode = 0], [MicroSugar.Mxui.Data.UpdateSourceTrigger updateSourceTrigger = 0])
 public MicroSugar.Mxui.DrawControls.DrawingBold.DrawingBold()
 public MicroSugar.Mxui.DrawControls.DrawingBorder.DrawingBorder()
 public MicroSugar.Mxui.DrawControls.DrawingBorderBeam.DrawingBorderBeam()
@@ -1761,7 +1764,7 @@ public MicroSugar.Mxui.DrawControls.DrawingColorPreviewer.DrawingColorPreviewer(
 public MicroSugar.Mxui.DrawControls.DrawingColorSlider.DrawingColorSlider()
 public MicroSugar.Mxui.DrawControls.DrawingColorSpectrum.DrawingColorSpectrum()
 public MicroSugar.Mxui.DrawControls.DrawingColorSpectrumPresenter.DrawingColorSpectrumPresenter()
-public MicroSugar.Mxui.DrawControls.DrawingColorTimeline.DrawingColorTimeline(MicroSugar.Mxui.Media.Color? from, MicroSugar.Mxui.Media.Color? to, System.TimeSpan duration, [System.TimeSpan delay = default(System.TimeSpan)], [int repeatCount = 1], [bool autoReverse = false], [MicroSugar.Mxui.DrawControls.DrawingEasing easing = MicroSugar.Mxui.DrawControls.DrawingEasing.Linear], [MicroSugar.Mxui.Animations.IAnimationEasing? easingFunction = null], [bool iterationsPerLeg = false], [bool reverseDirection = false])
+public MicroSugar.Mxui.DrawControls.DrawingColorTimeline.DrawingColorTimeline(MicroSugar.Mxui.Media.Color from, MicroSugar.Mxui.Media.Color to, System.TimeSpan duration, [System.TimeSpan delay = default(System.TimeSpan)], [int repeatCount = 1], [bool autoReverse = false], [MicroSugar.Mxui.DrawControls.DrawingEasing easing = MicroSugar.Mxui.DrawControls.DrawingEasing.Linear], [MicroSugar.Mxui.Animations.IAnimationEasing? easingFunction = null], [bool iterationsPerLeg = false], [bool reverseDirection = false])
 public MicroSugar.Mxui.DrawControls.DrawingColorView! MicroSugar.Mxui.DrawControls.DrawingColorPicker.Editor { get; }
 public MicroSugar.Mxui.DrawControls.DrawingColorView.DrawingColorView()
 public MicroSugar.Mxui.DrawControls.DrawingComboBox.DrawingComboBox()
@@ -2051,7 +2054,7 @@ public MicroSugar.Mxui.DrawControls.DrawingMenuPresenter.DrawingMenuPresenter()
 public MicroSugar.Mxui.DrawControls.DrawingMessage! MicroSugar.Mxui.DrawControls.DrawingMessageService.Error(object? content, [System.TimeSpan? duration = null], [string? key = null])
 public MicroSugar.Mxui.DrawControls.DrawingMessage! MicroSugar.Mxui.DrawControls.DrawingMessageService.Information(object? content, [System.TimeSpan? duration = null], [string? key = null])
 public MicroSugar.Mxui.DrawControls.DrawingMessage! MicroSugar.Mxui.DrawControls.DrawingMessageService.Loading(object? content, [System.TimeSpan? duration = null], [string? key = null])
-public MicroSugar.Mxui.DrawControls.DrawingMessage! MicroSugar.Mxui.DrawControls.DrawingMessageService.Open(object? content, [MicroSugar.Mxui.DrawControls.MessageKind? kind = 0], [System.TimeSpan? duration = null], [string? key = null])
+public MicroSugar.Mxui.DrawControls.DrawingMessage! MicroSugar.Mxui.DrawControls.DrawingMessageService.Open(object? content, [MicroSugar.Mxui.DrawControls.MessageKind kind = 0], [System.TimeSpan? duration = null], [string? key = null])
 public MicroSugar.Mxui.DrawControls.DrawingMessage! MicroSugar.Mxui.DrawControls.DrawingMessageService.Success(object? content, [System.TimeSpan? duration = null], [string? key = null])
 public MicroSugar.Mxui.DrawControls.DrawingMessage! MicroSugar.Mxui.DrawControls.DrawingMessageService.Warning(object? content, [System.TimeSpan? duration = null], [string? key = null])
 public MicroSugar.Mxui.DrawControls.DrawingMessage.DrawingMessage()
@@ -2070,12 +2073,12 @@ public MicroSugar.Mxui.DrawControls.DrawingNativePopupPlacement MicroSugar.Mxui.
 public MicroSugar.Mxui.DrawControls.DrawingNativeViewHost.DrawingNativeViewHost()
 public MicroSugar.Mxui.DrawControls.DrawingNavigationView.DrawingNavigationView()
 public MicroSugar.Mxui.DrawControls.DrawingNotification.DrawingNotification()
-public MicroSugar.Mxui.DrawControls.DrawingNotification? MicroSugar.Mxui.DrawControls.DrawingNotificationManager.Show(object? content, [MicroSugar.Mxui.DrawControls.NotificationKind? type = 0], [System.TimeSpan? expiration = null], [object? title = null], [System.Action? onClick = null], [System.Action? onClose = null])
+public MicroSugar.Mxui.DrawControls.DrawingNotification? MicroSugar.Mxui.DrawControls.DrawingNotificationManager.Show(object? content, [MicroSugar.Mxui.DrawControls.NotificationKind type = 0], [System.TimeSpan? expiration = null], [object? title = null], [System.Action? onClick = null], [System.Action? onClose = null])
 public MicroSugar.Mxui.DrawControls.DrawingNotificationManager.DrawingNotificationManager()
 public MicroSugar.Mxui.DrawControls.DrawingNumericUpDown.DrawingNumericUpDown()
 public MicroSugar.Mxui.DrawControls.DrawingOverlayMessageBox.DrawingOverlayMessageBox()
 public MicroSugar.Mxui.DrawControls.DrawingOverlayPopup.DrawingOverlayPopup()
-public MicroSugar.Mxui.DrawControls.DrawingPageTransition? MicroSugar.Mxui.DrawControls.DrawingTransitionContentControl.PageTransition { get; set; }
+public MicroSugar.Mxui.DrawControls.DrawingPageTransition MicroSugar.Mxui.DrawControls.DrawingTransitionContentControl.PageTransition { get; set; }
 public MicroSugar.Mxui.DrawControls.DrawingPagination.DrawingPagination()
 public MicroSugar.Mxui.DrawControls.DrawingPaginationButtons.DrawingPaginationButtons(MicroSugar.Mxui.DrawControls.DrawingStack! host, MicroSugar.Mxui.DrawControls.IDrawingPaginationPresentationContext! context)
 public MicroSugar.Mxui.DrawControls.DrawingPaginationPageButton.DrawingPaginationPageButton()
@@ -2097,16 +2100,16 @@ public MicroSugar.Mxui.DrawControls.DrawingPopupPresentationMode MicroSugar.Mxui
 public MicroSugar.Mxui.DrawControls.DrawingPostLayoutHost.DrawingPostLayoutHost(MicroSugar.Mxui.DrawControls.IDrawingRoot! root)
 public MicroSugar.Mxui.DrawControls.DrawingProgressBar.DrawingProgressBar()
 public MicroSugar.Mxui.DrawControls.DrawingRadioButton.DrawingRadioButton()
+public MicroSugar.Mxui.DrawControls.DrawingRadioButtonStyle MicroSugar.Mxui.DrawControls.DrawingRadioGroup.ButtonStyle { get; set; }
 public MicroSugar.Mxui.DrawControls.DrawingRadioButtonStyle MicroSugar.Mxui.DrawControls.DrawingRadioGroupItem.ButtonStyle { get; }
-public MicroSugar.Mxui.DrawControls.DrawingRadioButtonStyle? MicroSugar.Mxui.DrawControls.DrawingRadioGroup.ButtonStyle { get; set; }
 public MicroSugar.Mxui.DrawControls.DrawingRadioGroup.DrawingRadioGroup()
 public MicroSugar.Mxui.DrawControls.DrawingRadioGroupItem.DrawingRadioGroupItem()
 public MicroSugar.Mxui.DrawControls.DrawingRadioGroupPresenter.DrawingRadioGroupPresenter()
 public MicroSugar.Mxui.DrawControls.DrawingRadioOption.DrawingRadioOption()
+public MicroSugar.Mxui.DrawControls.DrawingRadioOptionType MicroSugar.Mxui.DrawControls.DrawingRadioGroup.OptionType { get; set; }
 public MicroSugar.Mxui.DrawControls.DrawingRadioOptionType MicroSugar.Mxui.DrawControls.DrawingRadioGroupItem.OptionType { get; }
-public MicroSugar.Mxui.DrawControls.DrawingRadioOptionType? MicroSugar.Mxui.DrawControls.DrawingRadioGroup.OptionType { get; set; }
+public MicroSugar.Mxui.DrawControls.DrawingRadioSize MicroSugar.Mxui.DrawControls.DrawingRadioGroup.Size { get; set; }
 public MicroSugar.Mxui.DrawControls.DrawingRadioSize MicroSugar.Mxui.DrawControls.DrawingRadioGroupItem.Size { get; }
-public MicroSugar.Mxui.DrawControls.DrawingRadioSize? MicroSugar.Mxui.DrawControls.DrawingRadioGroup.Size { get; set; }
 public MicroSugar.Mxui.DrawControls.DrawingRangePresenter.DrawingRangePresenter()
 public MicroSugar.Mxui.DrawControls.DrawingRectangle.DrawingRectangle()
 public MicroSugar.Mxui.DrawControls.DrawingRecyclingDataTemplate.DrawingRecyclingDataTemplate(System.Func<object?, MicroSugar.Mxui.DrawControls.IDrawingElement!>! create, System.Action<MicroSugar.Mxui.DrawControls.IDrawingElement!, object?>! rebind, System.Action<MicroSugar.Mxui.DrawControls.IDrawingElement!>! reset)
@@ -2156,50 +2159,50 @@ public MicroSugar.Mxui.DrawControls.DrawingSelectedItemCollection! MicroSugar.Mx
 public MicroSugar.Mxui.DrawControls.DrawingSelectionAction MicroSugar.Mxui.DrawControls.DrawingSelectionRequestedEventArgs.Action { get; set; }
 public MicroSugar.Mxui.DrawControls.DrawingSelectionAction.DrawingSelectionAction()
 public MicroSugar.Mxui.DrawControls.DrawingSemanticExpansionState MicroSugar.Mxui.DrawControls.DrawingComboBox.SemanticExpansionState { get; }
+public MicroSugar.Mxui.DrawControls.DrawingSemanticExpansionState MicroSugar.Mxui.DrawControls.DrawingExpander.SemanticExpansionState { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticExpansionState MicroSugar.Mxui.DrawControls.DrawingMenuItem.SemanticExpansionState { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticExpansionState MicroSugar.Mxui.DrawControls.DrawingMultiSelect.SemanticExpansionState { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticExpansionState MicroSugar.Mxui.DrawControls.DrawingPickerBase.SemanticExpansionState { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticExpansionState MicroSugar.Mxui.DrawControls.DrawingSplitButton.SemanticExpansionState { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticExpansionState MicroSugar.Mxui.DrawControls.DrawingTreeSelect.SemanticExpansionState { get; }
-public MicroSugar.Mxui.DrawControls.DrawingSemanticExpansionState? MicroSugar.Mxui.DrawControls.DrawingExpander.SemanticExpansionState { get; }
-public MicroSugar.Mxui.DrawControls.DrawingSemanticExpansionState? MicroSugar.Mxui.DrawControls.DrawingTreeViewRow.SemanticExpansionState { get; }
-public MicroSugar.Mxui.DrawControls.DrawingSemanticHierarchyState? MicroSugar.Mxui.DrawControls.DrawingTreeViewRow.SemanticHierarchyState { get; }
+public MicroSugar.Mxui.DrawControls.DrawingSemanticExpansionState MicroSugar.Mxui.DrawControls.DrawingTreeViewRow.SemanticExpansionState { get; }
+public MicroSugar.Mxui.DrawControls.DrawingSemanticHierarchyState MicroSugar.Mxui.DrawControls.DrawingTreeViewRow.SemanticHierarchyState { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticRangeState MicroSugar.Mxui.DrawControls.DrawingColorGradientBar.SemanticRangeState { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticRangeState MicroSugar.Mxui.DrawControls.DrawingDrawerResizeThumb.SemanticRangeState { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticRangeState MicroSugar.Mxui.DrawControls.DrawingGridSplitter.SemanticRangeState { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticRangeState MicroSugar.Mxui.DrawControls.DrawingNumericUpDown.SemanticRangeState { get; }
+public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingAvatar.SemanticRole { get; }
+public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingBreadcrumb.SemanticRole { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingColorGradientBar.SemanticRole { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingColorSpectrum.SemanticRole { get; }
+public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingDataGridCell.SemanticRole { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingDrawerResizeThumb.SemanticRole { get; }
+public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingExpander.SemanticRole { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingGridSplitter.SemanticRole { get; }
+public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingImageView.SemanticRole { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingMultiSelect.SemanticRole { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingNavigationView.SemanticRole { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingNumericUpDown.SemanticRole { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingPagination.SemanticRole { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingPickerBase.SemanticRole { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingScrollViewer.SemanticRole { get; }
+public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingSpin.SemanticRole { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingSteps.SemanticRole { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingStepsItem.SemanticRole { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingTextBox.SemanticRole { get; }
+public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingTimeline.SemanticRole { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingTimelineItem.SemanticRole { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingToolBar.SemanticRole { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingTreeSelect.SemanticRole { get; }
-public MicroSugar.Mxui.DrawControls.DrawingSemanticRole? MicroSugar.Mxui.DrawControls.DrawingAvatar.SemanticRole { get; }
-public MicroSugar.Mxui.DrawControls.DrawingSemanticRole? MicroSugar.Mxui.DrawControls.DrawingBreadcrumb.SemanticRole { get; }
-public MicroSugar.Mxui.DrawControls.DrawingSemanticRole? MicroSugar.Mxui.DrawControls.DrawingDataGridCell.SemanticRole { get; }
-public MicroSugar.Mxui.DrawControls.DrawingSemanticRole? MicroSugar.Mxui.DrawControls.DrawingExpander.SemanticRole { get; }
-public MicroSugar.Mxui.DrawControls.DrawingSemanticRole? MicroSugar.Mxui.DrawControls.DrawingImageView.SemanticRole { get; }
-public MicroSugar.Mxui.DrawControls.DrawingSemanticRole? MicroSugar.Mxui.DrawControls.DrawingSpin.SemanticRole { get; }
-public MicroSugar.Mxui.DrawControls.DrawingSemanticRole? MicroSugar.Mxui.DrawControls.DrawingTimeline.SemanticRole { get; }
-public MicroSugar.Mxui.DrawControls.DrawingSemanticRole? MicroSugar.Mxui.DrawControls.DrawingTreeView.SemanticRole { get; }
-public MicroSugar.Mxui.DrawControls.DrawingSemanticRole? MicroSugar.Mxui.DrawControls.DrawingTreeViewRow.SemanticRole { get; }
+public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingTreeView.SemanticRole { get; }
+public MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingTreeViewRow.SemanticRole { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticScrollState MicroSugar.Mxui.DrawControls.DrawingScrollViewer.SemanticScrollState { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticTextState MicroSugar.Mxui.DrawControls.DrawingTextBox.SemanticTextState { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticValueState MicroSugar.Mxui.DrawControls.DrawingColorSpectrum.SemanticValueState { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSemanticValueState MicroSugar.Mxui.DrawControls.DrawingTreeSelect.SemanticValueState { get; }
 public MicroSugar.Mxui.DrawControls.DrawingSeparator.DrawingSeparator()
 public MicroSugar.Mxui.DrawControls.DrawingSkeleton.DrawingSkeleton()
-public MicroSugar.Mxui.DrawControls.DrawingSlideNavigationTransitionEffect? MicroSugar.Mxui.DrawControls.DrawingTransitionContentControl.SlideEffect { get; set; }
+public MicroSugar.Mxui.DrawControls.DrawingSlideNavigationTransitionEffect MicroSugar.Mxui.DrawControls.DrawingTransitionContentControl.SlideEffect { get; set; }
 public MicroSugar.Mxui.DrawControls.DrawingSlider.DrawingSlider()
 public MicroSugar.Mxui.DrawControls.DrawingSliderThumb MicroSugar.Mxui.DrawControls.DrawingSlider.ActiveThumb { get; set; }
 public MicroSugar.Mxui.DrawControls.DrawingSoftKeyboard.DrawingSoftKeyboard()
@@ -2319,7 +2322,7 @@ public MicroSugar.Mxui.DrawControls.DrawingTransformAnimationAnalysis? MicroSuga
 public MicroSugar.Mxui.DrawControls.DrawingTransformAnimationKind MicroSugar.Mxui.DrawControls.DrawingTransformAnimationAnalysis.Kind { get; }
 public MicroSugar.Mxui.DrawControls.DrawingTransformAnimationKind.DrawingTransformAnimationKind()
 public MicroSugar.Mxui.DrawControls.DrawingTransformKeyframeTimeline.DrawingTransformKeyframeTimeline(System.Collections.Generic.IEnumerable<MicroSugar.Mxui.DrawControls.DrawingKeyframe<MicroSugar.Mxui.Rendering.DrawingTransform>> keyframes, System.TimeSpan duration, [System.TimeSpan delay = default(System.TimeSpan)], [int repeatCount = 1], [bool autoReverse = false], [MicroSugar.Mxui.DrawControls.DrawingEasing easing = MicroSugar.Mxui.DrawControls.DrawingEasing.Linear], [MicroSugar.Mxui.Animations.IAnimationEasing? easingFunction = null], [bool iterationsPerLeg = false], [bool reverseDirection = false])
-public MicroSugar.Mxui.DrawControls.DrawingTransformTimeline.DrawingTransformTimeline(MicroSugar.Mxui.Rendering.DrawingTransform? from, MicroSugar.Mxui.Rendering.DrawingTransform? to, System.TimeSpan duration, [System.TimeSpan delay = default(System.TimeSpan)], [int repeatCount = 1], [bool autoReverse = false], [MicroSugar.Mxui.DrawControls.DrawingEasing easing = MicroSugar.Mxui.DrawControls.DrawingEasing.Linear], [MicroSugar.Mxui.Animations.IAnimationEasing? easingFunction = null], [bool iterationsPerLeg = false], [bool reverseDirection = false])
+public MicroSugar.Mxui.DrawControls.DrawingTransformTimeline.DrawingTransformTimeline(MicroSugar.Mxui.Rendering.DrawingTransform from, MicroSugar.Mxui.Rendering.DrawingTransform to, System.TimeSpan duration, [System.TimeSpan delay = default(System.TimeSpan)], [int repeatCount = 1], [bool autoReverse = false], [MicroSugar.Mxui.DrawControls.DrawingEasing easing = MicroSugar.Mxui.DrawControls.DrawingEasing.Linear], [MicroSugar.Mxui.Animations.IAnimationEasing? easingFunction = null], [bool iterationsPerLeg = false], [bool reverseDirection = false])
 public MicroSugar.Mxui.DrawControls.DrawingTransformTransition.DrawingTransformTransition()
 public MicroSugar.Mxui.DrawControls.DrawingTransitionContentControl.DrawingTransitionContentControl()
 public MicroSugar.Mxui.DrawControls.DrawingTransitionLayer.DrawingTransitionLayer()
@@ -2385,7 +2388,7 @@ public MicroSugar.Mxui.DrawControls.IDrawingContainer! MicroSugar.Mxui.DrawContr
 public MicroSugar.Mxui.DrawControls.IDrawingContainer? MicroSugar.Mxui.DrawControls.DrawingItemsControl.ItemsPanelRoot { get; }
 public MicroSugar.Mxui.DrawControls.IDrawingContextMenu? MicroSugar.Mxui.DrawControls.DrawingControl.ContextMenu { get; set; }
 public MicroSugar.Mxui.DrawControls.IDrawingDataGridCellPresentation? MicroSugar.Mxui.DrawControls.DrawingDataGridPresenter.FindPresentedCell(int row, int column)
-public MicroSugar.Mxui.DrawControls.IDrawingDataGridCellPresentation? MicroSugar.Mxui.DrawControls.DrawingDataGridPresenter.HitCell(MicroSugar.Mxui.Point? position)
+public MicroSugar.Mxui.DrawControls.IDrawingDataGridCellPresentation? MicroSugar.Mxui.DrawControls.DrawingDataGridPresenter.HitCell(MicroSugar.Mxui.Point position)
 public MicroSugar.Mxui.DrawControls.IDrawingDataTemplate? MicroSugar.Mxui.DrawControls.DrawingAdornerLayer.DefaultFocusAdorner { get; set; }
 public MicroSugar.Mxui.DrawControls.IDrawingDataTemplate? MicroSugar.Mxui.DrawControls.DrawingAvatar.IconTemplate { get; set; }
 public MicroSugar.Mxui.DrawControls.IDrawingDataTemplate? MicroSugar.Mxui.DrawControls.DrawingBreadcrumb.MenuItemTemplate { get; set; }
@@ -2398,6 +2401,7 @@ public MicroSugar.Mxui.DrawControls.IDrawingDataTemplate? MicroSugar.Mxui.DrawCo
 public MicroSugar.Mxui.DrawControls.IDrawingDataTemplate? MicroSugar.Mxui.DrawControls.DrawingContentControl.ContentTemplate { get; set; }
 public MicroSugar.Mxui.DrawControls.IDrawingDataTemplate? MicroSugar.Mxui.DrawControls.DrawingContentPresenter.ContentTemplate { get; set; }
 public MicroSugar.Mxui.DrawControls.IDrawingDataTemplate? MicroSugar.Mxui.DrawControls.DrawingContextMenu.ItemTemplate { get; set; }
+public MicroSugar.Mxui.DrawControls.IDrawingDataTemplate? MicroSugar.Mxui.DrawControls.DrawingControl.ContextMenuTemplate { get; set; }
 public MicroSugar.Mxui.DrawControls.IDrawingDataTemplate? MicroSugar.Mxui.DrawControls.DrawingControl.FocusAdorner { get; set; }
 public MicroSugar.Mxui.DrawControls.IDrawingDataTemplate? MicroSugar.Mxui.DrawControls.DrawingDataGrid.DistinctEditorTemplate { get; set; }
 public MicroSugar.Mxui.DrawControls.IDrawingDataTemplate? MicroSugar.Mxui.DrawControls.DrawingDataGrid.RowDetailsTemplate { get; set; }
@@ -2474,7 +2478,7 @@ public MicroSugar.Mxui.DrawControls.IDrawingElement? MicroSugar.Mxui.DrawControl
 public MicroSugar.Mxui.DrawControls.IDrawingElement? MicroSugar.Mxui.DrawControls.DrawingScene.Content { get; set; }
 public MicroSugar.Mxui.DrawControls.IDrawingElement? MicroSugar.Mxui.DrawControls.DrawingScene.FocusedElement { get; }
 public MicroSugar.Mxui.DrawControls.IDrawingElement? MicroSugar.Mxui.DrawControls.DrawingScene.GetCapturedElement(int? pointerId)
-public MicroSugar.Mxui.DrawControls.IDrawingElement? MicroSugar.Mxui.DrawControls.DrawingScene.HitTest(MicroSugar.Mxui.Point? point)
+public MicroSugar.Mxui.DrawControls.IDrawingElement? MicroSugar.Mxui.DrawControls.DrawingScene.HitTest(MicroSugar.Mxui.Point point)
 public MicroSugar.Mxui.DrawControls.IDrawingElement? MicroSugar.Mxui.DrawControls.DrawingScene.OverlayContent { get; set; }
 public MicroSugar.Mxui.DrawControls.IDrawingElement? MicroSugar.Mxui.DrawControls.DrawingScrollBarPresenter.Viewport { get; set; }
 public MicroSugar.Mxui.DrawControls.IDrawingElement? MicroSugar.Mxui.DrawControls.DrawingScrollViewer.Content { get; set; }
@@ -2535,7 +2539,7 @@ public MicroSugar.Mxui.DrawControls.IntegerTransition.IntegerTransition()
 public MicroSugar.Mxui.DrawControls.KeyboardNavigationMode.KeyboardNavigationMode()
 public MicroSugar.Mxui.DrawControls.MenuItemToggleType MicroSugar.Mxui.DrawControls.DrawingMenuItem.ToggleType { get; set; }
 public MicroSugar.Mxui.DrawControls.MessageKind MicroSugar.Mxui.DrawControls.DrawingMessage.Kind { get; set; }
-public MicroSugar.Mxui.DrawControls.MessageKind? MicroSugar.Mxui.DrawControls.DrawingMessageIndicator.Kind { get; set; }
+public MicroSugar.Mxui.DrawControls.MessageKind MicroSugar.Mxui.DrawControls.DrawingMessageIndicator.Kind { get; set; }
 public MicroSugar.Mxui.DrawControls.NotificationKind MicroSugar.Mxui.DrawControls.DrawingNotification.Kind { get; set; }
 public MicroSugar.Mxui.DrawControls.NotificationKind MicroSugar.Mxui.DrawControls.DrawingNotification.NotificationType { get; set; }
 public MicroSugar.Mxui.DrawControls.NotificationPlacement MicroSugar.Mxui.DrawControls.DrawingNotification.Position { get; set; }
@@ -2611,7 +2615,7 @@ public MicroSugar.Mxui.DrawControls.StepLayoutPart.StepLayoutPart()
 public MicroSugar.Mxui.DrawControls.StepStatus MicroSugar.Mxui.DrawControls.DrawingSteps.Status { get; set; }
 public MicroSugar.Mxui.DrawControls.StepStatus MicroSugar.Mxui.DrawControls.DrawingStepsItem.ConnectorStatus { get; }
 public MicroSugar.Mxui.DrawControls.StepStatus MicroSugar.Mxui.DrawControls.DrawingStepsItem.Status { get; }
-public MicroSugar.Mxui.DrawControls.StepStatus?? MicroSugar.Mxui.DrawControls.DrawingStep.Status { get; set; }
+public MicroSugar.Mxui.DrawControls.StepStatus? MicroSugar.Mxui.DrawControls.DrawingStep.Status { get; set; }
 public MicroSugar.Mxui.DrawControls.StepsSize MicroSugar.Mxui.DrawControls.DrawingSteps.Size { get; set; }
 public MicroSugar.Mxui.DrawControls.StepsSize MicroSugar.Mxui.DrawControls.DrawingStepsItem.Size { get; }
 public MicroSugar.Mxui.DrawControls.StepsTitlePlacement MicroSugar.Mxui.DrawControls.DrawingStepLayout.TitlePlacement { get; set; }
@@ -2639,15 +2643,15 @@ public MicroSugar.Mxui.DrawControls.TickBarPlacement MicroSugar.Mxui.DrawControl
 public MicroSugar.Mxui.DrawControls.TickBarPlacement.TickBarPlacement()
 public MicroSugar.Mxui.DrawControls.TickPlacement MicroSugar.Mxui.DrawControls.DrawingSlider.TickPlacement { get; set; }
 public MicroSugar.Mxui.DrawControls.TickPlacement.TickPlacement()
+public MicroSugar.Mxui.DrawControls.TimelineColor MicroSugar.Mxui.DrawControls.DrawingTimelineEntry.Color { get; set; }
 public MicroSugar.Mxui.DrawControls.TimelineColor MicroSugar.Mxui.DrawControls.DrawingTimelineItem.Color { get; }
-public MicroSugar.Mxui.DrawControls.TimelineColor? MicroSugar.Mxui.DrawControls.DrawingTimelineEntry.Color { get; set; }
 public MicroSugar.Mxui.DrawControls.TimelineLayoutPart.TimelineLayoutPart()
-public MicroSugar.Mxui.DrawControls.TimelineMode? MicroSugar.Mxui.DrawControls.DrawingTimeline.Mode { get; set; }
+public MicroSugar.Mxui.DrawControls.TimelineMode MicroSugar.Mxui.DrawControls.DrawingTimeline.Mode { get; set; }
 public MicroSugar.Mxui.DrawControls.TimelinePlacement MicroSugar.Mxui.DrawControls.DrawingTimelineItem.Placement { get; }
 public MicroSugar.Mxui.DrawControls.TimelinePlacement MicroSugar.Mxui.DrawControls.DrawingTimelineLayout.Placement { get; set; }
-public MicroSugar.Mxui.DrawControls.TimelinePlacement?? MicroSugar.Mxui.DrawControls.DrawingTimelineEntry.Placement { get; set; }
+public MicroSugar.Mxui.DrawControls.TimelinePlacement? MicroSugar.Mxui.DrawControls.DrawingTimelineEntry.Placement { get; set; }
+public MicroSugar.Mxui.DrawControls.TimelineVariant MicroSugar.Mxui.DrawControls.DrawingTimeline.Variant { get; set; }
 public MicroSugar.Mxui.DrawControls.TimelineVariant MicroSugar.Mxui.DrawControls.DrawingTimelineItem.Variant { get; }
-public MicroSugar.Mxui.DrawControls.TimelineVariant? MicroSugar.Mxui.DrawControls.DrawingTimeline.Variant { get; set; }
 public MicroSugar.Mxui.DrawControls.ToolTipPlacement MicroSugar.Mxui.DrawControls.DrawingToolTip.ActualPlacement { get; }
 public MicroSugar.Mxui.DrawControls.ToolTipPlacement.ToolTipPlacement()
 public MicroSugar.Mxui.DrawControls.ToolTipPlacement? MicroSugar.Mxui.DrawControls.DrawingToolTip.TipPlacement { get; set; }
@@ -2660,14 +2664,14 @@ public MicroSugar.Mxui.DrawControls.VectorDrawing! MicroSugar.Mxui.DrawControls.
 public MicroSugar.Mxui.DrawControls.WrapPanelItemsAlignment MicroSugar.Mxui.DrawControls.DrawingWrapPanel.ItemsAlignment { get; set; }
 public MicroSugar.Mxui.DrawControls.WrapPanelItemsAlignment.WrapPanelItemsAlignment()
 public MicroSugar.Mxui.ExpandDirection MicroSugar.Mxui.DrawControls.DrawingDisclosurePanel.ExpandDirection { get; set; }
-public MicroSugar.Mxui.ExpandDirection? MicroSugar.Mxui.DrawControls.DrawingExpander.ExpandDirection { get; set; }
-public MicroSugar.Mxui.ExpandDirection? MicroSugar.Mxui.DrawControls.DrawingTabControl.HeaderPlacement { get; }
+public MicroSugar.Mxui.ExpandDirection MicroSugar.Mxui.DrawControls.DrawingExpander.ExpandDirection { get; set; }
+public MicroSugar.Mxui.ExpandDirection MicroSugar.Mxui.DrawControls.DrawingTabControl.HeaderPlacement { get; }
 public MicroSugar.Mxui.FileImportBatch! MicroSugar.Mxui.DrawControls.DrawingFileImportEventArgs.Files { get; }
 public MicroSugar.Mxui.GridLength? MicroSugar.Mxui.DrawControls.DrawingDataGrid.ColumnWidth { get; set; }
+public MicroSugar.Mxui.HorizontalAlignment MicroSugar.Mxui.DrawControls.DrawingContentPresenter.HorizontalContentAlignment { get; set; }
 public MicroSugar.Mxui.HorizontalAlignment MicroSugar.Mxui.DrawControls.DrawingElement.HorizontalAlignment { get; set; }
 public MicroSugar.Mxui.HorizontalAlignment MicroSugar.Mxui.DrawControls.DrawingTemplatedControl.HorizontalContentAlignment { get; set; }
 public MicroSugar.Mxui.HorizontalAlignment MicroSugar.Mxui.DrawControls.DrawingTileBrush.AlignmentX { get; init; }
-public MicroSugar.Mxui.HorizontalAlignment? MicroSugar.Mxui.DrawControls.DrawingContentPresenter.HorizontalContentAlignment { get; set; }
 public MicroSugar.Mxui.IMxuiApplication? MicroSugar.Mxui.DrawControls.DrawingScene.Application { get; }
 public MicroSugar.Mxui.IMxuiDispatcher? MicroSugar.Mxui.DrawControls.DrawingAnimationClock.CompletionDispatcher { get; set; }
 public MicroSugar.Mxui.IMxuiDispatcher? MicroSugar.Mxui.DrawControls.DrawingImageView.LoadDispatcher { get; set; }
@@ -2700,7 +2704,7 @@ public MicroSugar.Mxui.Input.ITextInputTarget? MicroSugar.Mxui.DrawControls.Draw
 public MicroSugar.Mxui.Input.InputBindingCollection! MicroSugar.Mxui.DrawControls.DrawingElement.InputBindings { get; }
 public MicroSugar.Mxui.Input.InputBindingCollection! MicroSugar.Mxui.DrawControls.DrawingScene.SceneBindings { get; }
 public MicroSugar.Mxui.Input.InteractionCollection<MicroSugar.Mxui.DrawControls.DrawingInteractionContext!>! MicroSugar.Mxui.DrawControls.DrawingElement.Interactions { get; }
-public MicroSugar.Mxui.Input.KeyGesture?? MicroSugar.Mxui.DrawControls.DrawingButton.HotKey { get; set; }
+public MicroSugar.Mxui.Input.KeyGesture? MicroSugar.Mxui.DrawControls.DrawingButton.HotKey { get; set; }
 public MicroSugar.Mxui.Input.ModifierKeys MicroSugar.Mxui.DrawControls.DrawingDragEventArgs.Modifiers { get; }
 public MicroSugar.Mxui.Input.ModifierKeys? MicroSugar.Mxui.DrawControls.DrawingScene.SelectionDragModifiers { get; set; }
 public MicroSugar.Mxui.Input.TextEditingState? MicroSugar.Mxui.DrawControls.DrawingScene.EditingState { get; }
@@ -2764,6 +2768,8 @@ public MicroSugar.Mxui.Media.Color MicroSugar.Mxui.DrawControls.ColorChangedEven
 public MicroSugar.Mxui.Media.Color MicroSugar.Mxui.DrawControls.ColorChangedEventArgs.OldColor { get; }
 public MicroSugar.Mxui.Media.Color MicroSugar.Mxui.DrawControls.DrawingColorKeyframeTimeline.Evaluate(System.TimeSpan elapsed)
 public MicroSugar.Mxui.Media.Color MicroSugar.Mxui.DrawControls.DrawingColorPicker.SelectedColor { get; set; }
+public MicroSugar.Mxui.Media.Color MicroSugar.Mxui.DrawControls.DrawingColorPreviewer.Color { get; set; }
+public MicroSugar.Mxui.Media.Color MicroSugar.Mxui.DrawControls.DrawingColorPreviewer.GetAccentColor(int step)
 public MicroSugar.Mxui.Media.Color MicroSugar.Mxui.DrawControls.DrawingColorSlider.SelectedColor { get; set; }
 public MicroSugar.Mxui.Media.Color MicroSugar.Mxui.DrawControls.DrawingColorSpectrum.SelectedColor { get; set; }
 public MicroSugar.Mxui.Media.Color MicroSugar.Mxui.DrawControls.DrawingColorTimeline.Evaluate(System.TimeSpan elapsed)
@@ -2773,21 +2779,19 @@ public MicroSugar.Mxui.Media.Color MicroSugar.Mxui.DrawControls.DrawingColorView
 public MicroSugar.Mxui.Media.Color MicroSugar.Mxui.DrawControls.DrawingSampledGradientBrush.Sample(MicroSugar.Mxui.Point point)
 public MicroSugar.Mxui.Media.Color MicroSugar.Mxui.DrawControls.GlassSurface.HighlightColor { get; set; }
 public MicroSugar.Mxui.Media.Color MicroSugar.Mxui.DrawControls.GlassSurface.OppositeHighlightColor { get; set; }
-public MicroSugar.Mxui.Media.Color? MicroSugar.Mxui.DrawControls.DrawingColorPreviewer.Color { get; set; }
-public MicroSugar.Mxui.Media.Color? MicroSugar.Mxui.DrawControls.DrawingColorPreviewer.GetAccentColor(int step)
 public MicroSugar.Mxui.Media.Color? MicroSugar.Mxui.DrawControls.GlassSurface.TintColor { get; set; }
 public MicroSugar.Mxui.Media.ColorComponent MicroSugar.Mxui.DrawControls.DrawingColorSlider.Component { get; set; }
 public MicroSugar.Mxui.Media.ColorPalette? MicroSugar.Mxui.DrawControls.DrawingColorPicker.Palette { get; set; }
 public MicroSugar.Mxui.Media.ColorPalette? MicroSugar.Mxui.DrawControls.DrawingColorView.Palette { get; set; }
+public MicroSugar.Mxui.Media.HsvColor MicroSugar.Mxui.DrawControls.DrawingColorPreviewer.HsvColor { get; set; }
 public MicroSugar.Mxui.Media.HsvColor MicroSugar.Mxui.DrawControls.DrawingColorSlider.HsvColor { get; set; }
 public MicroSugar.Mxui.Media.HsvColor MicroSugar.Mxui.DrawControls.DrawingColorSpectrum.HsvColor { get; set; }
 public MicroSugar.Mxui.Media.HsvColor MicroSugar.Mxui.DrawControls.DrawingColorView.HsvColor { get; set; }
-public MicroSugar.Mxui.Media.HsvColor? MicroSugar.Mxui.DrawControls.DrawingColorPreviewer.HsvColor { get; set; }
-public MicroSugar.Mxui.Media.ImageSampling? MicroSugar.Mxui.DrawControls.DrawingImageView.Sampling { get; set; }
+public MicroSugar.Mxui.Media.ImageSampling MicroSugar.Mxui.DrawControls.DrawingImageView.Sampling { get; set; }
+public MicroSugar.Mxui.Media.ImageStretch MicroSugar.Mxui.DrawControls.DrawingImageView.Stretch { get; set; }
+public MicroSugar.Mxui.Media.ImageStretch MicroSugar.Mxui.DrawControls.DrawingShape.Stretch { get; set; }
 public MicroSugar.Mxui.Media.ImageStretch MicroSugar.Mxui.DrawControls.DrawingTileBrush.Stretch { get; init; }
 public MicroSugar.Mxui.Media.ImageStretch MicroSugar.Mxui.DrawControls.DrawingViewbox.Stretch { get; set; }
-public MicroSugar.Mxui.Media.ImageStretch? MicroSugar.Mxui.DrawControls.DrawingImageView.Stretch { get; set; }
-public MicroSugar.Mxui.Media.ImageStretch? MicroSugar.Mxui.DrawControls.DrawingShape.Stretch { get; set; }
 public MicroSugar.Mxui.Media.LinearGradientBrush! MicroSugar.Mxui.DrawControls.DrawingColorGradientBar.Gradient { get; set; }
 public MicroSugar.Mxui.Media.LinearGradientBrush! MicroSugar.Mxui.DrawControls.DrawingColorPicker.Gradient { get; set; }
 public MicroSugar.Mxui.Media.LinearGradientBrush! MicroSugar.Mxui.DrawControls.DrawingColorView.Gradient { get; set; }
@@ -2798,20 +2802,20 @@ public MicroSugar.Mxui.Orientation MicroSugar.Mxui.DrawControls.DrawingDivider.O
 public MicroSugar.Mxui.Orientation MicroSugar.Mxui.DrawControls.DrawingDividerLayout.Orientation { get; set; }
 public MicroSugar.Mxui.Orientation MicroSugar.Mxui.DrawControls.DrawingPipsPager.Orientation { get; set; }
 public MicroSugar.Mxui.Orientation MicroSugar.Mxui.DrawControls.DrawingProgressBar.Orientation { get; set; }
+public MicroSugar.Mxui.Orientation MicroSugar.Mxui.DrawControls.DrawingRadioGroup.Orientation { get; set; }
 public MicroSugar.Mxui.Orientation MicroSugar.Mxui.DrawControls.DrawingSegmented.Orientation { get; set; }
 public MicroSugar.Mxui.Orientation MicroSugar.Mxui.DrawControls.DrawingSlider.Orientation { get; set; }
+public MicroSugar.Mxui.Orientation MicroSugar.Mxui.DrawControls.DrawingStack.Orientation { get; set; }
 public MicroSugar.Mxui.Orientation MicroSugar.Mxui.DrawControls.DrawingStepLayout.Orientation { get; set; }
 public MicroSugar.Mxui.Orientation MicroSugar.Mxui.DrawControls.DrawingSteps.Orientation { get; set; }
 public MicroSugar.Mxui.Orientation MicroSugar.Mxui.DrawControls.DrawingStepsItem.Orientation { get; }
 public MicroSugar.Mxui.Orientation MicroSugar.Mxui.DrawControls.DrawingStepsPresenter.EffectiveOrientation { get; }
+public MicroSugar.Mxui.Orientation MicroSugar.Mxui.DrawControls.DrawingTimeline.Orientation { get; set; }
 public MicroSugar.Mxui.Orientation MicroSugar.Mxui.DrawControls.DrawingTimelineItem.Orientation { get; }
 public MicroSugar.Mxui.Orientation MicroSugar.Mxui.DrawControls.DrawingTimelineLayout.Orientation { get; set; }
 public MicroSugar.Mxui.Orientation MicroSugar.Mxui.DrawControls.DrawingToolBar.Orientation { get; set; }
 public MicroSugar.Mxui.Orientation MicroSugar.Mxui.DrawControls.DrawingVirtualizingStackPanel.Orientation { get; set; }
 public MicroSugar.Mxui.Orientation MicroSugar.Mxui.DrawControls.DrawingWrapPanel.Orientation { get; set; }
-public MicroSugar.Mxui.Orientation? MicroSugar.Mxui.DrawControls.DrawingRadioGroup.Orientation { get; set; }
-public MicroSugar.Mxui.Orientation? MicroSugar.Mxui.DrawControls.DrawingStack.Orientation { get; set; }
-public MicroSugar.Mxui.Orientation? MicroSugar.Mxui.DrawControls.DrawingTimeline.Orientation { get; set; }
 public MicroSugar.Mxui.Point MicroSugar.Mxui.DrawControls.CustomPopupPlacement.Offset { get; set; }
 public MicroSugar.Mxui.Point MicroSugar.Mxui.DrawControls.DrawingBadge.Offset { get; set; }
 public MicroSugar.Mxui.Point MicroSugar.Mxui.DrawControls.DrawingDragEventArgs.GetPosition(MicroSugar.Mxui.DrawControls.IDrawingElement! relativeTo)
@@ -2821,6 +2825,10 @@ public MicroSugar.Mxui.Point MicroSugar.Mxui.DrawControls.DrawingFrozenViewport.
 public MicroSugar.Mxui.Point MicroSugar.Mxui.DrawControls.DrawingFrozenViewport.ScrollOffset { get; set; }
 public MicroSugar.Mxui.Point MicroSugar.Mxui.DrawControls.DrawingImagePreview.Offset { get; set; }
 public MicroSugar.Mxui.Point MicroSugar.Mxui.DrawControls.DrawingInputPaneAvoidance.ContentOrigin { get; set; }
+public MicroSugar.Mxui.Point MicroSugar.Mxui.DrawControls.DrawingInteractionTracker.MaxPosition { get; set; }
+public MicroSugar.Mxui.Point MicroSugar.Mxui.DrawControls.DrawingInteractionTracker.MinPosition { get; set; }
+public MicroSugar.Mxui.Point MicroSugar.Mxui.DrawControls.DrawingInteractionTracker.Position { get; }
+public MicroSugar.Mxui.Point MicroSugar.Mxui.DrawControls.DrawingInteractionTracker.Velocity { get; }
 public MicroSugar.Mxui.Point MicroSugar.Mxui.DrawControls.DrawingLine.EndPoint { get; set; }
 public MicroSugar.Mxui.Point MicroSugar.Mxui.DrawControls.DrawingLine.StartPoint { get; set; }
 public MicroSugar.Mxui.Point MicroSugar.Mxui.DrawControls.DrawingMenuFlyout.AnchorPoint { get; }
@@ -2837,10 +2845,6 @@ public MicroSugar.Mxui.Point MicroSugar.Mxui.DrawControls.PullGestureEventArgs.D
 public MicroSugar.Mxui.Point MicroSugar.Mxui.DrawControls.ScrollGestureEventArgs.Delta { get; }
 public MicroSugar.Mxui.Point MicroSugar.Mxui.DrawControls.ScrollGestureInertiaStartingEventArgs.Inertia { get; }
 public MicroSugar.Mxui.Point MicroSugar.Mxui.DrawControls.SwipeGestureEventArgs.Delta { get; }
-public MicroSugar.Mxui.Point? MicroSugar.Mxui.DrawControls.DrawingInteractionTracker.MaxPosition { get; set; }
-public MicroSugar.Mxui.Point? MicroSugar.Mxui.DrawControls.DrawingInteractionTracker.MinPosition { get; set; }
-public MicroSugar.Mxui.Point? MicroSugar.Mxui.DrawControls.DrawingInteractionTracker.Position { get; }
-public MicroSugar.Mxui.Point? MicroSugar.Mxui.DrawControls.DrawingInteractionTracker.Velocity { get; }
 public MicroSugar.Mxui.Point? MicroSugar.Mxui.DrawControls.DrawingScene.MousePosition { get; }
 public MicroSugar.Mxui.Point? MicroSugar.Mxui.DrawControls.DrawingScene.NativeContentOrigin { get; set; }
 public MicroSugar.Mxui.PopupPlacement MicroSugar.Mxui.DrawControls.DrawingPopup.Placement { get; set; }
@@ -2869,27 +2873,27 @@ public MicroSugar.Mxui.Rect MicroSugar.Mxui.DrawControls.DrawingTickBar.Reserved
 public MicroSugar.Mxui.Rect MicroSugar.Mxui.DrawControls.DrawingTranslationOffloadPlan.LocalBounds { get; }
 public MicroSugar.Mxui.Rect MicroSugar.Mxui.DrawControls.DrawingTranslationOffloadPlan.MovementBounds { get; }
 public MicroSugar.Mxui.Rect MicroSugar.Mxui.DrawControls.DrawingTranslationOffloadPlan.SurfaceBounds { get; }
+public MicroSugar.Mxui.Rect MicroSugar.Mxui.DrawControls.DrawingVirtualizingItemsControl.GetItemBounds(int index)
 public MicroSugar.Mxui.Rect MicroSugar.Mxui.DrawControls.EffectiveViewportChangedEventArgs.EffectiveViewport { get; }
 public MicroSugar.Mxui.Rect MicroSugar.Mxui.DrawControls.GlassSample.Bounds { get; init; }
 public MicroSugar.Mxui.Rect MicroSugar.Mxui.DrawControls.ImageDrawing.Rect { get; }
 public MicroSugar.Mxui.Rect? MicroSugar.Mxui.DrawControls.DrawingElement.LocalInkBounds { get; set; }
+public MicroSugar.Mxui.Rect? MicroSugar.Mxui.DrawControls.DrawingImageView.SourceRect { get; set; }
 public MicroSugar.Mxui.Rect? MicroSugar.Mxui.DrawControls.DrawingPopup.PlacementRect { get; set; }
 public MicroSugar.Mxui.Rect? MicroSugar.Mxui.DrawControls.DrawingScene.CaretBounds { get; }
 public MicroSugar.Mxui.Rect? MicroSugar.Mxui.DrawControls.DrawingScene.PendingDamage { get; }
 public MicroSugar.Mxui.Rect? MicroSugar.Mxui.DrawControls.DrawingSegmentedPresenter.SelectedBounds { get; }
 public MicroSugar.Mxui.Rect? MicroSugar.Mxui.DrawControls.DrawingTextBox.CaretBounds { get; }
 public MicroSugar.Mxui.Rect? MicroSugar.Mxui.DrawControls.DrawingTextSelectionToolbar.PlacementAnchorBounds { get; }
-public MicroSugar.Mxui.Rect? MicroSugar.Mxui.DrawControls.DrawingVirtualizingItemsControl.GetItemBounds(int index)
-public MicroSugar.Mxui.Rect?? MicroSugar.Mxui.DrawControls.DrawingImageView.SourceRect { get; set; }
-public MicroSugar.Mxui.Rendering.BaselineAlignment?? MicroSugar.Mxui.DrawControls.DrawingInline.BaselineAlignment { get; set; }
+public MicroSugar.Mxui.Rendering.BaselineAlignment? MicroSugar.Mxui.DrawControls.DrawingInline.BaselineAlignment { get; set; }
 public MicroSugar.Mxui.Rendering.Composition.CompositionContainerVisual? MicroSugar.Mxui.DrawControls.DrawingScene.GetCompositionVisual(MicroSugar.Mxui.DrawControls.IDrawingElement! element)
+public MicroSugar.Mxui.Rendering.Composition.CompositionContentRequirements MicroSugar.Mxui.DrawControls.DrawingMessageIndicator.CompositionRequirements { get; }
 public MicroSugar.Mxui.Rendering.Composition.CompositionContentRequirements MicroSugar.Mxui.DrawControls.DrawingProgressBar.CompositionRequirements { get; }
 public MicroSugar.Mxui.Rendering.Composition.CompositionContentRequirements MicroSugar.Mxui.DrawControls.DrawingThinkingOrb.CompositionRequirements { get; }
-public MicroSugar.Mxui.Rendering.Composition.CompositionContentRequirements? MicroSugar.Mxui.DrawControls.DrawingMessageIndicator.CompositionRequirements { get; }
 public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionAnimationFeatures MicroSugar.Mxui.DrawControls.DrawingAnimationOffloadPlan.RequiredFeatures { get; }
 public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionRoute MicroSugar.Mxui.DrawControls.DrawingDecorationAnimation.Route { get; }
+public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionRoute MicroSugar.Mxui.DrawControls.DrawingIndependentCompositionLease.Route { get; }
 public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionRoute MicroSugar.Mxui.DrawControls.DrawingStyleAnimationDispatchInfo.Route { get; }
-public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionRoute? MicroSugar.Mxui.DrawControls.DrawingIndependentCompositionLease.Route { get; }
 public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionSelection! MicroSugar.Mxui.DrawControls.DrawingAnimationOffloadPlan.SelectBackend(MicroSugar.Mxui.Rendering.IRenderSurfaceIndependentCompositionFeature? independent, [MicroSugar.Mxui.Rendering.IRenderSurfaceNativeCompositionFeature? native = null], [MicroSugar.Mxui.Rendering.IRenderSurfaceIndependentCompositionDiagnosticsFeature? diagnostics = null])
 public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionSelection! MicroSugar.Mxui.DrawControls.DrawingAxisAlignedScaleOffloadPlan.SelectBackend(MicroSugar.Mxui.Rendering.IRenderSurfaceIndependentCompositionFeature? independent, [MicroSugar.Mxui.Rendering.IRenderSurfaceNativeCompositionFeature? native = null])
 public MicroSugar.Mxui.Rendering.Composition.IndependentCompositionSelection! MicroSugar.Mxui.DrawControls.DrawingProjectionOffloadPlan.SelectBackend(MicroSugar.Mxui.Rendering.IRenderSurfaceIndependentCompositionFeature? independent, [MicroSugar.Mxui.Rendering.IRenderSurfaceNativeCompositionFeature? native = null])
@@ -2910,12 +2914,13 @@ public MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.DrawControls.Draw
 public MicroSugar.Mxui.Rendering.DrawingImage! MicroSugar.Mxui.DrawControls.ImageDrawing.Image { get; }
 public MicroSugar.Mxui.Rendering.DrawingImageCache! MicroSugar.Mxui.DrawControls.DrawingScene.ImageCache { get; }
 public MicroSugar.Mxui.Rendering.DrawingImageColorAdjustment? MicroSugar.Mxui.DrawControls.DrawingImageView.ColorAdjustment { get; set; }
-public MicroSugar.Mxui.Rendering.DrawingLineCap? MicroSugar.Mxui.DrawControls.DrawingShape.StrokeLineCap { get; set; }
-public MicroSugar.Mxui.Rendering.DrawingLineJoin? MicroSugar.Mxui.DrawControls.DrawingShape.StrokeLineJoin { get; set; }
+public MicroSugar.Mxui.Rendering.DrawingLineCap MicroSugar.Mxui.DrawControls.DrawingShape.StrokeLineCap { get; set; }
+public MicroSugar.Mxui.Rendering.DrawingLineJoin MicroSugar.Mxui.DrawControls.DrawingShape.StrokeLineJoin { get; set; }
 public MicroSugar.Mxui.Rendering.DrawingPoints! MicroSugar.Mxui.DrawControls.DrawingPolyline.Points { get; set; }
 public MicroSugar.Mxui.Rendering.DrawingStrokeStyle! MicroSugar.Mxui.DrawControls.DrawingPen.Style { get; }
 public MicroSugar.Mxui.Rendering.DrawingTransform MicroSugar.Mxui.DrawControls.DrawingElement.RenderTransform { get; set; }
 public MicroSugar.Mxui.Rendering.DrawingTransform MicroSugar.Mxui.DrawControls.DrawingGroup.Transform { get; init; }
+public MicroSugar.Mxui.Rendering.DrawingTransform MicroSugar.Mxui.DrawControls.DrawingLayoutTransformControl.Transform { get; set; }
 public MicroSugar.Mxui.Rendering.DrawingTransform MicroSugar.Mxui.DrawControls.DrawingRotationTimeline.Evaluate(System.TimeSpan elapsed)
 public MicroSugar.Mxui.Rendering.DrawingTransform MicroSugar.Mxui.DrawControls.DrawingTransformAnimationAnalysis.From { get; }
 public MicroSugar.Mxui.Rendering.DrawingTransform MicroSugar.Mxui.DrawControls.DrawingTransformAnimationAnalysis.To { get; }
@@ -2923,7 +2928,6 @@ public MicroSugar.Mxui.Rendering.DrawingTransform MicroSugar.Mxui.DrawControls.D
 public MicroSugar.Mxui.Rendering.DrawingTransform MicroSugar.Mxui.DrawControls.DrawingTransformTimeline.Evaluate(System.TimeSpan elapsed)
 public MicroSugar.Mxui.Rendering.DrawingTransform MicroSugar.Mxui.DrawControls.DrawingTransformTimeline.From { get; }
 public MicroSugar.Mxui.Rendering.DrawingTransform MicroSugar.Mxui.DrawControls.DrawingTransformTimeline.To { get; }
-public MicroSugar.Mxui.Rendering.DrawingTransform? MicroSugar.Mxui.DrawControls.DrawingLayoutTransformControl.Transform { get; set; }
 public MicroSugar.Mxui.Rendering.IDrawingEffectChain! MicroSugar.Mxui.DrawControls.DrawingElement.Effects { get; set; }
 public MicroSugar.Mxui.Rendering.IDrawingImageSourceLoader? MicroSugar.Mxui.DrawControls.DrawingAvatar.SourceLoader { get; set; }
 public MicroSugar.Mxui.Rendering.IDrawingImageSourceLoader? MicroSugar.Mxui.DrawControls.DrawingImagePreview.SourceLoader { get; set; }
@@ -2943,19 +2947,19 @@ public MicroSugar.Mxui.Rendering.TextCaretPosition MicroSugar.Mxui.DrawControls.
 public MicroSugar.Mxui.Rendering.TextCaretPosition MicroSugar.Mxui.DrawControls.TextVisualNavigation.Move(MicroSugar.Mxui.Rendering.TextCaretPosition current, bool right)
 public MicroSugar.Mxui.Rendering.TextDecorationCollection? MicroSugar.Mxui.DrawControls.DrawingTextBlock.TextDecorationStyles { get; set; }
 public MicroSugar.Mxui.Rendering.TextDecorationKind MicroSugar.Mxui.DrawControls.DrawingTextBlock.TextDecorations { get; set; }
-public MicroSugar.Mxui.Rendering.TextDecorationKind?? MicroSugar.Mxui.DrawControls.DrawingInline.TextDecorations { get; set; }
+public MicroSugar.Mxui.Rendering.TextDecorationKind? MicroSugar.Mxui.DrawControls.DrawingInline.TextDecorations { get; set; }
 public MicroSugar.Mxui.Rendering.TextLayoutAlignment MicroSugar.Mxui.DrawControls.DrawingNumericUpDown.TextAlignment { get; set; }
 public MicroSugar.Mxui.Rendering.TextLayoutAlignment MicroSugar.Mxui.DrawControls.DrawingTextBlock.TextAlignment { get; set; }
 public MicroSugar.Mxui.Rendering.TextLayoutAlignment MicroSugar.Mxui.DrawControls.DrawingTextBox.TextAlignment { get; set; }
-public MicroSugar.Mxui.Rendering.TextLayoutAlignment?? MicroSugar.Mxui.DrawControls.DrawingContentPresenter.TextAlignment { get; set; }
+public MicroSugar.Mxui.Rendering.TextLayoutAlignment? MicroSugar.Mxui.DrawControls.DrawingContentPresenter.TextAlignment { get; set; }
 public MicroSugar.Mxui.Rendering.TextLayoutDirection MicroSugar.Mxui.DrawControls.DrawingTextBlock.Direction { get; set; }
 public MicroSugar.Mxui.Rendering.TextLayoutDirection MicroSugar.Mxui.DrawControls.DrawingTextBox.Direction { get; set; }
 public MicroSugar.Mxui.Rendering.TextLayoutTrimming MicroSugar.Mxui.DrawControls.DrawingHeaderContentPresenter.TextTrimming { get; set; }
 public MicroSugar.Mxui.Rendering.TextLayoutTrimming MicroSugar.Mxui.DrawControls.DrawingTextBlock.Trimming { get; set; }
-public MicroSugar.Mxui.Rendering.TextLayoutTrimming?? MicroSugar.Mxui.DrawControls.DrawingContentPresenter.Trimming { get; set; }
+public MicroSugar.Mxui.Rendering.TextLayoutTrimming? MicroSugar.Mxui.DrawControls.DrawingContentPresenter.Trimming { get; set; }
 public MicroSugar.Mxui.Rendering.TextLayoutWrapping MicroSugar.Mxui.DrawControls.DrawingTextBlock.Wrapping { get; set; }
 public MicroSugar.Mxui.Rendering.TextLayoutWrapping MicroSugar.Mxui.DrawControls.DrawingTextBox.Wrapping { get; set; }
-public MicroSugar.Mxui.Rendering.TextLayoutWrapping?? MicroSugar.Mxui.DrawControls.DrawingContentPresenter.Wrapping { get; set; }
+public MicroSugar.Mxui.Rendering.TextLayoutWrapping? MicroSugar.Mxui.DrawControls.DrawingContentPresenter.Wrapping { get; set; }
 public MicroSugar.Mxui.Rendering.TextParagraphOptions? MicroSugar.Mxui.DrawControls.DrawingTextBlock.ParagraphOptions { get; set; }
 public MicroSugar.Mxui.Rendering.TextParagraphOptions? MicroSugar.Mxui.DrawControls.DrawingTextBox.ParagraphOptions { get; set; }
 public MicroSugar.Mxui.Rendering.TextRunStyle? MicroSugar.Mxui.DrawControls.DrawingTextBox.TypingStyle { get; set; }
@@ -2965,8 +2969,8 @@ public MicroSugar.Mxui.ScrollBarVisibility MicroSugar.Mxui.DrawControls.DrawingD
 public MicroSugar.Mxui.ScrollBarVisibility MicroSugar.Mxui.DrawControls.DrawingDataGrid.VerticalScrollBarVisibility { get; set; }
 public MicroSugar.Mxui.ScrollBarVisibility MicroSugar.Mxui.DrawControls.DrawingScrollViewer.HorizontalScrollBarVisibility { get; set; }
 public MicroSugar.Mxui.ScrollBarVisibility MicroSugar.Mxui.DrawControls.DrawingScrollViewer.VerticalScrollBarVisibility { get; set; }
-public MicroSugar.Mxui.SelectionMode? MicroSugar.Mxui.DrawControls.DrawingListBox.SelectionMode { get; set; }
-public MicroSugar.Mxui.SelectionMode? MicroSugar.Mxui.DrawControls.DrawingTreeView.SelectionMode { get; set; }
+public MicroSugar.Mxui.SelectionMode MicroSugar.Mxui.DrawControls.DrawingListBox.SelectionMode { get; set; }
+public MicroSugar.Mxui.SelectionMode MicroSugar.Mxui.DrawControls.DrawingTreeView.SelectionMode { get; set; }
 public MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.CustomPopupPlacement.PopupSize { get; }
 public MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingElement.DesiredSize { get; }
 public MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingFrozenViewport.ViewportSize { get; set; }
@@ -2978,13 +2982,14 @@ public MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingScrollViewer.Lar
 public MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingScrollViewer.SmallChange { get; }
 public MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingSpatialItemsControl.Extent { get; }
 public MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.DrawingTextBoxPresenter.Extent { get; }
+public MicroSugar.Mxui.StretchDirection MicroSugar.Mxui.DrawControls.DrawingImageView.StretchDirection { get; set; }
 public MicroSugar.Mxui.StretchDirection MicroSugar.Mxui.DrawControls.DrawingViewbox.StretchDirection { get; set; }
-public MicroSugar.Mxui.StretchDirection? MicroSugar.Mxui.DrawControls.DrawingImageView.StretchDirection { get; set; }
 public MicroSugar.Mxui.SystemDragPreview! MicroSugar.Mxui.DrawControls.DrawingDragPreview.CreateNativePreview([MicroSugar.Mxui.ClipboardImage? image = null])
 public MicroSugar.Mxui.SystemDragRequest! MicroSugar.Mxui.DrawControls.DrawingSystemDragCompletedEventArgs.Request { get; }
-public MicroSugar.Mxui.SystemDragRequest? MicroSugar.Mxui.DrawControls.DrawingScene.PrepareSystemDrag(MicroSugar.Mxui.Point? position, MicroSugar.Mxui.Input.ModifierKeys?? modifiers)
+public MicroSugar.Mxui.SystemDragRequest? MicroSugar.Mxui.DrawControls.DrawingScene.PrepareSystemDrag(MicroSugar.Mxui.Point position, MicroSugar.Mxui.Input.ModifierKeys? modifiers)
 public MicroSugar.Mxui.ThemeVariant! MicroSugar.Mxui.DrawControls.DrawingElement.ActualThemeVariant { get; }
 public MicroSugar.Mxui.ThemeVariant! MicroSugar.Mxui.DrawControls.DrawingElement.RequestedThemeVariant { get; set; }
+public MicroSugar.Mxui.Thickness MicroSugar.Mxui.DrawControls.DrawingContentPresenter.Padding { get; set; }
 public MicroSugar.Mxui.Thickness MicroSugar.Mxui.DrawControls.DrawingDividerLayout.LineThickness { get; set; }
 public MicroSugar.Mxui.Thickness MicroSugar.Mxui.DrawControls.DrawingElement.BorderThickness { get; set; }
 public MicroSugar.Mxui.Thickness MicroSugar.Mxui.DrawControls.DrawingElement.Margin { get; set; }
@@ -2993,8 +2998,7 @@ public MicroSugar.Mxui.Thickness MicroSugar.Mxui.DrawControls.DrawingTemplatedCo
 public MicroSugar.Mxui.Thickness MicroSugar.Mxui.DrawControls.DrawingTextBlock.SelectionHandleHitTestPadding { get; set; }
 public MicroSugar.Mxui.Thickness MicroSugar.Mxui.DrawControls.DrawingTextBox.SelectionHandleHitTestPadding { get; set; }
 public MicroSugar.Mxui.Thickness MicroSugar.Mxui.DrawControls.DrawingTextBox.TextViewportInsets { get; set; }
-public MicroSugar.Mxui.Thickness? MicroSugar.Mxui.DrawControls.DrawingContentPresenter.Padding { get; set; }
-public MicroSugar.Mxui.Thickness? MicroSugar.Mxui.DrawControls.DrawingTreeViewRow.Indent { get; }
+public MicroSugar.Mxui.Thickness MicroSugar.Mxui.DrawControls.DrawingTreeViewRow.Indent { get; }
 public MicroSugar.Mxui.Typography.FontDescriptor! MicroSugar.Mxui.DrawControls.DrawingElement.EffectiveFont { get; }
 public MicroSugar.Mxui.Typography.FontDescriptor! MicroSugar.Mxui.DrawControls.DrawingTextBlock.TextStyle { get; set; }
 public MicroSugar.Mxui.Typography.FontDescriptor! MicroSugar.Mxui.DrawControls.DrawingTextBox.TextStyle { get; set; }
@@ -3002,15 +3006,15 @@ public MicroSugar.Mxui.Typography.FontFamily! MicroSugar.Mxui.DrawControls.Drawi
 public MicroSugar.Mxui.Typography.FontFeatureCollection! MicroSugar.Mxui.DrawControls.DrawingElement.FontFeatures { get; set; }
 public MicroSugar.Mxui.Typography.FontFeatureCollection? MicroSugar.Mxui.DrawControls.DrawingInline.FontFeatures { get; set; }
 public MicroSugar.Mxui.Typography.FontStretch MicroSugar.Mxui.DrawControls.DrawingElement.FontStretch { get; set; }
-public MicroSugar.Mxui.Typography.FontStretch?? MicroSugar.Mxui.DrawControls.DrawingInline.FontStretch { get; set; }
+public MicroSugar.Mxui.Typography.FontStretch? MicroSugar.Mxui.DrawControls.DrawingInline.FontStretch { get; set; }
 public MicroSugar.Mxui.Typography.FontStyle MicroSugar.Mxui.DrawControls.DrawingElement.FontStyle { get; set; }
-public MicroSugar.Mxui.Typography.FontStyle?? MicroSugar.Mxui.DrawControls.DrawingInline.FontStyle { get; set; }
+public MicroSugar.Mxui.Typography.FontStyle? MicroSugar.Mxui.DrawControls.DrawingInline.FontStyle { get; set; }
 public MicroSugar.Mxui.Typography.FontWeight MicroSugar.Mxui.DrawControls.DrawingElement.FontWeight { get; set; }
-public MicroSugar.Mxui.Typography.FontWeight?? MicroSugar.Mxui.DrawControls.DrawingInline.FontWeight { get; set; }
+public MicroSugar.Mxui.Typography.FontWeight? MicroSugar.Mxui.DrawControls.DrawingInline.FontWeight { get; set; }
+public MicroSugar.Mxui.VerticalAlignment MicroSugar.Mxui.DrawControls.DrawingContentPresenter.VerticalContentAlignment { get; set; }
 public MicroSugar.Mxui.VerticalAlignment MicroSugar.Mxui.DrawControls.DrawingElement.VerticalAlignment { get; set; }
 public MicroSugar.Mxui.VerticalAlignment MicroSugar.Mxui.DrawControls.DrawingTemplatedControl.VerticalContentAlignment { get; set; }
 public MicroSugar.Mxui.VerticalAlignment MicroSugar.Mxui.DrawControls.DrawingTileBrush.AlignmentY { get; init; }
-public MicroSugar.Mxui.VerticalAlignment? MicroSugar.Mxui.DrawControls.DrawingContentPresenter.VerticalContentAlignment { get; set; }
 public MicroSugar.Mxui.View? MicroSugar.Mxui.DrawControls.DrawingNativeViewHost.Content { get; set; }
 public MicroSugar.Mxui.WindowEnvironmentSnapshot MicroSugar.Mxui.DrawControls.DrawingInputPaneAvoidance.Environment { get; }
 public MicroSugar.Mxui.WindowInputRegion! MicroSugar.Mxui.DrawControls.DrawingImageView.GetWindowInputGeometry(byte alphaThreshold)
@@ -3023,7 +3027,7 @@ public System.Collections.Generic.ICollection<string!>! MicroSugar.Mxui.DrawCont
 public System.Collections.Generic.IEnumerable<MicroSugar.Mxui.DrawControls.DrawingDataGridGroupDescription!>? MicroSugar.Mxui.DrawControls.DrawingDataGrid.GroupDescriptionsSource { get; set; }
 public System.Collections.Generic.IEnumerable<MicroSugar.Mxui.DrawControls.DrawingDataGridMerge!>? MicroSugar.Mxui.DrawControls.DrawingDataGrid.MergedCellsSource { get; set; }
 public System.Collections.Generic.IEnumerable<MicroSugar.Mxui.DrawControls.SoftKeyboardRow!>? MicroSugar.Mxui.DrawControls.DrawingSoftKeyboard.ItemsSource { get; set; }
-public System.Collections.Generic.IEnumerable<MicroSugar.Mxui.Media.Color?>? MicroSugar.Mxui.DrawControls.DrawingColorView.PaletteColors { get; set; }
+public System.Collections.Generic.IEnumerable<MicroSugar.Mxui.Media.Color>? MicroSugar.Mxui.DrawControls.DrawingColorView.PaletteColors { get; set; }
 public System.Collections.Generic.IEnumerable<int>? MicroSugar.Mxui.DrawControls.DrawingDataGrid.ExpandedRowDetailsSource { get; set; }
 public System.Collections.Generic.IEnumerator<T>! MicroSugar.Mxui.DrawControls.DrawingBrushList<T>.GetEnumerator()
 public System.Collections.Generic.IEnumerator<object?>! MicroSugar.Mxui.DrawControls.DrawingSelectedItemCollection.GetEnumerator()
@@ -3095,7 +3099,7 @@ public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.DrawControls.Sof
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.DrawControls.VectorDrawing!>! MicroSugar.Mxui.DrawControls.DrawingGroup.Children { get; }
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Input.SoftKeyboardCandidate!>! MicroSugar.Mxui.DrawControls.DrawingSoftKeyboard.Candidates { get; }
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Media.Brush!>! MicroSugar.Mxui.DrawControls.DrawingLayeredBrush.Layers { get; }
-public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Point?>? MicroSugar.Mxui.DrawControls.DrawingInteractionTracker.SnapPoints { get; set; }
+public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Point>? MicroSugar.Mxui.DrawControls.DrawingInteractionTracker.SnapPoints { get; set; }
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rect>! MicroSugar.Mxui.DrawControls.DrawingGrid.GetArrangedTracks(MicroSugar.Mxui.Orientation axis)
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.Composition.IndependentCompositionBaseline!>! MicroSugar.Mxui.DrawControls.DrawingAnimationOffloadPlan.Baselines { get; }
 public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Rendering.Composition.IndependentCompositionBaseline!>! MicroSugar.Mxui.DrawControls.DrawingAxisAlignedScaleOffloadPlan.Baselines { get; }
@@ -3792,7 +3796,7 @@ public bool MicroSugar.Mxui.DrawControls.DrawingInlineEditCommittingEventArgs.Ca
 public bool MicroSugar.Mxui.DrawControls.DrawingInlineTextEditor.Commit()
 public bool MicroSugar.Mxui.DrawControls.DrawingInlineTextEditor.IsActive { get; }
 public bool MicroSugar.Mxui.DrawControls.DrawingInteractionTracker.IsOverpanEnabled { get; set; }
-public bool MicroSugar.Mxui.DrawControls.DrawingItemsPresenter.TryHitItem(MicroSugar.Mxui.Point? position, out MicroSugar.Mxui.DrawControls.DrawingItemsViewportHit? hit)
+public bool MicroSugar.Mxui.DrawControls.DrawingItemsPresenter.TryHitItem(MicroSugar.Mxui.Point position, out MicroSugar.Mxui.DrawControls.DrawingItemsViewportHit hit)
 public bool MicroSugar.Mxui.DrawControls.DrawingKeyframeTimeline<T>.IsInfinite { get; }
 public bool MicroSugar.Mxui.DrawControls.DrawingLength.Equals(MicroSugar.Mxui.DrawControls.DrawingLength other)
 public bool MicroSugar.Mxui.DrawControls.DrawingLength.IsPercentage { get; init; }
@@ -3974,7 +3978,7 @@ public bool MicroSugar.Mxui.DrawControls.DrawingScene.SetCompositionRegion(int s
 public bool MicroSugar.Mxui.DrawControls.DrawingScene.ShowAccessKeys { get; }
 public bool MicroSugar.Mxui.DrawControls.DrawingScene.SystemDragEnabled { get; set; }
 public bool MicroSugar.Mxui.DrawControls.DrawingScene.TryBeginTouchSelection(MicroSugar.Mxui.Point point)
-public bool MicroSugar.Mxui.DrawControls.DrawingScene.TryGetTextEditMenu(MicroSugar.Mxui.Point? point, out MicroSugar.Mxui.Input.TextEditMenu? menu)
+public bool MicroSugar.Mxui.DrawControls.DrawingScene.TryGetTextEditMenu(MicroSugar.Mxui.Point point, out MicroSugar.Mxui.Input.TextEditMenu? menu)
 public bool MicroSugar.Mxui.DrawControls.DrawingScene.TryGetTextLayoutProvider(out MicroSugar.Mxui.Rendering.ITextLayoutProvider? provider)
 public bool MicroSugar.Mxui.DrawControls.DrawingScene.TryOpenContextMenu(MicroSugar.Mxui.Point point)
 public bool MicroSugar.Mxui.DrawControls.DrawingScene.TryTransferPointerCapture(int pointerId, MicroSugar.Mxui.DrawControls.IDrawingElement! expected, MicroSugar.Mxui.DrawControls.IDrawingElement! target)
@@ -4005,7 +4009,7 @@ public bool MicroSugar.Mxui.DrawControls.DrawingSegmentedItem.OwnsPointerInput {
 public bool MicroSugar.Mxui.DrawControls.DrawingSegmentedOption.IsEnabled { get; set; }
 public bool MicroSugar.Mxui.DrawControls.DrawingSelectedItemCollection.Contains(object? item)
 public bool MicroSugar.Mxui.DrawControls.DrawingSelectedItemCollection.Remove(object? item)
-public bool MicroSugar.Mxui.DrawControls.DrawingShape.ContainsPoint(MicroSugar.Mxui.Point? localPoint)
+public bool MicroSugar.Mxui.DrawControls.DrawingShape.ContainsPoint(MicroSugar.Mxui.Point localPoint)
 public bool MicroSugar.Mxui.DrawControls.DrawingSkeleton.IsLoading { get; set; }
 public bool MicroSugar.Mxui.DrawControls.DrawingSlider.IsDirectionReversed { get; set; }
 public bool MicroSugar.Mxui.DrawControls.DrawingSlider.IsDragging { get; }
@@ -4163,7 +4167,7 @@ public bool MicroSugar.Mxui.DrawControls.DrawingTextBox.TryDrawMagnifiedText(Mic
 public bool MicroSugar.Mxui.DrawControls.DrawingTextBox.TryGetPointerSelectionAnchor(out int offset)
 public bool MicroSugar.Mxui.DrawControls.DrawingTextBox.TryGetSemanticTextEditingGeometry(out MicroSugar.Mxui.DrawControls.DrawingSemanticTextGeometry! geometry)
 public bool MicroSugar.Mxui.DrawControls.DrawingTextBox.TryGetSemanticTextGeometry(out MicroSugar.Mxui.DrawControls.DrawingSemanticTextGeometry! geometry)
-public bool MicroSugar.Mxui.DrawControls.DrawingTextBox.TryGetTextEditMenu(MicroSugar.Mxui.Point? point, out MicroSugar.Mxui.Input.TextEditMenu? menu)
+public bool MicroSugar.Mxui.DrawControls.DrawingTextBox.TryGetTextEditMenu(MicroSugar.Mxui.Point point, out MicroSugar.Mxui.Input.TextEditMenu? menu)
 public bool MicroSugar.Mxui.DrawControls.DrawingTextBox.Undo()
 public bool MicroSugar.Mxui.DrawControls.DrawingTextBox.UndoGroupingEnabled { get; set; }
 public bool MicroSugar.Mxui.DrawControls.DrawingTextBox.UseFloatingPlaceholder { get; set; }
@@ -4249,7 +4253,7 @@ public bool MicroSugar.Mxui.DrawControls.DrawingTreeView.RealizeSemanticVirtualI
 public bool MicroSugar.Mxui.DrawControls.DrawingTreeView.SemanticCanSelectMultiple { get; }
 public bool MicroSugar.Mxui.DrawControls.DrawingTreeView.SemanticIsSelectionRequired { get; }
 public bool MicroSugar.Mxui.DrawControls.DrawingTreeView.SetSemanticSelectionAll(bool selected)
-public bool MicroSugar.Mxui.DrawControls.DrawingTreeView.TryGetSemanticVirtualItem(int index, out MicroSugar.Mxui.DrawControls.DrawingSemanticVirtualItem? item)
+public bool MicroSugar.Mxui.DrawControls.DrawingTreeView.TryGetSemanticVirtualItem(int index, out MicroSugar.Mxui.DrawControls.DrawingSemanticVirtualItem item)
 public bool MicroSugar.Mxui.DrawControls.DrawingTreeView.TryMoveItem(object! item, object? newParent, int index)
 public bool MicroSugar.Mxui.DrawControls.DrawingTreeViewItem.IsSelected { get; set; }
 public bool MicroSugar.Mxui.DrawControls.DrawingTreeViewListPresentation.HandleKey(MicroSugar.Mxui.KeyEventArgs! key)
@@ -4477,7 +4481,7 @@ public class MicroSugar.Mxui.DrawControls.DrawingTabStripPresenter base MicroSug
 public class MicroSugar.Mxui.DrawControls.DrawingTag base MicroSugar.Mxui.DrawControls.DrawingToggleButton
 public class MicroSugar.Mxui.DrawControls.DrawingTemplatedControl base MicroSugar.Mxui.DrawControls.DrawingControl implements MicroSugar.Mxui.DrawControls.IDrawingContainer implements MicroSugar.Mxui.DrawControls.IDrawingControl implements MicroSugar.Mxui.DrawControls.IDrawingElement implements MicroSugar.Mxui.DrawControls.IDrawingTemplatedControl implements MicroSugar.Mxui.DrawControls.IStyleable implements MicroSugar.Mxui.IContentAlignment implements MicroSugar.Mxui.IPointerTarget implements MicroSugar.Mxui.IView implements System.IDisposable
 public class MicroSugar.Mxui.DrawControls.DrawingTextBlock base MicroSugar.Mxui.DrawControls.DrawingControl implements MicroSugar.Mxui.DrawControls.IDrawingBaselineProvider implements MicroSugar.Mxui.DrawControls.IDrawingContainer implements MicroSugar.Mxui.DrawControls.IDrawingControl implements MicroSugar.Mxui.DrawControls.IDrawingDataExportPolicy implements MicroSugar.Mxui.DrawControls.IDrawingDataTransferSource implements MicroSugar.Mxui.DrawControls.IDrawingDragCaptureElement implements MicroSugar.Mxui.DrawControls.IDrawingElement implements MicroSugar.Mxui.DrawControls.IDrawingInlineChildHost implements MicroSugar.Mxui.DrawControls.IDrawingRenderPreparation implements MicroSugar.Mxui.DrawControls.IDrawingSelectableTextBlock implements MicroSugar.Mxui.DrawControls.IDrawingSemanticElement implements MicroSugar.Mxui.DrawControls.IDrawingSemanticTextElement implements MicroSugar.Mxui.DrawControls.IDrawingSemanticVisibility implements MicroSugar.Mxui.DrawControls.IDrawingTextBlock implements MicroSugar.Mxui.DrawControls.IDrawingTextMagnifierSource implements MicroSugar.Mxui.DrawControls.IDrawingTextSelectionHandleStyle implements MicroSugar.Mxui.DrawControls.IDrawingTextSelectionInteraction implements MicroSugar.Mxui.DrawControls.IStyleable implements MicroSugar.Mxui.IPointerTarget implements MicroSugar.Mxui.IView implements MicroSugar.Mxui.Input.ITextEditMenuBoundary implements MicroSugar.Mxui.Input.ITextEditMenuSource implements MicroSugar.Mxui.Input.ITextSelectionTarget implements MicroSugar.Mxui.Input.ITextTouchSelectionSource implements System.IDisposable
-public class MicroSugar.Mxui.DrawControls.DrawingTextBox base MicroSugar.Mxui.DrawControls.DrawingTemplatedControl implements MicroSugar.Mxui.DrawControls.IDrawingContainer implements MicroSugar.Mxui.DrawControls.IDrawingControl implements MicroSugar.Mxui.DrawControls.IDrawingDataExportPolicy implements MicroSugar.Mxui.DrawControls.IDrawingDataTransferSource implements MicroSugar.Mxui.DrawControls.IDrawingDataTransferTarget implements MicroSugar.Mxui.DrawControls.IDrawingDocumentNavigator implements MicroSugar.Mxui.DrawControls.IDrawingDragCaptureElement implements MicroSugar.Mxui.DrawControls.IDrawingElement implements MicroSugar.Mxui.DrawControls.IDrawingPointerInputOwner implements MicroSugar.Mxui.DrawControls.IDrawingProtectedTextTarget implements MicroSugar.Mxui.DrawControls.IDrawingSemanticElement implements MicroSugar.Mxui.DrawControls.IDrawingSemanticTextEditingGeometryElement implements MicroSugar.Mxui.DrawControls.IDrawingSemanticTextEditingRangeEditor implements MicroSugar.Mxui.DrawControls.IDrawingSemanticTextElement implements MicroSugar.Mxui.DrawControls.IDrawingSemanticTextGeometryElement implements MicroSugar.Mxui.DrawControls.IDrawingSemanticTextRangeEditor implements MicroSugar.Mxui.DrawControls.IDrawingTemplatedControl implements MicroSugar.Mxui.DrawControls.IDrawingTextBox implements MicroSugar.Mxui.DrawControls.IDrawingTextBoxScrollSource implements MicroSugar.Mxui.DrawControls.IDrawingTextEditOptions implements MicroSugar.Mxui.DrawControls.IDrawingTextEditorPart implements MicroSugar.Mxui.DrawControls.IDrawingTextEditorValidationPart implements MicroSugar.Mxui.DrawControls.IDrawingTextMagnifierSource implements MicroSugar.Mxui.DrawControls.IDrawingTextSelectionHandleStyle implements MicroSugar.Mxui.DrawControls.IDrawingTextSelectionInteraction implements MicroSugar.Mxui.DrawControls.IStyleable implements MicroSugar.Mxui.IContentAlignment implements MicroSugar.Mxui.IPointerTarget implements MicroSugar.Mxui.IView implements MicroSugar.Mxui.Input.ITextCompositionRegionTarget implements MicroSugar.Mxui.Input.ITextEditMenuSource implements MicroSugar.Mxui.Input.ITextEditingStateSource implements MicroSugar.Mxui.Input.ITextInputActionTarget implements MicroSugar.Mxui.Input.ITextInputContentOptions implements MicroSugar.Mxui.Input.ITextInputKeyboardOptions implements MicroSugar.Mxui.Input.ITextInputReturnCommandSource implements MicroSugar.Mxui.Input.ITextInputTarget implements MicroSugar.Mxui.Input.ITextSelectionTarget implements MicroSugar.Mxui.Input.ITextTouchSelectionSource implements MicroSugar.Mxui.Rendering.ITextCaretSource implements System.IDisposable
+public class MicroSugar.Mxui.DrawControls.DrawingTextBox base MicroSugar.Mxui.DrawControls.DrawingTemplatedControl implements MicroSugar.Mxui.DrawControls.IDrawingContainer implements MicroSugar.Mxui.DrawControls.IDrawingControl implements MicroSugar.Mxui.DrawControls.IDrawingDataExportPolicy implements MicroSugar.Mxui.DrawControls.IDrawingDataTransferSource implements MicroSugar.Mxui.DrawControls.IDrawingDataTransferTarget implements MicroSugar.Mxui.DrawControls.IDrawingDocumentNavigator implements MicroSugar.Mxui.DrawControls.IDrawingDragCaptureElement implements MicroSugar.Mxui.DrawControls.IDrawingElement implements MicroSugar.Mxui.DrawControls.IDrawingPointerInputOwner implements MicroSugar.Mxui.DrawControls.IDrawingProtectedTextTarget implements MicroSugar.Mxui.DrawControls.IDrawingSemanticElement implements MicroSugar.Mxui.DrawControls.IDrawingSemanticTextEditingGeometryElement implements MicroSugar.Mxui.DrawControls.IDrawingSemanticTextEditingRangeEditor implements MicroSugar.Mxui.DrawControls.IDrawingSemanticTextElement implements MicroSugar.Mxui.DrawControls.IDrawingSemanticTextGeometryElement implements MicroSugar.Mxui.DrawControls.IDrawingSemanticTextRangeEditor implements MicroSugar.Mxui.DrawControls.IDrawingTemplatedControl implements MicroSugar.Mxui.DrawControls.IDrawingTextBox implements MicroSugar.Mxui.DrawControls.IDrawingTextBoxScrollSource implements MicroSugar.Mxui.DrawControls.IDrawingTextEditOptions implements MicroSugar.Mxui.DrawControls.IDrawingTextEditorPart implements MicroSugar.Mxui.DrawControls.IDrawingTextEditorValidationPart implements MicroSugar.Mxui.DrawControls.IDrawingTextMagnifierSource implements MicroSugar.Mxui.DrawControls.IDrawingTextSelectionHandleStyle implements MicroSugar.Mxui.DrawControls.IDrawingTextSelectionInteraction implements MicroSugar.Mxui.DrawControls.IStyleable implements MicroSugar.Mxui.IContentAlignment implements MicroSugar.Mxui.IPointerTarget implements MicroSugar.Mxui.IView implements MicroSugar.Mxui.Input.ITextCompositionRegionTarget implements MicroSugar.Mxui.Input.ITextEditMenuSource implements MicroSugar.Mxui.Input.ITextEditingStateSource implements MicroSugar.Mxui.Input.ITextInputActionTarget implements MicroSugar.Mxui.Input.ITextInputCasing implements MicroSugar.Mxui.Input.ITextInputContentOptions implements MicroSugar.Mxui.Input.ITextInputKeyboardOptions implements MicroSugar.Mxui.Input.ITextInputReturnCommandSource implements MicroSugar.Mxui.Input.ITextInputTarget implements MicroSugar.Mxui.Input.ITextSelectionTarget implements MicroSugar.Mxui.Input.ITextTouchSelectionSource implements MicroSugar.Mxui.Rendering.ITextCaretSource implements System.IDisposable
 public class MicroSugar.Mxui.DrawControls.DrawingTextBoxPresenter base MicroSugar.Mxui.DrawControls.DrawingElement implements MicroSugar.Mxui.DrawControls.IDrawingElement implements MicroSugar.Mxui.DrawControls.IDrawingSpatialViewport implements MicroSugar.Mxui.DrawControls.IDrawingTextBoxPresenter implements MicroSugar.Mxui.IPointerTarget implements MicroSugar.Mxui.IView implements System.IDisposable
 public class MicroSugar.Mxui.DrawControls.DrawingTextMagnifier base MicroSugar.Mxui.DrawControls.DrawingPopup implements MicroSugar.Mxui.DrawControls.IDrawingContainer implements MicroSugar.Mxui.DrawControls.IDrawingContentControl implements MicroSugar.Mxui.DrawControls.IDrawingControl implements MicroSugar.Mxui.DrawControls.IDrawingElement implements MicroSugar.Mxui.DrawControls.IDrawingPopup implements MicroSugar.Mxui.DrawControls.IDrawingPopupPresentation implements MicroSugar.Mxui.DrawControls.IDrawingTemplatedControl implements MicroSugar.Mxui.DrawControls.IDrawingViewportPopupPresentation implements MicroSugar.Mxui.DrawControls.IStyleable implements MicroSugar.Mxui.IContentAlignment implements MicroSugar.Mxui.IPointerTarget implements MicroSugar.Mxui.IView implements System.IDisposable
 public class MicroSugar.Mxui.DrawControls.DrawingTextMagnifierPresenter base MicroSugar.Mxui.DrawControls.DrawingControl implements MicroSugar.Mxui.DrawControls.IDrawingElement implements MicroSugar.Mxui.DrawControls.IDrawingTextMagnifierPresenter implements MicroSugar.Mxui.IPointerTarget implements MicroSugar.Mxui.IView implements System.IDisposable
@@ -4700,7 +4704,7 @@ public double MicroSugar.Mxui.DrawControls.DrawingSplitView.CompactPaneLength { 
 public double MicroSugar.Mxui.DrawControls.DrawingSplitView.ContentInset { get; }
 public double MicroSugar.Mxui.DrawControls.DrawingSplitView.CurrentPaneLength { get; }
 public double MicroSugar.Mxui.DrawControls.DrawingSplitView.OpenPaneLength { get; set; }
-public double MicroSugar.Mxui.DrawControls.DrawingStack.GetRegularSnapPoints(MicroSugar.Mxui.Orientation? orientation, MicroSugar.Mxui.DrawControls.SnapPointsAlignment alignment, out double offset)
+public double MicroSugar.Mxui.DrawControls.DrawingStack.GetRegularSnapPoints(MicroSugar.Mxui.Orientation orientation, MicroSugar.Mxui.DrawControls.SnapPointsAlignment alignment, out double offset)
 public double MicroSugar.Mxui.DrawControls.DrawingStack.Spacing { get; set; }
 public double MicroSugar.Mxui.DrawControls.DrawingStepLayout.BottomPadding { get; set; }
 public double MicroSugar.Mxui.DrawControls.DrawingStepLayout.ConnectorExtent { get; set; }
@@ -5468,19 +5472,19 @@ public override MicroSugar.Mxui.DrawControls.DrawingSemanticRangeState MicroSuga
 public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingCheckBox.SemanticRole { get; }
 public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingComboBox.SemanticRole { get; }
 public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingDataGrid.SemanticRole { get; }
+public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingDataGridColumnHeader.SemanticRole { get; }
+public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingDataGridRow.SemanticRole { get; }
 public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingMenuItem.SemanticRole { get; }
 public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingRadioButton.SemanticRole { get; }
 public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingRadioGroupItem.SemanticRole { get; }
 public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingSegmentedItem.SemanticRole { get; }
+public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingTabControl.SemanticRole { get; }
+public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingTabHeader.SemanticRole { get; }
 public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingTabStrip.SemanticRole { get; }
+public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingTabStripItem.SemanticRole { get; }
+public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingTag.SemanticRole { get; }
 public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingToggleButton.SemanticRole { get; }
 public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingToggleSplitButton.SemanticRole { get; }
-public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole? MicroSugar.Mxui.DrawControls.DrawingDataGridColumnHeader.SemanticRole { get; }
-public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole? MicroSugar.Mxui.DrawControls.DrawingDataGridRow.SemanticRole { get; }
-public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole? MicroSugar.Mxui.DrawControls.DrawingTabControl.SemanticRole { get; }
-public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole? MicroSugar.Mxui.DrawControls.DrawingTabHeader.SemanticRole { get; }
-public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole? MicroSugar.Mxui.DrawControls.DrawingTabStripItem.SemanticRole { get; }
-public override MicroSugar.Mxui.DrawControls.DrawingSemanticRole? MicroSugar.Mxui.DrawControls.DrawingTag.SemanticRole { get; }
 public override MicroSugar.Mxui.DrawControls.IDrawingSemanticSelectionItemElement? MicroSugar.Mxui.DrawControls.DrawingTabControl.GetSemanticItem(int index)
 public override MicroSugar.Mxui.Point? MicroSugar.Mxui.DrawControls.DrawingContextMenu.PlacementAnchor { get; }
 public override MicroSugar.Mxui.Rect MicroSugar.Mxui.DrawControls.DrawingDrawer.PlaceInViewport(MicroSugar.Mxui.Size viewport, double stackOffset)
@@ -5490,8 +5494,8 @@ public override MicroSugar.Mxui.Rect MicroSugar.Mxui.DrawControls.DrawingMessage
 public override MicroSugar.Mxui.Rect MicroSugar.Mxui.DrawControls.DrawingNotification.PlaceInViewport(MicroSugar.Mxui.Size viewport, double stackOffset)
 public override MicroSugar.Mxui.Rect MicroSugar.Mxui.DrawControls.DrawingOverlayMessageBox.PlaceInViewport(MicroSugar.Mxui.Size viewport, double stackOffset)
 public override MicroSugar.Mxui.Rect MicroSugar.Mxui.DrawControls.DrawingVirtualizingWrapPanel.GetItemBounds(MicroSugar.Mxui.DrawControls.DrawingItemsLayoutContext! context, int index)
+public override MicroSugar.Mxui.Rect MicroSugar.Mxui.DrawControls.GeometryDrawing.Bounds { get; }
 public override MicroSugar.Mxui.Rect MicroSugar.Mxui.DrawControls.ImageDrawing.Bounds { get; }
-public override MicroSugar.Mxui.Rect? MicroSugar.Mxui.DrawControls.GeometryDrawing.Bounds { get; }
 public override System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.DrawControls.DrawingTemplatePart!>! MicroSugar.Mxui.DrawControls.DrawingColorPicker.TemplateParts { get; }
 public override System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.DrawControls.DrawingTemplatePart!>! MicroSugar.Mxui.DrawControls.DrawingColorSpectrum.TemplateParts { get; }
 public override System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.DrawControls.DrawingTemplatePart!>! MicroSugar.Mxui.DrawControls.DrawingColorView.TemplateParts { get; }
@@ -5575,7 +5579,7 @@ public override bool MicroSugar.Mxui.DrawControls.DrawingOverlayPopup.DismissFro
 public override bool MicroSugar.Mxui.DrawControls.DrawingPen.Equals(object? obj)
 public override bool MicroSugar.Mxui.DrawControls.DrawingPopup.IsInputEnabled { get; }
 public override bool MicroSugar.Mxui.DrawControls.DrawingRadioGroup.IsItemEnabled(int index)
-public override bool MicroSugar.Mxui.DrawControls.DrawingRadioGroup.TryGetSemanticVirtualItem(int index, out MicroSugar.Mxui.DrawControls.DrawingSemanticVirtualItem? item)
+public override bool MicroSugar.Mxui.DrawControls.DrawingRadioGroup.TryGetSemanticVirtualItem(int index, out MicroSugar.Mxui.DrawControls.DrawingSemanticVirtualItem item)
 public override bool MicroSugar.Mxui.DrawControls.DrawingRoutedEventDelivery.Equals(object? obj)
 public override bool MicroSugar.Mxui.DrawControls.DrawingSegmented.IsItemEnabled(int index)
 public override bool MicroSugar.Mxui.DrawControls.DrawingSegmented.TryGetSemanticVirtualItem(int index, out MicroSugar.Mxui.DrawControls.DrawingSemanticVirtualItem item)
@@ -6237,7 +6241,7 @@ public static bool MicroSugar.Mxui.DrawControls.DrawingGestures.GetScroll(MicroS
 public static bool MicroSugar.Mxui.DrawControls.DrawingGestures.GetSwipeMouseEnabled(MicroSugar.Mxui.DrawControls.DrawingElement! e)
 public static bool MicroSugar.Mxui.DrawControls.DrawingGrid.GetIsSharedSizeScope(MicroSugar.Mxui.DrawControls.DrawingElement! element)
 public static bool MicroSugar.Mxui.DrawControls.DrawingIndependentCompositionLease.TryStart(MicroSugar.Mxui.DrawControls.DrawingElement! target, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.DrawControls.DrawingStyleAnimation!>! declarations, MicroSugar.Mxui.Rendering.Composition.CompositionContentRequirements content, MicroSugar.Mxui.Rendering.IRenderSurfaceIndependentCompositionFeature? independent, MicroSugar.Mxui.DrawControls.DrawingCompositionPublication! publication, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter, out MicroSugar.Mxui.DrawControls.DrawingIndependentCompositionLease? lease, out string! reason, out System.Exception? failure, [MicroSugar.Mxui.Rendering.IRenderSurfaceNativeCompositionFeature? native = null], [MicroSugar.Mxui.DrawControls.DrawingAnimationControlRequirements controls = MicroSugar.Mxui.DrawControls.DrawingAnimationControlRequirements.None], [MicroSugar.Mxui.Rendering.IRenderSurfaceHost? host = null])
-public static bool MicroSugar.Mxui.DrawControls.DrawingIndependentCompositionLease.TryStart(MicroSugar.Mxui.DrawControls.DrawingElement! target, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.DrawControls.DrawingStyleAnimation!>! declarations, MicroSugar.Mxui.Rendering.Composition.CompositionContentRequirements? content, MicroSugar.Mxui.Rendering.IRenderSurfaceIndependentCompositionFeature? independent, MicroSugar.Mxui.Rect? bounds, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter, out MicroSugar.Mxui.DrawControls.DrawingIndependentCompositionLease? lease, out string! reason, out System.Exception? failure, [MicroSugar.Mxui.Rendering.IRenderSurfaceNativeCompositionFeature? native = null], [MicroSugar.Mxui.DrawControls.DrawingAnimationControlRequirements controls = MicroSugar.Mxui.DrawControls.DrawingAnimationControlRequirements.None], [MicroSugar.Mxui.Rendering.IRenderSurfaceHost? host = null])
+public static bool MicroSugar.Mxui.DrawControls.DrawingIndependentCompositionLease.TryStart(MicroSugar.Mxui.DrawControls.DrawingElement! target, System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.DrawControls.DrawingStyleAnimation!>! declarations, MicroSugar.Mxui.Rendering.Composition.CompositionContentRequirements content, MicroSugar.Mxui.Rendering.IRenderSurfaceIndependentCompositionFeature? independent, MicroSugar.Mxui.Rect bounds, System.Action<MicroSugar.Mxui.Rendering.IDrawingContext!>! painter, out MicroSugar.Mxui.DrawControls.DrawingIndependentCompositionLease? lease, out string! reason, out System.Exception? failure, [MicroSugar.Mxui.Rendering.IRenderSurfaceNativeCompositionFeature? native = null], [MicroSugar.Mxui.DrawControls.DrawingAnimationControlRequirements controls = MicroSugar.Mxui.DrawControls.DrawingAnimationControlRequirements.None], [MicroSugar.Mxui.Rendering.IRenderSurfaceHost? host = null])
 public static bool MicroSugar.Mxui.DrawControls.DrawingInputMethod.GetIsInputMethodEnabled(MicroSugar.Mxui.DrawControls.DrawingElement! element)
 public static bool MicroSugar.Mxui.DrawControls.DrawingInputOwnership.BelongsTo(MicroSugar.Mxui.DrawControls.IDrawingElement? source, MicroSugar.Mxui.DrawControls.IDrawingElement! owner)
 public static bool MicroSugar.Mxui.DrawControls.DrawingInputOwnership.IsWithin(MicroSugar.Mxui.DrawControls.IDrawingElement? source, MicroSugar.Mxui.DrawControls.IDrawingElement! owner)
@@ -6704,6 +6708,7 @@ public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Dra
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingContextMenu!, System.Collections.IEnumerable?>! MicroSugar.Mxui.DrawControls.DrawingContextMenu.ItemsSourceProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingControl!, MicroSugar.Mxui.DrawControls.DrawingControlTheme?>! MicroSugar.Mxui.DrawControls.DrawingControl.ThemeProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingControl!, MicroSugar.Mxui.DrawControls.IDrawingContextMenu?>! MicroSugar.Mxui.DrawControls.DrawingControl.ContextMenuProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingControl!, MicroSugar.Mxui.DrawControls.IDrawingDataTemplate?>! MicroSugar.Mxui.DrawControls.DrawingControl.ContextMenuTemplateProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingControl!, MicroSugar.Mxui.DrawControls.IDrawingDataTemplate?>! MicroSugar.Mxui.DrawControls.DrawingControl.FocusAdornerProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingControl!, MicroSugar.Mxui.DrawControls.IDrawingFlyout?>! MicroSugar.Mxui.DrawControls.DrawingControl.ContextFlyoutProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingControl!, bool>! MicroSugar.Mxui.DrawControls.DrawingControl.IsEnabledProperty
@@ -7721,6 +7726,7 @@ public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.Dra
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTextBlock!, int?>! MicroSugar.Mxui.DrawControls.DrawingTextBlock.MaxLinesProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTextBlock!, string?>! MicroSugar.Mxui.DrawControls.DrawingTextBlock.LanguageProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTextBlock!, string?>! MicroSugar.Mxui.DrawControls.DrawingTextBlock.TextProperty
+public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTextBox!, MicroSugar.Mxui.CharacterCasing>! MicroSugar.Mxui.DrawControls.DrawingTextBox.CharacterCasingProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTextBox!, MicroSugar.Mxui.DrawControls.IDrawingTextSelectionHandlePresenter?>! MicroSugar.Mxui.DrawControls.DrawingTextBox.SelectionHandlePresenterProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTextBox!, MicroSugar.Mxui.Input.TextInputContentType>! MicroSugar.Mxui.DrawControls.DrawingTextBox.ContentTypeProperty
 public static readonly MicroSugar.Mxui.Data.BindableProperty<MicroSugar.Mxui.DrawControls.DrawingTextBox!, MicroSugar.Mxui.Input.TextInputReturnKey>! MicroSugar.Mxui.DrawControls.DrawingTextBox.ReturnKeyProperty
@@ -8552,11 +8558,11 @@ public string? MicroSugar.Mxui.DrawControls.DrawingTreeViewRow.SemanticName { ge
 public virtual MicroSugar.Mxui.DrawControls.DrawingItemRange MicroSugar.Mxui.DrawControls.DrawingVirtualizingStackPanel.GetRealizationRange(MicroSugar.Mxui.DrawControls.DrawingItemsLayoutContext! context)
 public virtual MicroSugar.Mxui.DrawControls.DrawingPopupPresentationMode MicroSugar.Mxui.DrawControls.DrawingPopup.PresentationMode { get; set; }
 public virtual MicroSugar.Mxui.DrawControls.DrawingSemanticRangeState MicroSugar.Mxui.DrawControls.DrawingRangeBase.SemanticRangeState { get; }
+public virtual MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingButton.SemanticRole { get; }
+public virtual MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingListBox.SemanticRole { get; }
+public virtual MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingListBoxItem.SemanticRole { get; }
 public virtual MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingRangeBase.SemanticRole { get; }
 public virtual MicroSugar.Mxui.DrawControls.DrawingSemanticRole MicroSugar.Mxui.DrawControls.DrawingTextBlock.SemanticRole { get; }
-public virtual MicroSugar.Mxui.DrawControls.DrawingSemanticRole? MicroSugar.Mxui.DrawControls.DrawingButton.SemanticRole { get; }
-public virtual MicroSugar.Mxui.DrawControls.DrawingSemanticRole? MicroSugar.Mxui.DrawControls.DrawingListBox.SemanticRole { get; }
-public virtual MicroSugar.Mxui.DrawControls.DrawingSemanticRole? MicroSugar.Mxui.DrawControls.DrawingListBoxItem.SemanticRole { get; }
 public virtual MicroSugar.Mxui.DrawControls.DrawingSemanticTextState MicroSugar.Mxui.DrawControls.DrawingTextBlock.SemanticTextState { get; }
 public virtual MicroSugar.Mxui.DrawControls.IDrawingSemanticSelectionItemElement? MicroSugar.Mxui.DrawControls.DrawingListBox.GetSemanticItem(int index)
 public virtual MicroSugar.Mxui.DrawControls.IStyleable? MicroSugar.Mxui.DrawControls.DrawingControl.StyleParent { get; }
@@ -8588,7 +8594,7 @@ public virtual bool MicroSugar.Mxui.DrawControls.DrawingListBox.IsSemanticVisibl
 public virtual bool MicroSugar.Mxui.DrawControls.DrawingListBox.SemanticCanSelectMultiple { get; }
 public virtual bool MicroSugar.Mxui.DrawControls.DrawingListBox.SemanticIsSelectionRequired { get; }
 public virtual bool MicroSugar.Mxui.DrawControls.DrawingListBox.SetSemanticSelectionAll(bool selected)
-public virtual bool MicroSugar.Mxui.DrawControls.DrawingListBox.TryGetSemanticVirtualItem(int index, out MicroSugar.Mxui.DrawControls.DrawingSemanticVirtualItem? item)
+public virtual bool MicroSugar.Mxui.DrawControls.DrawingListBox.TryGetSemanticVirtualItem(int index, out MicroSugar.Mxui.DrawControls.DrawingSemanticVirtualItem item)
 public virtual bool MicroSugar.Mxui.DrawControls.DrawingListBoxItem.InvokeSemantic()
 public virtual bool MicroSugar.Mxui.DrawControls.DrawingListBoxItem.IsSemanticEnabled { get; }
 public virtual bool MicroSugar.Mxui.DrawControls.DrawingListBoxItem.SelectSemantic(bool selected, [bool addToSelection = false])
@@ -8606,7 +8612,7 @@ public virtual bool MicroSugar.Mxui.DrawControls.DrawingTextBlock.OwnsTextEditMe
 public virtual bool MicroSugar.Mxui.DrawControls.DrawingTextBlock.PrepareRender(MicroSugar.Mxui.Rendering.IDrawingContext! context)
 public virtual bool MicroSugar.Mxui.DrawControls.DrawingTextBlock.SetSemanticSelection(int anchor, int caret)
 public virtual bool MicroSugar.Mxui.DrawControls.DrawingTextBlock.SetSemanticText(string! text)
-public virtual bool MicroSugar.Mxui.DrawControls.DrawingTextBlock.TryGetTextEditMenu(MicroSugar.Mxui.Point? point, out MicroSugar.Mxui.Input.TextEditMenu? menu)
+public virtual bool MicroSugar.Mxui.DrawControls.DrawingTextBlock.TryGetTextEditMenu(MicroSugar.Mxui.Point point, out MicroSugar.Mxui.Input.TextEditMenu? menu)
 public virtual bool MicroSugar.Mxui.DrawControls.DrawingThumb.OwnsPointerInput { get; }
 public virtual bool MicroSugar.Mxui.DrawControls.DrawingTreeView.SelectSemanticVirtualItem(int index, bool selected, bool addToSelection)
 public virtual double MicroSugar.Mxui.DrawControls.DrawingOverlayPopup.StackGap { get; }
@@ -8754,8 +8760,8 @@ public void MicroSugar.Mxui.DrawControls.DrawingInlineTextEditor.Cancel()
 public void MicroSugar.Mxui.DrawControls.DrawingInlineTextEditor.Dispose()
 public void MicroSugar.Mxui.DrawControls.DrawingInlineTextEditor.UpdateBounds(MicroSugar.Mxui.Rect bounds)
 public void MicroSugar.Mxui.DrawControls.DrawingInteractionTracker.Dispose()
-public void MicroSugar.Mxui.DrawControls.DrawingInteractionTracker.MoveTo(MicroSugar.Mxui.Point? position, [bool animated = false])
-public void MicroSugar.Mxui.DrawControls.DrawingInteractionTracker.ScaleTo(double scale, MicroSugar.Mxui.Point? center, [bool animated = false])
+public void MicroSugar.Mxui.DrawControls.DrawingInteractionTracker.MoveTo(MicroSugar.Mxui.Point position, [bool animated = false])
+public void MicroSugar.Mxui.DrawControls.DrawingInteractionTracker.ScaleTo(double scale, MicroSugar.Mxui.Point center, [bool animated = false])
 public void MicroSugar.Mxui.DrawControls.DrawingInteractionTracker.Stop()
 public void MicroSugar.Mxui.DrawControls.DrawingItemsControl.RefreshItems()
 public void MicroSugar.Mxui.DrawControls.DrawingItemsControl.SetRealizationIndexes(System.Collections.Generic.IEnumerable<int>! indexes)
@@ -8935,7 +8941,7 @@ void MicroSugar.Mxui.DrawControls.IDrawingCommandBarElement.SetIsInOverflow(bool
 void MicroSugar.Mxui.DrawControls.IDrawingImagePlaceholderPresenter.Clear()
 void MicroSugar.Mxui.DrawControls.IDrawingImagePlaceholderPresenter.Synchronize()
 void MicroSugar.Mxui.DrawControls.IDrawingImagePreviewContext.DismissBackdrop()
-void MicroSugar.Mxui.DrawControls.IDrawingImagePreviewContext.PanTo(MicroSugar.Mxui.Point? offset)
+void MicroSugar.Mxui.DrawControls.IDrawingImagePreviewContext.PanTo(MicroSugar.Mxui.Point offset)
 void MicroSugar.Mxui.DrawControls.IDrawingImagePreviewContext.Zoom(double factor)
 void MicroSugar.Mxui.DrawControls.IDrawingImagePreviewPresenter.Synchronize()
 void MicroSugar.Mxui.DrawControls.IDrawingTextBoxSelectionForegroundFrame.DrawSelectedText(MicroSugar.Mxui.Rendering.IDrawingContext! drawing)

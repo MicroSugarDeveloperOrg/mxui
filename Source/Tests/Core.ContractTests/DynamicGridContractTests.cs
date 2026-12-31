@@ -166,4 +166,98 @@ public class DynamicGridContractTests
         Assert.ThrowsExactly<ArgumentNullException>(() => rows.Add(null!));
         Assert.AreEqual(1, rows.Count);
     }
+
+    [TestMethod]
+    [DataRow(true, true)]
+    [DataRow(false, true)]
+    [DataRow(true, false)]
+    [DataRow(false, false)]
+    public void ZeroStarKeepsStarSemanticsForGroupsAndSpans(bool horizontal, bool grouped)
+    {
+        double First(double weight)
+        {
+            using var scope = new DrawingPanel();
+            DrawingGrid.SetIsSharedSizeScope(scope, true);
+            using var grid = new DrawingGrid();
+            scope.Children.Add(grid);
+            var child = new DrawingBorder { Width = 90, Height = 90 };
+            grid.Children.Add(child);
+            if (!grouped)
+            {
+                if (horizontal) grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
+                else grid.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+                if (horizontal) DrawingGrid.SetColumnSpan(child, 2);
+                else DrawingGrid.SetRowSpan(child, 2);
+            }
+            var group = grouped ? "Content" : null;
+            if (horizontal)
+                grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star(weight)) { SharedSizeGroup = group });
+            else
+                grid.RowDefinitions.Add(new RowDefinition(GridLength.Star(weight)) { SharedSizeGroup = group });
+            grid.Measure(300, 300);
+            grid.Arrange(new Rect(0, 0, 300, 300));
+            return horizontal ? grid.GetArrangedTracks(Orientation.Horizontal)[0].Width
+                              : grid.GetArrangedTracks(Orientation.Vertical)[0].Height;
+        }
+
+        var reference = First(1);
+        Assert.AreEqual(grouped ? 90d : 0d, reference);
+        Assert.AreEqual(reference, First(0));
+    }
+
+    [TestMethod]
+    public void ZeroStarBindingReservesMinimumAndRedistributes()
+    {
+        var source = new ColumnDefinition(GridLength.Star(0));
+        var track = new ColumnDefinition { MinWidth = 12 };
+        track.SetBinding(ColumnDefinition.WidthProperty, new TypedBinding<ColumnDefinition, GridLength>(
+            source, static definition => definition.Width, nameof(source.Width)));
+        using var grid = MakeGrid(new ColumnDefinitionCollection { track, new(GridLength.Star(1)) });
+        Assert.AreEqual(12d, SecondColumn(grid));
+        source.Width = GridLength.Star(2);
+        Assert.AreEqual(200d, SecondColumn(grid));
+        source.Width = GridLength.Star(0);
+        Assert.AreEqual(12d, SecondColumn(grid));
+        Assert.AreEqual(288d, grid.GetArrangedTracks(Orientation.Horizontal)[1].Width);
+    }
+
+    [TestMethod]
+    public void ZeroStarSpansStayFiniteInSharedAndUnboundedLayout()
+    {
+        using var scope = new DrawingStack();
+        DrawingGrid.SetIsSharedSizeScope(scope, true);
+        using var grid = new DrawingGrid();
+        scope.Children.Add(grid);
+        grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star(0)) { SharedSizeGroup = "X" });
+        grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star(0)));
+        grid.RowDefinitions.Add(new RowDefinition(GridLength.Star(0)));
+        grid.RowDefinitions.Add(new RowDefinition(GridLength.Star(0)) { MinHeight = 7 });
+        var child = new DrawingBorder { Width = 140, Height = 40 };
+        DrawingGrid.SetColumnSpan(child, 2);
+        DrawingGrid.SetRowSpan(child, 2);
+        grid.Children.Add(child);
+        grid.Measure(double.PositiveInfinity, double.PositiveInfinity);
+        Assert.AreEqual(140d, grid.DesiredSize.Width);
+        Assert.AreEqual(40d, grid.DesiredSize.Height);
+        grid.Arrange(new Rect(0, 0, 300, 100));
+        Assert.AreEqual(0d, grid.GetArrangedTracks(Orientation.Horizontal).Sum(track => track.Width));
+        Assert.AreEqual(7d, grid.GetArrangedTracks(Orientation.Vertical).Sum(track => track.Height));
+    }
+
+    [TestMethod]
+    public void NativeZeroStarUsesContentThenReservesMinimum()
+    {
+        TestAppContext.EnsureInitialized();
+        using var grid = new Grid();
+        grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star(0)) { MinWidth = 12 });
+        grid.RowDefinitions.Add(new RowDefinition(GridLength.Star(0)) { MinHeight = 7 });
+        grid.Children.Add(new Button { Width = 140, Height = 40 });
+        grid.Measure(double.PositiveInfinity, double.PositiveInfinity);
+        Assert.AreEqual(140d, grid.DesiredSize.Width);
+        Assert.AreEqual(40d, grid.DesiredSize.Height);
+        grid.Measure(300, 100);
+        grid.Arrange(new Rect(0, 0, 300, 100));
+        Assert.AreEqual(12d, grid.DesiredSize.Width);
+        Assert.AreEqual(7d, grid.DesiredSize.Height);
+    }
 }

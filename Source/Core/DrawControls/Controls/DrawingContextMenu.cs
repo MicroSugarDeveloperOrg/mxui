@@ -9,6 +9,7 @@ namespace MicroSugar.Mxui.DrawControls;
 [DrawingTemplatePart("PART_ItemsPresenter", typeof(IDrawingMenuPresenter), DrawingTemplatePartRequirement.Required)]
 public partial class DrawingContextMenu : DrawingPopup, IDrawingContextMenu
 {
+    internal IDrawingDataTemplate? SourceTemplate { get; set; }
     private static readonly object AttachedTargetProvider = new();
 
     protected override bool DeferTemplateApplication => !IsOpen && VisualParent is null && LogicalParent is not null;

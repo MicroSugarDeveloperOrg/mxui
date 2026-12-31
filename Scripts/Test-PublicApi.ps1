@@ -9,16 +9,26 @@ try {
     $null = New-Item -ItemType Directory "$root/obj/types"
     '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup></Project>' |
         Set-Content "$root/obj/types/Types.csproj"
-    'namespace Shared; public struct Point { } public struct Pair<T> { } public class Label { }' | Set-Content "$root/obj/types/Types.cs"
+    'namespace Shared; public enum PopupPlacement { Bottom } public struct Point { } public struct Pair<T> { } public class Label { }' | Set-Content "$root/obj/types/Types.cs"
     dotnet pack "$root/obj/types/Types.csproj" -c Release -o "$root/feed" -p:NuGetAudit=false --nologo -v:q
     if ($LASTEXITCODE) { throw 'Dependency pack failed.' }
     '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable></PropertyGroup><ItemGroup><ProjectReference Include="obj/types/Types.csproj" /></ItemGroup></Project>' |
         Set-Content "$root/Fixture.csproj"
     $body = @'
 using System.ComponentModel;
+public class Menu {
+    public Shared.Label? Label { get; }
+    public Shared.Label? Title { get; }
+    public Shared.Label? Description { get; }
+    public virtual Shared.PopupPlacement DefaultOpenPlacement => default;
+    public virtual Shared.Point? PlacementAnchor => null;
+}
 public class Contract {
     public Shared.Label Combine(Shared.Pair<int> pair, string suffix = "Point!") => new();
     public Shared.Label Drag(Shared.Point point) => new();
+    public Shared.PopupPlacement Placement { get; }
+    public Shared.PopupPlacement? OptionalPlacement { get; }
+    public Shared.Label? OptionalLabel { get; }
     public Shared.Point? Optional { get; }
     public Shared.Point Move(Shared.Point value) => value;
     public Shared.Label Echo(Shared.Label label) => label;
@@ -39,6 +49,12 @@ public class Contract {
     $lines = Get-Content "$root/api/Fixture.txt" -Raw
     if (!$lines.Contains('Shared.Pair<int> pair') -or !$lines.Contains('suffix = "Point!"') -or
         !$lines.Contains('Shared.Label! Contract.Drag(Shared.Point point)') -or
+        !$lines.Contains('Shared.PopupPlacement Menu.DefaultOpenPlacement') -or
+        !$lines.Contains('Shared.Point? Menu.PlacementAnchor') -or
+        !$lines.Contains('Shared.Label? Menu.Title') -or
+        !$lines.Contains('Shared.PopupPlacement Contract.Placement') -or
+        !$lines.Contains('Shared.PopupPlacement? Contract.OptionalPlacement') -or
+        !$lines.Contains('Shared.Label? Contract.OptionalLabel') -or
         !$lines.Contains('Shared.Point? Contract.Optional') -or
         !$lines.Contains('Shared.Point Contract.Move(Shared.Point value)') -or
         !$lines.Contains('Shared.Label! Contract.Echo(Shared.Label! label)')) { throw "Incorrect cross-package types: $lines" }

@@ -35,6 +35,50 @@ public sealed class RenderSurfaceController : IDisposable
     private long _number;
     internal bool HasStartedRendering => _number != 0;
     private long _failedGeneration;
+    private bool _retryOnChange;
+    // Unlike the retry permit, the fault remains current until a frame succeeds.
+    internal bool ContentFault { get; private set; }
+    private string? _reportedFailure;
+
+    // Tag only exceptions leaving the scene callback, not acquisition, submission
+    // or native renderer failures. Keep the original exception for RenderFailed.
+    private static readonly ConditionalWeakTable<Exception, WeakReference<RenderSurfaceController>> ContentErrors = new();
+
+    // A renderer may adapt the host surface. Track the synchronous owner across
+    // those adapters and restore the outer owner after a nested frame.
+    [ThreadStatic]
+    private static RenderSurfaceController? _currentController;
+
+    private readonly ref struct RendererScope
+    {
+        private readonly RenderSurfaceController? _previous;
+
+        internal RendererScope(RenderSurfaceController controller)
+        {
+            _previous = _currentController;
+            _currentController = controller;
+        }
+
+        public void Dispose() => _currentController = _previous;
+    }
+
+    internal static void MarkContentError(Exception error)
+    {
+        if (_currentController is { } owner)
+            ContentErrors.GetValue(error, _ => new WeakReference<RenderSurfaceController>(owner)).SetTarget(owner);
+    }
+
+    private void ContentChanged()
+    {
+        if (!_retryOnChange || _rendering || _updating || _recoveryHeld) return;
+        _retryOnChange = false;
+        _faulted = false;
+        _dirty = true;
+        _hasDamage = true;
+        _damage = null;
+        _regions = null;
+    }
+
     private TimeSpan? _lastFrame;
     private RenderSurfaceFrameEventArgs? _lastDisplayTiming;
     private bool _hasDamage = true;
@@ -58,6 +102,7 @@ public sealed class RenderSurfaceController : IDisposable
     private Exception? _injectedFailure;
     private void Recovery(RenderRecoveryPhase phase, RenderRecoveryStage stage = RenderRecoveryStage.None, Exception? error = null)
     {
+        ContentFault = phase == RenderRecoveryPhase.Faulted && _retryOnChange;
         RecoveryStatus = new(phase, stage, _host.Surface.Info.Generation, RecoveryStatus.Attempt, error);
         RecoveryChanged?.Invoke(this, EventArgs.Empty);
     }
@@ -79,7 +124,7 @@ public sealed class RenderSurfaceController : IDisposable
         if (recovery is null && _host.Surface.GetFeature<IRenderSurfaceGpuDrawingFeature>() is not null)
             throw new NotSupportedException("The selected GPU owner has no recovery feature. Replace the borrowed device through its owner; no software fallback is performed.");
         _host.Surface.GetFeature<IGpuTriangleTransferControlFeature>()?.RetryTriangleTransfer();
-        _faulted = false; LastError = null; _injectedFailure = null; _dirty = true; _hasDamage = true; _damage = null; _regions = null;
+        _retryOnChange = false; _faulted = false; LastError = null; _injectedFailure = null; _dirty = true; _hasDamage = true; _damage = null; _regions = null;
         return true;
     }
     internal void ResumeRecovery()
@@ -122,7 +167,7 @@ public sealed class RenderSurfaceController : IDisposable
             }
             if (old is not null) lock (Owners) Owners.Remove(old);
             _renderer = value;
-            _faulted = false; LastError = null; _dirty = true; _hasDamage = true; _damage = null; _regions = null;
+            _retryOnChange = false; _faulted = false; LastError = null; _dirty = true; _hasDamage = true; _damage = null; _regions = null;
             Update();
         }
     }
@@ -139,7 +184,7 @@ public sealed class RenderSurfaceController : IDisposable
         }
     }
 
-    public void InvalidateVisual() { ThrowIfDisposed(); _dirty = true; _hasDamage = true; _damage = null; _regions = null; Update(); }
+    public void InvalidateVisual() { ThrowIfDisposed(); ContentChanged(); _dirty = true; _hasDamage = true; _damage = null; _regions = null; Update(); }
     /// <summary>Schedule the next frame without widening pending damage to a full-surface repaint.</summary>
     public void InvalidateContinuation()
     {
@@ -155,6 +200,7 @@ public sealed class RenderSurfaceController : IDisposable
         if (!Finite(damage.Left) || !Finite(damage.Top) || !Finite(damage.Right) ||
             !Finite(damage.Bottom) || damage.IsEmpty)
         { InvalidateVisual(); return; }
+        ContentChanged();
         AccumulateDamage(damage, null);
         Update();
     }
@@ -165,6 +211,7 @@ public sealed class RenderSurfaceController : IDisposable
         if (rectangles.Count < 2 || GetRegionDamageHost() is null) { InvalidateVisual(bounds); return; }
         var regions = new RenderDamageRegion(rectangles[0]);
         for (var i = 1; i < rectangles.Count; i++) regions = regions.Add(rectangles[i]);
+        ContentChanged();
         AccumulateDamage(bounds, regions);
         Update();
     }
@@ -234,7 +281,7 @@ public sealed class RenderSurfaceController : IDisposable
         { if (!_faulted || !ReferenceEquals(LastError, nativeError)) Fail(nativeError, RenderRecoveryStage.NativeSurface); return; }
         if (!_recoveryHeld && !IsWindowRecoveryManaged && _faulted && _host.Surface.Info.Generation != _failedGeneration &&
             _host.Surface.GetFeature<IRenderSurfaceRecoveryFeature>() is { IsRecoveryReady: true })
-        { _faulted = false; LastError = null; }
+        { _retryOnChange = false; _faulted = false; LastError = null; }
         _dirty = true;
         _hasDamage = true;
         _damage = null; _regions = null;
@@ -299,14 +346,16 @@ public sealed class RenderSurfaceController : IDisposable
             }
             if (!_attached)
             {
-                _renderer!.Attach(_host.Surface);
+                using (new RendererScope(this))
+                    _renderer!.Attach(_host.Surface);
                 _attached = true;
                 _info = null;
             }
             var info = _host.Surface.Info;
             if (!ReferenceEquals(info, _info))
             {
-                _renderer!.Resize(info);
+                using (new RendererScope(this))
+                    _renderer!.Resize(info);
                 _info = info;
                 _dirty = true;
                 _hasDamage = true;
@@ -365,7 +414,7 @@ public sealed class RenderSurfaceController : IDisposable
             : null;
         _damage = null; _regions = null;
         _hasDamage = false;
-        _drawingDepth++;
+        if (++_drawingDepth == 1) DispatcherProcessing.AfterDrawing = TryRunAfterNativeFrame;
         try
         {
             if (_injectedFailure is { } injected) { _injectedFailure = null; throw injected; }
@@ -381,13 +430,22 @@ public sealed class RenderSurfaceController : IDisposable
             _lastDisplayTiming = display;
             _lastFrame = now;
             using var timing = RenderPerformanceDiagnostics.Begin(_number == 1 ? "Surface.FirstFrame" : "Surface.Frame", _host.GetType().Name);
-            _renderer!.Render(frame);
-            if (!_faulted && RecoveryStatus.Phase == RenderRecoveryPhase.WaitingForFrame) Recovery(RenderRecoveryPhase.Ready);
+            using (new RendererScope(this))
+                _renderer!.Render(frame);
+            if (!_faulted)
+            {
+                _reportedFailure = null;
+                if (LastError is not null || RecoveryStatus.Phase == RenderRecoveryPhase.WaitingForFrame)
+                {
+                    LastError = null;
+                    Recovery(RenderRecoveryPhase.Ready);
+                }
+            }
         }
         catch (Exception error) { Fail(error); }
         finally
         {
-            _drawingDepth--;
+            if (--_drawingDepth == 0) DispatcherProcessing.AfterDrawing = null;
             _rendering = false;
             // A theme/expose callback can have a smaller native clip than the
             // pending scene invalidation. Only pixels inside that clip were
@@ -517,6 +575,10 @@ public sealed class RenderSurfaceController : IDisposable
 
     private void Fail(Exception error, RenderRecoveryStage stage = RenderRecoveryStage.Frame)
     {
+        var content = ContentErrors.TryGetValue(error, out var source) &&
+            source.TryGetTarget(out var owner) && ReferenceEquals(owner, this);
+        if (content) ContentErrors.Remove(error);
+        _retryOnChange = false;
         _failedGeneration = _host.Surface.Info.Generation;
         _faulted = true; LastError = error; _pending = false;
         try { Detach(); }
@@ -526,7 +588,20 @@ public sealed class RenderSurfaceController : IDisposable
             using var failure = RenderPerformanceDiagnostics.Begin("Surface.Failed",
                 $"{_host.GetType().Name}; generation={_failedGeneration}; {LastError}");
         }
-        if (GraphicsDeviceLoss.Matches(LastError) && RecoverDeviceLoss?.Invoke(LastError!) == true)
+        var lossDetected = GraphicsDeviceLoss.Matches(LastError);
+        string message;
+        try { message = LastError.ToString(); }
+        catch (Exception) { message = LastError.GetType().FullName ?? "Render failure"; }
+        if (_reportedFailure != message)
+        {
+            _reportedFailure = message;
+            try { Trace.TraceError(message); } catch (Exception) { }
+            try { Console.Error.WriteLine(message); } catch (Exception) { }
+        }
+        _retryOnChange = content && ReferenceEquals(error, LastError) && stage == RenderRecoveryStage.Frame &&
+            !lossDetected && !_recoveryHeld && RecoveryStatus.Phase is RenderRecoveryPhase.Ready or RenderRecoveryPhase.Faulted &&
+            _host.Surface.GetFeature<IRenderSurfaceFailureFeature>()?.LastError is null;
+        if (lossDetected && RecoverDeviceLoss?.Invoke(LastError!) == true)
         {
             var loss = LastError; LastError = null;
             Recovery(RenderRecoveryPhase.Faulted, stage, loss);

@@ -1,7 +1,6 @@
 <ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <ControlTheme x:Key="{x:Type d:DrawingSeparator}" TargetType="{x:Type d:DrawingSeparator}">
-    <Setter Property="Template"><ControlTemplate><d:DrawingBorder Height="1" Margin="8,4" Background="{TemplateBinding Background}" /></ControlTemplate></Setter>
-    <Setter Property="Background" Value="{DynamicResource antd.border}" />
+    <Setter Property="Template"><ControlTemplate><d:DrawingBorder Height="1" Margin="8,4" Background="{DynamicResource antd.border}" /></ControlTemplate></Setter>
     <Setter Property="Height" Value="9" />
   </ControlTheme>
 </ResourceDictionary>

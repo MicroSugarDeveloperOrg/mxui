@@ -48,7 +48,7 @@ public sealed class DrawingSourceBinding : BindingBase
         if (target is not DrawingElement)
             throw new ArgumentException("A drawing source binding requires a DrawingElement target.", nameof(target));
         targetProperty.ValidateOwner(target);
-        if (_options?.StringFormat is not null && targetProperty.PropertyType != typeof(string) && targetProperty.PropertyType != typeof(object))
+        if (_options?.FormatValue is not null && targetProperty.PropertyType != typeof(string) && targetProperty.PropertyType != typeof(object))
             throw new ArgumentException("Binding StringFormat requires a String target property.", nameof(targetProperty));
         if (Mode is BindingMode.TwoWay or BindingMode.OneWayToSource &&
             (_segments is null ? _write is null : _segments[^1].Write is null))

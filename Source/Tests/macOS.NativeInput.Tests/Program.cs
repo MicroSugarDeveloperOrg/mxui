@@ -29,11 +29,18 @@ internal sealed class EditingApplication : MxuiApplication
         panel.Children.Add(second);
         var mode = Environment.GetCommandLineArgs().Contains("--metal") ? "Metal" : "Software";
         var window = new Window { Title = $"Mxui native editing · {mode}", Width = 640, Height = 240, Content = panel };
-        window.Shown += (_, _) => NSApplication.SharedApplication.BeginInvokeOnMainThread(() =>
+        window.Shown += (_, _) => NSApplication.SharedApplication.BeginInvokeOnMainThread(async () =>
         {
             try
             {
                 first.Focus();
+                if (Environment.GetCommandLineArgs().Contains("--verify-preedit") || Environment.GetCommandLineArgs().Contains("--verify-casing") || Environment.GetCommandLineArgs().Contains("--verify-replacement"))
+                {
+                    if (Environment.GetCommandLineArgs().Contains("--verify-preedit")) AppleTextBoxEditingTests.VerifyPreedit(first);
+                    else if (Environment.GetCommandLineArgs().Contains("--verify-replacement")) AppleTextBoxEditingTests.VerifyReplacement(first);
+                    else await AppleTextBoxEditingTests.VerifyCasing(first);
+                    Environment.Exit(0);
+                }
                 AppleTextBoxEditingTests.Verify(first);
                 VerifyLimitedPaste(first);
                 first.Select(6, 4);

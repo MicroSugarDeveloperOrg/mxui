@@ -1,3 +1,4 @@
+using MicroSugar.Mxui.Input;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using MicroSugar.Mxui.DrawControls;
@@ -10,6 +11,55 @@ namespace MicroSugar.Mxui.ContractTests;
 [TestClass]
 public sealed class TreeDataGridEditingAndSkinTests
 {
+    [TestMethod]
+    public void ResizeStripUsesOnlyRightEdgeAndAcceptsApplicationStyles()
+    {
+        using var m = new Mount();
+        var grid = m.Grid;
+        grid.CanUserResizeColumns = true;
+        m.Scene.UpdateLayout();
+        var header = (DrawingTreeDataGridColumnHeader)grid.ColumnHeadersPresenter!.TryGetElement(0)!;
+        var column = m.Source.Columns[0];
+        var thumb = header.TemplateNameScope!.Get<DrawingThumb>("PART_ResizeThumb");
+        Assert.AreEqual(Brushes.Transparent, thumb.Background);
+        Assert.AreEqual(header.LayoutRect.Height, thumb.LayoutRect.Height);
+        Assert.AreEqual(5d, thumb.LayoutRect.Width);
+        var line = thumb.TemplateNameScope!.Get<DrawingBorder>("PART_Line");
+        Assert.AreEqual(0d, line.Opacity);
+        Assert.AreEqual(2d, line.LayoutRect.Width);
+        double x = thumb.LayoutRect.Width / 2, y = thumb.LayoutRect.Height / 2;
+        for (IDrawingElement? v = thumb; v != null && v != m.Scene; v = v.VisualParent)
+        {
+            x += v.LayoutRect.X;
+            y += v.LayoutRect.Y;
+        }
+        PointerEventArgs Pointer(PointerPhase phase, double dx = 0) =>
+            new(phase, PointerDeviceType.Mouse) { PointerId = 7, X = x + dx, Y = y, Button = MouseButton.Left };
+        m.Scene.OnPointerMoved(Pointer(PointerPhase.Moved));
+        Assert.AreEqual(1d, line.Opacity);
+        var width = column.Width.Value;
+        m.Scene.OnPointerPressed(Pointer(PointerPhase.Pressed));
+        m.Scene.OnPointerMoved(Pointer(PointerPhase.Moved, 12));
+        Assert.AreEqual(1d, line.Opacity);
+        m.Scene.OnPointerReleased(Pointer(PointerPhase.Released, 12));
+        Assert.AreEqual(width + 12, column.Width.Value);
+        m.Scene.OnPointerMoved(Pointer(PointerPhase.Moved, -30));
+        Assert.AreEqual(0d, line.Opacity);
+        m.Scene.Styles.Add(new DrawingStyleSheet([new DrawingStyleRule(DrawingStyleSelector.ForType<DrawingThumb>(),
+            [new DrawingStyleSetter(DrawingElement.BackgroundProperty, Brushes.Blue),
+             new DrawingStyleSetter(DrawingElement.BorderBrushProperty, Brushes.Red)])]));
+        grid.UpdateLayout();
+        Assert.AreEqual(Brushes.Blue, thumb.Background);
+        Assert.AreEqual(Brushes.Red, line.Background);
+        grid.CanUserResizeColumns = false;
+        grid.UpdateLayout();
+        Assert.IsFalse(thumb.IsVisible);
+        grid.CanUserResizeColumns = true;
+        column.CanUserResize = false;
+        grid.UpdateLayout();
+        Assert.IsFalse(thumb.IsVisible);
+    }
+
     [TestMethod]
     public void NativeTableScrollCapabilityFollowsTheLivePresenterSourceAndEdit()
     {

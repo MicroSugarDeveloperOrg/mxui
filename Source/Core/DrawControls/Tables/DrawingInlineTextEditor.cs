@@ -123,6 +123,13 @@ public sealed class DrawingInlineTextEditor : IDisposable
 
     private void LostFocus(object? sender, EventArgs args)
     {
+        if (sender != _active?.Box) return;
+        if (sender is DrawingTextBox { HasOpenEditorMenu: true } box) box.AfterMenuFocus(CommitLostFocus);
+        else Commit(false);
+    }
+
+    private void CommitLostFocus(object? sender, EventArgs args)
+    {
         if (sender == _active?.Box) Commit(false);
     }
 

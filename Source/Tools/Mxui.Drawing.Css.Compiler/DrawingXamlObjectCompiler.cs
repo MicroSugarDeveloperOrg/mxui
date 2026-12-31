@@ -802,7 +802,7 @@ public static class DrawingXamlObjectCompiler
                 CompileElement(hosted, objects, properties, attachedProperties, bindingSources, bindingConverters,
                     namedObjects, inheritedResources, lines, deferred, ownedResources, ownedCollectionItems, objectResources, names, seenNames,
                     ref id, isResource: false, postOwnershipAttachments, attachBeforeChildren: attach);
-            DrawingXamlInlineCompiler.Compile(inlineContent, variable, lines, ref nextId, bindingSources, bindingConverters, CompileHosted);
+            DrawingXamlInlineCompiler.Compile(inlineContent, variable, lines, ref nextId, bindingSources, bindingConverters, CompileHosted, deferred);
         }
         var allowed = new HashSet<string>(symbol.Properties, StringComparer.Ordinal);
         var seen = new HashSet<string>(StringComparer.Ordinal);
@@ -878,6 +878,12 @@ public static class DrawingXamlObjectCompiler
                 continue;
             }
             if (DrawingXamlDataTemplateCompiler.TryCollection(child, element, variable, seen, lines)) continue;
+            if (child.Annotation<DrawingXamlInlineThemeCompiler.InlineControlTemplate>() is { } inline)
+            {
+                if (!seen.Add("Template")) throw new FormatException("Duplicate Template property.");
+                deferred.Add($"{variable}.Template = {inline.Factory}();");
+                continue;
+            }
             if (child.Annotation<DrawingXamlDataTemplateCompiler.CompiledProperty>() is { } templateProperty)
             {
                 if (!allowed.Contains(templateProperty.Name) || !properties.TryGetValue(templateProperty.Name, out var templateSymbol) ||
@@ -1480,6 +1486,16 @@ public static class DrawingXamlObjectCompiler
                         : throw new FormatException($"Unsupported Binding UpdateSourceTrigger: '{rawValue}'.");
                     break;
                 case "Source" when resourceSourceKey is null && staticSourceMember is null:
+                    const string referencePrefix = "{x:Reference ";
+                    if (rawValue.StartsWith(referencePrefix, StringComparison.Ordinal) && rawValue.EndsWith('}'))
+                    {
+                        if (elementName is not null)
+                            throw new FormatException("Binding cannot combine Source and ElementName.");
+                        elementName = rawValue[referencePrefix.Length..^1].Trim();
+                        if (!DrawingCssCompiler.IsValidIdentifier(elementName))
+                            throw new FormatException($"Invalid Binding ElementName: '{elementName}'.");
+                        break;
+                    }
                     if (rawValue.StartsWith("{x:Static ", StringComparison.Ordinal) && rawValue.EndsWith('}'))
                     {
                         staticSourceMember = rawValue[10..^1].Trim();
@@ -1608,11 +1624,13 @@ public static class DrawingXamlObjectCompiler
             throw new FormatException("Boolean negation requires a Boolean source path.");
         if (writesSource && binding.StringFormat is not null)
             throw new FormatException("Source-writing Binding does not support StringFormat without a reverse formatting contract.");
+        string? formatFactory = null;
         if (binding.StringFormat is not null)
         {
             if (targetKind is not (DrawingCssValueKind.String or DrawingCssValueKind.Object))
                 throw new FormatException("Binding StringFormat requires a String target property.");
-            try
+            if (DrawingMarkupCompiler.TryFactory(binding.StringFormat, out var factory)) formatFactory = factory;
+            else try
             {
                 _ = string.Format(System.Globalization.CultureInfo.InvariantCulture,
                     binding.StringFormat, "value");
@@ -1641,9 +1659,11 @@ public static class DrawingXamlObjectCompiler
                 $"typeof({DrawingCssCompiler.ScalarType(sourceKind, sourceNullable)}), typeof({DrawingCssCompiler.ScalarType(targetKind, targetNullable)}))";
             var parameter = binding.HasConverterParameter ? CompileConverterResourceParameter(binding.ConverterParameter!, targetVariable, declarationLiterals) : "null";
             return "new global::MicroSugar.Mxui.DrawControls.DrawingBindingValueOptions(" +
+                (formatFactory is null ? "" : formatFactory + ", ") +
                 $"{(fallback is null ? "false" : "true")}, {fallback ?? "null"}, {(targetNull is null ? "false" : "true")}, {targetNull ?? "null"}, " +
                 $"{adapter}, {(binding.HasConverterParameter ? "true" : "false")}, {parameter}, " +
-                $"stringFormat: {(binding.StringFormat is null ? "null" : DrawingCssCompiler.Quote(binding.StringFormat))}, mode: global::MicroSugar.Mxui.Data.BindingMode.{binding.Mode}" +
+                (formatFactory is null ? $"stringFormat: {(binding.StringFormat is null ? "null" : DrawingCssCompiler.Quote(binding.StringFormat))}, " : "") +
+                $"mode: global::MicroSugar.Mxui.Data.BindingMode.{binding.Mode}" +
                 (UpdateSourceTriggerArgument(binding) is { } resourceTrigger ? ", " + resourceTrigger : "") + ")";
         }
         DrawingXamlBindingConverterSymbol? converter = null;
@@ -1722,7 +1742,8 @@ public static class DrawingXamlObjectCompiler
             optionArguments.Add("true");
             optionArguments.Add(parameterCode);
         }
-        if (binding.StringFormat is not null)
+        if (formatFactory is not null) optionArguments.Insert(0, formatFactory);
+        else if (binding.StringFormat is not null)
             optionArguments.Add($"stringFormat: {DrawingCssCompiler.Quote(binding.StringFormat)}");
         if (binding.Mode != "OneWay")
             optionArguments.Add($"mode: global::MicroSugar.Mxui.Data.BindingMode.{binding.Mode}");

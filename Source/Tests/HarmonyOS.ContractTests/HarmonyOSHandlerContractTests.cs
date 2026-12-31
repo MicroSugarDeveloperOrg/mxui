@@ -765,6 +765,33 @@ public sealed unsafe class HarmonyOSHandlerContractTests
     });
 
     [TestMethod]
+    public void NativeEditorCasingProjectsPreeditWithoutChangingNativeText()
+    {
+        UseBindingDispatcher();
+        using var editor = new TextBox { CharacterCasing = CharacterCasing.Upper };
+        var handler = (TextBoxHandler)editor.Handler!;
+        handler.SetVirtualView(editor);
+        var node = handler.PlatformView.View!;
+        editor.Text = "ab";
+        Assert.AreEqual("ab", node.Text);
+        node.RaiseNativeCompositionChanged(true);
+        node.RaiseNativeTextChanged("anib");
+        Assert.AreEqual("aNIb", editor.Text);
+        Assert.AreEqual("anib", node.Text);
+        handler.UpdateValue(nameof(TextBox.Text));
+        Assert.AreEqual("anib", node.Text);
+        node.RaiseNativeCompositionChanged(false);
+        node.RaiseNativeTextChanged("a你xb");
+        Assert.AreEqual("a你Xb", editor.Text);
+        Assert.AreEqual(editor.Text, node.Text);
+        editor.CharacterCasing = CharacterCasing.Lower;
+        Assert.AreEqual("a你Xb", node.Text);
+        editor.IsPassword = true;
+        node.RaiseNativeTextChanged("a你XbA");
+        Assert.AreEqual("a你XbA", editor.Text);
+    }
+
+    [TestMethod]
     public void NativeEditorTwoWayFocusSelectionAndSubmitSurviveRebinding()
     {
         UseBindingDispatcher();

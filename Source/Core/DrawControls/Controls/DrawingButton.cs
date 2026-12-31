@@ -41,6 +41,7 @@ public class DrawingButton : DrawingContentControl, IDrawingButton, IDrawingSema
     internal readonly ButtonInteraction Interaction = new();
     private DrawingButtonPainter? _painter;
     private ICommand? _subscribedCommand;
+    private bool _targetEnabled;
     private IDisposable? _commandSubscription;
     internal Size MeasuredTextSize { get; private set; }
     internal void SetMeasuredTextSize(Size size)
@@ -114,7 +115,52 @@ public class DrawingButton : DrawingContentControl, IDrawingButton, IDrawingSema
     public object? CommandParameter { get => GetValue(CommandParameterProperty); set => SetValue(CommandParameterProperty, value); }
     public KeyGesture? HotKey { get => GetValue(HotKeyProperty); set => SetValue(HotKeyProperty, value); }
     protected bool IsButtonContainerEnabled => base.IsInputEnabled;
-    public virtual bool IsEnabledEffective => IsButtonContainerEnabled && (Command?.CanExecute(CommandParameter) ?? true);
+    public virtual bool IsEnabledEffective => IsButtonContainerEnabled && CommandEnabled;
+    private bool CommandEnabled => Command is IInputTargetCommand ? _targetEnabled : Command?.CanExecute(CommandParameter) ?? true;
+    internal IDrawingElement? ResolveTarget()
+    {
+        var owner = DrawingScene.CommandOwner(this);
+        if (owner is DrawingContextMenu { PlacementTarget: { } anchor } menu)
+            return DrawingInputOwnership.IsWithin(menu.PreviousFocus, anchor) ? menu.PreviousFocus : anchor;
+        if (owner is DrawingMenu or DrawingToolBar)
+            return (DrawingTree.GetVisualRoot(owner) as DrawingScene)?.LastCommandTarget ?? owner;
+        return this;
+    }
+
+    private void CommandRootChanged(object? sender, DrawingRootChangedEventArgs e)
+    {
+        (e.OldRoot as DrawingScene)?.UnregisterCommandSource(this);
+        (e.NewRoot as DrawingScene)?.RegisterCommandSource(this);
+        RefreshTargetCommand();
+    }
+
+    private bool CanExecuteAt(IInputTargetCommand command, ref IDrawingElement? target)
+    {
+        var owner = DrawingScene.CommandOwner(this);
+        if (target is not null && owner is DrawingMenu or DrawingToolBar && !ReferenceEquals(target, owner))
+        {
+            // A binding veto is final. Only an unhandled focus route falls back to the owner.
+            if (command is RoutedCommand routed && target is ICommandTarget focused)
+            {
+                var enabled = CommandManager.Route(routed, CommandParameter, focused, false, null, out var handled);
+                if (handled) return enabled;
+            }
+            else if (command.CanExecute(CommandParameter, target, null)) return true;
+            target = owner;
+        }
+        return command.CanExecute(CommandParameter, target, null);
+    }
+
+    internal void RefreshTargetCommand()
+    {
+        if (IsDisposed || Command is not IInputTargetCommand command) return;
+        var target = ResolveTarget();
+        bool enabled = CanExecuteAt(command, ref target);
+        if (_targetEnabled == enabled) return;
+        _targetEnabled = enabled;
+        if (!enabled) CancelInteraction(); else Changed();
+    }
+
     public bool CanActivate => !IsLoading && IsEnabledEffective;
     private static readonly BindablePropertyKey<DrawingButton, bool> IsPressedKey = BindableProperty<DrawingButton, bool>.CreateReadOnly(nameof(IsPressed), false);
     /// <summary>Bindable mirror of the pressed interaction state (standard XAML Button.IsPressed).</summary>
@@ -188,26 +234,60 @@ public class DrawingButton : DrawingContentControl, IDrawingButton, IDrawingSema
     /// Closing visuals may remain mounted for a theme transition; recheck this action's own eligibility.</summary>
     protected void DispatchAcceptedClick(ClickEventArgs? e)
     { if (AcceptedActionEnabled) DispatchClick(e, true); }
-    private bool AcceptedActionEnabled => !IsDisposed && IsVisible && IsEnabled && !IsLoading && (Command?.CanExecute(CommandParameter) ?? true);
-    private void DispatchClick(ClickEventArgs? e, bool accepted)
+    internal void DispatchMenuClick(ClickEventArgs? e, IDrawingElement? target)
+    {
+        if (Command is not IInputTargetCommand) { DispatchAcceptedClick(e); return; }
+        if (IsDisposed || !IsVisible || !IsEnabled || IsLoading) return;
+        DispatchClick(e, true, target);
+    }
+    private bool AcceptedActionEnabled => !IsDisposed && IsVisible && IsEnabled && !IsLoading && CommandEnabled;
+    private void DispatchClick(ClickEventArgs? e, bool accepted, IDrawingElement? target = null)
     {
         using var update = DrawingUpdates.Begin(this);
         Click?.Invoke(this, e ?? new ClickEventArgs());
-        if (Command is { } command && (accepted ? AcceptedActionEnabled : CanActivate)) command.Execute(CommandParameter);
+        if (Command is IInputTargetCommand routed)
+        {
+            if (IsDisposed || !IsEnabled || IsLoading) return;
+            target ??= ResolveTarget();
+            if (target is DrawingElement { IsFocused: false, Focusable: true } editor && !ReferenceEquals(editor, this))
+                editor.Focus();
+            if (CanExecuteAt(routed, ref target)) routed.Execute(CommandParameter, target, null);
+            ((target as DrawingElement)?.VisualRoot as DrawingScene)?.RequeryCommands();
+        }
+        else if (Command is { } command && (accepted ? AcceptedActionEnabled : CanActivate)) command.Execute(CommandParameter);
         if (!IsDisposed && (accepted ? AcceptedActionEnabled : CanActivate)) Flyout?.ShowAt(this);
     }
     private void CommandChanged(object? sender, EventArgs e)
-    { if (!IsEnabledEffective) CancelInteraction(); else Changed(); }
+    {
+        if (Command is IInputTargetCommand)
+        {
+            if (VisualRoot is DrawingScene scene) scene.RequeryCommands();
+            else RefreshTargetCommand();
+        }
+        else if (!IsEnabledEffective) CancelInteraction(); else Changed();
+    }
     private void SubscribeCommand(ICommand? command)
     {
+        if (_subscribedCommand is IInputTargetCommand)
+        {
+            VisualRootChanged -= CommandRootChanged;
+            (VisualRoot as DrawingScene)?.UnregisterCommandSource(this);
+        }
         _commandSubscription?.Dispose(); _commandSubscription = null;
         _subscribedCommand = IsDisposed ? null : command;
+        if (_subscribedCommand is IInputTargetCommand)
+        {
+            VisualRootChanged += CommandRootChanged;
+            (VisualRoot as DrawingScene)?.RegisterCommandSource(this);
+            RefreshTargetCommand();
+        }
         if (_subscribedCommand != null) _commandSubscription = new WeakEventSubscription<ICommand, DrawingButton>(_subscribedCommand, this,
             static (source, handler) => source.CanExecuteChanged += handler, static (source, handler) => source.CanExecuteChanged -= handler,
             static (button, sender, args) => button.CommandChanged(sender, args));
     }
     protected override void OnBindablePropertyValueChanged(BindableProperty property, object? oldValue, object? newValue)
     {
+        if (property == CommandParameterProperty) RefreshTargetCommand();
         if (!CanActivate) { Interaction.Cancel(); if (property != IsPressedProperty) SyncPressed(); }
         base.OnBindablePropertyValueChanged(property, oldValue, newValue);
     }

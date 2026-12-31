@@ -272,7 +272,9 @@ public partial class DrawingGrid : DrawingPanel, IDrawingGrid
             var track = length(i);
             Validate(track, min(i), max(i));
             if (track.IsAbsolute) sizes[i] = Clamp(track.Value, min(i), max(i));
-            else if (IsFlexibleStar(i)) weight += track.Value;
+            // Zero stars still participate in star span rules. Reserve their minima
+            // before distributing the remaining space among positive stars.
+            else if (IsFlexibleStar(i) && track.Value > 0) weight += track.Value;
             else sizes[i] = min(i);
         }
         foreach (var child in children)
@@ -306,7 +308,8 @@ public partial class DrawingGrid : DrawingPanel, IDrawingGrid
         {
             var remaining = Math.Max(0, available - Total(sizes, spacing));
             for (var i = 0; i < count; i++)
-                if (IsFlexibleStar(i)) sizes[i] = Clamp(remaining * length(i).Value / weight, min(i), max(i));
+                if (IsFlexibleStar(i) && length(i).Value > 0)
+                    sizes[i] = Clamp(remaining * length(i).Value / weight, min(i), max(i));
         }
         if (sizes.Any(value => double.IsNaN(value) || double.IsInfinity(value)) ||
             double.IsNaN(Total(sizes, spacing)) || double.IsInfinity(Total(sizes, spacing)))
@@ -400,7 +403,7 @@ public partial class DrawingGrid : DrawingPanel, IDrawingGrid
     {
         if (length.GridUnitType is not (GridUnitType.Auto or GridUnitType.Pixel or GridUnitType.Star) ||
             double.IsNaN(length.Value) || double.IsInfinity(length.Value) ||
-            (length.IsStar && length.Value <= 0) || (length.IsAbsolute && length.Value < 0) ||
+            (length.IsStar && length.Value < 0) || (length.IsAbsolute && length.Value < 0) ||
             double.IsNaN(min) || double.IsInfinity(min) || min < 0 ||
             double.IsNaN(max) || double.IsInfinity(max) || max < 0)
             throw new InvalidOperationException("DrawingGrid has an invalid track definition.");

@@ -10,6 +10,7 @@ internal sealed class DrawingWeakPropertySubscription<T> : IDisposable where T :
     private readonly WeakReference<T> _target;
     private readonly Action<T, object?, PropertyChangedEventArgs, int> _changed;
     private readonly int _index;
+    private readonly int _ownerThreadId = Environment.CurrentManagedThreadId;
     internal DrawingWeakPropertySubscription(INotifyPropertyChanged source, T target,
         Action<T, object?, PropertyChangedEventArgs, int> changed, int index = 0)
     {
@@ -18,6 +19,18 @@ internal sealed class DrawingWeakPropertySubscription<T> : IDisposable where T :
         catch { Dispose(); throw; }
     }
     private void Changed(object? sender, PropertyChangedEventArgs args)
+    {
+        if (Environment.CurrentManagedThreadId != _ownerThreadId &&
+            MxuiApplication.SharedApplication?.Dispatcher is { IsInvokeRequired: true } dispatcher)
+            Post(dispatcher, sender, args);
+        else Notify(sender, args);
+    }
+    // Keep the closure off the synchronous notification path. The lease may
+    // have been disposed or recycled before the UI drains the callback.
+    private void Post(IMxuiDispatcher dispatcher, object? sender, PropertyChangedEventArgs args)
+        => dispatcher.Invoke(() => Notify(sender, args));
+
+    private void Notify(object? sender, PropertyChangedEventArgs args)
     {
         if (_source is null) return;
         if (_target.TryGetTarget(out var target)) _changed(target, sender, args, _index);

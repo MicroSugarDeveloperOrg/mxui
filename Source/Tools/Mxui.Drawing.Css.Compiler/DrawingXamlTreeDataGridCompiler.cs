@@ -76,7 +76,7 @@ internal static class DrawingXamlTreeDataGridCompiler
                 throw new FormatException("Duplicate column property: " + name);
             if (name is "Binding" or "ChildrenBinding" or "HasChildrenBinding" or "IsExpandedBinding" or "TextSearchBinding")
             {
-                CompileBinding(attribute.Value, column, name, owner, lines, sources, converters);
+                CompileBinding(attribute.Value, column, name, owner, lines, deferred ?? lines, sources, converters);
                 continue;
             }
 
@@ -177,12 +177,14 @@ internal static class DrawingXamlTreeDataGridCompiler
         return string.Join(" | ", values.Select(v => Prefix + type + "." + v));
     }
 
-    private static void CompileBinding(string raw, string column, string property, string owner, List<string> lines, IReadOnlyDictionary<string, DrawingXamlBindingSourceSymbol>? sources, IReadOnlyDictionary<string, DrawingXamlBindingConverterSymbol>? converters)
+    private static void CompileBinding(string raw, string column, string property, string owner, List<string> lines, List<string> deferred, IReadOnlyDictionary<string, DrawingXamlBindingSourceSymbol>? sources, IReadOnlyDictionary<string, DrawingXamlBindingConverterSymbol>? converters)
     {
         var expression = CompileBindingExpression(raw, column, property, owner, lines, sources, converters);
         lines.Add($"{column}.{property}={expression};");
         var binding = DrawingXamlObjectCompiler.ParseBindingExpression(raw);
-        if (binding.StringFormat is not null)
+        if (binding.StringFormat is not null && DrawingMarkupCompiler.TryFactory(binding.StringFormat, out var factory))
+            deferred.Add($"global::MicroSugar.Mxui.Data.BindableValueSubscription.ApplyLocal({column}, {Prefix}DrawingTreeDataGridTextColumn.StringFormatProperty, ({factory}).WithRoot({owner}));");
+        else if (binding.StringFormat is not null)
             lines.Add($"{column}.StringFormat={DrawingCssCompiler.Quote(binding.StringFormat)};");
     }
 

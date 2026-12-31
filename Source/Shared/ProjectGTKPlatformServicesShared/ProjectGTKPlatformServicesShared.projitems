@@ -13,6 +13,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)PixbufImageCodec.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)GtkClipboardTransfer.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)GtkClipboardContent.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GtkInputCasing.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)GtkTextInputPurpose.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)GtkApplicationStateSource.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)GtkX11Threading.cs" />

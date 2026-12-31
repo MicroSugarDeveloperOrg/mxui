@@ -502,7 +502,17 @@ public partial class WindowHandler : ViewHandler<IWindow, PlatformView<Window>>,
     {
         // AppWindow 的"出现在任务栏 / Alt+Tab"开关（与本桥浮层窗口用的是同一个）。
         if (h is not WindowHandler { _windowClosed: false } || h.PlatformView?.View?.AppWindow is not { } appWindow || v is null) return;
-        if (appWindow.IsShownInSwitchers != v.ShowInTaskbar) appWindow.IsShownInSwitchers = v.ShowInTaskbar;
+        if (appWindow.IsShownInSwitchers != v.ShowInTaskbar) SetShownInSwitchers(appWindow, v.ShowInTaskbar);
+    }
+
+    private static void SetShownInSwitchers(AppWindow appWindow, bool shown)
+    {
+        const int E_NOTIMPL = unchecked((int)0x80004001);
+        try { appWindow.IsShownInSwitchers = shown; }
+        catch (Exception error) when (error.HResult == E_NOTIMPL)
+        {
+            // Private desktops may not implement the taskbar switcher. Keep the system default.
+        }
     }
     static void MapIcon(IWindowHandler h, IWindow v)
     {

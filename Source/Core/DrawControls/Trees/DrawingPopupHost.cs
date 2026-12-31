@@ -615,7 +615,7 @@ public sealed partial class DrawingPopupHost : IDisposable
         internal static readonly BindableProperty<ViewportBackdrop, double> MaskOpacityProperty =
             BindableProperty<ViewportBackdrop, double>.Create(nameof(MaskOpacity), 1d,
                 options: BindablePropertyOptions.AffectsRender);
-        internal double MaskOpacity => GetValue(MaskOpacityProperty);
+        internal double MaskOpacity => popup is DrawingPopup { ExitCompleted: true } ? 0 : GetValue(MaskOpacityProperty);
 
         protected override bool DrawOwnBackground => false;
         protected override void OnDraw(IDrawingContext context)

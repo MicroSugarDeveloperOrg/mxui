@@ -43,6 +43,75 @@ public sealed class TextBoxEditingTests
         Assert.IsTrue(changes > 0, "a selection the platform changed is reported"); Assert.AreEqual((1, 2), (box.SelectionStart, box.SelectionLength));
     });
 
+    [TestMethod]
+    public void CasingOnlyAffectsNewInputAndPreservesNativeUndo() => RunOnStaThread(() =>
+    {
+        ApplicationBuilder.UseMxuiApp<TestApplication>().Use(() => new ApplicationLifeCycle())
+            .UseViewHandler(() => new ViewHandlerProvider()).UseDispatcher<MxuiDispatcher>().Build();
+        using var box = new MicroSugar.Mxui.TextBox { CharacterCasing = MicroSugar.Mxui.CharacterCasing.Upper };
+        var editor = (System.Windows.Forms.TextBox)box.Handler!.PlatformView!.View!;
+        _ = editor.Handle;
+        box.Text = "aBc";
+        editor.Select(1, 1);
+        SendMessage(editor.Handle, 0x102, 'x', 1);
+        Assert.AreEqual("aXc", box.Text);
+        Assert.AreEqual(2, editor.SelectionStart);
+        editor.Undo();
+        Assert.AreEqual("aBc", box.Text);
+        editor.Select(1, 1);
+        box.CharacterCasing = MicroSugar.Mxui.CharacterCasing.Lower;
+        Assert.AreEqual((1, 1), (editor.SelectionStart, editor.SelectionLength));
+        SendMessage(editor.Handle, 0x102, 'Y', 1);
+        Assert.AreEqual("ayc", box.Text);
+        box.IsPassword = true;
+        editor.Select(0, 3);
+        SendMessage(editor.Handle, 0x102, 'Z', 1);
+        Assert.AreEqual("Z", box.Text);
+        box.IsPassword = false;
+        box.Text = "aBc";
+        box.Select(1, 1);
+        Assert.IsTrue(box.ReplaceSelection("Hi"));
+        Assert.AreEqual("ahic", editor.Text);
+        editor.Undo();
+        Assert.AreEqual("aBc", box.Text);
+    });
+
+    [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+    private static extern nint SendMessage(nint hwnd, int message, nint wParam, nint lParam);
+
+    [TestMethod]
+    public void BusyClipboardLeavesPasteAndPreeditUntouched() => RunOnStaThread(() =>
+    {
+        int reads = 0, edits = 0;
+        using var editor = new TextBoxHandler.CompositionTextBox
+        {
+            Casing = MicroSugar.Mxui.CharacterCasing.Upper,
+            Text = "mix",
+            ExternalEdit = () => edits++,
+            ReadClipboardText = () =>
+            {
+                reads++;
+                throw new System.Runtime.InteropServices.ExternalException("Clipboard busy");
+            }
+        };
+        _ = editor.Handle;
+        editor.Select(1, 2);
+        var paste = System.Windows.Forms.Message.Create(editor.Handle, 0x0302, 0, 0);
+        editor.WindowTarget.OnMessage(ref paste);
+        Assert.AreEqual(1, reads);
+        Assert.AreEqual(0, edits);
+        Assert.AreEqual("mix", editor.Text);
+        Assert.AreEqual((1, 2), (editor.SelectionStart, editor.SelectionLength));
+        Assert.IsFalse(editor.CanUndo);
+
+        editor.ReadClipboardText = () => "ab";
+        editor.WindowTarget.OnMessage(ref paste);
+        Assert.AreEqual(1, edits);
+        Assert.AreEqual("mAB", editor.Text);
+        editor.Undo();
+        Assert.AreEqual("mix", editor.Text);
+    });
+
     private static void RunOnStaThread(Action body)
     {
         Exception? failure = null;

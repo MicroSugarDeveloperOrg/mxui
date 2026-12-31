@@ -8,6 +8,27 @@ namespace MicroSugar.Mxui.ContractTests;
 [TestClass]
 public sealed class TreeDataGridPresentationTests
 {
+    [TestMethod]
+    public void ZeroStarColumnsReserveOnlyTheirMinimum()
+    {
+        using var mounted = new Mounted(2, 2);
+        var columns = mounted.Source.Columns;
+        foreach (var column in columns)
+            column.Width = GridLength.Star(1);
+        mounted.Scene.UpdateLayout();
+        var available = columns[0].ActualWidth + columns[1].ActualWidth;
+        Assert.IsTrue(available > 900);
+        foreach (var column in columns)
+            column.Width = GridLength.Star(0);
+        mounted.Scene.UpdateLayout();
+        foreach (var column in columns)
+            Assert.AreEqual(column.MinWidth.Value, column.ActualWidth);
+        columns[1].Width = GridLength.Star(1);
+        mounted.Scene.UpdateLayout();
+        Assert.AreEqual(columns[0].MinWidth.Value, columns[0].ActualWidth);
+        Assert.AreEqual(available - columns[0].ActualWidth, columns[1].ActualWidth, .01);
+    }
+
     private sealed class Mounted : IDisposable
     {
         public DrawingScene Scene { get; } = new();

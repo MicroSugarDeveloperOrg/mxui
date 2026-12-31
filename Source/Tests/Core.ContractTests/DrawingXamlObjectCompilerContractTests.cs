@@ -1,3 +1,4 @@
+using MicroSugar.Mxui.Rendering;
 using MicroSugar.Mxui.Drawing.Css.Compiler;
 using MicroSugar.Mxui.DrawControls;
 using Microsoft.CodeAnalysis;
@@ -8,6 +9,69 @@ namespace MicroSugar.Mxui.ContractTests;
 [TestClass]
 public class DrawingXamlObjectCompilerContractTests
 {
+    [TestMethod]
+    public void InlineAndKeyedTemplatesRenderIdenticalNonemptyPixels()
+    {
+        const string prefix = "global::MicroSugar.Mxui.DrawControls.";
+        var objects = new Dictionary<string, DrawingXamlObjectSymbol>
+        {
+            ["DrawingScene"] = new(prefix + "DrawingScene", DrawingXamlContentKind.Content, []),
+            ["DrawingButton"] = new(prefix + "DrawingButton", DrawingXamlContentKind.None, ["Template"]),
+            ["DrawingBorder"] = new(prefix + "DrawingBorder", DrawingXamlContentKind.None, ["Background"])
+        };
+        var properties = new Dictionary<string, DrawingCssPropertySymbol>
+        {
+            ["Template"] = new(prefix + "DrawingTemplatedControl.TemplateProperty", DrawingCssValueKind.Object),
+            ["Background"] = new(prefix + "DrawingElement.BackgroundProperty", DrawingCssValueKind.Brush)
+        };
+        string Generate(string name, string content) => DrawingXamlObjectCompiler.Compile(
+            """<DrawingScene xmlns="urn:mxui:drawing" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">"""
+            + content + "</DrawingScene>", "Example", name, objects, properties);
+        const string template = """<ControlTemplate TargetType="{x:Type DrawingButton}"><DrawingBorder Background="Red"/></ControlTemplate>""";
+        var inline = Generate("Inline", $"<DrawingButton><DrawingButton.Template>{template}</DrawingButton.Template></DrawingButton>");
+        var keyed = Generate("Keyed", "<DrawingScene.Resources>" + template.Replace("<ControlTemplate ", "<ControlTemplate x:Key='chrome' ") +
+            "</DrawingScene.Resources><DrawingButton Template='{StaticResource chrome}'/>");
+        var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator)
+            .Append(typeof(DrawingPanel).Assembly.Location).Append(typeof(BindableObject).Assembly.Location)
+            .Distinct().Select(path => MetadataReference.CreateFromFile(path));
+        var compilation = CSharpCompilation.Create("TemplatePixels" + Guid.NewGuid().ToString("N"),
+            [CSharpSyntaxTree.ParseText(inline), CSharpSyntaxTree.ParseText(keyed)], references,
+            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+        using var bytes = new MemoryStream();
+        var emitted = compilation.Emit(bytes);
+        Assert.IsTrue(emitted.Success, string.Join("\n", emitted.Diagnostics));
+        var assembly = System.Reflection.Assembly.Load(bytes.ToArray());
+        byte[] Render(string name)
+        {
+            using var scene = (DrawingScene)assembly.GetType("Example." + name)!.GetMethod("Create")!.Invoke(null, null)!;
+            return scene.RenderToImage(TestSnapshots.Create(), new DrawingSnapshotOptions(new Size(160, 80))).CopyRgba32Pixels();
+        }
+        var pixels = Render("Inline");
+        CollectionAssert.AreEqual(new byte[] { 255, 0, 0, 255 }, pixels.Skip(4 * (40 * 160 + 80)).Take(4).ToArray());
+        CollectionAssert.AreEqual(pixels, Render("Keyed"));
+    }
+
+    [TestMethod]
+    public void InlineButtonTemplateInfersTargetAndRejectsWrongTypeOrKey()
+    {
+        var objects = new Dictionary<string, DrawingXamlObjectSymbol>
+        {
+            ["DrawingScene"] = new("global::MicroSugar.Mxui.DrawControls.DrawingScene", DrawingXamlContentKind.Children, []),
+            ["DrawingButton"] = new("global::MicroSugar.Mxui.DrawControls.DrawingButton", DrawingXamlContentKind.None, ["Template"]),
+            ["DrawingPanel"] = new("global::MicroSugar.Mxui.DrawControls.DrawingPanel", DrawingXamlContentKind.Children, [])
+        };
+        string Compile(string attributes) => DrawingXamlObjectCompiler.Compile($"""
+            <DrawingScene xmlns="urn:mxui:drawing" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+              <DrawingButton><DrawingButton.Template>
+                <ControlTemplate {attributes}><DrawingPanel /></ControlTemplate>
+              </DrawingButton.Template></DrawingButton>
+            </DrawingScene>
+            """, "Example", "Scene", objects, new Dictionary<string, DrawingCssPropertySymbol>());
+        StringAssert.Contains(Compile(""), "DrawingPanel");
+        Assert.ThrowsExactly<FormatException>(() => Compile("TargetType='DrawingPanel'"));
+        Assert.ThrowsExactly<FormatException>(() => Compile("x:Key='invalid'"));
+    }
+
     [TestMethod]
     [DataRow(false)] [DataRow(true)]
     public void FailedGeneratedConstructionRetiresPendingStylesAndPreservesBuildError(bool page)

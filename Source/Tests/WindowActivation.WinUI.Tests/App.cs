@@ -11,7 +11,7 @@ using XamlWindow = Microsoft.UI.Xaml.Window;
 
 namespace MicroSugar.Mxui.WindowActivationProbe.WinUI;
 
-// Usage: WindowActivation.WinUI.Tests.exe <buttons|hide-dispose|hide-close|sibling|toggle|animations|all> [--gpu] [--graceful] [--log path]
+// Usage: WindowActivation.WinUI.Tests.exe <casing|buttons|hide-dispose|hide-close|sibling|toggle|animations|all> [--gpu] [--graceful] [--log path]
 public partial class App : XamlApplication
 {
     private string _log = Path.Combine(AppContext.BaseDirectory, "activation-probe.log");
@@ -29,7 +29,39 @@ public partial class App : XamlApplication
         Write($"START scenario={scenario} backend={(gpu ? "NativeGpu" : "Software")} pid={Environment.ProcessId}");
         try
         {
-            if (scenario == "buttons")
+            if (scenario == "casing")
+            {
+                var app = ApplicationBuilder.UseMxuiApp<ButtonApplication>().UseWinUI().Build();
+                app.ExitMode = AppExitMode.Never;
+                await app.RunAsync();
+                using var window = (MxWindow)MxuiApplication.SharedApplication.MainView;
+                using var box = new TextBox { Text = "aBc" };
+                window.Content = box;
+                await Frames();
+                var editor = (Microsoft.UI.Xaml.Controls.TextBox)box.Handler!.PlatformView!.View!;
+                editor.Select(1, 1);
+                box.CharacterCasing = CharacterCasing.Upper;
+                Check("preserve text and selection", editor.Text == "aBc" && editor.SelectionStart == 1 && editor.SelectionLength == 1);
+                Check("upper", editor.CharacterCasing == Microsoft.UI.Xaml.Controls.CharacterCasing.Upper);
+                box.Text = "cOdE";
+                await Frames();
+                Check("code " + editor.Text, editor.Text == "cOdE" && box.Text == "cOdE");
+                box.IsPassword = true;
+                Check("password", editor.CharacterCasing == Microsoft.UI.Xaml.Controls.CharacterCasing.Normal);
+                box.CharacterCasing = CharacterCasing.Lower;
+                box.IsPassword = false;
+                Check("lower", editor.CharacterCasing == Microsoft.UI.Xaml.Controls.CharacterCasing.Lower && editor.Text == "cOdE");
+                box.Select(1, 2);
+                box.ReplaceSelection("Hi");
+                await Frames();
+                Check("only replace selection", editor.Text == "chiE" && editor.SelectionStart == 3);
+                editor.Undo();
+                await Frames();
+                Check("one undo", editor.Text == "cOdE" && box.Text == editor.Text);
+                window.Close();
+                Write("casing verified");
+            }
+            else if (scenario == "buttons")
             {
                 await VerifyButtons();
             }

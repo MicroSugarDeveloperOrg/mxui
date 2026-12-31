@@ -35,7 +35,8 @@ public sealed class ProbeDelegate : UIApplicationDelegate
         _root.Children.Add((TextBox)_copyHandler.VirtualView!);
         Exception? failure = null;
         bool popups = NSProcessInfo.ProcessInfo.Arguments.Contains("--verify-popups");
-        try { if (!popups) Verify(field); }
+        bool casing = NSProcessInfo.ProcessInfo.Arguments.Contains("--verify-preedit") || NSProcessInfo.ProcessInfo.Arguments.Contains("--verify-casing") || NSProcessInfo.ProcessInfo.Arguments.Contains("--verify-replacement");
+        try { if (!popups && !casing) Verify(field); }
         catch (Exception error) { failure = error; Console.Error.WriteLine(error); }
         field.AccessibilityIdentifier = "ReadOnlyField";
         target.AccessibilityIdentifier = "CopyTarget";
@@ -54,9 +55,9 @@ public sealed class ProbeDelegate : UIApplicationDelegate
         Window.MakeKeyAndVisible();
         if (popups)
             CoreFoundation.DispatchQueue.MainQueue.DispatchAsync(() => PopupTests.Run(_model, Window));
-        else if (NSProcessInfo.ProcessInfo.Arguments.Contains("--verify-editing"))
+        else if (casing || NSProcessInfo.ProcessInfo.Arguments.Contains("--verify-editing"))
         {
-            CoreFoundation.DispatchQueue.MainQueue.DispatchAsync(() =>
+            CoreFoundation.DispatchQueue.MainQueue.DispatchAsync(async () =>
             {
                 try
                 {
@@ -64,7 +65,10 @@ public sealed class ProbeDelegate : UIApplicationDelegate
                     var model = (TextBox)_copyHandler.VirtualView!;
                     model.Text = "alpha beta gamma";
                     if (!target.BecomeFirstResponder()) throw new InvalidOperationException("Field did not gain focus");
-                    AppleTextBoxEditingTests.Verify(model);
+                    if (NSProcessInfo.ProcessInfo.Arguments.Contains("--verify-preedit")) AppleTextBoxEditingTests.VerifyPreedit(model);
+                    else if (NSProcessInfo.ProcessInfo.Arguments.Contains("--verify-replacement")) AppleTextBoxEditingTests.VerifyReplacement(model);
+                    else if (casing) await AppleTextBoxEditingTests.VerifyCasing(model);
+                    else AppleTextBoxEditingTests.Verify(model);
                     Environment.Exit(0);
                 }
                 catch (Exception error)

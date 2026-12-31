@@ -4,15 +4,34 @@
     <Setter Property="Width" Value="26" />
     <Setter Property="Height" Value="26" />
   </ControlTheme>
+  <ControlTheme x:Key="AntDesignDataGridResizeThumbTheme" TargetType="{x:Type d:DrawingThumb}">
+    <Setter Property="Width" Value="6" />
+    <Setter Property="Height" Value="Auto" />
+    <Setter Property="Cursor" Value="SizeLeftRight" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource antd.primary}" />
+    <Setter Property="Template"><ControlTemplate>
+      <d:DrawingGrid>
+        <d:DrawingBorder Background="{TemplateBinding Background}" IsHitTestVisible="False" />
+        <d:DrawingBorder x:Name="PART_Line" HorizontalAlignment="Right" Width="2" Background="{TemplateBinding BorderBrush}" Opacity="0" IsHitTestVisible="False" />
+        <d:DrawingFocusAdorner x:Name="PART_FocusAdorner" Opacity="0" IsInset="True" Offset="1" BorderThickness="1" BorderBrush="{DynamicResource antd.focus}" />
+      </d:DrawingGrid>
+    </ControlTemplate></Setter>
+    <Style Selector="^:pointerover /template/ d|DrawingBorder#PART_Line"><Setter Property="Opacity" Value="1" /></Style>
+    <Style Selector="^:dragging /template/ d|DrawingBorder#PART_Line"><Setter Property="Opacity" Value="1" /></Style>
+    <Style Selector="^:focus-visible /template/ d|DrawingFocusAdorner#PART_FocusAdorner"><Setter Property="Opacity" Value="1" /></Style>
+  </ControlTheme>
   <ControlTheme x:Key="{x:Type d:DrawingDataGridColumnHeader}" TargetType="{x:Type d:DrawingDataGridColumnHeader}">
     <Setter Property="Template"><ControlTemplate>
       <d:DrawingGrid ColumnDefinitions="*,Auto,6" Background="{TemplateBinding Background}">
         <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Padding="8,0" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
         <d:DrawingButton x:Name="PART_FilterButton" Theme="{StaticResource AntDesignDataGridFilterButtonTheme}" DrawingGrid.Column="1" Content="▽" Padding="0" BorderThickness="0" Foreground="{TemplateBinding Foreground}" IsVisible="{TemplateBinding CanFilter}" d:DrawingControlText.AutomationNameKey="Grid.Filter" />
         <d:DrawingBorder DrawingGrid.Column="2" Width="1" HorizontalAlignment="Right" Margin="0,8" IsHitTestVisible="False" Background="{TemplateBinding SeparatorBrush}" IsVisible="{TemplateBinding AreSeparatorsVisible}" />
-        <d:DrawingThumb x:Name="PART_ResizeThumb" IsVisible="{TemplateBinding CanResize}" DrawingGrid.Column="2" Cursor="SizeLeftRight" Width="Auto" Height="Auto" Background="{DynamicResource antd.border}" />
+        <d:DrawingThumb x:Name="PART_ResizeThumb" DrawingGrid.Column="2" Theme="{StaticResource AntDesignDataGridResizeThumbTheme}" IsVisible="{TemplateBinding CanResize}" />
       </d:DrawingGrid>
     </ControlTemplate></Setter>
+    <Setter Property="AreSeparatorsVisible" Value="True" />
     <Setter Property="Background" Value="{DynamicResource antd.surface-disabled}" /><Setter Property="SeparatorBrush" Value="{DynamicResource antd.border}" /><Setter Property="Foreground" Value="{DynamicResource antd.text}" />
     <Setter Property="Cursor" Value="Hand" /><Setter Property="Height" Value="Auto" /><Setter Property="MinWidth" Value="0" />
     <Style Selector="^:hover"><Setter Property="Background" Value="{DynamicResource antd.fill-tertiary}" /></Style>

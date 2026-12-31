@@ -350,12 +350,12 @@ public partial class DrawingDataGridPresenter : DrawingPanel, IDrawingDataGridFr
         _columnsDirty = false; _columnsWidth = ContentWidth; _columnsVersion++; _columns.Clear();
         double fixedWidth = 0, stars = 0;
         foreach (var column in owner.Columns.Where(c => c.IsVisible))
-        { if (column.Width.IsStar) stars += column.Width.Value; else fixedWidth += Width(column, column.Width.IsAuto ? AutoWidth(column) : column.Width.Value); }
+        { if (column.Width is { IsStar: true, Value: > 0 }) stars += column.Width.Value; else fixedWidth += Width(column, column.Width.IsAuto ? AutoWidth(column) : column.Width.Value); }
         double left = 0; _frozenColumnCount = 0; FrozenExtentWidth = 0;
         for (var i = 0; i < owner.Columns.Count; i++)
         {
             var column = owner.Columns[i]; if (!column.IsVisible) { column.SetActualWidth(0); continue; }
-            var width = Width(column, column.Width.IsStar ? Math.Max(0, ContentWidth - fixedWidth) * column.Width.Value / stars : column.Width.IsAuto ? AutoWidth(column) : column.Width.Value);
+            var width = Width(column, column.Width is { IsStar: true, Value: > 0 } ? Math.Max(0, ContentWidth - fixedWidth) * column.Width.Value / stars : column.Width.IsAuto ? AutoWidth(column) : column.Width.Value);
             var frozen = _columns.Count < owner.FrozenColumnCount;
             _columns.Add(new(i, left, width, frozen)); left += width; column.SetActualWidth(width);
             if (frozen) { _frozenColumnCount++; FrozenExtentWidth = left; }

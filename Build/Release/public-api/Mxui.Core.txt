@@ -90,6 +90,10 @@ MicroSugar.Mxui.CalendarSelectionMode.MultipleRange = 3
 MicroSugar.Mxui.CalendarSelectionMode.None = 0
 MicroSugar.Mxui.CalendarSelectionMode.SingleDate = 1
 MicroSugar.Mxui.CalendarSelectionMode.SingleRange = 2
+MicroSugar.Mxui.CharacterCasing MicroSugar.Mxui.Input.ITextInputCasing.CharacterCasing { get; }
+MicroSugar.Mxui.CharacterCasing.Lower = 1
+MicroSugar.Mxui.CharacterCasing.Normal = 0
+MicroSugar.Mxui.CharacterCasing.Upper = 2
 MicroSugar.Mxui.ClipboardCapabilities MicroSugar.Mxui.IClipboardCapabilitiesProvider.Capabilities { get; }
 MicroSugar.Mxui.ClipboardCapabilities MicroSugar.Mxui.IClipboardContent.Capabilities { get; }
 MicroSugar.Mxui.ClipboardCapabilities.ChangedNotification = 16
@@ -2907,6 +2911,7 @@ public MicroSugar.Mxui.BindableBindingInfo? MicroSugar.Mxui.BindableObject.GetBi
 public MicroSugar.Mxui.BindableObject.BindableObject()
 public MicroSugar.Mxui.CalendarMode.CalendarMode()
 public MicroSugar.Mxui.CalendarSelectionMode.CalendarSelectionMode()
+public MicroSugar.Mxui.CharacterCasing.CharacterCasing()
 public MicroSugar.Mxui.ClickEventArgs.ClickEventArgs([object? nativeEvent = null], [object? nativeArgs = null], [double? timestamp = null], [bool isKeyboardOriginated = false])
 public MicroSugar.Mxui.ClipboardCapabilities.ClipboardCapabilities()
 public MicroSugar.Mxui.ClipboardImage.ClipboardImage(int pixelWidth, int pixelHeight, byte[]! rgba32)
@@ -4971,6 +4976,7 @@ public enum MicroSugar.Mxui.ApplicationStateCapabilities : int
 public enum MicroSugar.Mxui.ApplicationVisibility : int
 public enum MicroSugar.Mxui.CalendarMode : int
 public enum MicroSugar.Mxui.CalendarSelectionMode : int
+public enum MicroSugar.Mxui.CharacterCasing : int
 public enum MicroSugar.Mxui.ClipboardCapabilities : int
 public enum MicroSugar.Mxui.ClipboardStatus : int
 public enum MicroSugar.Mxui.Data.BindablePropertyOptions : int
@@ -5800,6 +5806,7 @@ public interface MicroSugar.Mxui.Input.ITextEditMenuBoundary
 public interface MicroSugar.Mxui.Input.ITextEditMenuSource
 public interface MicroSugar.Mxui.Input.ITextEditingStateSource
 public interface MicroSugar.Mxui.Input.ITextInputActionTarget
+public interface MicroSugar.Mxui.Input.ITextInputCasing
 public interface MicroSugar.Mxui.Input.ITextInputContentOptions
 public interface MicroSugar.Mxui.Input.ITextInputKeyboardOptions
 public interface MicroSugar.Mxui.Input.ITextInputMethodOptions

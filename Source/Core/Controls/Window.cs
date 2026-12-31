@@ -5,6 +5,7 @@ namespace MicroSugar.Mxui;
 public partial class Window : View, IWindow, Input.IWindowFocusNavigation, IWindowCornerPreference, IWindowAppId, IWindowX11Type, IWindowActivationPolicy
 {
     private bool _closedPermanently;
+    private Action? _pendingFrameClose;
 
     // —— 位置 / 标题 / 内容 ——
     public static readonly BindableProperty<Window, double> XProperty =
@@ -380,7 +381,26 @@ public partial class Window : View, IWindow, Input.IWindowFocusNavigation, IWind
     /// 的镜像问题（登记册说没了、屏幕上还在）。
     /// </para>
     /// </summary>
-    public void Close() => Handler?.Invoke(nameof(IWindow.Close));
+    public void Close()
+    {
+        if (DispatcherProcessing.AfterDrawing is not null && Handler is { } handler)
+        {
+            if (_pendingFrameClose is not null) return;
+            void Complete()
+            {
+                if (_pendingFrameClose != Complete) return;
+                _pendingFrameClose = null;
+                if (ReferenceEquals(Handler, handler)) handler.Invoke(nameof(IWindow.Close));
+            }
+            if (DispatcherProcessing.TryDeferClose(Complete))
+            {
+                _pendingFrameClose = Complete;
+                return;
+            }
+        }
+        _pendingFrameClose = null;
+        Handler?.Invoke(nameof(IWindow.Close));
+    }
 
     /// <summary>
     /// 显示窗口。
@@ -481,6 +501,7 @@ public partial class Window : View, IWindow, Input.IWindowFocusNavigation, IWind
     /// </summary>
     public void OnClosed(EventArgs e)
     {
+        _pendingFrameClose = null;
         _closedPermanently |= Handler is INativeWindowLifetime { CanShowAfterClose: false };
         Input.TextCompositionKeys.CancelHeld(this);
         _windowEnvironmentClosed = true;

@@ -11,6 +11,53 @@ namespace MicroSugar.Mxui.ContractTests;
 public partial class MxuiTypeDiscoveryContractTests
 {
     [TestMethod]
+    [DataRow("e:Generated", 1, "OneWay", true)]
+    [DataRow("e:Generated", 1, "TwoWay", true)]
+    [DataRow("DrawingUserControl", 1, "TwoWay", true)]
+    [DataRow("DrawingPanel", 2, "OneWay", true)]
+    [DataRow("e:Unrelated", 1, "OneWay", false)]
+    public void HeaderAncestorClassUsesRootDataType(string ancestor, int level, string mode, bool valid)
+    {
+        using var inputs = new Inputs();
+        File.WriteAllText(inputs.Source, """
+            using MicroSugar.Mxui.DrawControls;
+            namespace Example;
+            public partial class Generated : DrawingUserControl { }
+            public class Unrelated : DrawingUserControl { }
+            public class Model { public bool IsAllSelected { get; set; } }
+            public class Inner { }
+            """);
+        var result = BuiltInCompilerMetadataContractTests.Compile($$$"""
+            <DrawingUserControl xmlns="http://www.microsugar.com/mxui" xmlns:e="using:Example"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Example.Generated" x:DataType="e:Model">
+              <DrawingStack x:DataType="e:Inner">
+                <DrawingDataGrid>
+                  <DrawingDataGrid.Columns>
+                    <DrawingDataGridTextColumn>
+                      <DrawingDataGridTextColumn.HeaderTemplate>
+                        <DataTemplate>
+                          <DrawingCheckBox IsChecked="{Binding DataContext.IsAllSelected, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type {{{ancestor}}}}, AncestorLevel={{{level}}}}, Mode={{{mode}}}}" />
+                        </DataTemplate>
+                      </DrawingDataGridTextColumn.HeaderTemplate>
+                    </DrawingDataGridTextColumn>
+                  </DrawingDataGrid.Columns>
+                </DrawingDataGrid>
+              </DrawingStack>
+            </DrawingUserControl>
+            """, discoveryContext: inputs.Context);
+        if (!valid)
+        {
+            Assert.AreNotEqual(0, result.Code);
+            StringAssert.Contains(result.Errors, "DataContext.IsAllSelected");
+            StringAssert.Contains(result.Errors, "not readable");
+            return;
+        }
+        Assert.AreEqual(0, result.Code, result.Errors);
+        StringAssert.Contains(result.Generated, "global::Example.Model");
+        inputs.AssertCompiles(result.Generated, File.ReadAllText(inputs.Source));
+    }
+
+    [TestMethod]
     [DataRow("Position", "Name")]
     [DataRow("Row", "Name")]
     [DataRow("ValueRow", "Name")]

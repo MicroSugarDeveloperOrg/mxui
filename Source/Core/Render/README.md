@@ -17,7 +17,7 @@ GPU feature、设备代际/同步租约及 `GpuSurfaceRenderer` 为 Viewport3D/�
 - `DrawingSurface` 和 `Viewport3D` 是共享布局系统中的叶子 View，分别表达 2D 与 3D 用途；不包含场景图、相机或具体绘图引擎。
 - `IRenderSurface` 提供不可变尺寸快照、资源代次和可选的类型化平台能力，不将平台句柄强制抽象成单一整数。
 - `IRenderSurfaceRenderer` 定义 Attach / Resize / Render / Detach；创建者拥有 renderer，框架不会 Dispose 它。同一个 renderer 不能同时绑定多个表面。
-- `RenderSurfaceController` 管理生命周期、按需重绘合并、连续绘制、隐藏/零尺寸暂停和故障后显式重试。
+- `RenderSurfaceController` 管理生命周期、按需重绘合并、连续绘制、隐藏/零尺寸暂停和故障恢复。
 - `IRenderSurfaceHost` 由平台提供原生 View、表面状态和帧回调；`RenderSurfaceHandler` 将它接入现有 ViewHandlerProvider 和 SetFrame 布局命令。
 
 ## 平台接入
@@ -880,7 +880,7 @@ StateChanged 包括尺寸、可见性、资源丢失和原生内容需要重画�
 隐藏与零像素尺寸停止帧请求但保留附着资源；表面失效或换代触发 Detach。
 
 Attach 抛异常时由 renderer 清理部分初始化资源；后续 Resize/Render 异常会尝试 Detach，
-记录 LastRenderError 并触发 RenderFailed。故障后不会自动循环重试，调用 RetryRendering 恢复。
+记录 LastRenderError 并触发 RenderFailed。页面布局或绘制回调失败后，场景有新变化时才重试，同一帧的变化合并为一次。成功绘制后清空错误；窗口中没有故障表面且可见表面均已就绪时，窗口恢复为 Ready。设备丢失沿用有限次数的设备恢复流程，原生表面失败或窗口恢复失败时仍需显式调用 RetryRendering。
 例外是显卡设备丢失（系统移除或重置设备）：窗口会自动重建设备并重画，不作为渲染错误上报；
 30 秒内连续丢失超过 3 次才停止重试并照常上报。
 失败事件处理器不应抛异常。应在 UI 生命周期中显式释放控件，不能依赖终结器清理原生资源。

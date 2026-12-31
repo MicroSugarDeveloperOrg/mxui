@@ -3,6 +3,7 @@
 using System.Windows.Input;
 
 using MicroSugar.Mxui.Data;
+using MicroSugar.Mxui.Input;
 using MicroSugar.Mxui.Media;
 using MicroSugar.Mxui.Typography;
 
@@ -184,10 +185,7 @@ public class Button : PointerView, IButton
     /// </para>
     ///
     /// <para>
-    /// <b>刻意不缓存</b>：这是"派生值 + 通知"的经典场景 ——
-    /// 合成值不落到字段，只在每次需要时按当前 <see cref="IsEnabled"/> /
-    /// <see cref="Command"/> / <see cref="CommandParameter"/> 现算，
-    /// 于是任何一路变化都自动反映，不存在"三份状态互相追平"的同步问题。
+    /// 普通命令在读取时判断，目标命令在挂载、命令状态和参数变化时更新缓存。
     /// </para>
     ///
     /// <para>
@@ -201,7 +199,38 @@ public class Button : PointerView, IButton
 
     /// <summary>合成规则的唯一实现。见 <see cref="IsEnabledEffective"/>。</summary>
     bool ComputeEffectiveEnabled()
-        => IsEnabled && (Command?.CanExecute(CommandParameter) ?? true);
+        => IsEnabled && (Command is IInputTargetCommand ? _targetEnabled : Command?.CanExecute(CommandParameter) ?? true);
+
+    private bool _targetEnabled;
+    private IDisposable? _targetSubscription;
+    private void TargetChanged(object? sender, EventArgs e)
+    {
+        if (IsDisposed || Command is not IInputTargetCommand routed) return;
+        _targetEnabled = routed.CanExecute(CommandParameter, this, null);
+        NotifyEffectiveEnabledChanged();
+    }
+
+    private void SubscribeTarget(IInputTargetCommand? command)
+    {
+        if (_targetSubscription is not null)
+        {
+            _targetSubscription.Dispose();
+            _targetSubscription = null;
+            ParentChanged -= TargetChanged;
+            Loaded -= TargetChanged;
+            GotFocus -= TargetChanged;
+            LostFocus -= TargetChanged;
+        }
+        if (command is null) return;
+        ParentChanged += TargetChanged;
+        Loaded += TargetChanged;
+        GotFocus += TargetChanged;
+        LostFocus += TargetChanged;
+        _targetSubscription = new WeakEventSubscription<IInputTargetCommand, Button>(command, this,
+            static (source, handler) => source.CanExecuteChanged += handler,
+            static (source, handler) => source.CanExecuteChanged -= handler,
+            static (owner, sender, args) => owner.TargetChanged(sender, args));
+    }
 
     /// <summary>
     /// 上一次下发给平台的合成值。仅用于去重 —— 合成值本身不存字段（见
@@ -269,8 +298,9 @@ public class Button : PointerView, IButton
                 // 合成值的下发<b>不在这里</b>：OnBindablePropertyValueChanged 已统一处理
                 // 三个输入键（IsEnabled / Command / CommandParameter），
                 // 这里再调一次会造成一次变更下发两次。
-                if (oldValue is not null) oldValue.CanExecuteChanged -= b.Command_CanExecuteChanged;
-                if (newValue is not null) newValue.CanExecuteChanged += b.Command_CanExecuteChanged;
+                if (oldValue is not null and not IInputTargetCommand) oldValue.CanExecuteChanged -= b.Command_CanExecuteChanged;
+                b.SubscribeTarget(newValue as IInputTargetCommand);
+                if (newValue is not null and not IInputTargetCommand) newValue.CanExecuteChanged += b.Command_CanExecuteChanged;
             });
 
     /// <inheritdoc cref="CommandProperty" />
@@ -316,7 +346,12 @@ public class Button : PointerView, IButton
 
         // 合成值现查现执行：Click 订阅方可能在事件里改了 CommandParameter。
         // 判断共用 ComputeEffectiveEnabled，"平台画成灰"与"这里不执行"永远同源。
-        if (Command is { } command && ComputeEffectiveEnabled())
+        if (Command is IInputTargetCommand routed)
+        {
+            if (IsEnabled && routed.CanExecute(CommandParameter, this, null)) routed.Execute(CommandParameter, this, null);
+            TargetChanged(this, EventArgs.Empty);
+        }
+        else if (Command is { } command && ComputeEffectiveEnabled())
             command.Execute(CommandParameter);
     }
 
@@ -346,7 +381,9 @@ public class Button : PointerView, IButton
         // 基类会用它们各自的键名转发，八个平台没注册、静默丢弃，留着无害，也就不必拦。
         if (!isEnabledKey) base.OnBindablePropertyValueChanged(property, oldValue, newValue);
 
-        if (isEnabledKey || property == CommandProperty || property == CommandParameterProperty)
+        if ((property == CommandProperty || property == CommandParameterProperty) && Command is IInputTargetCommand)
+            TargetChanged(this, EventArgs.Empty);
+        else if (isEnabledKey || property == CommandProperty || property == CommandParameterProperty)
             NotifyEffectiveEnabledChanged();
 
         // ★ 文字换了 / 字体换了 ⇒ 重新测量。**必须排在 base 之后**，这是本处唯一容易写错的地方：
@@ -396,7 +433,8 @@ public class Button : PointerView, IButton
     /// </summary>
     protected override void OnDispose(bool disposing)
     {
-        if (disposing && Command is { } command)
+        if (disposing) SubscribeTarget(null);
+        if (disposing && Command is { } command and not IInputTargetCommand)
             command.CanExecuteChanged -= Command_CanExecuteChanged;
     }
 
@@ -412,7 +450,7 @@ public class Button : PointerView, IButton
     ///
     /// <para>
     /// <b>为什么要自己调 Handler 而不是再走一遍 <c>SetValue</c></b>：合成值不是依赖属性
-    /// （刻意不缓存，见 <see cref="IsEnabledEffective"/>），没有"给合成值赋值"这个动作。
+    /// （见 <see cref="IsEnabledEffective"/>），没有"给合成值赋值"这个动作。
     /// 用一个只读成员 + 一处分发代码，换掉"意图 / CanExecute / 合成值"三份状态的同步逻辑。
     /// </para>
     ///

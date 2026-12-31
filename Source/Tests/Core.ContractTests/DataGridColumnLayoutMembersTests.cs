@@ -33,6 +33,22 @@ public sealed class DataGridColumnLayoutMembersTests
     }
 
     [TestMethod]
+    public void ZeroStarDataColumnHonorsItsMinimum()
+    {
+        using var host = new Host();
+        var available = host.Fixed.ActualWidth + host.Star.ActualWidth;
+        host.Fixed.MinWidth = 18;
+        host.Fixed.Width = GridLength.Star(0);
+        host.Layout(600);
+        Assert.AreEqual(18d, host.Fixed.ActualWidth);
+        Assert.AreEqual(available - 18, host.Star.ActualWidth, .01);
+        host.Star.Width = GridLength.Star(0);
+        host.Layout(600);
+        Assert.AreEqual(18d, host.Fixed.ActualWidth);
+        Assert.AreEqual(host.Star.MinWidth, host.Star.ActualWidth);
+    }
+
+    [TestMethod]
     public void ActualWidthIsTheLaidOutWidth()
     {
         using var host = new Host();

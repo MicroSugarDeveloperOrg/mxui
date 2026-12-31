@@ -36,8 +36,82 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<TextBox
     public Input.SoftKeyboardResult SetSoftKeyboardVisible(bool visible) => PlatformView?.View is { FocusState: not FocusState.Unfocused } ? Platform.WindowsInputPane.Request(KeyboardWindow, visible) : Input.SoftKeyboardResult.NoFocusedEditor;
     public void ResetSoftKeyboardPolicy() { }
     public bool IsComposing { get; private set; }
+    private (string Text, int Start, int Length, bool Paste)? _pendingEdit;
+    private bool _replacingCommit;
+
     private void CompositionStarted(TextBox sender, TextCompositionStartedEventArgs e)
-    { IsComposing = true; (VirtualView as Input.ITextInputPreeditTarget)?.CancelOwnedPreedit(); }
+    {
+        IsComposing = true;
+        (VirtualView as Input.ITextInputPreeditTarget)?.CancelOwnedPreedit();
+        RememberEdit(sender, paste: false);
+    }
+
+    private void RememberEdit(TextBox editor, bool paste)
+    {
+        _pendingEdit = editor.CharacterCasing == Microsoft.UI.Xaml.Controls.CharacterCasing.Normal
+            ? null : (editor.Text, editor.SelectionStart, editor.SelectionLength, paste);
+    }
+
+    // WinUI may already have cased a paste but left its caret at the insertion
+    // start. Match the old prefix and suffix before moving the caret.
+    internal static int? PasteEnd(string before, int start, int length, string after)
+    {
+        var tail = before.Length - start - length;
+        var end = after.Length - tail;
+        if (start < 0 || length < 0 || tail < 0 || end <= start ||
+            string.CompareOrdinal(before, 0, after, 0, start) != 0 ||
+            string.CompareOrdinal(before, start + length, after, end, tail) != 0)
+            return null;
+        return end;
+    }
+
+    private string ReportedText(TextBox editor)
+    {
+        var value = editor.Text;
+        if (_pendingEdit is not { } edit) return value;
+        if (!IsComposing) _pendingEdit = null;
+        if (VirtualView is not Input.ITextInputCasing options || VirtualView.IsPassword ||
+            options.CharacterCasing == CharacterCasing.Normal || value == edit.Text) return value;
+
+        var pasteEnd = edit.Paste && !IsComposing ? PasteEnd(edit.Text, edit.Start, edit.Length, value) : null;
+        if (Input.TextCasing.ConvertedEdit(edit.Text, value, (edit.Start, edit.Length),
+                pasteEnd ?? editor.SelectionStart, options.CharacterCasing) is not { } change)
+        {
+            if (pasteEnd is int end && (editor.SelectionStart != end || editor.SelectionLength != 0))
+                editor.Select(end, 0);
+            return value;
+        }
+        var count = change.Value.Length;
+        var previousLength = count + edit.Text.Length - value.Length;
+        if (previousLength < 0 || change.Start + previousLength > edit.Text.Length) return value;
+        // TextCompositionEnded can still expose the phonetic spelling. Only the following
+        // TextChanged has the commit. Never write the projected value to an active IME.
+        if (IsComposing) return value.Remove(change.Start, count).Insert(change.Start, change.Value);
+
+        var start = editor.SelectionStart;
+        var length = editor.SelectionLength;
+        _replacingCommit = true;
+        try
+        {
+            // Replace the native edit as one unit. Never consume an unrelated undo record.
+            if (editor.CanUndo)
+            {
+                editor.Undo();
+                if (editor.Text != edit.Text)
+                {
+                    editor.Redo();
+                    editor.Select(start, length);
+                    return editor.Text;
+                }
+            }
+            editor.Select(change.Start, editor.Text == edit.Text ? previousLength : count);
+            editor.SelectedText = change.Value;
+            if (pasteEnd.HasValue) editor.Select(change.Start + change.Value.Length, 0);
+            else editor.Select(start, length);
+            return editor.Text;
+        }
+        finally { _replacingCommit = false; }
+    }
     private void PreeditKeyDown(object sender, Microsoft.UI.Xaml.Input.KeyRoutedEventArgs e) => PreeditKey(e, true);
     private void PreeditKeyUp(object sender, Microsoft.UI.Xaml.Input.KeyRoutedEventArgs e) => PreeditKey(e, false);
     private void PreeditKey(Microsoft.UI.Xaml.Input.KeyRoutedEventArgs e, bool down)
@@ -56,6 +130,7 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<TextBox
     public static IPropertyMapper<ITextBox, ITextBoxHander> TextBoxMapper = new PropertyMapper<ITextBox, ITextBoxHander>(ViewHandler.ViewMapper)
     {
         [nameof(ITextBox.Text)] = MapText,
+        [nameof(Input.ITextInputCasing.CharacterCasing)] = MapCharacterCasing,
         [nameof(Input.ITextInputKeyboardOptions.UseSystemSoftKeyboard)] = MapUseSystemSoftKeyboard,
         [nameof(Input.ITextInputKeyboardOptions.ReturnKey)] = MapReturnKey,
         [nameof(Input.ITextInputContentOptions.ContentType)] = MapReturnKey,
@@ -108,6 +183,7 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<TextBox
     protected override void DisconnectHandler(ITextBox virtualView, PlatformView<TextBox> platformView)
     {
         IsComposing = false;
+        _pendingEdit = null;
         if (platformView.View is { } textBox)
         {
             textBox.TextChanged -= TextBox_TextChanged;
@@ -125,10 +201,17 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<TextBox
     {
         if (PlatformView?.View is not { } textBox) return;
         if (VirtualView is not ITextBox textBoxView) return;
-        if (textBox.Text == textBoxView.Text && textBoxView is not Input.ITextInputPreeditTarget { HasOwnedPreedit: true }) return;
-        textBoxView.OnTextChanged(new TextChangedEventArgs(textBox.Text, sender, e));
+        if (_replacingCommit) return;
+        var value = ReportedText(textBox);
+        if (value == textBoxView.Text && textBoxView is not Input.ITextInputPreeditTarget { HasOwnedPreedit: true }) return;
+        textBoxView.OnTextChanged(new TextChangedEventArgs(value, sender, e));
     }
-    private void NativePaste(object sender, TextControlPasteEventArgs args) => (VirtualView as Input.ITextInputPreeditTarget)?.CancelOwnedPreedit();
+    private void NativePaste(object sender, TextControlPasteEventArgs args)
+    {
+        (VirtualView as Input.ITextInputPreeditTarget)?.CancelOwnedPreedit();
+        if (!args.Handled && !IsComposing && sender is TextBox { IsReadOnly: false } editor)
+            RememberEdit(editor, paste: true);
+    }
 
     /// <summary>
     /// <see cref="IBackgroundSetter.SetBackground"/> 的 WinUI 落地：纯色转
@@ -181,6 +264,11 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<TextBox
         var textBox = GetTextBox(viewHandler);
         if (textBox is null) return;
         var text = virtualView.Text ?? string.Empty;
+        if (viewHandler is TextBoxHandler handler)
+        {
+            if (handler.IsComposing && handler.ReportedText(textBox) == text) return;
+            handler._pendingEdit = null;
+        }
         if (textBox.Text != text) textBox.Text = text;
     }
 
@@ -201,8 +289,21 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<TextBox
         if (textBox.IsReadOnly != virtualView.IsReadOnly) textBox.IsReadOnly = virtualView.IsReadOnly;
     }
 
+    static void MapCharacterCasing(ITextBoxHander handler, ITextBox view)
+    {
+        if (GetTextBox(handler) is not { } editor) return;
+        var mode = !view.IsPassword && view is Input.ITextInputCasing opt ? opt.CharacterCasing : CharacterCasing.Normal;
+        editor.CharacterCasing = mode switch
+        {
+            CharacterCasing.Upper => Microsoft.UI.Xaml.Controls.CharacterCasing.Upper,
+            CharacterCasing.Lower => Microsoft.UI.Xaml.Controls.CharacterCasing.Lower,
+            _ => Microsoft.UI.Xaml.Controls.CharacterCasing.Normal
+        };
+    }
+
     static void MapIsPassword(ITextBoxHander viewHandler, ITextBox virtualView)
     {
+        MapCharacterCasing(viewHandler, virtualView);
         // 本平台降级（能力矩阵已记）：投影面里 IsPassword / PasswordChar 都在
         // PasswordBox 上 —— 那是另一个控件类型（API 面是 Password 不是 Text），
         // 无法按属性动态切换宿主。Core 侧仍持有该值，换平台即生效。

@@ -81,7 +81,7 @@ public MicroSugar.Mxui.GTK.MessageBoxHandler.MessageBoxHandler()
 public MicroSugar.Mxui.GTK.MessageBoxPlatform.MessageBoxPlatform()
 public MicroSugar.Mxui.GTK.MxuiDispatcher.MxuiDispatcher()
 public MicroSugar.Mxui.GTK.Native.Gtk.FileChooserNative? MicroSugar.Mxui.GTK.FileChooserNativePlatform.Native { get; }
-public MicroSugar.Mxui.GTK.Native.Gtk.MessageType? MicroSugar.Mxui.GTK.MessageBoxPlatform.MessageType { get; }
+public MicroSugar.Mxui.GTK.Native.Gtk.MessageType MicroSugar.Mxui.GTK.MessageBoxPlatform.MessageType { get; }
 public MicroSugar.Mxui.GTK.NativeViewHostHandler.NativeViewHostHandler()
 public MicroSugar.Mxui.GTK.PanelHandler.PanelHandler()
 public MicroSugar.Mxui.GTK.PickedFileBookmarkProvider.PickedFileBookmarkProvider()
@@ -103,7 +103,7 @@ public MicroSugar.Mxui.IPlatformView! MicroSugar.Mxui.GTK.GtkGlViewport.Platform
 public MicroSugar.Mxui.PlatformPreferences.GtkSystemLanguageSource.GtkSystemLanguageSource()
 public MicroSugar.Mxui.PlatformPreferences.WindowsSystemLanguageSource.WindowsSystemLanguageSource()
 public MicroSugar.Mxui.Point? MicroSugar.Mxui.GTK.WindowHandler.ScreenToLocal(double screenX, double screenY)
-public MicroSugar.Mxui.PointerMonitorMode? MicroSugar.Mxui.GTK.PointerMonitorProvider.Mode { get; }
+public MicroSugar.Mxui.PointerMonitorMode MicroSugar.Mxui.GTK.PointerMonitorProvider.Mode { get; }
 public MicroSugar.Mxui.PointerState? MicroSugar.Mxui.GTK.PointerMonitorProvider.Poll()
 public MicroSugar.Mxui.Size MicroSugar.Mxui.GTK.ImageMeasurer.Measure(MicroSugar.Mxui.ImageSource! source)
 public MicroSugar.Mxui.Size MicroSugar.Mxui.GTK.TextMeasurer.Measure(MicroSugar.Mxui.Rendering.TextLayoutRequest! request)
@@ -134,7 +134,7 @@ public bool MicroSugar.Mxui.GTK.ApplicationLifeCycle.TrySetMainWindow(MicroSugar
 public bool MicroSugar.Mxui.GTK.DisplayProvider.IsSupported { get; }
 public bool MicroSugar.Mxui.GTK.DragDropProvider.IsDragSourceSupported { get; }
 public bool MicroSugar.Mxui.GTK.DragDropProvider.IsSupported { get; }
-public bool MicroSugar.Mxui.GTK.FileChooserNativePlatform.AlignTo(MicroSugar.Mxui.FileDialogMode? mode, string? acceptLabel, MicroSugar.Mxui.GTK.Native.Gtk.Window? parent)
+public bool MicroSugar.Mxui.GTK.FileChooserNativePlatform.AlignTo(MicroSugar.Mxui.FileDialogMode mode, string? acceptLabel, MicroSugar.Mxui.GTK.Native.Gtk.Window? parent)
 public bool MicroSugar.Mxui.GTK.GtkClipboardPlatform.CanPublishFiles { get; }
 public bool MicroSugar.Mxui.GTK.GtkClipboardPlatform.IsChangedNotificationSupported { get; }
 public bool MicroSugar.Mxui.GTK.GtkClipboardPlatform.IsImageSupported { get; }
@@ -152,7 +152,7 @@ public bool MicroSugar.Mxui.GTK.GtkGlViewport.RequestFocus()
 public bool MicroSugar.Mxui.GTK.ImageMeasurer.IsSupported { get; }
 public bool MicroSugar.Mxui.GTK.KeyboardProvider.IsKeyDown(MicroSugar.Mxui.Input.Key key)
 public bool MicroSugar.Mxui.GTK.KeyboardProvider.IsSupported { get; }
-public bool MicroSugar.Mxui.GTK.PointerMonitorProvider.IsPointerDown(MicroSugar.Mxui.Input.MouseButton? button)
+public bool MicroSugar.Mxui.GTK.PointerMonitorProvider.IsPointerDown(MicroSugar.Mxui.Input.MouseButton button)
 public bool MicroSugar.Mxui.GTK.PointerMonitorProvider.IsSupported { get; }
 public bool MicroSugar.Mxui.GTK.SystemThemeProvider.IsSupported { get; }
 public bool MicroSugar.Mxui.GTK.TextBoxHandler.IsComposing { get; }

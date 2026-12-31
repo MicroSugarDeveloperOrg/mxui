@@ -88,6 +88,7 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<EditTex
         [nameof(ITextBox.IsPassword)] = MapIsPassword,
         [nameof(Input.ITextInputContentOptions.ContentType)] = MapIsPassword,
         [nameof(Input.ITextInputMethodOptions.IsInputMethodEnabled)] = MapIsPassword,
+        [nameof(Input.ITextInputCasing.CharacterCasing)] = MapMaxLength,
         [nameof(ITextBox.MaxLength)] = MapMaxLength,
         [nameof(ITextBox.TextAlignment)] = MapTextAlignment,
         [nameof(ITextBox.TextStyle)] = MapTextStyle,
@@ -188,9 +189,22 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<EditTex
     {
         if (PlatformView?.View is not { } editText) return;
         if (VirtualView is not ITextBox textBoxView) return;
-        if (editText.Text == textBoxView.Text && textBoxView is not Input.ITextInputPreeditTarget { HasOwnedPreedit: true }) return;
+        var text = editText.Text ?? string.Empty;
+        // Project only the IME span into the model. Mutating the Editable here
+        // would end composition and register a second undo operation.
+        if (editText is NativeEditor editor && !textBoxView.IsPassword &&
+            (editor.Casing != CharacterCasing.Normal || editor.OriginalRegion.HasValue) &&
+            editor.EditableText is { } buffer)
+        {
+            int start = global::Android.Views.InputMethods.BaseInputConnection.GetComposingSpanStart(buffer);
+            int end = global::Android.Views.InputMethods.BaseInputConnection.GetComposingSpanEnd(buffer);
+            if (start >= 0 && end > start && end <= text.Length)
+                text = text[..start] + editor.ConvertInput(start, text[start..end]) + text[end..];
+            else editor.OriginalRegion = null;
+        }
+        if (text == textBoxView.Text && textBoxView is not Input.ITextInputPreeditTarget { HasOwnedPreedit: true }) return;
 
-        textBoxView.OnTextChanged(new TextChangedEventArgs(editText.Text ?? string.Empty, editText, EventArgs.Empty));
+        textBoxView.OnTextChanged(new TextChangedEventArgs(text, editText, EventArgs.Empty));
     }
 
     sealed class TextWatcherBridge(TextBoxHandler owner) : Java.Lang.Object, ITextWatcher
@@ -345,19 +359,18 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<EditTex
             handler._capturedFilters = true;
         }
 
+        var filters = new List<IInputFilter>();
+        if (editText is NativeEditor native)
+        {
+            native.Casing = (virtualView as Input.ITextInputCasing)?.CharacterCasing ?? CharacterCasing.Normal;
+            if (native.Casing != CharacterCasing.Normal)
+                filters.Add(new CaseFilter(native));
+        }
         if (virtualView.MaxLength > 0)
-        {
-            // Java 的 InputFilter.LengthFilter 在绑定里拍平成 InputFilterLengthFilter。
-            editText.SetFilters(new global::Android.Text.IInputFilter[]
-            {
-                new InputFilterLengthFilter(virtualView.MaxLength),
-            });
-        }
-        else
-        {
-            // 0 = 不限：还回覆盖前的过滤器组（LengthFilter 无法"置零"，只能移除）。
-            if (handler._originalFilters is { } filters) editText.SetFilters(filters);
-        }
+            filters.Add(new InputFilterLengthFilter(virtualView.MaxLength));
+        else if (handler._originalFilters is { } original)
+            filters.AddRange(original);
+        editText.SetFilters(filters.ToArray());
     }
 
     static void MapTextAlignment(ITextBoxHander viewHandler, ITextBox virtualView)

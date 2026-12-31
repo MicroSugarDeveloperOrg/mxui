@@ -39,6 +39,14 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<Native.
 
     void INativeThemeScope.SetThemeScope(ThemeVariant? variant) => _scope.Apply(PlatformView?.View, variant);
 
+    private readonly PlatformPreferences.GtkInputCasing _casing = new(gtk4: false);
+    private static void MapCasing(ITextBoxHander handler, ITextBox view)
+    {
+        if (handler is TextBoxHandler owner)
+            owner._casing.Mode = !view.IsPassword && view is Input.ITextInputCasing option
+                ? option.CharacterCasing : CharacterCasing.Normal;
+    }
+
     public bool IsComposing { get; private set; }
     private void Entry_PreeditChanged(IntPtr text)
     {
@@ -68,7 +76,8 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<Native.
         ["ReturnCommand"] = MapReturnKey,
         [nameof(ITextBox.Placeholder)] = MapPlaceholder,
         [nameof(ITextBox.IsReadOnly)] = MapIsReadOnly,
-        [nameof(ITextBox.IsPassword)] = MapIsPassword,
+        [nameof(Input.ITextInputCasing.CharacterCasing)] = MapCasing,
+        [nameof(ITextBox.IsPassword)] = static (handler, view) => { MapCasing(handler, view); MapIsPassword(handler, view); },
         [nameof(Input.ITextInputContentOptions.ContentType)] = MapContentType,
         [nameof(Input.ITextInputMethodOptions.IsInputMethodEnabled)] = MapContentType,
         [nameof(ITextBox.MaxLength)] = MapMaxLength,
@@ -109,6 +118,7 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<Native.
         var weak = new WeakReference<TextBoxHandler>(this);
         try
         {
+            _casing.Connect(native.Handle);
             _changed = native.Connect("changed", () =>
             {
                 if (weak.TryGetTarget(out var handler))
@@ -129,6 +139,7 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<Native.
 
     private void DisconnectSignals(Native.Gtk.Entry entry)
     {
+        _casing.Disconnect();
         entry.Disconnect(_changed);
         entry.Disconnect(_cursor);
         entry.Disconnect(_bound);
@@ -242,7 +253,10 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<Native.
         var entry = viewHandler.PlatformView.View;
         if (entry is null) return;
         var text = virtualView.Text ?? string.Empty;
-        if (entry.Text != text) entry.Text = text;
+        var casing = (viewHandler as TextBoxHandler)?._casing;
+        if (casing is not null) casing.Assigning = true;
+        try { if (entry.Text != text) entry.Text = text; }
+        finally { if (casing is not null) casing.Assigning = false; }
     }
 
     static void MapPlaceholder(ITextBoxHander viewHandler, ITextBox virtualView)

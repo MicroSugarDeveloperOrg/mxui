@@ -48,6 +48,10 @@ ApplicationBuilder.UseMxuiApp<App>()
 
 GDI+ 返回的字族名最多 31 个字符。来源已经确定为单个私有字体资产时，框架接受更长名字的这种截断形式；较短的前缀和不匹配的名字仍然拒绝，已安装字体的匹配不使用此规则。参见 [.NET FontFamily.GetName 实现](https://github.com/dotnet/winforms/blob/main/src/System.Drawing.Common/src/System/Drawing/FontFamily.cs)。
 
+### 霞鹜文楷扩展
+
+可选扩展 `Mxui.Fonts.LxgwWenKai` 用 `UseLxgwWenKaiFonts()` 接入霞鹜文楷 Lite 的三个静态字重（300、400、500），许可是 SIL OFL 1.1，可以随应用分发。传 `setAsDefault: false` 时只登记，不改变应用的默认字体。
+
 ### 普惠体扩展
 
 可选扩展 `Mxui.Fonts.AlibabaPuHuiTi` 用 `UseAlibabaPuHuiTiFonts()` 接入官方原始字体，包含九个静态字重，并按需加载。它不属于 Ant Design 的默认系统字体栈，不影响没有引用它的应用。九个文件共约 64 MB，都嵌在同一个托管程序集里，所以浏览器启动时仍要下载整个程序集。

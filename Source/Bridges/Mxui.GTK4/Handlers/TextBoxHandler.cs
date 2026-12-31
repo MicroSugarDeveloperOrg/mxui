@@ -34,6 +34,36 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<Entry>>
 
     void INativeThemeScope.SetThemeScope(ThemeVariant? variant) => _scope.Apply(PlatformView?.View, variant);
 
+    private readonly PlatformPreferences.GtkInputCasing _casing = new(gtk4: true);
+    private Gtk.EventControllerKey? _historyKeys;
+
+    // GtkText restores deleted text through insert-text too. Observe its own
+    // undo/redo gestures without consuming the event or changing the bindings.
+    private void ObserveHistory(Gtk.Entry entry)
+    {
+        var keys = _historyKeys = Gtk.EventControllerKey.New();
+        keys.SetPropagationPhase(Gtk.PropagationPhase.Capture);
+        keys.OnKeyPressed += Gtk4WeakSignal.WithResult<TextBoxHandler, Gtk.EventControllerKey, Gtk.EventControllerKey.KeyPressedSignalArgs>(
+            this, static (handler, _, args) =>
+            {
+                if (handler._casing.Mode == CharacterCasing.Normal) return false;
+                var key = new KeyEventArgs(Gtk4KeyMap.ToKey(args.Keyval), Gtk4KeyMap.ToModifiers(args.State), false);
+                handler._casing.Replaying = Input.TextEditingGestures.IsPlatformGesture(Input.ApplicationCommands.Undo, key) ||
+                    Input.TextEditingGestures.IsPlatformGesture(Input.ApplicationCommands.Redo, key);
+                return false;
+            });
+        keys.OnKeyReleased += Gtk4WeakSignal.WithArgs<TextBoxHandler, Gtk.EventControllerKey, Gtk.EventControllerKey.KeyReleasedSignalArgs>(
+            this, static (handler, _, _) => handler._casing.Replaying = false);
+        entry.AddController(keys);
+    }
+
+    private static void MapCasing(ITextBoxHander handler, ITextBox view)
+    {
+        if (handler is TextBoxHandler owner)
+            owner._casing.Mode = !view.IsPassword && view is Input.ITextInputCasing option
+                ? option.CharacterCasing : CharacterCasing.Normal;
+    }
+
     public bool IsComposing { get; private set; }
     private GObject.SignalHandler<Gtk.Text, Gtk.Text.PreeditChangedSignalArgs>? _onPreeditChanged;
     private Gtk.Text? _imeText;
@@ -59,7 +89,8 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<Entry>>
         ["ReturnCommand"] = MapReturnKey,
         [nameof(ITextBox.Placeholder)] = MapPlaceholder,
         [nameof(ITextBox.IsReadOnly)] = MapIsReadOnly,
-        [nameof(ITextBox.IsPassword)] = MapIsPassword,
+        [nameof(Input.ITextInputCasing.CharacterCasing)] = MapCasing,
+        [nameof(ITextBox.IsPassword)] = static (handler, view) => { MapCasing(handler, view); MapIsPassword(handler, view); },
         [nameof(Input.ITextInputContentOptions.ContentType)] = MapContentType,
         [nameof(Input.ITextInputMethodOptions.IsInputMethodEnabled)] = MapContentType,
         [nameof(ITextBox.MaxLength)] = MapMaxLength,
@@ -112,7 +143,9 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<Entry>>
                 if (handler.IsComposing) (handler.VirtualView as Input.ITextInputPreeditTarget)?.CancelOwnedPreedit();
             });
             ((Gtk.Editable)entry).OnChanged += _onChanged;
+            ObserveHistory(entry);
             _imeText = ((Gtk.Editable)entry).GetDelegate() as Gtk.Text;
+            if (_imeText is not null) _casing.Connect(_imeText.Handle.DangerousGetHandle());
             if (_imeText is not null) _imeText.OnPreeditChanged += _onPreeditChanged;
         }
     }
@@ -122,6 +155,10 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<Entry>>
         _scope.Apply(platformView.View, null);
         IsComposing = false;
         if (_imeText is not null && _onPreeditChanged is not null) _imeText.OnPreeditChanged -= _onPreeditChanged;
+        if (_historyKeys is { } keys) platformView.View?.RemoveController(keys);
+        _historyKeys = null;
+        _casing.Replaying = false;
+        _casing.Disconnect();
         _imeText = null;
         _onPreeditChanged = null;
         if (platformView.View is { } entry && _onChanged is not null)
@@ -232,7 +269,10 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<Entry>>
         var text = virtualView.Text ?? string.Empty;
         // GirCore 把 Editable 的文本属性绑定成 Text_（"Text" 撞名加下划线），
         // 走 GetText/SetText 方法更可读。
-        if (editable.GetText() != text) editable.SetText(text);
+        var casing = (viewHandler as TextBoxHandler)?._casing;
+        if (casing is not null) casing.Assigning = true;
+        try { if (editable.GetText() != text) editable.SetText(text); }
+        finally { if (casing is not null) casing.Assigning = false; }
     }
 
     static void MapPlaceholder(ITextBoxHander viewHandler, ITextBox virtualView)

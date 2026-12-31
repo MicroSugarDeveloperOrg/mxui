@@ -1,6 +1,6 @@
 package Mxui.Android
 assembly lib/net10.0-android36.0/Mxui.Android.dll
-protected override MicroSugar.Mxui.AdaptiveEnvironmentSnapshot? MicroSugar.Mxui.Android.AdaptiveEnvironmentProvider.ReadCurrent()
+protected override MicroSugar.Mxui.AdaptiveEnvironmentSnapshot MicroSugar.Mxui.Android.AdaptiveEnvironmentProvider.ReadCurrent()
 protected override MicroSugar.Mxui.IViewFocusAdapter? MicroSugar.Mxui.Android.ViewHandlerProvider.FocusAdapter { get; }
 protected override MicroSugar.Mxui.IViewHandler? MicroSugar.Mxui.Android.ViewHandlerProvider.OnCreateViewHandler(System.Type! type)
 protected override MicroSugar.Mxui.PlatformView<Android.Widget.Button!>! MicroSugar.Mxui.Android.ButtonHandler.CreatePlatformElement()
@@ -156,7 +156,7 @@ public bool MicroSugar.Mxui.Android.AndroidWindow.IsDialog { get; }
 public bool MicroSugar.Mxui.Android.DisplayProvider.IsSupported { get; }
 public bool MicroSugar.Mxui.Android.DragDropProvider.IsDragSourceSupported { get; }
 public bool MicroSugar.Mxui.Android.DragDropProvider.IsSupported { get; }
-public bool MicroSugar.Mxui.Android.FileDialogPlatform.AlignTo(MicroSugar.Mxui.FileDialogMode? mode)
+public bool MicroSugar.Mxui.Android.FileDialogPlatform.AlignTo(MicroSugar.Mxui.FileDialogMode mode)
 public bool MicroSugar.Mxui.Android.ImageMeasurer.IsSupported { get; }
 public bool MicroSugar.Mxui.Android.KeyboardProvider.IsKeyDown(MicroSugar.Mxui.Input.Key key)
 public bool MicroSugar.Mxui.Android.KeyboardProvider.IsSupported { get; }
@@ -198,7 +198,7 @@ public override Android.Database.ICursor? MicroSugar.Mxui.Android.AndroidExportC
 public override Android.Net.Uri? MicroSugar.Mxui.Android.AndroidExportContentProvider.Insert(Android.Net.Uri! uri, Android.Content.ContentValues? values)
 public override Android.OS.ParcelFileDescriptor? MicroSugar.Mxui.Android.AndroidExportContentProvider.OpenFile(Android.Net.Uri! uri, string! mode)
 public override MicroSugar.Mxui.ExternalOpenCapabilities MicroSugar.Mxui.Android.ExternalOpenProvider.Capabilities { get; }
-public override MicroSugar.Mxui.SystemUiPreferenceCapabilities? MicroSugar.Mxui.Android.SystemUiPreferencesProvider.Capabilities { get; }
+public override MicroSugar.Mxui.SystemUiPreferenceCapabilities MicroSugar.Mxui.Android.SystemUiPreferencesProvider.Capabilities { get; }
 public override bool MicroSugar.Mxui.Android.AndroidExportContentProvider.OnCreate()
 public override bool MicroSugar.Mxui.Android.MxuiActivity.DispatchKeyEvent(Android.Views.KeyEvent? e)
 public override bool MicroSugar.Mxui.Android.MxuiActivity.OnCreateOptionsMenu(Android.Views.IMenu? menu)

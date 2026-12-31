@@ -19,7 +19,15 @@ public sealed class WindowsCompositionHandoverTests
         if (!WindowsIndependentCompositionFeature.IsAvailable) Assert.Inconclusive("DWM unavailable.");
         var work = System.Windows.Forms.Screen.PrimaryScreen!.WorkingArea;
         using var form = new QuietForm { FormBorderStyle = FormBorderStyle.None,
-            StartPosition = FormStartPosition.Manual, Location = new System.Drawing.Point(work.Right - 340, work.Bottom - 180), ClientSize = new System.Drawing.Size(320, 160) };
+            StartPosition = FormStartPosition.Manual, Location = work.Location };
+        // Resolve the window DPI on the target monitor before sizing the client in pixels.
+        _ = form.Handle;
+        var scale = form.DeviceDpi / 96d;
+        int Pixels(double dip) => (int)Math.Ceiling(dip * scale);
+        form.ClientSize = new System.Drawing.Size(Pixels(320), Pixels(160));
+        form.Location = new System.Drawing.Point(work.Right - form.Width - Pixels(20), work.Bottom - form.Height - Pixels(20));
+        var bounds = new Rect(40, 40, 60, 40);
+        const int travel = 120;
         using var host = direct2D ? WinFormsDirect2D.CreateHost() : new WinFormsRenderSurfaceHost();
         var control = (Control)host.PlatformView.View!; control.Dock = DockStyle.Fill; form.Controls.Add(control);
         using var scene = new DrawingScene(null);
@@ -29,18 +37,22 @@ public sealed class WindowsCompositionHandoverTests
         using var text = new DrawingTextBlock { Text = "Text", Foreground = MicroSugar.Mxui.Media.Brushes.Black }; target.Child = text;
         scene.Children.Add(stage); scene.Children.Add(target);
         using var controller = new RenderSurfaceController(host) { Renderer = direct2D ? scene.CreateRenderer().UseGpu2DRender() : scene.CreateRenderer() };
-        void Arrange() { stage.Arrange(new Rect(0, 0, 2000, 2000)); target.Arrange(new Rect(40, 40, 60, 40)); }
+        void Arrange() { stage.Arrange(new Rect(0, 0, 2000, 2000)); target.Arrange(bounds); }
         void Invalidated(object? sender, EventArgs args) => controller.InvalidateVisual();
         scene.Invalidated += Invalidated;
         form.Show(); Arrange(); controller.InvalidateVisual(); Pump(300);
         DrawingComposition.SetRasterization(target, DrawingAnimationRasterization.CachedPixels);
         var move = DrawingStyleAnimation.ForTransform(DrawingElement.RenderTransformProperty,
-            new(new[] { new DrawingKeyframe<DrawingTransform>(0, DrawingTransform.Identity), new DrawingKeyframe<DrawingTransform>(1, DrawingTransform.Translation(120, 0)) },
+            new(new[] { new DrawingKeyframe<DrawingTransform>(0, DrawingTransform.Identity), new DrawingKeyframe<DrawingTransform>(1, DrawingTransform.Translation(travel, 0)) },
                 TimeSpan.FromMilliseconds(600)));
 
         try
         {
-        using var screen = new Screen(control);
+        // The swept bounds stay inside the client even during the resize rounds.
+        var sweep = System.Drawing.Rectangle.FromLTRB((int)Math.Floor(bounds.X * scale), (int)Math.Floor(bounds.Y * scale),
+            Pixels(bounds.X + bounds.Width + travel), Pixels(bounds.Y + bounds.Height));
+        Assert.IsTrue(control.ClientRectangle.Contains(sweep));
+        using var screen = new Screen(control, sweep, (int)Math.Ceiling(bounds.Width * bounds.Height * scale * scale / 2));
         BringToFront(form);
         for (var wait = 0; wait < 20 && screen.Red() is not > 0; wait++) Pump(100);
         if (screen.Red() is not > 0) Assert.Inconclusive($"The test window is not visible on this desktop ({screen.Red()?.ToString() ?? "covered"}).");
@@ -59,6 +71,7 @@ public sealed class WindowsCompositionHandoverTests
             screen.Log("stop"); session.Dispose(); Pump(200);
         }
         var (frames, missing) = screen.Stop();
+        Console.WriteLine($"DPI={form.DeviceDpi}, capture={sweep}, frames={frames}, missing={missing}");
         Assert.IsTrue(frames >= 20, $"Only {frames} composed frames were read.");
         Assert.AreEqual(0, missing, $"The element was missing from {missing} of {frames} composed frames: {screen.History}");
         }
@@ -141,16 +154,16 @@ public sealed class WindowsCompositionHandoverTests
         internal void Log(string what) => _log.Enqueue($"{_clock.ElapsedMilliseconds} {what}");
         /// <summary>What happened shortly before the first missing frame.</summary>
         internal string History => string.Join("; ", _log.TakeWhile(entry => !entry.Contains("missing")).TakeLast(3).Concat(_log.Where(entry => entry.Contains("missing")).Take(4)));
-        internal Screen(Control control)
+        internal Screen(Control control, System.Drawing.Rectangle sweep, int minimumRedPixels)
         {
-            _area = control.RectangleToScreen(control.ClientRectangle); _window = control.FindForm()!.Handle;
-            _reader = new Thread(() => { while (!_stop && Red() is not > 0) Thread.Sleep(10); while (!_stop) { DwmFlush(); if (Red() is not { } red) continue; _frames++; if (red < 1200) { _missing++; Log($"missing({red}, {Colors()})"); } } }) { IsBackground = true };
+            _area = control.RectangleToScreen(sweep); _window = control.FindForm()!.Handle;
+            _reader = new Thread(() => { while (!_stop && Red() is not > 0) Thread.Sleep(10); while (!_stop) { DwmFlush(); if (Red() is not { } red) continue; _frames++; if (red < minimumRedPixels) { _missing++; Log($"missing({red}, {Colors()})"); } } }) { IsBackground = true };
             _reader.Start();
         }
         /// <summary>Red pixels in the control, or null while another window covers it.</summary>
         internal int? Red()
         {
-            foreach (var point in new[] { new System.Drawing.Point(_area.Left + 2, _area.Top + 2), new System.Drawing.Point(_area.Right - 3, _area.Bottom - 40),
+            foreach (var point in new[] { new System.Drawing.Point(_area.Left + 2, _area.Top + 2), new System.Drawing.Point(_area.Right - 3, _area.Bottom - 3),
                 new System.Drawing.Point(_area.Left + _area.Width / 2, _area.Top + _area.Height / 2) })
                 if (GetAncestor(WindowFromPoint(point), 2) != _window) return null;
             using var shot = new System.Drawing.Bitmap(_area.Width, _area.Height);

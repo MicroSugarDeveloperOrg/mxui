@@ -48,16 +48,16 @@ internal static class DrawingXamlInlineCompiler
 
     internal static void Compile(IReadOnlyList<XNode> nodes, string textBlock, List<string> lines, ref int nextId,
         IReadOnlyDictionary<string, DrawingXamlBindingSourceSymbol> sources, IReadOnlyDictionary<string, DrawingXamlBindingConverterSymbol> converters,
-        ChildCompiler? childCompiler = null)
+        ChildCompiler? childCompiler = null, List<string>? deferred = null)
     {
         var id = nextId;
-        CompileNodes(nodes, textBlock + ".Inlines", textBlock, lines, ref id, sources, converters, isOuter: true, childCompiler);
+        CompileNodes(nodes, textBlock + ".Inlines", textBlock, lines, ref id, sources, converters, isOuter: true, childCompiler, deferred);
         nextId = id;
     }
 
     private static void CompileNodes(IReadOnlyList<XNode> nodes, string collection, string textBlock, List<string> lines, ref int nextId,
         IReadOnlyDictionary<string, DrawingXamlBindingSourceSymbol> sources, IReadOnlyDictionary<string, DrawingXamlBindingConverterSymbol> converters, bool isOuter,
-        ChildCompiler? childCompiler = null)
+        ChildCompiler? childCompiler = null, List<string>? deferred = null)
     {
         for (var index = 0; index < nodes.Count; index++)
         {
@@ -77,7 +77,7 @@ internal static class DrawingXamlInlineCompiler
                     foreach (var attribute in element.Attributes().Where(a => !a.IsNamespaceDeclaration))
                     {
                         DrawingXamlObjectCompiler.CompileXamlProperty(attribute, element.Name.LocalName, attribute.Name.LocalName, attribute.Value,
-                            () => CompileValue(element, attribute.Name, attribute.Value, variable, textBlock, lines, sources, converters));
+                            () => CompileValue(element, attribute.Name, attribute.Value, variable, textBlock, lines, deferred ?? lines, sources, converters));
                     }
                     var children = element.Nodes().Where(node => node is XText || node is XElement).ToList();
                     if (element.Name.LocalName == "DrawingRun")
@@ -92,7 +92,7 @@ internal static class DrawingXamlInlineCompiler
                                 textProperty.Attributes().Any(attribute => !attribute.IsNamespaceDeclaration))
                                 throw new FormatException("A Run accepts one scalar Text property or text content.");
                             DrawingXamlObjectCompiler.CompileXamlProperty(textProperty, element.Name.LocalName, "Text", textProperty.Value,
-                                () => CompileValue(element, "Text", textProperty.Value.Trim(), variable, textBlock, lines, sources, converters));
+                                () => CompileValue(element, "Text", textProperty.Value.Trim(), variable, textBlock, lines, deferred ?? lines, sources, converters));
                         }
                         else if (content.Trim().Length != 0)
                         {
@@ -111,14 +111,14 @@ internal static class DrawingXamlInlineCompiler
                         var container = variable;
                         childCompiler(hosted[0], ref nextId, child => lines.Add($"{container}.Child = {child};"));
                     }
-                    else CompileNodes(children, variable + ".Inlines", textBlock, lines, ref nextId, sources, converters, isOuter: false, childCompiler);
+                    else CompileNodes(children, variable + ".Inlines", textBlock, lines, ref nextId, sources, converters, isOuter: false, childCompiler, deferred);
                     lines.Add($"{collection}.Add({variable});");
                     break;
             }
         }
     }
 
-    private static void CompileValue(XElement element, XName propertyName, string value, string variable, string textBlock, List<string> lines,
+    private static void CompileValue(XElement element, XName propertyName, string value, string variable, string textBlock, List<string> lines, List<string> deferred,
         IReadOnlyDictionary<string, DrawingXamlBindingSourceSymbol> sources, IReadOnlyDictionary<string, DrawingXamlBindingConverterSymbol> converters)
     {
         if (propertyName.Namespace != XNamespace.None) throw new FormatException("Inline attributes must be unqualified.");
@@ -143,14 +143,22 @@ internal static class DrawingXamlInlineCompiler
                 throw new FormatException("Inline properties accept OneWay/OneTime DataContext bindings.");
             var args = DrawingXamlObjectCompiler.CompileBindingArguments(value, kind, sources, converters, textBlock,
                 new Dictionary<string, DrawingCssValueKind?>(), targetNullable: true);
-            lines.Add($"{textBlock}.BindInline({variable}, {owner}.{name}Property, {args});");
+            EmitScoped($"{textBlock}.BindInline({variable}, {owner}.{name}Property, {args});",
+                binding.Converter, binding.ConverterParameter, binding.FallbackValue, binding.TargetNullValue);
+            return;
+        }
+        if (value.StartsWith("{StaticResource ", StringComparison.Ordinal) && value.EndsWith('}'))
+        {
+            var key = DrawingXamlResourceKeys.Reference(value, element);
+            var field = $"{owner}.{name}Property";
+            EmitScoped($"{variable}.SetValue({field}, {Prefix}DrawingBindingResource.ResolveStatic({textBlock}, {key.Expression}, {field}.PropertyType));", value);
             return;
         }
         if (DrawingMarkupCompiler.TryFactory(value, out var factory))
         {
             var property = owner + "." + name + "Property";
-            lines.Add($"global::MicroSugar.Mxui.Data.BindableValueSubscription.ApplyLocal({variable}, {property}, ({factory}).WithRoot({textBlock}));");
-            lines.Add($"{textBlock}.Disposed += (_, _) => {variable}.ClearBinding({property});");
+            deferred.Add($"global::MicroSugar.Mxui.Data.BindableValueSubscription.ApplyLocal({variable}, {property}, ({factory}).WithRoot({textBlock}));");
+            deferred.Add($"{textBlock}.Disposed += (_, _) => {variable}.ClearBinding({property});");
             return;
         }
         if (value == "{x:Null}")
@@ -166,6 +174,43 @@ internal static class DrawingXamlInlineCompiler
         if (value.StartsWith('{')) throw new FormatException("Unsupported inline markup extension: " + value);
         var literal = name == "TextDecorations" ? Decorations(value) : DrawingXamlValueCompiler.CompileLiteral(value, kind, stringAttribute: true);
         lines.Add($"{variable}.{name} = {literal};");
+
+        // A page or template can be built before it joins its application scene.
+        // Resolve static values once, when the last required ancestor becomes available.
+        void EmitScoped(string statement, params string?[] options)
+        {
+            var keys = options.Where(option => option?.StartsWith("{StaticResource ", StringComparison.Ordinal) == true)
+                .Select(option => DrawingXamlResourceKeys.Reference(option!, element).Expression).Distinct().ToArray();
+            if (keys.Length == 0) { deferred.Add(statement); return; }
+            var bind = $"bind_{variable}_{name}";
+            var absent = string.Join(" || ", keys.Select(key => $"!{textBlock}.TryFindResource({key}, out _)"));
+            // Emit a single operation so phase instrumentation stays outside the callback.
+            deferred.Add($$"""
+                {
+                    void {{bind}}(object? sender, global::System.EventArgs args)
+                    {
+                        if ({{textBlock}}.LogicalRoot is null && {{textBlock}}.VisualRoot is null && ({{absent}}))
+                        {
+                            if (sender is null)
+                            {
+                                {{textBlock}}.AncestryChanged += {{bind}};
+                                {{textBlock}}.LogicalRootChanged += {{bind}};
+                                {{textBlock}}.VisualRootChanged += {{bind}};
+                            }
+                            return;
+                        }
+                        if (sender is not null)
+                        {
+                            {{textBlock}}.AncestryChanged -= {{bind}};
+                            {{textBlock}}.LogicalRootChanged -= {{bind}};
+                            {{textBlock}}.VisualRootChanged -= {{bind}};
+                        }
+                        {{statement}}
+                    }
+                    {{bind}}(null, global::System.EventArgs.Empty);
+                }
+                """);
+        }
     }
 
     /// <summary>"Underline", "Strikethrough", "Overline" (comma or space separated); Baseline is not supported.</summary>

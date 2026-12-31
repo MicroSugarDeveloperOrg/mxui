@@ -60,7 +60,7 @@ public MicroSugar.Mxui.Display? MicroSugar.Mxui.macOS.DisplayProvider.FromPoint(
 public MicroSugar.Mxui.HardwareKeyboardPresence MicroSugar.Mxui.macOS.KeyboardProvider.HardwareKeyboard { get; }
 public MicroSugar.Mxui.IApplicationStateSource! MicroSugar.Mxui.macOS.ApplicationLifeCycle.ApplicationStateSource { get; }
 public MicroSugar.Mxui.Point? MicroSugar.Mxui.macOS.WindowHandler.ScreenToLocal(double screenX, double screenY)
-public MicroSugar.Mxui.PointerMonitorMode? MicroSugar.Mxui.macOS.PointerMonitorProvider.Mode { get; }
+public MicroSugar.Mxui.PointerMonitorMode MicroSugar.Mxui.macOS.PointerMonitorProvider.Mode { get; }
 public MicroSugar.Mxui.PointerState? MicroSugar.Mxui.macOS.PointerMonitorProvider.Poll()
 public MicroSugar.Mxui.Size MicroSugar.Mxui.macOS.ImageMeasurer.Measure(MicroSugar.Mxui.ImageSource! source)
 public MicroSugar.Mxui.Size MicroSugar.Mxui.macOS.TextMeasurer.Measure(MicroSugar.Mxui.Rendering.TextLayoutRequest! request)
@@ -118,7 +118,7 @@ public bool MicroSugar.Mxui.macOS.ApplicationLifeCycle.TrySetMainWindow(MicroSug
 public bool MicroSugar.Mxui.macOS.DisplayProvider.IsSupported { get; }
 public bool MicroSugar.Mxui.macOS.DragDropProvider.IsDragSourceSupported { get; }
 public bool MicroSugar.Mxui.macOS.DragDropProvider.IsSupported { get; }
-public bool MicroSugar.Mxui.macOS.FileDialogPlatform.AlignTo(MicroSugar.Mxui.FileDialogMode? mode)
+public bool MicroSugar.Mxui.macOS.FileDialogPlatform.AlignTo(MicroSugar.Mxui.FileDialogMode mode)
 public bool MicroSugar.Mxui.macOS.FileDialogPlatform.ResetForReuse()
 public bool MicroSugar.Mxui.macOS.ImageMeasurer.IsSupported { get; }
 public bool MicroSugar.Mxui.macOS.KeyboardProvider.IsKeyDown(MicroSugar.Mxui.Input.Key key)
@@ -130,7 +130,7 @@ public bool MicroSugar.Mxui.macOS.MacOSClipboardPlatform.IsSupported { get; }
 public bool MicroSugar.Mxui.macOS.MacOSClipboardPlatform.IsTextSupported { get; }
 public bool MicroSugar.Mxui.macOS.MacOSClipboardPlatform.SetImage(MicroSugar.Mxui.ClipboardImage! image)
 public bool MicroSugar.Mxui.macOS.MacOSClipboardPlatform.SetText(string? text)
-public bool MicroSugar.Mxui.macOS.PointerMonitorProvider.IsPointerDown(MicroSugar.Mxui.Input.MouseButton? button)
+public bool MicroSugar.Mxui.macOS.PointerMonitorProvider.IsPointerDown(MicroSugar.Mxui.Input.MouseButton button)
 public bool MicroSugar.Mxui.macOS.PointerMonitorProvider.IsSupported { get; }
 public bool MicroSugar.Mxui.macOS.SystemThemeProvider.IsSupported { get; }
 public bool MicroSugar.Mxui.macOS.TextMeasurer.IsSupported { get; }
@@ -156,7 +156,7 @@ public event System.EventHandler? MicroSugar.Mxui.macOS.MacOSClipboardPlatform.C
 public event System.EventHandler? MicroSugar.Mxui.macOS.PanelHandler.PointerLockChanged
 public override AppKit.NSMenu! MicroSugar.Mxui.macOS.MxuiApplicationDelegate.ApplicationDockMenu(AppKit.NSApplication! sender)
 public override MicroSugar.Mxui.ExternalOpenCapabilities MicroSugar.Mxui.macOS.ExternalOpenProvider.Capabilities { get; }
-public override MicroSugar.Mxui.SystemUiPreferenceCapabilities? MicroSugar.Mxui.macOS.SystemUiPreferencesProvider.Capabilities { get; }
+public override MicroSugar.Mxui.SystemUiPreferenceCapabilities MicroSugar.Mxui.macOS.SystemUiPreferencesProvider.Capabilities { get; }
 public override bool MicroSugar.Mxui.macOS.MxuiDispatcher.IsInvokeRequired { get; }
 public sealed class MicroSugar.Mxui.macOS.DisplayProvider implements MicroSugar.Mxui.IDisplayProvider
 public sealed class MicroSugar.Mxui.macOS.DragDropProvider implements MicroSugar.Mxui.IDragDropDataFormats implements MicroSugar.Mxui.IDragDropProvider implements MicroSugar.Mxui.ISystemDragSourceProvider

@@ -4,8 +4,15 @@ using MicroSugar.Mxui.Input;
 
 namespace MicroSugar.Mxui;
 
-public partial class TextBox : ITextInputPreeditTarget, ITextInputContentOptions, Input.ITextInputMethodOptions
+public partial class TextBox : ITextInputCasing, ITextInputPreeditTarget, ITextInputContentOptions, Input.ITextInputMethodOptions
 {
+    /// <summary>Identifies the CharacterCasing bindable property.</summary>
+    public static readonly BindableProperty<TextBox, CharacterCasing> CharacterCasingProperty =
+        BindableProperty<TextBox, CharacterCasing>.Create(nameof(CharacterCasing), CharacterCasing.Normal,
+            validateValue: static (_, value) => value is >= CharacterCasing.Normal and <= CharacterCasing.Upper);
+    /// <summary>Converts new user input on commit. Existing text, assignments, preedit and passwords are preserved.</summary>
+    public CharacterCasing CharacterCasing { get => GetValue(CharacterCasingProperty); set => SetValue(CharacterCasingProperty, value); }
+
     public static readonly BindableProperty<TextBox, TextInputContentType> ContentTypeProperty = BindableProperty<TextBox, TextInputContentType>.Create(nameof(ContentType), TextInputContentType.Normal,
         validateValue: static (_, value) => value >= TextInputContentType.Normal && value <= TextInputContentType.Search);
     /// <summary>Expected content (standard TextInputOptions.ContentType): selects the soft keyboard layout and input hints.</summary>
@@ -80,7 +87,10 @@ public partial class TextBox : ITextInputPreeditTarget, ITextInputContentOptions
         if (IsDisposed || !IsFocused || IsReadOnly || Handler is null) return;
         if (Handler is IKeyboardCompositionSource { IsComposing: true }) TextCompositionKeys.CancelExternal(this);
         else if (TextCompositionKeys.TextInput(this, e)) return;
-        Handler.Invoke(SoftwareTextInputRequest.Command, new SoftwareTextInputRequest(e));
+        var input = !IsPassword && e.Action == TextInputAction.Insert && CharacterCasing != CharacterCasing.Normal
+            ? new TextInputEventArgs(TextCasing.Convert(e.Text, CharacterCasing)) : e;
+        Handler.Invoke(SoftwareTextInputRequest.Command, new SoftwareTextInputRequest(input));
+        e.Handled = input.Handled;
         if (e.Handled) { _softwarePreedit = string.Empty; _nativePreeditSnapshot = null; }
     }
     public bool PerformTextInputAction(TextInputReturnKey action)

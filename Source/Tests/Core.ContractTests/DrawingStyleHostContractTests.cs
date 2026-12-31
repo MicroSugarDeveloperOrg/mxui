@@ -148,6 +148,7 @@ public class DrawingStyleHostContractTests
     {
         private readonly NotifyingContainer _owner;
         public event EventHandler? ContentsChanged;
+        internal bool HasSubscribers => ContentsChanged is not null;
         public CustomChildren(NotifyingContainer owner) => _owner = owner;
         protected override void InsertItem(int index, IDrawingElement item)
         {
@@ -182,6 +183,50 @@ public class DrawingStyleHostContractTests
         public override IReadOnlyList<IDrawingElement> LogicalChildren
         { get { LogicalReads++; return base.LogicalChildren; } }
     }
+    [TestMethod]
+    public void DetachedCollectionsNoLongerTriggerScopeWork()
+    {
+        using var root = new DrawingPanel();
+        using var stable = new CountingPanel();
+        using var branch = new DrawingPanel();
+        using var custom = new NotifyingContainer();
+        using var visual = new DrawingButton();
+        using var logical = new DrawingButton();
+        using var other = new DrawingButton();
+        root.Children.Add(stable);
+        root.Children.Add(branch);
+        using var scope = Sheet().AttachScope(root);
+
+        root.Children.Remove(branch);
+        var reads = stable.LogicalReads;
+        branch.Children.Add(visual);
+        branch.LogicalOnlyChildren.Add(logical);
+        Assert.AreEqual(reads, stable.LogicalReads);
+        Assert.IsNull(visual.Content);
+        Assert.IsNull(logical.Content);
+
+        root.Children.Add(branch);
+        Assert.AreEqual("styled", visual.Content);
+        Assert.AreEqual("styled", logical.Content);
+        using (DrawingStyles.BeginUpdate())
+        {
+            root.Children.Remove(branch);
+            branch.Dispose();
+        }
+        Assert.IsNull(visual.Content);
+        Assert.IsNull(logical.Content);
+
+        root.Children.Add(custom);
+        Assert.IsTrue(custom.Children.HasSubscribers);
+        root.Children.Remove(custom);
+        Assert.IsFalse(custom.Children.HasSubscribers);
+        reads = stable.LogicalReads;
+        custom.Children.Add(other);
+        Assert.AreEqual(reads, stable.LogicalReads);
+        Assert.IsNull(other.Content);
+        custom.Children.Remove(other);
+    }
+
     [TestMethod]
     public void AppendingAndRemovingBranchesNeverRevisitsUnrelatedMembership()
     {

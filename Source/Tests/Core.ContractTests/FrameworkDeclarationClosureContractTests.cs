@@ -46,6 +46,7 @@ public class FrameworkDeclarationClosureContractTests
     }
 
     [TestMethod]
+    [DataRow("<c:GridLength Value='0' GridUnitType='Star'/>", "GridLength.Star(0d)")]
     [DataRow("<c:GridLength Value='2' GridUnitType='Star'/>", "GridLength.Star(2d)")]
     [DataRow("<c:GridLength GridUnitType='Star'/>", "GridLength.Star(1d)")]
     [DataRow("<c:GridLength GridUnitType='Auto'/>", "GridLength.Auto")]
@@ -67,7 +68,6 @@ public class FrameworkDeclarationClosureContractTests
     [DataRow("<c:Thickness left='4'/>")]
     [DataRow("<c:CornerRadius><c:CornerRadius.TopLeft><x:Int32>2</x:Int32></c:CornerRadius.TopLeft></c:CornerRadius>")]
     [DataRow("<c:GridLength Value='-1'/>")]
-    [DataRow("<c:GridLength Value='0' GridUnitType='Star'/>")]
     [DataRow("<c:GridLength Value='2' GridUnitType='Auto'/>")]
     [DataRow("<c:GridLength GridUnitType='1'/>")]
     [DataRow("<m:SolidColorBrush Color='#fff'><m:SolidColorBrush.Color>#000</m:SolidColorBrush.Color></m:SolidColorBrush>")]

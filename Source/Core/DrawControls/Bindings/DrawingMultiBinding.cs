@@ -36,11 +36,20 @@ public sealed class DrawingMultiBinding : BindingBase
     private readonly IMultiValueConverter? _converter;
     private readonly object? _parameter;
     private readonly DrawingBindingValueOptions _options;
-    private readonly string? _stringFormat;
+    private readonly object? _stringFormat;
     private IDisposable? _subscription;
     private DrawingElement? _target;
     private BindableProperty? _property;
     private bool _disposed;
+
+    /// <summary>由页面编译器使用。</summary>
+    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+    public DrawingMultiBinding(bool hasFallbackValue, object? fallbackValue, IBindableValueFactory formatFactory,
+        IMultiValueConverter? converter, object? converterParameter, bool hasTargetNullValue, object? targetNullValue, params DrawingMultiBindingChild[] children)
+        : this(converter, converterParameter, null, hasFallbackValue, fallbackValue, hasTargetNullValue, targetNullValue, children)
+    {
+        _stringFormat = formatFactory ?? throw new ArgumentNullException(nameof(formatFactory));
+    }
 
     public DrawingMultiBinding(IMultiValueConverter? converter, object? converterParameter, string? stringFormat,
         bool hasFallbackValue, object? fallbackValue, bool hasTargetNullValue, object? targetNullValue, params DrawingMultiBindingChild[] children)
@@ -105,9 +114,11 @@ public sealed class DrawingMultiBinding : BindingBase
                 {
                     if (_disposed) return;
                     _values[slot] = hasValue ? value : Unset;
-                    if (_observers.Count == _values.Length) Publish();
+                    if (_observers.Count >= _values.Length) Publish();
                 }));
             }
+            if (recipe._stringFormat is IBindableValueFactory factory)
+                _observers.Add(new DrawingBindingOptionValues.FormatSlot(target, factory, Publish));
             Publish();
         }
 
@@ -122,10 +133,20 @@ public sealed class DrawingMultiBinding : BindingBase
                     var culture = CultureInfo.CurrentCulture;
                     result = recipe._converter is { } converter
                         ? converter.Convert(_values.ToList(), property.PropertyType, recipe._parameter, culture)
-                        : recipe._stringFormat is { } format ? string.Format(culture, format, _values) : _values[0];
+                        : recipe._stringFormat is string format ? string.Format(culture, format, _values) : _values[0];
+                    if (recipe._converter is null && _observers[_observers.Count - 1] is DrawingBindingOptionValues.FormatSlot slot)
+                    {
+                        try { result = string.Format(culture, slot.Read(), _values); }
+                        catch (FormatException)
+                        {
+                            publish(true, Convert.ToString(result, culture));
+                            throw;
+                        }
+                    }
                 }
                 if (_disposed) return;
-                DrawingBindingValueEvaluator.Evaluate(scope, property, recipe._options, ready, result, publish);
+                DrawingBindingValueEvaluator.Evaluate(scope, property, recipe._options, ready, result, publish,
+                    alreadyConverted: recipe._converter is not null);
                 target.ClearValidationErrors(property, this);
             }
             catch (Exception error) when (!_disposed && error is FormatException or OverflowException)

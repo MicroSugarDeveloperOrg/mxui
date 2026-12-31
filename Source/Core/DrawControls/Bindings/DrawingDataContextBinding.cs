@@ -98,7 +98,23 @@ public sealed class DrawingBindingValueOptions
     public DrawingBindingValueConverter? Converter { get; }
     public bool HasConverterParameter { get; }
     public object? ConverterParameter { get; }
-    public string? StringFormat { get; }
+    internal object? FormatValue { get; set; }
+    public string? StringFormat => FormatValue as string;
+
+    /// <summary>由页面编译器使用。</summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public DrawingBindingValueOptions(IBindableValueFactory formatFactory, bool hasFallbackValue, object? fallbackValue,
+        bool hasTargetNullValue, object? targetNullValue, DrawingBindingValueConverter? converter = null,
+        bool hasConverterParameter = false, object? converterParameter = null,
+        BindingMode mode = BindingMode.OneWay, UpdateSourceTrigger updateSourceTrigger = UpdateSourceTrigger.Default)
+        : this(hasFallbackValue, fallbackValue, hasTargetNullValue, targetNullValue, converter,
+            hasConverterParameter, converterParameter, null, mode, updateSourceTrigger)
+    {
+        if (mode is BindingMode.TwoWay or BindingMode.OneWayToSource)
+            throw new ArgumentException("Cannot write a formatted value back to the source.", nameof(mode));
+        FormatValue = formatFactory ?? throw new ArgumentNullException(nameof(formatFactory));
+    }
+
     public BindingMode Mode { get; }
     /// <summary>When a source-writing binding writes back (standard UpdateSourceTrigger).</summary>
     public UpdateSourceTrigger UpdateSourceTrigger { get; }
@@ -118,7 +134,7 @@ public sealed class DrawingBindingValueOptions
         ConverterParameter = converterParameter;
         if (stringFormat is not null)
             _ = string.Format(CultureInfo.InvariantCulture, stringFormat, "value");
-        StringFormat = stringFormat;
+        FormatValue = stringFormat;
         if (mode is not (BindingMode.OneWay or BindingMode.OneTime or BindingMode.TwoWay or BindingMode.OneWayToSource))
             throw new ArgumentOutOfRangeException(nameof(mode));
         if (mode is BindingMode.TwoWay or BindingMode.OneWayToSource &&
@@ -255,11 +271,13 @@ internal static class DrawingBindingValueEvaluator
 
     internal static void Evaluate(DrawingElement target, BindableProperty property,
         DrawingBindingValueOptions? options, bool hasSource, object? value,
-        Action<bool, object?> publish)
+        Action<bool, object?> publish, bool alreadyConverted = false)
     {
-        void Checked(object? candidate)
+        void Checked(object? candidate, bool convertText = false)
         {
             if (Accepts(property, candidate)) { publish(true, candidate); return; }
+            if (convertText && candidate is string text && TryConvertText(text, property.PropertyType, out var converted))
+            { publish(true, converted); return; }
             if (hasSource && options?.HasFallbackValue == true &&
                 TryResolveOption(target, property, options.FallbackValue, out var fallback) && Accepts(property, fallback))
                 publish(true, fallback);
@@ -299,13 +317,43 @@ internal static class DrawingBindingValueEvaluator
 
         void PublishValue(object? result)
         {
-            if (options?.StringFormat is { } format)
+            if (options?.FormatValue is { } format)
             {
                 if (property.PropertyType != typeof(string) && property.PropertyType != typeof(object))
                     throw new InvalidOperationException("Binding StringFormat requires a String target property.");
-                result = string.Format(CultureInfo.InvariantCulture, format, result);
+                if (format is string literal) result = string.Format(CultureInfo.InvariantCulture, literal, result);
+                else
+                {
+                    try { result = string.Format(CultureInfo.InvariantCulture, ((DrawingBindingOptionValues.FormatSlot)format).Read(), result); }
+                    catch (FormatException)
+                    {
+                        publish(true, Convert.ToString(result, CultureInfo.InvariantCulture));
+                        throw;
+                    }
+                }
             }
-            Checked(result);
+            Checked(result, !alreadyConverted && options?.Converter is null);
+        }
+    }
+
+    // Keep conversion off the normal, already assignable binding path.
+    private static bool TryConvertText(string text, Type destination, out object? result)
+    {
+        var type = Nullable.GetUnderlyingType(destination) ?? destination;
+        result = null;
+        try
+        {
+            if (type.IsEnum)
+                result = Enum.Parse(type, text, ignoreCase: true);
+            else if (Type.GetTypeCode(type) is TypeCode.Boolean or TypeCode.Byte or TypeCode.SByte or
+                TypeCode.Int16 or TypeCode.UInt16 or TypeCode.Int32 or TypeCode.UInt32 or
+                TypeCode.Int64 or TypeCode.UInt64 or TypeCode.Single or TypeCode.Double or TypeCode.Decimal)
+                result = Convert.ChangeType(text, type, CultureInfo.InvariantCulture);
+            return result is not null;
+        }
+        catch (Exception error) when (error is FormatException or OverflowException or ArgumentException)
+        {
+            return false;
         }
     }
 
@@ -379,7 +427,7 @@ public sealed class DrawingDataContextBinding : BindingBase
         if (target is not DrawingElement)
             throw new ArgumentException("A drawing data binding requires a DrawingElement target.", nameof(target));
         targetProperty.ValidateOwner(target);
-        if (_options?.StringFormat is not null && targetProperty.PropertyType != typeof(string) && targetProperty.PropertyType != typeof(object))
+        if (_options?.FormatValue is not null && targetProperty.PropertyType != typeof(string) && targetProperty.PropertyType != typeof(object))
             throw new ArgumentException("Binding StringFormat requires a String target property.", nameof(targetProperty));
         if (Mode is BindingMode.TwoWay or BindingMode.OneWayToSource && _segments[^1].Write is null)
             throw new ArgumentException("Source-writing binding requires a writable final path segment.", nameof(targetProperty));

@@ -8,7 +8,7 @@ namespace MicroSugar.Mxui.Rendering.Hosting;
 public enum RenderRecoveryFaultPoint { Frame, ResourceReset, PresentationReset }
 
 /// <summary>One UI-thread recovery attempt for all mounted drawing surfaces of a window.
-/// Only a lost graphics device is retried automatically, a bounded number of times. Other failures wait for
+/// Only a lost graphics device is retried automatically, a bounded number of times. Scene content faults can clear on new damage. Other failures wait for
 /// <see cref="Retry"/>. No scene replacement, device borrowing or rendering-mode fallback.</summary>
 public sealed class WindowRenderRecovery
 {
@@ -17,7 +17,7 @@ public sealed class WindowRenderRecovery
     private readonly int _thread = Environment.CurrentManagedThreadId;
     private readonly HashSet<DrawingContentView> _views = new();
     private readonly Command _retry;
-    private bool _closed, _preparing, _deviceRetryPending;
+    private bool _closed, _preparing, _deviceRetryPending, _contentFault;
     private const int MaximumDeviceRetries = 3;
     private static readonly TimeSpan DeviceRetryDelay = TimeSpan.FromMilliseconds(250), StableTime = TimeSpan.FromSeconds(30);
     private int _deviceRetries;
@@ -72,10 +72,11 @@ public sealed class WindowRenderRecovery
         }
         catch (ObjectDisposedException) { }
     }
-    private void Set(RenderRecoveryPhase phase, RenderRecoveryStage stage = RenderRecoveryStage.None, Exception? error = null, int? attempt = null)
+    private void Set(RenderRecoveryPhase phase, RenderRecoveryStage stage = RenderRecoveryStage.None, Exception? error = null, int? attempt = null, bool contentFault = false)
     {
         if (_closed && phase != RenderRecoveryPhase.Closed) return;
         if (phase != RenderRecoveryPhase.WaitingForFrame) StopDeadline();
+        _contentFault = contentFault;
         Status = new(phase, stage, _views.Select(v => v.RecoveryController?.RecoveryStatus.Generation ?? 0).DefaultIfEmpty().Max(), attempt ?? Status.Attempt, error);
         _retry.RaiseCanExecuteChanged(); Changed?.Invoke(this, EventArgs.Empty);
     }
@@ -84,9 +85,18 @@ public sealed class WindowRenderRecovery
     private void Refresh()
     {
         if (_closed || _preparing) return;
-        var failure = _views.Select(v => v.RecoveryController?.RecoveryStatus).FirstOrDefault(s => s?.Phase == RenderRecoveryPhase.Faulted);
-        if (failure is not null) { Set(RenderRecoveryPhase.Faulted, failure.Stage, failure.Error); return; }
-        if (Status.Phase is RenderRecoveryPhase.WaitingForFrame or RenderRecoveryPhase.Recovering)
+        var failure = _views.Select(v => v.RecoveryController)
+            .FirstOrDefault(c => c?.RecoveryStatus.Phase == RenderRecoveryPhase.Faulted);
+        if (failure is not null)
+        {
+            // A simultaneous device or window recovery failure still requires explicit recovery.
+            var contentOnly = (Status.Phase == RenderRecoveryPhase.Ready || _contentFault) &&
+                _views.All(v => v.RecoveryController is not { RecoveryStatus.Phase: RenderRecoveryPhase.Faulted, ContentFault: false });
+            Set(RenderRecoveryPhase.Faulted, failure.RecoveryStatus.Stage, failure.RecoveryStatus.Error, contentFault: contentOnly);
+            return;
+        }
+        if (Status.Phase is RenderRecoveryPhase.WaitingForFrame or RenderRecoveryPhase.Recovering ||
+            (_contentFault && !_deviceRetryPending))
         {
             var controllers = _views.Select(v => v.RecoveryController).Where(c => c is not null).Cast<RenderSurfaceController>().ToArray();
             if (controllers.Length == 0 || controllers.Any(c => c.IsRecoveryVisible) &&

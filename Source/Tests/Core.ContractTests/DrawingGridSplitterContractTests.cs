@@ -70,4 +70,21 @@ public class DrawingGridSplitterContractTests
         splitter.OnKeyDown(new KeyEventArgs(Key.Down, ModifierKeys.None)); grid.UpdateLayout();
         Assert.AreEqual(110d, grid.GetArrangedTracks(Orientation.Vertical)[0].Height, 0.5);
     }
+
+    [TestMethod]
+    public void ZeroStarCanExpandAndCollapse()
+    {
+        var (grid, splitter) = Columns(GridLength.Star(0), GridLength.Star(1));
+        using (grid)
+        {
+            Assert.AreEqual(0d, Width(grid, 0));
+            splitter.OnKeyDown(new KeyEventArgs(Key.Right, ModifierKeys.None));
+            grid.UpdateLayout();
+            Assert.AreEqual(10d, Width(grid, 0), 0.01);
+            splitter.OnKeyDown(new KeyEventArgs(Key.Left, ModifierKeys.None));
+            grid.UpdateLayout();
+            Assert.AreEqual(GridLength.Star(0), grid.ColumnDefinitions[0].Width);
+            Assert.AreEqual(0d, Width(grid, 0));
+        }
+    }
 }

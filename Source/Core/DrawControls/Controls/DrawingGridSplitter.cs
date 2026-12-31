@@ -176,7 +176,7 @@ public partial class DrawingGridSplitter : DrawingThumb, IDrawingSemanticRangeEl
         var second = total - first;
         void Set(int i, double size)
         {
-            var length = Length(i).IsStar ? GridLength.Star(Math.Max(size, 0.0001)) : GridLength.Pixels(size);
+            var length = Length(i).IsStar ? GridLength.Star(Math.Max(size, 0)) : GridLength.Pixels(size);
             if (drag.Columns) grid.ColumnDefinitions[i].Width = length; else grid.RowDefinitions[i].Height = length;
         }
         Set(drag.First, first); Set(drag.Second, second);

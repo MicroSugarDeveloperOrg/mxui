@@ -85,7 +85,12 @@ public partial class TextBoxHandler
                     TextBoxEditOperation.Undo => "text.undo",
                     _ => "text.redo"
                 };
-                if (!target.ActivateAction(action, null)) return;
+                var filter = (handler as TextBoxHandler)?._casing;
+                var previous = filter?.Replaying ?? false;
+                if (filter != null && request.Operation is TextBoxEditOperation.Undo or TextBoxEditOperation.Redo)
+                    filter.Replaying = true;
+                try { if (!target.ActivateAction(action, null)) return; }
+                finally { if (filter != null) filter.Replaying = previous; }
                 request.Result = true;
                 break;
 

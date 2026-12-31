@@ -47,6 +47,7 @@ internal sealed class DrawingSourcePropertyObserver
     private readonly Registrations _wildcards = new();
     private long _sequence;
     private int _nextPrune = 64;
+    private readonly int _ownerThreadId = Environment.CurrentManagedThreadId;
 
     private DrawingSourcePropertyObserver(INotifyPropertyChanged source) => _source = source;
 
@@ -63,7 +64,7 @@ internal sealed class DrawingSourcePropertyObserver
             foreach (var entry in _all.Snapshot()) entry.Prune();
             _nextPrune = (int)Math.Min(int.MaxValue, Math.Max(64L, _all.Count * 2L));
         }
-        var registration = new Registration(this, string.IsNullOrEmpty(property) ? null : property, changed, changedWithArgs, ++_sequence);
+        var registration = new Registration(this, string.IsNullOrEmpty(property) ? null : property, changed, changedWithArgs, System.Threading.Interlocked.Increment(ref _sequence));
         var item = registration.Entry;
         var first = _all.Count == 0;
         _all.Add(item);
@@ -92,11 +93,27 @@ internal sealed class DrawingSourcePropertyObserver
 
     private void Changed(object? sender, PropertyChangedEventArgs args)
     {
+        if (Environment.CurrentManagedThreadId != _ownerThreadId &&
+            MxuiApplication.SharedApplication?.Dispatcher is { IsInvokeRequired: true } dispatcher)
+            Post(dispatcher, args);
+        else Notify(args, long.MaxValue);
+    }
+
+    private void Post(IMxuiDispatcher dispatcher, PropertyChangedEventArgs args)
+    {
+        // Only the UI thread may inspect the registration lists. Exclude new
+        // subscribers that arrive while this notification is queued.
+        var last = System.Threading.Volatile.Read(ref _sequence);
+        dispatcher.Invoke(() => Notify(args, last));
+    }
+
+    private void Notify(PropertyChangedEventArgs args, long last)
+    {
         // Immutable arrays preserve notification order and the invocation snapshot
         // when a callback attaches, removes or reparents another binding.
         if (string.IsNullOrEmpty(args.PropertyName))
         {
-            foreach (var registration in _all.Snapshot()) registration.Invoke(args);
+            foreach (var registration in _all.Snapshot()) registration.Invoke(args, last);
             return;
         }
         var named = _named.TryGetValue(args.PropertyName, out var registrations)
@@ -107,8 +124,8 @@ internal sealed class DrawingSourcePropertyObserver
         {
             if (wildcardIndex == wildcards.Length || namedIndex < named.Length &&
                 named[namedIndex].Sequence < wildcards[wildcardIndex].Sequence)
-                named[namedIndex++].Invoke(args);
-            else wildcards[wildcardIndex++].Invoke(args);
+                named[namedIndex++].Invoke(args, last);
+            else wildcards[wildcardIndex++].Invoke(args, last);
         }
     }
 
@@ -121,8 +138,11 @@ internal sealed class DrawingSourcePropertyObserver
         private bool _removed;
         internal string? Property => property;
         internal long Sequence => sequence;
-        internal void Invoke(PropertyChangedEventArgs args)
-        { if (_registration.TryGetTarget(out var target)) target.Invoke(args); else Remove(); }
+        internal void Invoke(PropertyChangedEventArgs args, long last)
+        {
+            if (_removed || Sequence > last) return;
+            if (_registration.TryGetTarget(out var target)) target.Invoke(args); else Remove();
+        }
         internal void Prune() { if (!_registration.TryGetTarget(out _)) Remove(); }
         internal void Remove() { if (_removed) return; _removed = true; owner.Remove(this); }
     }

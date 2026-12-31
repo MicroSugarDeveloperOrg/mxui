@@ -36,10 +36,12 @@ public sealed partial class DrawingScene : IContextMenuSource, ITextTouchSelecti
     private static bool HasContextMenu(IDrawingElement element) =>
         element is IDrawingContextMenuHost { ContextMenu: not null } or DrawingControl { ContextFlyout: not null };
 
-    private static IDrawingElement? ContextOwner(IDrawingElement? hit)
+    private static IDrawingElement? ContextOwner(IDrawingElement? hit, bool templates, out IDrawingDataTemplate? template)
     {
+        template = null;
         for (var element = hit; element is not null; element = element.VisualParent)
-            if (HasContextMenu(element)) return element;
+            if (HasContextMenu(element) || templates && element is DrawingControl control &&
+                (template = control.ResolveMenuTemplate()) is not null) return element;
         return null;
     }
     /// <summary>Context request at a scene-local position, also usable by a platform long-press gesture.</summary>
@@ -47,32 +49,42 @@ public sealed partial class DrawingScene : IContextMenuSource, ITextTouchSelecti
     {
         if (IsDisposed || !IsInputEnabled || !IsVisible || !DrawingRangeBase.Finite(point.X) || !DrawingRangeBase.Finite(point.Y)) return false;
         var hit = HitTest(point); if (hit is null) return false;
-        return RequestContextMenu(hit, point);
+        return RequestContextMenu(hit, point, templates: !_captures.Values.Any(capture => !capture.IsMouse));
     }
-    private bool RequestContextMenu(IDrawingElement hit, Point? position)
+    private bool RequestContextMenu(IDrawingElement hit, Point? position, bool templates = true)
     {
-        var owner = ContextOwner(hit);
         var args = new DrawingContextRequestedEventArgs(position);
         DrawingTree.RaiseEvent(hit, ContextRequestedEvent, args);
         if (args.Handled) { CancelContextPress(); CancelAllCaptures(); return true; }
+        var owner = ContextOwner(hit, templates, out var template);
         if (owner is DrawingControl { ContextMenu: null, ContextFlyout: { } flyout } flyoutOwner && Usable(flyoutOwner))
         {
             CancelContextPress(); CancelAllCaptures(); HideToolTip(); CancelInputSessions(); ClosePopups();
             return !flyoutOwner.IsDisposed && Usable(flyoutOwner) && flyout.ShowAt(flyoutOwner);
         }
-        if (owner is not IDrawingContextMenuHost { ContextMenu: { } menu } || !Usable(owner)) return false;
+        if (owner is not IDrawingContextMenuHost host || !Usable(owner)) return false;
+        var menu = host.ContextMenu ?? (template is not null && owner is DrawingControl control
+            ? control.GetTemplateMenu(template) : null);
+        if (menu is null) return false;
         CancelContextPress(); CancelAllCaptures(); HideToolTip();
-        CancelInputSessions();
-        ClosePopups();
+        // The editor owns this popup. Its edit session and enclosing popups outlive it.
+        if (owner is not (DrawingTextBox or DrawingTextBlock))
+        {
+            CancelInputSessions();
+            ClosePopups();
+        }
         if (IsDisposed || owner.IsDisposed || menu.IsDisposed || !Usable(owner)) return false;
         var local = position is { } point ? Local(new PointerEventArgs(PointerPhase.Pressed, PointerDeviceType.Unknown) { X = point.X, Y = point.Y }, owner) : null;
-        return menu.Open(owner, local?.X is double x && local.Y is double y ? new Point(x, y) : null);
+        Point? location = local?.X is double x && local.Y is double y ? new Point(x, y) : null;
+        if (owner is DrawingTextBox editor) editor.PrepareContextMenu(location);
+        else if (owner is DrawingTextBlock { IsSelectable: true } block) block.Focus();
+        return !owner.IsDisposed && !menu.IsDisposed && Usable(owner) && menu.Open(owner, location);
     }
     private void TrackContextPress(IDrawingElement target, PointerEventArgs args)
     {
         CancelContextPress();
         if (target is ITextTouchSelectionSource { IsTouchSelectionDragging: true }) return;
-        if (args.Device is not (PointerDeviceType.Touch or PointerDeviceType.Pen) || (ContextOwner(target) is null && TouchTextOwner(target) is null) ||
+        if (args.Device is not (PointerDeviceType.Touch or PointerDeviceType.Pen) || (ContextOwner(target, false, out _) is null && TouchTextOwner(target) is null) ||
             args.X is not double x || args.Y is not double y || _captures.Count != 1) return;
         _contextPressTarget = target; _contextPressPosition = new Point(x, y);
         _contextPressId = args.PointerId ?? 0; _contextPressStarted = MxuiApplication.Timestamp(); RequestContinuationFrame();
@@ -92,7 +104,7 @@ public sealed partial class DrawingScene : IContextMenuSource, ITextTouchSelecti
         var elapsed = (MxuiApplication.Timestamp() - _contextPressStarted) / (double)System.Diagnostics.Stopwatch.Frequency;
         if (elapsed < .6) { RequestContinuationFrame(); return; }
         var point = _contextPressPosition; CancelContextPress();
-        if (!RequestContextMenu(target, point)) TryBeginTouchSelection(point);
+        if (!RequestContextMenu(target, point, templates: false)) TryBeginTouchSelection(point);
     }
     private bool HandleContextMenuKey(KeyEventArgs args)
     {

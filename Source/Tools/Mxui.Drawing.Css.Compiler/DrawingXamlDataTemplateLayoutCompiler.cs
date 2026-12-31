@@ -58,6 +58,7 @@ internal static class DrawingXamlDataTemplateLayoutCompiler
                 binding.FallbackValue is not null || binding.TargetNullValue is not null || binding.Negate ||
                 !target.Properties.Contains(binding.Path) || !properties.TryGetValue(binding.Path, out var declared)) return null;
             var source = declared.ForOwner(target.TypeName);
+            if (binding.StringFormat?.StartsWith("{global::", StringComparison.Ordinal) == true) return null;
             if (binding.StringFormat is null && !DrawingCssCompiler.EquivalentKind(property.ValueKind, source.ValueKind) ||
                 binding.StringFormat is not null && property.ValueKind != DrawingCssValueKind.String) return null;
             var read = "value.GetValue(" + source.FieldName + ")";

@@ -59,6 +59,7 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<UITextF
         [nameof(ITextBox.Placeholder)] = MapPlaceholder,
         [nameof(ITextBox.IsReadOnly)] = MapIsReadOnly,
         [nameof(ITextBox.IsPassword)] = MapIsPassword,
+        [nameof(Input.ITextInputCasing.CharacterCasing)] = MapCasing,
         [nameof(ITextBox.MaxLength)] = MapMaxLength,
         [nameof(ITextBox.TextAlignment)] = MapTextAlignment,
         [nameof(ITextBox.TextStyle)] = MapTextStyle,
@@ -107,6 +108,7 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<UITextF
 
     protected override void DisconnectHandler(ITextBox virtualView, PlatformView<UITextField> platformView)
     {
+        _replacement = default;
         virtualView.LostFocus -= SoftKeyboardFocusLost; ResetSoftKeyboardPolicy();
         DisconnectKeyboardReturn(platformView.View);
         if (platformView.View is PreeditTextField bridge) bridge.Target = null;
@@ -130,9 +132,26 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<UITextF
         if (VirtualView is not ITextBox textBoxView) return;
         if (textBoxView.IsReadOnly)
         { if (field.Text != textBoxView.Text) field.Text = textBoxView.Text ?? string.Empty; return; }
-        if (field.Text == textBoxView.Text && textBoxView is not Input.ITextInputPreeditTarget { HasOwnedPreedit: true }) return;
+        var text = field.Text ?? string.Empty;
+        if (_casing != CharacterCasing.Normal && !textBoxView.IsPassword)
+        {
+            if (field.MarkedTextRange is { } marked)
+            {
+                int start = (int)field.GetOffsetFromPosition(field.BeginningOfDocument, marked.Start);
+                int length = (int)field.GetOffsetFromPosition(marked.Start, marked.End);
+                text = ProjectMarkedText(text, start, length);
+            }
+            else if (ConvertedEdit(field, textBoxView, text) is { } edit)
+            {
+                var selection = ReadSelection(field);
+                field.Text = text = text.Remove(edit.Start, edit.Value.Length).Insert(edit.Start, edit.Value);
+                if (selection is { } range)
+                    Select(field, new TextBoxEditRequest(TextBoxEditOperation.Select, range.Start, range.Length));
+            }
+        }
+        if (text == textBoxView.Text && textBoxView is not Input.ITextInputPreeditTarget { HasOwnedPreedit: true }) return;
 
-        textBoxView.OnTextChanged(new TextChangedEventArgs(field.Text ?? string.Empty, sender, e));
+        textBoxView.OnTextChanged(new TextChangedEventArgs(text, sender, e));
     }
 
     /// <summary>

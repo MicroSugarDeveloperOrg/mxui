@@ -49,6 +49,42 @@ public class DrawingDataContextBindingContractTests
 
     // as in WPF, StringFormat formats source values only; FallbackValue and TargetNullValue are shown as given
     // ({Binding T, StringFormat='{0:0.0} °C', TargetNullValue=N/A} shows "N/A", not "N/A °C").
+    private sealed class FlagsPanel : DrawingPanel
+    {
+        internal static readonly BindableProperty<FlagsPanel, FileAccess?> AccessProperty =
+            BindableProperty<FlagsPanel, FileAccess?>.Create("Access", null);
+    }
+
+    [TestMethod]
+    public void BoxedTextSupportsNullableFlagsAndBoolean()
+    {
+        using var panel = new FlagsPanel { DataContext = new object() };
+        panel.SetDataContextBinding(FlagsPanel.AccessProperty,
+            new DrawingBindingPathSegment(typeof(object), static _ => "read, WRITE", "Access"));
+        Assert.AreEqual(FileAccess.ReadWrite, panel.GetValue(FlagsPanel.AccessProperty));
+        panel.SetDataContextBinding(DrawingElement.IsVisibleProperty,
+            new DrawingBindingPathSegment(typeof(object), static _ => "false", "Visible"));
+        Assert.IsFalse(panel.IsVisible);
+    }
+
+    [TestMethod]
+    public void BoxedStringConvertsOnlyWithoutAnExplicitConverter()
+    {
+        using var button = new DrawingButton { DataContext = new object() };
+        var value = new DrawingBindingPathSegment(typeof(object), static _ => "riGHT", "Value");
+        button.SetDataContextBinding(DrawingElement.HorizontalAlignmentProperty, value);
+        Assert.AreEqual(HorizontalAlignment.Right, button.HorizontalAlignment);
+        button.SetDataContextBinding(DrawingElement.WidthProperty,
+            new DrawingBindingPathSegment(typeof(object), static _ => "12.5", "Width"));
+        Assert.AreEqual(12.5, button.Width);
+        button.SetDataContextBinding(DrawingElement.WidthProperty,
+            new DrawingBindingValueOptions(true, 5d, false, null), value);
+        Assert.AreEqual(5d, button.Width);
+        button.SetDataContextBinding(DrawingElement.WidthProperty,
+            new DrawingBindingValueOptions(true, 7d, false, null, new DrawingBindingValueConverter(_ => "24")), value);
+        Assert.AreEqual(7d, button.Width);
+    }
+
     [TestMethod]
     public void StringFormatFormatsSourceValuesButNotFallbackOrTargetNullValues()
     {

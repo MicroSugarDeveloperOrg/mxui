@@ -105,8 +105,10 @@ public sealed partial class MxuiTypeDiscovery
             for (var i = 0; i < clauses.Count; i++)
             {
                 var equals = clauses[i].IndexOf('=');
-                if (equals < 0 || clauses[i][..equals].Trim() is not ("FallbackValue" or "TargetNullValue")) continue;
+                if (equals < 0 || clauses[i][..equals].Trim() is not ("FallbackValue" or "TargetNullValue" or "StringFormat")) continue;
                 var argument = clauses[i][(equals + 1)..].TrimStart();
+                if (clauses[i][..equals].Trim() == "StringFormat" &&
+                    (!argument.StartsWith("{", StringComparison.Ordinal) || argument.Length < 2 || char.IsDigit(argument[1]))) continue;
                 var normalized = Normalize(argument, element, depth + 1);
                 if (normalized == argument) continue;
                 changed = true;

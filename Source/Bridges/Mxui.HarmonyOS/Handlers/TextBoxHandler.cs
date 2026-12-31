@@ -16,6 +16,9 @@ public class TextBoxHandler : ViewHandler<ITextBox, PlatformView<OhosArkUINode>>
     void IFocusSetter.SetFocusable(bool focusable) => PlatformView.View?.SetFocusable(focusable);
     void IClipBoundsSetter.SetClipToBounds(bool clip) => PlatformView.View?.SetClipToBounds(clip);
 
+    private CharacterCasing _casing;
+    private (int Start, int Length) _replacement;
+    private string? _beforeComposition;
     private string? _lastReportedText;
     private (bool Password, TextInputContentType Type, TextInputReturnKey Key, bool Keyboard)? _options;
     private bool _isComposing;
@@ -84,6 +87,11 @@ public class TextBoxHandler : ViewHandler<ITextBox, PlatformView<OhosArkUINode>>
     public static IPropertyMapper<ITextBox, ITextBoxHandler> TextBoxMapper =
         new PropertyMapper<ITextBox, ITextBoxHandler>(ViewHandler.ViewMapper)
         {
+            [nameof(ITextInputCasing.CharacterCasing)] = static (handler, view) =>
+            {
+                if (handler is TextBoxHandler owner)
+                    owner._casing = (view as ITextInputCasing)?.CharacterCasing ?? CharacterCasing.Normal;
+            },
             [nameof(ITextBox.Text)] = MapText,
             [nameof(ITextBox.Placeholder)] = MapPlaceholder,
             [nameof(ITextBox.IsReadOnly)] = MapInputOptions,
@@ -142,10 +150,20 @@ public class TextBoxHandler : ViewHandler<ITextBox, PlatformView<OhosArkUINode>>
         _isComposing = false;
         _requestedSoftKeyboardVisible = null;
         _lastReportedText = null;
+        _beforeComposition = null;
+        _replacement = default;
         _options = null;
     }
 
-    private void OnSelectionChanged() => VirtualView.OnSelectionChanged();
+    private void OnSelectionChanged()
+    {
+        if (!_isComposing && ConnectedNode is { NativeBackend: { } backend } node)
+        {
+            var range = backend.GetSelection(node.NativeHandle, node.Text?.Length ?? 0);
+            _replacement = (Math.Min(range.Start, range.End), Math.Abs(range.End - range.Start));
+        }
+        VirtualView.OnSelectionChanged();
+    }
     private void OnSubmitted()
     {
         if (!_isComposing && VirtualView is ITextInputActionTarget target)
@@ -174,7 +192,7 @@ public class TextBoxHandler : ViewHandler<ITextBox, PlatformView<OhosArkUINode>>
     {
         if (ConnectedNode is not { } node || ((ViewHandler)this).VirtualView is not ITextBox view) return;
         newText ??= string.Empty;
-        if (string.Equals(_lastReportedText, newText, StringComparison.Ordinal)) return;
+        if (_beforeComposition is null && string.Equals(_lastReportedText, newText, StringComparison.Ordinal)) return;
 
         // Native edits already changed the editor. Echoing SetText here would
         // move its caret and cancel the input method's selection.
@@ -185,7 +203,26 @@ public class TextBoxHandler : ViewHandler<ITextBox, PlatformView<OhosArkUINode>>
             node.SetText(view.Text);
             return;
         }
+        var previous = _beforeComposition ?? _lastReportedText ?? string.Empty;
+        var original = newText;
+        var selected = _replacement;
+        if (_isComposing) _beforeComposition ??= previous;
+        else { _beforeComposition = null; _replacement = default; }
+        if (!view.IsPassword && _casing != CharacterCasing.Normal)
+        {
+            var backend = node.NativeBackend;
+            var selection = backend?.GetSelection(node.NativeHandle, newText.Length);
+            if (TextCasing.ConvertedEdit(previous, newText, selected, selection?.Start ?? newText.Length, _casing) is { } edit)
+                newText = newText.Remove(edit.Start, edit.Value.Length).Insert(edit.Start, edit.Value);
+            if (!_isComposing && original != newText)
+            {
+                _lastReportedText = newText;
+                node.SetText(newText);
+                if (selection is { } range) backend!.SetSelection(node.NativeHandle, range.Start, range.End);
+            }
+        }
         _lastReportedText = newText;
+        if (view.Text == newText) return;
         view.OnTextChanged(new TextChangedEventArgs(newText));
     }
 
@@ -202,7 +239,12 @@ public class TextBoxHandler : ViewHandler<ITextBox, PlatformView<OhosArkUINode>>
     private static void MapText(ITextBoxHandler handler, ITextBox virtualView)
     {
         if (handler is TextBoxHandler tb)
+        {
+            if (tb._isComposing && tb._lastReportedText == virtualView.Text) return;
+            tb._beforeComposition = null;
+            tb._replacement = default;
             tb._lastReportedText = virtualView.Text ?? string.Empty;
+        }
         handler.PlatformView?.View?.SetText(virtualView.Text);
     }
 

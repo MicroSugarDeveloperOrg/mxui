@@ -10,6 +10,8 @@ internal sealed class ViewListeners
 
     internal int On(JSObject view, string type, Action callback) =>
         Add(DomApiInterop.On(view, type, ViewCallbacks.Weak(callback)));
+    internal int OnTextEdit(JSObject editor, Func<string, string, int, string> convert, Action<string> commit) =>
+        Add(DomApiInterop.OnTextEdit(editor, convert, commit));
     internal int OnPointerEvent(JSObject view, string type, Action callback) =>
         Add(DomApiInterop.OnPointerEvent(view, type, ViewCallbacks.Weak(callback)));
     internal int OnGestureEvent(JSObject view, string type, Action callback) =>

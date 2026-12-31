@@ -4,8 +4,15 @@ using MicroSugar.Mxui.Input;
 
 namespace MicroSugar.Mxui.DrawControls;
 
-public partial class DrawingTextBox : ITextInputKeyboardOptions, ITextInputActionTarget, ITextInputReturnCommandSource, ITextInputContentOptions
+public partial class DrawingTextBox : ITextInputCasing, ITextInputKeyboardOptions, ITextInputActionTarget, ITextInputReturnCommandSource, ITextInputContentOptions
 {
+    /// <summary>Identifies the CharacterCasing bindable property.</summary>
+    public static readonly BindableProperty<DrawingTextBox, CharacterCasing> CharacterCasingProperty =
+        BindableProperty<DrawingTextBox, CharacterCasing>.Create(nameof(CharacterCasing), CharacterCasing.Normal,
+            validateValue: static (_, value) => value is >= CharacterCasing.Normal and <= CharacterCasing.Upper);
+    /// <summary>Converts new user input on commit. Existing text, assignments, preedit and passwords are preserved.</summary>
+    public CharacterCasing CharacterCasing { get => GetValue(CharacterCasingProperty); set => SetValue(CharacterCasingProperty, value); }
+
     public static readonly BindableProperty<DrawingTextBox, TextInputContentType> ContentTypeProperty = BindableProperty<DrawingTextBox, TextInputContentType>.Create(nameof(ContentType), TextInputContentType.Normal,
         validateValue: static (_, value) => value >= TextInputContentType.Normal && value <= TextInputContentType.Search, options: BindablePropertyOptions.AffectsRender);
     /// <summary>Expected content (standard TextInputOptions.ContentType): selects the soft keyboard layout and input hints.</summary>

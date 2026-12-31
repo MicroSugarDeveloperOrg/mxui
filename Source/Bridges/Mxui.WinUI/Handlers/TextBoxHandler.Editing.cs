@@ -7,7 +7,10 @@ namespace MicroSugar.Mxui.WinUI;
 // programmatic editing of the native text box (TextBoxEditRequest) on the WinUI TextBox.
 public partial class TextBoxHandler
 {
-    private void TextBox_SelectionChanged(object sender, RoutedEventArgs e) => VirtualView?.OnSelectionChanged();
+    private void TextBox_SelectionChanged(object sender, RoutedEventArgs e)
+    {
+        if (!_replacingCommit) VirtualView?.OnSelectionChanged();
+    }
 
     static void MapTextBoxEdit(ITextBoxHander h, ITextBox v, object? args)
     {

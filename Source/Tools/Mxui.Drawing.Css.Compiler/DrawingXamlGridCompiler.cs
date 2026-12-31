@@ -38,8 +38,8 @@ internal static class DrawingXamlGridCompiler
         var number = star ? value[..^1].Trim() : value;
         if (star && number.Length == 0) number = "1";
         if (!double.TryParse(number, NumberStyles.Float, CultureInfo.InvariantCulture, out var size) ||
-            !double.IsFinite(size) || size < 0 || star && size <= 0)
-            throw new FormatException($"Invalid GridLength '{raw}': expected Auto, non-negative pixels, or a positive Star weight.");
+            !double.IsFinite(size) || size < 0)
+            throw new FormatException($"Invalid GridLength '{raw}': expected Auto, non-negative pixels, or a non-negative Star weight.");
         return $"global::MicroSugar.Mxui.GridLength.{(star ? "Star" : "Pixels")}({size.ToString("R", CultureInfo.InvariantCulture)}d)";
     }
 

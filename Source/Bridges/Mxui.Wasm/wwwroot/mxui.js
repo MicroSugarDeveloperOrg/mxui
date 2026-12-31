@@ -747,6 +747,7 @@ export function off(handle) {
     const rec = _listeners.get(handle);
     if (!rec) return;
     // 必须与 add 时的 capture 值一致，否则 removeEventListener 匹配不上、监听器会留下。
+    if (rec.controller) { rec.controller.abort(); delete rec.el.mxuiCasingPreview; }
     rec.el.removeEventListener(rec.type, rec.handler, !!rec.capture);
     _listeners.delete(handle);
 }
@@ -1990,6 +1991,100 @@ export function setSoftKeyboardVisible(element, visible) {
 export function selectTextRange(el, start, end, backward) {
     el.setSelectionRange(start, end, backward ? 'backward' : 'forward');
 }
+// Keep the browser's undo transaction. On input methods the composition range
+// belongs to the IME until compositionend, even if intermediate input events fire.
+export function onTextEdit(el, convert, commit) {
+    const controller = new AbortController();
+    const options = { signal: controller.signal };
+    let composing = false, inserting = false, before = "";
+    let nativeComposition = false, finishing = false;
+    const doc = el.ownerDocument;
+    const edit = (command, value) => {
+        if (doc.activeElement !== el || !doc.execCommand) return false;
+        try { return doc.execCommand(command, false, value); }
+        catch { return false; }
+    };
+    el.addEventListener("compositionstart", e => {
+        composing = true;
+        nativeComposition = e.isTrusted;
+        before = el.value;
+    }, options);
+    // A replacement range may differ from both the selection and the final event data.
+    const projected = () => convert(before, el.value, el.selectionEnd ?? el.value.length);
+    el.addEventListener("compositionend", () => {
+        finishing = true;
+        delete el.mxuiCasingPreview;
+        const value = el.value;
+        const converted = projected();
+        if (converted !== value) {
+            const caret = el.selectionEnd;
+            let start = 0, tail = 0;
+            while (start < before.length && before[start] === converted[start]) start++;
+            while (tail < Math.min(before.length, converted.length) - start &&
+                before[before.length - tail - 1] === converted[converted.length - tail - 1]) tail++;
+            const replacement = converted.slice(start, converted.length - tail);
+            // Replace the IME transaction so one undo restores the original text.
+            if (nativeComposition && edit("undo")) {
+                if (el.value === before) {
+                    el.setSelectionRange(start, before.length - tail);
+                    inserting = true;
+                    try { edit("insertText", replacement); }
+                    finally { inserting = false; }
+                } else edit("redo");
+            }
+            if (el.value !== converted && (el.value === value || el.value === before))
+                el.setRangeText(converted, 0, el.value.length, "end");
+            if (el.value === converted) el.setSelectionRange(caret, caret);
+        }
+        before = "";
+        nativeComposition = false;
+        composing = finishing = false;
+        if (el.value !== value) commit(el.value);
+    }, options);
+    el.addEventListener("beforeinput", e => {
+        if (inserting || composing || e.isComposing || !e.cancelable || !e.inputType?.startsWith("insert")) return;
+        const raw = e.data ?? e.dataTransfer?.getData("text/plain");
+        if (!raw) return;
+        const converted = convert("", raw, raw.length);
+        if (converted === raw) return;
+        inserting = true;
+        try {
+            // A paste is a distinct undo unit. End Chromium's typing group
+            // without moving the selection or changing the value.
+            const paste = e.inputType === "insertFromPaste" || e.inputType === "insertFromDrop";
+            if (paste) el.setRangeText("", el.selectionStart, el.selectionStart, "preserve");
+            if (edit("insertText", converted)) {
+                e.preventDefault();
+                if (paste) el.setRangeText("", el.selectionStart, el.selectionStart, "preserve");
+            } else {
+                const room = el.maxLength < 0 ? converted.length :
+                    Math.max(0, el.maxLength - el.value.length + el.selectionEnd - el.selectionStart);
+                const text = converted.slice(0, room).replace(/[\uD800-\uDBFF]$/, "");
+                e.preventDefault();
+                if (text) {
+                    el.setRangeText(text, el.selectionStart, el.selectionEnd, "end");
+                    commit(el.value);
+                }
+            }
+        } finally { inserting = false; }
+    }, options);
+    const handler = e => {
+        if (finishing) return;
+        const value = el.value;
+        if (composing) {
+            // Report each native input, but leave the DOM and its marked range to the IME.
+            el.mxuiCasingPreview = projected();
+            commit(el.mxuiCasingPreview);
+            return;
+        }
+        commit(value);
+    };
+    el.addEventListener("input", handler, options);
+    const handle = _nextHandle++;
+    _listeners.set(handle, { el, type: "input", handler, controller });
+    return handle;
+}
+
 export function editText(el, command, value, query) {
     const doc = el.ownerDocument;
     if (doc.activeElement !== el || !doc.execCommand) return -1;

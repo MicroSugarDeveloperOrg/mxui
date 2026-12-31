@@ -218,6 +218,7 @@ public partial class DrawingMenuItem : DrawingButton, IDrawingMenuItem, IDrawing
     public override void OnClick(ClickEventArgs? e = null)
     {
         if (IsDisposed || !CanActivate || !IsInputEnabled || !IsVisible) return;
+        var target = Command is IInputTargetCommand ? ResolveTarget() : null;
         using var timing = Rendering.RenderPerformanceDiagnostics.Sink is not null && HasSubMenu && !IsSubMenuOpen ?
             Rendering.RenderPerformanceDiagnostics.Begin("Menu.Activate", Header as string ?? nameof(DrawingMenuItem)) : default;
         using (BeginSceneUpdate())
@@ -234,7 +235,7 @@ public partial class DrawingMenuItem : DrawingButton, IDrawingMenuItem, IDrawing
                     restoreNativeActivation: e is { IsKeyboardOriginated: true } && VisualRoot is DrawingScene { NativePopupNavigationRoot: not null });
         }
         // Complete input validation before invoking an external command/click handler.
-        DispatchAcceptedClick(e);
+        DispatchMenuClick(e, target);
     }
     // Include sibling selection and focus-path changes in the same scene batch.
     // Logical-only items and scene teardown have no live presentation to update.
@@ -303,6 +304,13 @@ public partial class DrawingMenuItem : DrawingButton, IDrawingMenuItem, IDrawing
     public override void OnAncestryChanged() { base.OnAncestryChanged(); RefreshMenuState(); }
     protected override void OnBindablePropertyValueChanged(BindableProperty property, object? oldValue, object? newValue)
     {
+        if (property == CommandProperty)
+        {
+            if (newValue is RoutedCommand command && command.OwnerType == typeof(ApplicationCommands))
+                SetControlText(HeaderProperty, "Text." + command.Name);
+            else if (oldValue is RoutedCommand old && old.OwnerType == typeof(ApplicationCommands))
+                SetControlText(HeaderProperty, null);
+        }
         base.OnBindablePropertyValueChanged(property, oldValue, newValue);
         if (Items is null) return;
         if (property == ToggleTypeProperty || property == GroupNameProperty) SynchronizeRadioGroup();

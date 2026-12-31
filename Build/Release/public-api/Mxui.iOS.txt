@@ -68,7 +68,7 @@ public MicroSugar.Mxui.PointerMonitorMode MicroSugar.Mxui.iOS.PointerMonitorProv
 public MicroSugar.Mxui.PointerState? MicroSugar.Mxui.iOS.PointerMonitorProvider.Poll()
 public MicroSugar.Mxui.Size MicroSugar.Mxui.iOS.ImageMeasurer.Measure(MicroSugar.Mxui.ImageSource! source)
 public MicroSugar.Mxui.Size MicroSugar.Mxui.iOS.TextMeasurer.Measure(MicroSugar.Mxui.Rendering.TextLayoutRequest! request)
-public MicroSugar.Mxui.SystemTheme?? MicroSugar.Mxui.iOS.SystemThemeProvider.GetCurrentTheme()
+public MicroSugar.Mxui.SystemTheme? MicroSugar.Mxui.iOS.SystemThemeProvider.GetCurrentTheme()
 public MicroSugar.Mxui.iOS.AdaptiveEnvironmentProvider.AdaptiveEnvironmentProvider(MicroSugar.Mxui.IMxuiApplication! application)
 public MicroSugar.Mxui.iOS.ApplicationLifeCycle.ApplicationLifeCycle()
 public MicroSugar.Mxui.iOS.ButtonHandler.ButtonHandler()
@@ -122,7 +122,7 @@ public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.iOS.IOSClipboardPlatfo
 public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.iOS.IOSClipboardPlatform.SetImageAsync(MicroSugar.Mxui.ClipboardImage! image)
 public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.iOS.IOSClipboardPlatform.SetTextAsync(string? text)
 public System.Threading.Tasks.Task<string?>! MicroSugar.Mxui.iOS.IOSClipboardPlatform.GetTextAsync()
-public UIKit.UIDocumentPickerViewController? MicroSugar.Mxui.iOS.FileDialogPlatform.CreatePicker(MicroSugar.Mxui.FileDialogMode? mode)
+public UIKit.UIDocumentPickerViewController? MicroSugar.Mxui.iOS.FileDialogPlatform.CreatePicker(MicroSugar.Mxui.FileDialogMode mode)
 public UniformTypeIdentifiers.UTType![]! MicroSugar.Mxui.iOS.FileDialogPlatform.ContentTypes { get; set; }
 public abstract class MicroSugar.Mxui.PlatformPreferences.AppleSystemLanguageSource base MicroSugar.Mxui.Localization.PlatformSystemLanguageSource
 public abstract class MicroSugar.Mxui.iOS.MxuiWindowSceneDelegate base UIKit.UIWindowSceneDelegate

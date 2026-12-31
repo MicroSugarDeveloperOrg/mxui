@@ -18,6 +18,7 @@
   </ItemGroup>
   <Import Project="../../Shared/ProjectDrawingMotionShared/ProjectDrawingMotionShared.projitems" Label="Shared" />
   <ItemGroup>
+    <ProjectReference Include="../../Core/Mxui.Markups/Mxui.Markups.csproj" />
     <ProjectReference Include="../../Core/Controls/Controls.csproj" />
     <ProjectReference Include="../../Core/DrawControls.Styles/DrawControls.Styles.csproj" />
     <ProjectReference Include="../../Core/DrawControls.TreeDataGrid/DrawControls.TreeDataGrid.csproj" />

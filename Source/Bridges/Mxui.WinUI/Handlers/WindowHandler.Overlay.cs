@@ -25,7 +25,8 @@ public partial class WindowHandler
             var presenter = OverlappedPresenter.CreateForToolWindow();
             presenter.SetBorderAndTitleBar(false, false);
             presenter.IsResizable = presenter.IsMaximizable = presenter.IsMinimizable = false;
-            window.AppWindow.SetPresenter(presenter); window.AppWindow.IsShownInSwitchers = false;
+            window.AppWindow.SetPresenter(presenter);
+            SetShownInSwitchers(window.AppWindow, false);
             native = new WindowOverlayInterop(WindowNative.GetWindowHandle(window), WindowNative.GetWindowHandle(owner));
             lease = new OverlayLease(owner, window, root, child, content, native);
             root.Children.Add(child); window.Content = root;

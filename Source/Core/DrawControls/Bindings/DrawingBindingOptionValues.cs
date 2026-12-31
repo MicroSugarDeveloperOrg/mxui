@@ -14,7 +14,7 @@ internal sealed class DrawingBindingOptionValues : IDisposable
     {
         lease = null;
         var observable = options?.Converter?.ObservableConverter;
-        if (options is null || observable is null && options.FallbackValue is not IBindableValueFactory && options.TargetNullValue is not IBindableValueFactory)
+        if (options is null || observable is null && options.FormatValue is not IBindableValueFactory && options.FallbackValue is not IBindableValueFactory && options.TargetNullValue is not IBindableValueFactory)
             return options;
 
         var binding = new DrawingBindingOptionValues();
@@ -27,6 +27,12 @@ internal sealed class DrawingBindingOptionValues : IDisposable
             var resolved = new DrawingBindingValueOptions(options.HasFallbackValue, fallback, options.HasTargetNullValue, targetNull,
                 options.Converter, options.HasConverterParameter, options.ConverterParameter, options.StringFormat, options.Mode,
                 options.UpdateSourceTrigger);
+            if (options.FormatValue is IBindableValueFactory factory)
+            {
+                var slot = new FormatSlot(target, factory, changed);
+                binding._subscriptions.Add(slot);
+                resolved.FormatValue = slot;
+            }
             binding._ready = true;
             lease = binding;
             return resolved;
@@ -107,6 +113,78 @@ internal sealed class DrawingBindingOptionValues : IDisposable
             _disposed = true;
             _element.Loaded -= Loaded;
             _element.Unloaded -= Unloaded;
+            Unloaded(null, EventArgs.Empty);
+        }
+    }
+
+    // Present the format slot to markup extensions so localization can supply the
+    // raw composite pattern instead of trying to expand its arguments itself.
+    internal sealed class FormatSlot : IDisposable
+    {
+        private static readonly BindableProperty<DrawingElement, string?> FormatProperty =
+            BindableProperty<DrawingElement, string?>.CreateAttached("StringFormat", null);
+        private readonly BindableObject _target;
+        private readonly IBindableValueFactory _factory;
+        private readonly Action _changed;
+        private IDisposable? _subscription;
+        private string? _pattern;
+        private bool _starting, _disposed;
+
+        internal FormatSlot(BindableObject target, IBindableValueFactory factory, Action changed)
+        {
+            _target = target;
+            _factory = factory;
+            _changed = changed;
+            Start();
+            if (target is DrawingElement element)
+            {
+                element.Loaded += Loaded;
+                element.Unloaded += Unloaded;
+            }
+        }
+
+        internal string Read() => _pattern ?? throw new FormatException("Missing binding StringFormat.");
+
+        private void Start()
+        {
+            _starting = true;
+            try
+            {
+                var result = _factory.Evaluate(_target, FormatProperty);
+                if (result is IBindableValueSource source) _subscription = source.Subscribe(Update);
+                else _pattern = result as string;
+            }
+            finally { _starting = false; }
+        }
+
+        private void Update(bool present, object? value)
+        {
+            if (_disposed) return;
+            _pattern = present ? value as string : null;
+            if (!_starting) _changed();
+        }
+
+        private void Loaded(object? sender, EventArgs args)
+        {
+            if (_disposed || _subscription is not null) return;
+            Start();
+            _changed();
+        }
+
+        private void Unloaded(object? sender, EventArgs args)
+        {
+            _subscription?.Dispose();
+            _subscription = null;
+        }
+
+        public void Dispose()
+        {
+            _disposed = true;
+            if (_target is DrawingElement element)
+            {
+                element.Loaded -= Loaded;
+                element.Unloaded -= Unloaded;
+            }
             Unloaded(null, EventArgs.Empty);
         }
     }

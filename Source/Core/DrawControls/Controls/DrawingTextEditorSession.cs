@@ -22,7 +22,19 @@ internal sealed class DrawingTextEditorSession : IDisposable
         _owner = owner; _template = template; Editor = editor;
         _onChanged = changed; _onLost = lost;
         _changed = (sender, args) => { if (IsActive) _onChanged?.Invoke(sender, args); };
-        if (lost is not null) _lost = (sender, args) => { if (IsActive) _onLost?.Invoke(sender, args); };
+        if (lost is not null) _lost = EditorLostFocus;
+    }
+
+    private void EditorLostFocus(object? sender, EventArgs args)
+    {
+        if (!IsActive) return;
+        if (sender is DrawingTextBox { HasOpenEditorMenu: true } box) box.AfterMenuFocus(CommitLostFocus);
+        else CommitLostFocus(sender, args);
+    }
+
+    private void CommitLostFocus(object? sender, EventArgs args)
+    {
+        if (IsActive) _onLost?.Invoke(sender, args);
     }
 
     internal static DrawingTextEditorSession Attach(DrawingTemplatedControl owner,

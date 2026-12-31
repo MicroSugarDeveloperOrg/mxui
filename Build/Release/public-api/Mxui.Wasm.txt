@@ -113,7 +113,7 @@ public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.Wasm.ClipboardPlatform
 public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.Wasm.ClipboardPlatform.SetImageAsync(MicroSugar.Mxui.ClipboardImage! image)
 public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.Wasm.ClipboardPlatform.SetTextAsync(string? text)
 public System.Threading.Tasks.Task<string?>! MicroSugar.Mxui.Wasm.ClipboardPlatform.GetTextAsync()
-public bool MicroSugar.Mxui.KeyboardProvider.IsKeyDown(MicroSugar.Mxui.Input.Key? key)
+public bool MicroSugar.Mxui.KeyboardProvider.IsKeyDown(MicroSugar.Mxui.Input.Key key)
 public bool MicroSugar.Mxui.KeyboardProvider.IsSupported { get; }
 public bool MicroSugar.Mxui.Wasm.ClipboardPlatform.CanPublishFiles { get; }
 public bool MicroSugar.Mxui.Wasm.ClipboardPlatform.IsChangedNotificationSupported { get; }

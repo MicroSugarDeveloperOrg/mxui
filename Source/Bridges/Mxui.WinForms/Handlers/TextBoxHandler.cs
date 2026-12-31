@@ -1,4 +1,5 @@
-﻿using ITextBoxHander = MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBox, MicroSugar.Mxui.PlatformView<System.Windows.Forms.TextBox>>;
+﻿using CharacterCasingMode = MicroSugar.Mxui.CharacterCasing;
+using ITextBoxHander = MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBox, MicroSugar.Mxui.PlatformView<System.Windows.Forms.TextBox>>;
 // 与 ButtonHandler/TextBlockHandler 同一套别名约定：裸名 Size/Point 被 Core 抢走、
 // Media 的 Brush/Color 与 System.Drawing 构成 CS0104 二义 —— 平台侧同名类型一律写全名。
 using WinFormsSize = System.Drawing.Size;
@@ -42,8 +43,10 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<TextBox
     public Input.SoftKeyboardResult SetSoftKeyboardVisible(bool visible) => PlatformView?.View is { Focused: true } ? Platform.WindowsInputPane.Request(KeyboardWindow, visible) : Input.SoftKeyboardResult.NoFocusedEditor;
     public void ResetSoftKeyboardPolicy() { }
     public bool IsComposing => PlatformView?.View is CompositionTextBox { IsComposing: true };
-    private sealed class CompositionTextBox : TextBox
+    internal sealed class CompositionTextBox : TextBox
     {
+        internal Func<string> ReadClipboardText = Clipboard.GetText;
+        internal CharacterCasingMode Casing;
         internal Action? ExternalEdit;
         internal Action? SelectionMayHaveChanged;
         internal bool IsComposing { get; private set; }
@@ -51,6 +54,27 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<TextBox
         {
             if (m.Msg == 0x010D) { IsComposing = true; ExternalEdit?.Invoke(); } // WM_IME_STARTCOMPOSITION
             else if (m.Msg is 0x010E or 0x0008) IsComposing = false; // END / KILLFOCUS
+            // The native ES_UPPERCASE / ES_LOWERCASE styles would also rewrite WM_SETTEXT.
+            // Leave preedit, programmatic EM_REPLACESEL and native undo alone.
+            if (Casing != CharacterCasingMode.Normal && !ReadOnly && !UseSystemPasswordChar)
+            {
+                if ((m.Msg == 0x0102 && !IsComposing || m.Msg == 0x0286) && m.WParam >= 32)
+                    m.WParam = Input.TextCasing.Convert(((char)m.WParam).ToString(), Casing)[0];
+                else if (m.Msg == 0x0302 && !IsComposing)
+                {
+                    // A busy clipboard must not cancel preedit or fall through to a second read.
+                    string text;
+                    try { text = ReadClipboardText(); }
+                    catch (System.Runtime.InteropServices.ExternalException) { return; }
+                    if (text.Length != 0)
+                    {
+                        ExternalEdit?.Invoke();
+                        ReplaceSelection(this, Input.TextCasing.Convert(text, Casing));
+                        SelectionMayHaveChanged?.Invoke();
+                        return;
+                    }
+                }
+            }
             if (m.Msg == 0x0302) ExternalEdit?.Invoke(); // Native/context-menu paste.
             base.WndProc(ref m);
             // the edit control has no selection-change notification; check after the messages that can move it.
@@ -77,6 +101,7 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<TextBox
     public static IPropertyMapper<ITextBox, ITextBoxHander> TextBoxMapper = new PropertyMapper<ITextBox, ITextBoxHander>(ViewHandler.ViewMapper)
     {
         [nameof(ITextBox.Text)] = MapText,
+        [nameof(Input.ITextInputCasing.CharacterCasing)] = MapCharacterCasing,
         [nameof(Input.ITextInputKeyboardOptions.UseSystemSoftKeyboard)] = MapUseSystemSoftKeyboard,
         [nameof(Input.ITextInputKeyboardOptions.ReturnKey)] = MapReturnKey,
         ["ReturnCommand"] = MapReturnKey,
@@ -271,6 +296,12 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<TextBox
         WinFormsInputScope.Apply(textBox, Input.TextInputMethod.DirectInputFor(virtualView));
         // Standard InputMethod.IsInputMethodEnabled: IMM off as well (the input scope covers TSF).
         textBox.ImeMode = Input.TextInputMethod.IsEnabled(virtualView) ? System.Windows.Forms.ImeMode.NoControl : System.Windows.Forms.ImeMode.Disable;
+    }
+
+    static void MapCharacterCasing(ITextBoxHander handler, ITextBox view)
+    {
+        if (GetTextBox(handler) is CompositionTextBox editor)
+            editor.Casing = view is Input.ITextInputCasing options ? options.CharacterCasing : CharacterCasing.Normal;
     }
 
     static void MapIsPassword(ITextBoxHander viewHandler, ITextBox virtualView)

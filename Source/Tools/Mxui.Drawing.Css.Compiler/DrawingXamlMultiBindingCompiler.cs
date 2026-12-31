@@ -100,6 +100,13 @@ internal static class DrawingXamlMultiBindingCompiler
         string Option(string? token) => token is null ? "null" : DrawingXamlObjectCompiler.CompileBindingOptionValue(
             token, property.ValueKind, variable, new Dictionary<string, DrawingCssValueKind?>(), null, property.IsNullable);
         var fallback = multi.Attribute("FallbackValue")?.Value; var targetNull = multi.Attribute("TargetNullValue")?.Value;
+        if (stringFormat is not null && DrawingMarkupCompiler.TryFactory(stringFormat, out var formatFactory))
+        {
+            var recipe = $"new global::MicroSugar.Mxui.DrawControls.DrawingMultiBinding({(fallback is null ? "false" : "true")}, " +
+                $"{Option(fallback)}, {formatFactory}, {converter}, {Literal(multi.Attribute("ConverterParameter")?.Value)}, " +
+                $"{(targetNull is null ? "false" : "true")}, {Option(targetNull)}, {string.Join(", ", arguments)})";
+            return factory ? $"new global::MicroSugar.Mxui.DrawControls.DrawingStyleValueFactory((_, _) => {recipe})" : recipe;
+        }
         var create = factory ? "global::MicroSugar.Mxui.DrawControls.DrawingStyleBinding.Multi" :
             "new global::MicroSugar.Mxui.DrawControls.DrawingMultiBinding";
         return $"{create}({converter}, " +

@@ -10,7 +10,8 @@ public abstract partial class DrawingElement : IDrawingPresentationState, IDrawi
     DrawingTransform IDrawingPresentationState.PresentationTransform
         => CompositionVisual is { IsDisposed: false } visual ? visual.Transform : DrawingTransform.Identity;
     double IDrawingPresentationState.PresentationOpacity
-        => CompositionVisual is { IsDisposed: false } visual ? visual.Opacity : 1;
+        => this is DrawingPopup { ExitCompleted: true } ? 0 :
+            CompositionVisual is { IsDisposed: false } visual ? visual.Opacity : 1;
     Rect? IDrawingPresentationClip.PresentationClip => CompositionVisual is { IsDisposed: false } visual ? visual.Clip : null;
     long IDrawingRenderRevision.DrawingContentVersion => DrawingContentVersion;
     CompositionContainerVisual? IDrawingCompositionParticipant.CompositionVisual { get => CompositionVisual; set => CompositionVisual = value; }

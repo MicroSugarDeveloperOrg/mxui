@@ -50,7 +50,7 @@ internal static class EditingBindings
     };
 
     internal static void Register<T>(bool editable, Action<T, KeyEventArgs, Operation> execute,
-        Func<T, bool> enabled) where T : DrawingElement
+        Func<T, bool> enabled, Func<T, Operation, bool> available) where T : DrawingElement
     {
         bool Supports(Operation op) => editable || op.Key is not
             (Key.Tab or Key.Return or Key.Delete or Key.Back or Key.PageUp or Key.PageDown or Key.Z or Key.Y);
@@ -64,7 +64,9 @@ internal static class EditingBindings
                     var input = e.Key ?? new KeyEventArgs(default);
                     execute((T)e.Source, input, pair.Value);
                     e.Handled = input.Handled;
-                }, (_, e) => e.CanExecute = ReferenceEquals(e.Source, e.Target) && enabled((T)e.Source)));
+                }, (_, e) => e.CanExecute = ReferenceEquals(e.Source, e.Target) &&
+                    (e.Input is null && pair.Key.OwnerType == typeof(ApplicationCommands)
+                        ? available((T)e.Source, pair.Value) : enabled((T)e.Source))));
         }
         IEnumerable<InputBinding> Defaults()
         {

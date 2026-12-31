@@ -9,7 +9,7 @@ using MicroSugar.Mxui.Rendering;
 namespace MicroSugar.Mxui.ContractTests;
 
 [TestClass]
-public class DrawingGridTextBlockTests
+public partial class DrawingGridTextBlockTests
 {
     public TestContext TestContext { get; set; } = null!;
     [TestMethod]
@@ -1034,7 +1034,7 @@ public class DrawingGridTextBlockTests
         child.IsVisible = false;
         grid.Measure(double.PositiveInfinity, double.PositiveInfinity);
         Assert.AreEqual(0d, grid.DesiredSize.Width);
-        grid.ColumnDefinitions[0].Width = GridLength.Star(0);
+        grid.ColumnDefinitions[0].Width = GridLength.Star(-1);
         Assert.ThrowsExactly<InvalidOperationException>(() => grid.Measure(100, 20));
         grid.ColumnDefinitions[0].Width = GridLength.Auto;
         grid.ColumnSpacing = -1;
@@ -1295,7 +1295,8 @@ public class DrawingGridTextBlockTests
         public IRenderSurface Surface => surface;
         public bool IsVisible => true;
         public IPlatformView PlatformView { get; } = new PlatformView<object>(new object(), 0, () => { });
-        public event EventHandler? StateChanged { add { } remove { } }
+        public event EventHandler? StateChanged;
+        public void ChangeState() => StateChanged?.Invoke(this, EventArgs.Empty);
         public event EventHandler? Frame;
         public void Draw() => Frame?.Invoke(this, EventArgs.Empty);
         public void SetFrame(Rect rect) { }

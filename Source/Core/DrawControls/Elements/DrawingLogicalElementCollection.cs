@@ -8,11 +8,13 @@ public sealed class DrawingLogicalElementCollection : Collection<IDrawingElement
 {
     /// <summary>Membership changed after the structural mutation committed.</summary>
     public event EventHandler? ContentsChanged;
-    private void NotifyContentsChanged(DrawingNotificationBatch batch)
+    internal int StructureVersion { get; private set; }
+    private void NotifyContentsChanged(DrawingNotificationBatch batch, int version, IDrawingElement[] removed, IDrawingElement? added)
     {
         if (ContentsChanged is null) return;
+        var change = new DrawingMembershipChange(version, removed, added);
         foreach (EventHandler handler in ContentsChanged.GetInvocationList())
-            batch.Run(() => handler(this, EventArgs.Empty));
+            batch.Run(() => handler(this, change));
     }
     private readonly IDrawingLogicalContainer _owner;
 
@@ -101,8 +103,9 @@ public sealed class DrawingLogicalElementCollection : Collection<IDrawingElement
             DrawingTree.BeginMutation();
             try { Items.RemoveAt(sourceIndex); Items.Insert(index, child); }
             finally { DrawingTree.EndMutation(); }
+            var reorderVersion = ++StructureVersion;
             var changed = new DrawingNotificationBatch();
-            NotifyContentsChanged(changed);
+            NotifyContentsChanged(changed, reorderVersion, [], null);
             changed.ThrowIfAny();
             return;
         }
@@ -133,6 +136,8 @@ public sealed class DrawingLogicalElementCollection : Collection<IDrawingElement
         }
         finally { DrawingTree.EndMutation(); }
 
+        var fromVersion = ++source.StructureVersion;
+        var toVersion = ++StructureVersion;
         var version = DrawingTree.GetLogicalVersion(child);
         bool Current() => ReferenceEquals(child.LogicalParent, _owner) &&
             DrawingTree.GetLogicalVersion(child) == version;
@@ -141,13 +146,14 @@ public sealed class DrawingLogicalElementCollection : Collection<IDrawingElement
         if (Current() && child is DrawingElement drawing) batch.Run(drawing.RefreshDrawingInheritanceParent);
         if (Current()) batch.Run(() => child.OnLogicalParentChanged(new DrawingParentChangedEventArgs(source._owner, _owner)));
         if (Current() && !child.IsDisposed) batch.Run(child.OnAncestryChanged);
-        source.NotifyContentsChanged(batch);
-        NotifyContentsChanged(batch);
+        source.NotifyContentsChanged(batch, fromVersion, [child], null);
+        NotifyContentsChanged(batch, toVersion, [], child);
         batch.ThrowIfAny();
     }
 
     private void Notify(IDrawingElement[] removed, IDrawingElement? added = null)
     {
+        var committedVersion = ++StructureVersion;
         using var update = DrawingUpdates.Begin(_owner);
         using var styles = !DrawingStyleUpdateBatch.IsActive ? DrawingStyles.BeginUpdate() : null;
         var removedVersions = removed.Select(child => (Child: child, Version: DrawingTree.GetLogicalVersion(child))).ToArray();
@@ -176,7 +182,7 @@ public sealed class DrawingLogicalElementCollection : Collection<IDrawingElement
                 if (Attached() && !added.IsDisposed) batch.Run(added.OnAncestryChanged);
             }
         }
-        NotifyContentsChanged(batch);
+        NotifyContentsChanged(batch, committedVersion, removed, added);
         batch.ThrowIfAny();
     }
 

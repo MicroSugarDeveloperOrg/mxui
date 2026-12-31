@@ -62,6 +62,7 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<NSTextF
         [nameof(ITextBox.IsReadOnly)] = MapIsReadOnly,
         [nameof(ITextBox.IsPassword)] = MapIsPassword,
         [nameof(Input.ITextInputMethodOptions.IsInputMethodEnabled)] = MapInputMethod,
+        [nameof(Input.ITextInputCasing.CharacterCasing)] = MapCasing,
         [nameof(ITextBox.MaxLength)] = MapMaxLength,
         [nameof(ITextBox.TextAlignment)] = MapTextAlignment,
         [nameof(ITextBox.TextStyle)] = MapTextStyle,
@@ -119,6 +120,28 @@ public partial class TextBoxHandler : ViewHandler<ITextBox, PlatformView<NSTextF
     {
         if (VirtualView is not ITextBox textBoxView) return;
         var text = field.StringValue ?? string.Empty;
+
+        if (field.CurrentEditor is NSTextView editor && _casing != CharacterCasing.Normal && !textBoxView.IsPassword)
+        {
+            if (editor.HasMarkedText)
+            {
+                var marked = editor.MarkedRange;
+                text = ProjectMarkedText(editor.Value ?? text, (int)marked.Location, (int)marked.Length);
+                if (textBoxView.MaxLength > 0) text = LimitInsertion(text, textBoxView.MaxLength);
+                if (text != textBoxView.Text || textBoxView is Input.ITextInputPreeditTarget { HasOwnedPreedit: true })
+                    textBoxView.OnTextChanged(new TextChangedEventArgs(text, field, EventArgs.Empty));
+                return;
+            }
+            if (editor.TextStorage is { } storage &&
+                ConvertedEdit(editor, textBoxView, text) is { } edit)
+            {
+                // Update the field editor's storage in place, without registering a second undo.
+                var selection = editor.SelectedRange;
+                storage.Replace(new NSRange(edit.Start, edit.Value.Length), edit.Value);
+                editor.SelectedRange = selection;
+                text = editor.Value ?? string.Empty;
+            }
+        }
 
         // MaxLength 的事后回切（见类型注释 ①）：AppKit 没有变更前拦截入口，
         // 只能在上报**之前**把平台裁回 —— 顺序不能反。若先上报后裁剪，

@@ -71,7 +71,7 @@ public MicroSugar.Mxui.Platform.WindowsInputPaneObservation.WindowsInputPaneObse
 public MicroSugar.Mxui.Platform.WindowsInputPaneObservation.WindowsInputPaneObservation(MicroSugar.Mxui.IWindow! window, nint hwnd, System.Action! invalidated)
 public MicroSugar.Mxui.PlatformPreferences.WindowsSystemLanguageSource.WindowsSystemLanguageSource()
 public MicroSugar.Mxui.Point? MicroSugar.Mxui.WinForms.WindowHandler.ScreenToLocal(double screenX, double screenY)
-public MicroSugar.Mxui.PointerMonitorMode? MicroSugar.Mxui.WinForms.PointerMonitorProvider.Mode { get; }
+public MicroSugar.Mxui.PointerMonitorMode MicroSugar.Mxui.WinForms.PointerMonitorProvider.Mode { get; }
 public MicroSugar.Mxui.PointerState? MicroSugar.Mxui.WinForms.PointerMonitorProvider.Poll()
 public MicroSugar.Mxui.Size MicroSugar.Mxui.WinForms.ImageMeasurer.Measure(MicroSugar.Mxui.ImageSource! source)
 public MicroSugar.Mxui.Size MicroSugar.Mxui.WinForms.TextMeasurer.Measure(MicroSugar.Mxui.Rendering.TextLayoutRequest! request)
@@ -141,12 +141,12 @@ public bool MicroSugar.Mxui.WinForms.ClipboardPlatform.SetText(string? text)
 public bool MicroSugar.Mxui.WinForms.DisplayProvider.IsSupported { get; }
 public bool MicroSugar.Mxui.WinForms.DragDropProvider.IsDragSourceSupported { get; }
 public bool MicroSugar.Mxui.WinForms.DragDropProvider.IsSupported { get; }
-public bool MicroSugar.Mxui.WinForms.FileDialogPlatform.AlignTo(MicroSugar.Mxui.FileDialogMode? mode)
+public bool MicroSugar.Mxui.WinForms.FileDialogPlatform.AlignTo(MicroSugar.Mxui.FileDialogMode mode)
 public bool MicroSugar.Mxui.WinForms.ImageMeasurer.IsSupported { get; }
 public bool MicroSugar.Mxui.WinForms.KeyboardProvider.IsKeyDown(MicroSugar.Mxui.Input.Key key)
 public bool MicroSugar.Mxui.WinForms.KeyboardProvider.IsSupported { get; }
 public bool MicroSugar.Mxui.WinForms.PanelHandler.IsPointerLocked { get; }
-public bool MicroSugar.Mxui.WinForms.PointerMonitorProvider.IsPointerDown(MicroSugar.Mxui.Input.MouseButton? button)
+public bool MicroSugar.Mxui.WinForms.PointerMonitorProvider.IsPointerDown(MicroSugar.Mxui.Input.MouseButton button)
 public bool MicroSugar.Mxui.WinForms.PointerMonitorProvider.IsSupported { get; }
 public bool MicroSugar.Mxui.WinForms.PopupHandler.PreFilterMessage(ref System.Windows.Forms.Message! message)
 public bool MicroSugar.Mxui.WinForms.SystemThemeProvider.IsSupported { get; }

@@ -8,7 +8,7 @@ public abstract partial class DrawingDataGridColumn : BindableObject
 {
     public static readonly BindableProperty<DrawingDataGridColumn, string?> HeaderProperty = BindableProperty<DrawingDataGridColumn, string?>.Create(nameof(Header), null);
     public static readonly BindableProperty<DrawingDataGridColumn, GridLength> WidthProperty = BindableProperty<DrawingDataGridColumn, GridLength>.Create(nameof(Width), GridLength.Pixels(120),
-        validateValue: static (_, v) => v.GridUnitType is GridUnitType.Auto or GridUnitType.Pixel or GridUnitType.Star && !double.IsNaN(v.Value) && !double.IsInfinity(v.Value) && v.Value >= 0 && (!v.IsStar || v.Value > 0));
+        validateValue: static (_, v) => v.GridUnitType is GridUnitType.Auto or GridUnitType.Pixel or GridUnitType.Star && !double.IsNaN(v.Value) && !double.IsInfinity(v.Value) && v.Value >= 0);
     public static readonly BindableProperty<DrawingDataGridColumn, double> MinWidthProperty = BindableProperty<DrawingDataGridColumn, double>.Create(nameof(MinWidth), 32, validateValue: static (_, v) => Finite(v) && v >= 1);
     [Data.XamlKeywords(Unlimited = Data.XamlKeywordValue.Unset)]
     public static readonly BindableProperty<DrawingDataGridColumn, double> MaxWidthProperty = BindableProperty<DrawingDataGridColumn, double>.Create(nameof(MaxWidth), 10000, validateValue: static (_, v) => Finite(v) && v >= 1);

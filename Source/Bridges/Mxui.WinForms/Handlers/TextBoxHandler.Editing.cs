@@ -18,6 +18,17 @@ public partial class TextBoxHandler
         view.OnSelectionChanged();
     }
 
+    private static void ReplaceSelection(System.Windows.Forms.TextBox editor, string text)
+    {
+        // EM_REPLACESEL keeps the edit in the undo buffer but ignores the length limit that typing obeys.
+        if (editor.MaxLength > 0)
+        {
+            var room = Math.Max(0, editor.MaxLength - (editor.TextLength - editor.SelectionLength));
+            if (text.Length > room) text = text.Substring(0, room > 0 && char.IsHighSurrogate(text[room - 1]) ? room - 1 : room);
+        }
+        editor.Paste(text);
+    }
+
     static void MapTextBoxEdit(ITextBoxHander h, ITextBox v, object? args)
     {
         if (args is not TextBoxEditRequest request || h.PlatformView?.View is not { IsDisposed: false } editor) return;
@@ -40,14 +51,7 @@ public partial class TextBoxHandler
                 break;
             case TextBoxEditOperation.ReplaceSelection:
             {
-                // EM_REPLACESEL keeps the edit in the undo buffer but ignores the length limit that typing obeys.
-                var text = request.Text ?? string.Empty;
-                if (editor.MaxLength > 0)
-                {
-                    var room = Math.Max(0, editor.MaxLength - (editor.TextLength - editor.SelectionLength));
-                    if (text.Length > room) text = text.Substring(0, room > 0 && char.IsHighSurrogate(text[room - 1]) ? room - 1 : room);
-                }
-                editor.Paste(text);
+                ReplaceSelection(editor, request.Text ?? string.Empty);
                 break;
             }
             case TextBoxEditOperation.Copy: editor.Copy(); request.Result = true; break;

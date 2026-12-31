@@ -305,6 +305,7 @@ public abstract partial class DrawingControl : DrawingElement, IDrawingControl, 
     {
         DrawingStyleUpdateBatch.Forget(this);
         var cleanup = new DrawingNotificationBatch();
+        if (_templateMenu is not null) cleanup.Run(ReleaseTemplateMenu);
         if (ContextMenu is { } menu)
         { menu.Disposed -= ContextMenuDisposed; cleanup.Run(() => menu.Close(false)); }
         cleanup.Run(_themeSession.Dispose); cleanup.Run(() => base.OnDispose()); cleanup.ThrowIfAny();

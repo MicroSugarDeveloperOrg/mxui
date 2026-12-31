@@ -623,6 +623,7 @@ public sealed partial class DrawingScene : DrawingElement, IDrawingImageResource
     }
     public override void OnPointerPressed(PointerEventArgs? e = null)
     {
+        using var commandRefresh = _commandSources;
         using var presentation = DrawingPresentationScope.Enter();
         if (e?.X is double pressedX && e.Y is double pressedY) LastPointerPosition = new Point(pressedX, pressedY);
         using var inputTiming = RenderPerformanceDiagnostics.Begin("Scene.Input.PointerPressed", nameof(DrawingScene));
@@ -750,6 +751,7 @@ public sealed partial class DrawingScene : DrawingElement, IDrawingImageResource
     }
     public override void OnPointerReleased(PointerEventArgs? e = null)
     {
+        using var commandRefresh = _commandSources;
         using var presentation = DrawingPresentationScope.Enter();
         using var inputTiming = RenderPerformanceDiagnostics.Begin("Scene.Input.PointerReleased", nameof(DrawingScene));
         if (e is null) return;
@@ -809,9 +811,11 @@ public sealed partial class DrawingScene : DrawingElement, IDrawingImageResource
         }
     }
     public override void OnPointerEntered(PointerEventArgs? e = null)
-    { using var presentation = DrawingPresentationScope.Enter(); if (e?.Device == PointerDeviceType.Mouse) { if (_focusVisible is null) SetFocusModality(false); TrackCursor(e); var hit = Target(e); SetHover(HoverTarget(hit, _cursorPosition), e); TrackToolTip(_hovered); } }
+    {
+        using var presentation = DrawingPresentationScope.Enter(); if (e?.Device == PointerDeviceType.Mouse) { if (_focusVisible is null) SetFocusModality(false); TrackCursor(e); var hit = Target(e); SetHover(HoverTarget(hit, _cursorPosition), e); TrackToolTip(_hovered); } }
     public override void OnPointerWheelChanged(PointerEventArgs? e = null)
-    { using var presentation = DrawingPresentationScope.Enter(); using var timing = RenderPerformanceDiagnostics.Begin("Scene.Input.Wheel", nameof(DrawingScene));
+    {
+        using var presentation = DrawingPresentationScope.Enter(); using var timing = RenderPerformanceDiagnostics.Begin("Scene.Input.Wheel", nameof(DrawingScene));
         using var update = IsDisposed ? null : BeginUpdate();
         HideToolTip(); var target = e is null ? null : GetCapturedElement(e.PointerId) ?? Target(e); if (e != null && target != null && CanUsePointerTarget(target))
         {
@@ -820,7 +824,8 @@ public sealed partial class DrawingScene : DrawingElement, IDrawingImageResource
             e.Handled |= local.Handled;
         } }
     public override void OnPointerExited(PointerEventArgs? e = null)
-    { if (e == null || e.Device == PointerDeviceType.Mouse) { _toolTips?.Track(null); _cursorPosition = null; SetHover(null, e); } }
+    {
+        if (e == null || e.Device == PointerDeviceType.Mouse) { _toolTips?.Track(null); _cursorPosition = null; SetHover(null, e); } }
     public override void OnPointerCancelled(PointerEventArgs? e = null)
     {
         _touchDrag = null;
@@ -1147,6 +1152,7 @@ public sealed partial class DrawingScene : DrawingElement, IDrawingImageResource
     }
     public override void OnKeyDown(KeyEventArgs e)
     {
+        using var commandRefresh = _commandSources;
         if (ReferenceEquals(e, _routingRootKey)) { base.OnKeyDown(e); return; }
         using var presentation = DrawingPresentationScope.Enter();
         using var update = IsDisposed ? null : BeginUpdate();
@@ -1271,6 +1277,7 @@ public sealed partial class DrawingScene : DrawingElement, IDrawingImageResource
         Key.Home or Key.End or Key.PageUp or Key.PageDown or Key.Space or Key.Return;
     public override void OnKeyUp(KeyEventArgs e)
     {
+        using var commandRefresh = _commandSources;
         using var update = IsDisposed ? null : BeginUpdate();
         if (e.Key == Key.Escape) PopupKeyboardRoot._popupEscapeHeld = false;
         if (TextCompositionKeys.KeyUp(e, (object?)Window ?? this)) return;
@@ -1283,12 +1290,14 @@ public sealed partial class DrawingScene : DrawingElement, IDrawingImageResource
     /// focus on construction. Restore it after simulating focus loss.</remarks>
     public void OnTextInput(TextInputEventArgs e)
     {
+        using var commandRefresh = _commandSources;
         if (IsFocused && _focused is { } focused && Usable(focused) && RouteTextInput(focused, e)) return;
         if (IsFocused && _focused is ITextInputTarget target && Usable(_focused))
         { SetFocusModality(true); target.OnTextInput(e); }
     }
     public void OnTextComposition(TextCompositionEventArgs e)
     {
+        using var commandRefresh = _commandSources;
         if (IsFocused && _focused is ITextInputTarget target && Usable(_focused)) target.OnTextComposition(e);
     }
     private static IEnumerable<IDrawingElement> Elements(IDrawingContainer panel)
@@ -1384,10 +1393,18 @@ public sealed partial class DrawingScene : DrawingElement, IDrawingImageResource
             _renderer ??= new((context, info, frame) =>
             {
                 using var text = scene.EnterTextContext(context);
-                Paint(context, scene, scene, info, true,
-                    repaintDamage: frame.Damage, repaintRegions: frame.DamageRegions,
-                    cull: scene._compositionElements.Count > 0 ? null :
-                        frame.Damage ?? new Rect(0, 0, scene.LayoutRect.Width, scene.LayoutRect.Height));
+                try
+                {
+                    Paint(context, scene, scene, info, true,
+                        repaintDamage: frame.Damage, repaintRegions: frame.DamageRegions,
+                        cull: scene._compositionElements.Count > 0 ? null :
+                            frame.Damage ?? new Rect(0, 0, scene.LayoutRect.Width, scene.LayoutRect.Height));
+                }
+                catch (Exception error)
+                {
+                    RenderSurfaceController.MarkContentError(error);
+                    throw;
+                }
             });
             _renderer.Attach(surface);
             _surface = surface;
@@ -1438,7 +1455,15 @@ public sealed partial class DrawingScene : DrawingElement, IDrawingImageResource
                     _surfaceSized = IsCurrent(attachment);
                     if (IsCurrent(attachment)) cleanup.Run(() => scene.UpdateLayoutScale(info));
                     if (IsCurrent(attachment)) cleanup.Run(() => scene.ResizeComposition(info));
-                    if (IsCurrent(attachment)) cleanup.Run(() => scene.Arrange(new Rect(info.LogicalSize)));
+                    if (IsCurrent(attachment)) cleanup.Run(() =>
+                    {
+                        try { scene.Arrange(new Rect(info.LogicalSize)); }
+                        catch (Exception error)
+                        {
+                            RenderSurfaceController.MarkContentError(error);
+                            throw;
+                        }
+                    });
                 }
                 cleanup.ThrowIfAny();
             }
@@ -1486,6 +1511,8 @@ public sealed partial class DrawingScene : DrawingElement, IDrawingImageResource
             scene.AdvanceToolTip(frame.Delta < TimeSpan.Zero ? TimeSpan.Zero : frame.Delta);
             scene.AdvanceHold();
             scene.AdvanceContextPress();
+            scene._commandSources?.Flush();
+            if (!IsCurrent(attachment)) return;
             scene.FlushFrameWork();
             if (IsCurrent(attachment) && scene._pointerLayoutPending) scene.ValidateInput();
             // A before-render callback can unmount/dispose its host. Cancellation is

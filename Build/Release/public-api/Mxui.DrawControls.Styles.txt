@@ -98,7 +98,7 @@ MicroSugar.Mxui.DrawControls.Styles.TagVariant.Filled = 0
 MicroSugar.Mxui.DrawControls.Styles.TagVariant.Outlined = 1
 MicroSugar.Mxui.DrawControls.Styles.TagVariant.Solid = 2
 protected MicroSugar.Mxui.DrawControls.Styles.AntDesignLoadingVisual.AntDesignLoadingVisual()
-protected override MicroSugar.Mxui.CornerRadius? MicroSugar.Mxui.DrawControls.Styles.AntDesignBadgeIndicator.ChromeCornerRadius { get; }
+protected override MicroSugar.Mxui.CornerRadius MicroSugar.Mxui.DrawControls.Styles.AntDesignBadgeIndicator.ChromeCornerRadius { get; }
 protected override MicroSugar.Mxui.Rect? MicroSugar.Mxui.DrawControls.Styles.AntDesignRadioIndicator.DefaultLocalInkBounds { get; }
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignAlertBorder.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignAvatarContentLayout.MeasureOverride(MicroSugar.Mxui.Size constraint)
@@ -112,6 +112,7 @@ protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntD
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignDropdownMenuPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignExpanderBody.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignImageLayer.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignImageProgressVisual.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignInlineLayout.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignInputLayout.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignInputNumberLayout.MeasureOverride(MicroSugar.Mxui.Size constraint)
@@ -120,23 +121,22 @@ protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntD
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignMultiSelectLayout.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignMultiSelectPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignPaginationLayout.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignPickerLayout.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignProgressPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignRadioGroupPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignSelectLayout.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignSelectOptionPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignSkeletonLayout.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignSkeletonVisual.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignSpinIndicator.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignSpinLayout.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignSplitButtonLayout.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignStepsIndicator.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignTabHeaderLayout.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignTagLayout.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignTimePickerLayout.MeasureOverride(MicroSugar.Mxui.Size constraint)
+protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignTimelineIndicator.MeasureOverride(MicroSugar.Mxui.Size constraint)
 protected override MicroSugar.Mxui.Size MicroSugar.Mxui.DrawControls.Styles.AntDesignToolTipPresenter.MeasureOverride(MicroSugar.Mxui.Size constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.Styles.AntDesignImageProgressVisual.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.Styles.AntDesignPickerLayout.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.Styles.AntDesignRadioGroupPresenter.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.Styles.AntDesignSelectLayout.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.Styles.AntDesignSelectOptionPresenter.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.Styles.AntDesignSkeletonVisual.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.Styles.AntDesignSpinIndicator.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.Styles.AntDesignSpinLayout.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.Styles.AntDesignStepsIndicator.MeasureOverride(MicroSugar.Mxui.Size? constraint)
-protected override MicroSugar.Mxui.Size? MicroSugar.Mxui.DrawControls.Styles.AntDesignTimelineIndicator.MeasureOverride(MicroSugar.Mxui.Size? constraint)
 protected override System.Type? MicroSugar.Mxui.DrawControls.Styles.AntDesignButtonLoading.LayoutInkBoundsOwner { get; }
 protected override System.Type? MicroSugar.Mxui.DrawControls.Styles.AntDesignCardSkeleton.LayoutInkBoundsOwner { get; }
 protected override System.Type? MicroSugar.Mxui.DrawControls.Styles.AntDesignInputLayout.LayoutInkBoundsOwner { get; }
@@ -179,12 +179,12 @@ protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignAvatarConte
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignAvatarGlyph.OnDraw(MicroSugar.Mxui.Rendering.IDrawingContext! context)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignAvatarLayout.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignAvatarLayout.OnDispose()
-protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignBadgeIndicator.ArrangeOverride(MicroSugar.Mxui.Size? size)
+protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignBadgeIndicator.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignBadgeIndicator.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignBadgeIndicator.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignBadgeIndicator.OnDraw(MicroSugar.Mxui.Rendering.IDrawingContext! context)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignBadgeIndicator.OnReleaseDrawingResources()
-protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignBorderBeamEffect.ArrangeOverride(MicroSugar.Mxui.Size? size)
+protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignBorderBeamEffect.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignBorderBeamEffect.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignBorderBeamEffect.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignBorderBeamEffect.OnDraw(MicroSugar.Mxui.Rendering.IDrawingContext! context)
@@ -192,7 +192,7 @@ protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignBorderBeamE
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignButtonContent.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignButtonContent.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignButtonContent.OnDispose()
-protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignButtonLoading.ArrangeOverride(MicroSugar.Mxui.Size? size)
+protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignButtonLoading.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignButtonLoading.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignButtonLoading.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignButtonLoading.OnDraw(MicroSugar.Mxui.Rendering.IDrawingContext! context)
@@ -204,7 +204,7 @@ protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignCardBorder.
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignCardBorder.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignCardBorder.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignCardBorder.OnDraw(MicroSugar.Mxui.Rendering.IDrawingContext! context)
-protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignCardSkeleton.ArrangeOverride(MicroSugar.Mxui.Size? size)
+protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignCardSkeleton.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignCardSkeleton.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignCardSkeleton.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignCardSkeleton.OnDraw(MicroSugar.Mxui.Rendering.IDrawingContext! context)
@@ -242,7 +242,7 @@ protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignInputLayout
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignInputNumberLayout.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignInputNumberLayout.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignInputNumberLayout.OnDispose()
-protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignInteractionBorder.ArrangeOverride(MicroSugar.Mxui.Size? size)
+protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignInteractionBorder.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignInteractionBorder.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignInteractionBorder.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignInteractionBorder.OnDraw(MicroSugar.Mxui.Rendering.IDrawingContext! context)
@@ -275,7 +275,7 @@ protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignOverlayBord
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignOverlayBorder.OnDraw(MicroSugar.Mxui.Rendering.IDrawingContext! context)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignPaginationLayout.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignPaginationLayout.OnDispose()
-protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignPickerLayout.ArrangeOverride(MicroSugar.Mxui.Size? size)
+protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignPickerLayout.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignPickerLayout.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignPickerLayout.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignProgressPresenter.ArrangeOverride(MicroSugar.Mxui.Size size)
@@ -289,7 +289,7 @@ protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignRadioIndica
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignRadioIndicator.OnReleaseDrawingResources()
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignSegmentedIndicator.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignSegmentedIndicator.OnDispose()
-protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignSelectLayout.ArrangeOverride(MicroSugar.Mxui.Size? size)
+protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignSelectLayout.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignSelectLayout.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignSelectLayout.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignSelectOptionPresenter.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
@@ -311,7 +311,7 @@ protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignSoundWaveVi
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignSoundWaveVisual.OnDraw(MicroSugar.Mxui.Rendering.IDrawingContext! context)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignSpinIndicator.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignSpinIndicator.OnDraw(MicroSugar.Mxui.Rendering.IDrawingContext! context)
-protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignSpinLayout.ArrangeOverride(MicroSugar.Mxui.Size? size)
+protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignSpinLayout.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignSpinLayout.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignSpinLayout.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignSpinLayout.OnReleaseDrawingResources()
@@ -319,7 +319,7 @@ protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignSplitButton
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignSplitButtonLayout.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignSplitButtonLayout.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignStepsConnector.OnDraw(MicroSugar.Mxui.Rendering.IDrawingContext! context)
-protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignStepsIndicator.ArrangeOverride(MicroSugar.Mxui.Size? size)
+protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignStepsIndicator.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignStepsIndicator.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignStepsIndicator.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignStepsIndicator.OnDraw(MicroSugar.Mxui.Rendering.IDrawingContext! context)
@@ -334,7 +334,7 @@ protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignTagLayout.A
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignTagLayout.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignTagLayout.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignTimePickerLayout.ArrangeOverride(MicroSugar.Mxui.Size size)
-protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignTimelineIndicator.ArrangeOverride(MicroSugar.Mxui.Size? size)
+protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignTimelineIndicator.ArrangeOverride(MicroSugar.Mxui.Size size)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignTimelineIndicator.OnBindablePropertyValueChanged(MicroSugar.Mxui.Data.BindableProperty! property, object? oldValue, object? newValue)
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignTimelineIndicator.OnDispose()
 protected override void MicroSugar.Mxui.DrawControls.Styles.AntDesignTimelineIndicator.OnDraw(MicroSugar.Mxui.Rendering.IDrawingContext! context)
@@ -361,10 +361,10 @@ public MicroSugar.Mxui.DrawControls.IDrawingDataTemplate? MicroSugar.Mxui.DrawCo
 public MicroSugar.Mxui.DrawControls.IDrawingDataTemplate? MicroSugar.Mxui.DrawControls.Styles.AntDesignTimelineIndicator.IconTemplate { get; set; }
 public MicroSugar.Mxui.DrawControls.NotificationKind MicroSugar.Mxui.DrawControls.Styles.AntDesignNotificationIndicator.NotificationKind { get; set; }
 public MicroSugar.Mxui.DrawControls.SoundWaveMode MicroSugar.Mxui.DrawControls.Styles.AntDesignSoundWaveVisual.Mode { get; set; }
-public MicroSugar.Mxui.DrawControls.StepStatus? MicroSugar.Mxui.DrawControls.Styles.AntDesignStepsIndicator.Status { get; set; }
+public MicroSugar.Mxui.DrawControls.StepStatus MicroSugar.Mxui.DrawControls.Styles.AntDesignStepsIndicator.Status { get; set; }
 public MicroSugar.Mxui.DrawControls.StepsType MicroSugar.Mxui.DrawControls.Styles.AntDesignStepsConnector.Type { get; set; }
-public MicroSugar.Mxui.DrawControls.StepsType? MicroSugar.Mxui.DrawControls.Styles.AntDesignStepsIndicator.Type { get; set; }
-public MicroSugar.Mxui.DrawControls.StepsVariant? MicroSugar.Mxui.DrawControls.Styles.AntDesignStepsIndicator.Variant { get; set; }
+public MicroSugar.Mxui.DrawControls.StepsType MicroSugar.Mxui.DrawControls.Styles.AntDesignStepsIndicator.Type { get; set; }
+public MicroSugar.Mxui.DrawControls.StepsVariant MicroSugar.Mxui.DrawControls.Styles.AntDesignStepsIndicator.Variant { get; set; }
 public MicroSugar.Mxui.DrawControls.Styles.AntDesignAlertBorder.AntDesignAlertBorder()
 public MicroSugar.Mxui.DrawControls.Styles.AntDesignAvatarContentLayout.AntDesignAvatarContentLayout()
 public MicroSugar.Mxui.DrawControls.Styles.AntDesignAvatarGlyph.AntDesignAvatarGlyph()
@@ -407,7 +407,7 @@ public MicroSugar.Mxui.DrawControls.Styles.AntDesignMenuPresenter.AntDesignMenuP
 public MicroSugar.Mxui.DrawControls.Styles.AntDesignMenuSelectionIndicator.AntDesignMenuSelectionIndicator()
 public MicroSugar.Mxui.DrawControls.Styles.AntDesignMetrics! MicroSugar.Mxui.DrawControls.Styles.AntDesignMetrics.WithComponents(MicroSugar.Mxui.DrawControls.Styles.AntDesignComponentMetrics! components)
 public MicroSugar.Mxui.DrawControls.Styles.AntDesignMetrics! MicroSugar.Mxui.DrawControls.Styles.AntDesignSeed.Metrics { get; }
-public MicroSugar.Mxui.DrawControls.Styles.AntDesignMetrics.AntDesignMetrics([double fontSize = 14], [double spacing = 8], [double radius = 6], [double controlHeight = 32], [MicroSugar.Mxui.Thickness?? controlPadding = null], [MicroSugar.Mxui.Rendering.DrawingBoxShadowCollection? boxShadow = null], [System.TimeSpan? motionDuration = null])
+public MicroSugar.Mxui.DrawControls.Styles.AntDesignMetrics.AntDesignMetrics([double fontSize = 14], [double spacing = 8], [double radius = 6], [double controlHeight = 32], [MicroSugar.Mxui.Thickness? controlPadding = null], [MicroSugar.Mxui.Rendering.DrawingBoxShadowCollection? boxShadow = null], [System.TimeSpan? motionDuration = null])
 public MicroSugar.Mxui.DrawControls.Styles.AntDesignMultiSelectLayout.AntDesignMultiSelectLayout()
 public MicroSugar.Mxui.DrawControls.Styles.AntDesignMultiSelectPresenter.AntDesignMultiSelectPresenter()
 public MicroSugar.Mxui.DrawControls.Styles.AntDesignNotificationIndicator.AntDesignNotificationIndicator()
@@ -490,7 +490,7 @@ public MicroSugar.Mxui.DrawControls.Styles.SpinSize MicroSugar.Mxui.DrawControls
 public MicroSugar.Mxui.DrawControls.Styles.SpinSize.SpinSize()
 public MicroSugar.Mxui.DrawControls.Styles.TagTone.TagTone()
 public MicroSugar.Mxui.DrawControls.Styles.TagVariant.TagVariant()
-public MicroSugar.Mxui.DrawControls.TimelineVariant? MicroSugar.Mxui.DrawControls.Styles.AntDesignTimelineIndicator.Variant { get; set; }
+public MicroSugar.Mxui.DrawControls.TimelineVariant MicroSugar.Mxui.DrawControls.Styles.AntDesignTimelineIndicator.Variant { get; set; }
 public MicroSugar.Mxui.ExpandDirection MicroSugar.Mxui.DrawControls.Styles.AntDesignExpanderBody.ExpandDirection { get; set; }
 public MicroSugar.Mxui.IThemeAlgorithm<MicroSugar.Mxui.DrawControls.Styles.AntDesignSeed!>! MicroSugar.Mxui.DrawControls.Styles.AntDesignTheme.Algorithm { get; }
 public MicroSugar.Mxui.Media.Brush? MicroSugar.Mxui.DrawControls.Styles.AntDesignAvatarGlyph.Foreground { get; set; }
@@ -539,19 +539,19 @@ public MicroSugar.Mxui.Media.Color MicroSugar.Mxui.DrawControls.Styles.AntDesign
 public MicroSugar.Mxui.Orientation MicroSugar.Mxui.DrawControls.Styles.AntDesignDividerLine.Orientation { get; set; }
 public MicroSugar.Mxui.Orientation MicroSugar.Mxui.DrawControls.Styles.AntDesignMenuSelectionIndicator.Orientation { get; set; }
 public MicroSugar.Mxui.Rendering.Composition.CompositionContentRequirements MicroSugar.Mxui.DrawControls.Styles.AntDesignAlertBorder.CompositionRequirements { get; }
+public MicroSugar.Mxui.Rendering.Composition.CompositionContentRequirements MicroSugar.Mxui.DrawControls.Styles.AntDesignBadgeIndicator.CompositionRequirements { get; }
+public MicroSugar.Mxui.Rendering.Composition.CompositionContentRequirements MicroSugar.Mxui.DrawControls.Styles.AntDesignBorderBeamEffect.CompositionRequirements { get; }
+public MicroSugar.Mxui.Rendering.Composition.CompositionContentRequirements MicroSugar.Mxui.DrawControls.Styles.AntDesignButtonLoading.CompositionRequirements { get; }
+public MicroSugar.Mxui.Rendering.Composition.CompositionContentRequirements MicroSugar.Mxui.DrawControls.Styles.AntDesignCardSkeleton.CompositionRequirements { get; }
 public MicroSugar.Mxui.Rendering.Composition.CompositionContentRequirements MicroSugar.Mxui.DrawControls.Styles.AntDesignLoadingVisual.CompositionRequirements { get; }
 public MicroSugar.Mxui.Rendering.Composition.CompositionContentRequirements MicroSugar.Mxui.DrawControls.Styles.AntDesignMenuPresenter.CompositionRequirements { get; }
 public MicroSugar.Mxui.Rendering.Composition.CompositionContentRequirements MicroSugar.Mxui.DrawControls.Styles.AntDesignProgressPresenter.CompositionRequirements { get; }
 public MicroSugar.Mxui.Rendering.Composition.CompositionContentRequirements MicroSugar.Mxui.DrawControls.Styles.AntDesignSwitchPresenter.CompositionRequirements { get; }
-public MicroSugar.Mxui.Rendering.Composition.CompositionContentRequirements? MicroSugar.Mxui.DrawControls.Styles.AntDesignBadgeIndicator.CompositionRequirements { get; }
-public MicroSugar.Mxui.Rendering.Composition.CompositionContentRequirements? MicroSugar.Mxui.DrawControls.Styles.AntDesignBorderBeamEffect.CompositionRequirements { get; }
-public MicroSugar.Mxui.Rendering.Composition.CompositionContentRequirements? MicroSugar.Mxui.DrawControls.Styles.AntDesignButtonLoading.CompositionRequirements { get; }
-public MicroSugar.Mxui.Rendering.Composition.CompositionContentRequirements? MicroSugar.Mxui.DrawControls.Styles.AntDesignCardSkeleton.CompositionRequirements { get; }
-public MicroSugar.Mxui.Rendering.Composition.CompositionContentRequirements? MicroSugar.Mxui.DrawControls.Styles.AntDesignTimelineIndicator.CompositionRequirements { get; }
+public MicroSugar.Mxui.Rendering.Composition.CompositionContentRequirements MicroSugar.Mxui.DrawControls.Styles.AntDesignTimelineIndicator.CompositionRequirements { get; }
 public MicroSugar.Mxui.Rendering.DrawingBoxShadowCollection! MicroSugar.Mxui.DrawControls.Styles.AntDesignMetrics.BoxShadow { get; }
 public MicroSugar.Mxui.ThemeTokenSnapshot! MicroSugar.Mxui.DrawControls.Styles.AntDesignThemeAlgorithm.Generate(MicroSugar.Mxui.DrawControls.Styles.AntDesignSeed! seed, MicroSugar.Mxui.ThemeAlgorithmContext! context)
+public MicroSugar.Mxui.Thickness MicroSugar.Mxui.DrawControls.Styles.AntDesignBadgeIndicator.OutlineThickness { get; set; }
 public MicroSugar.Mxui.Thickness MicroSugar.Mxui.DrawControls.Styles.AntDesignMetrics.ControlPadding { get; }
-public MicroSugar.Mxui.Thickness? MicroSugar.Mxui.DrawControls.Styles.AntDesignBadgeIndicator.OutlineThickness { get; set; }
 public MicroSugar.Mxui.WindowCaptionButtons MicroSugar.Mxui.DrawControls.Styles.AntDesignWindowCaptionGlyph.Role { get; set; }
 public System.Collections.Generic.IReadOnlyList<double>? MicroSugar.Mxui.DrawControls.Styles.AntDesignSkeletonVisual.RowWidths { get; set; }
 public System.IDisposable! MicroSugar.Mxui.DrawControls.Styles.AntDesignTheme.Attach(MicroSugar.Mxui.DrawControls.IDrawingElement! root, [bool applicationScope = false], [int scopeDepth = 0])

@@ -80,6 +80,13 @@ public static class DrawingXamlTemplateCompiler
             objects.ToDictionary(entry => entry.Key, entry => entry.Value.TypeName));
         resourceFactories = DrawingXamlDataTemplateCompiler.Prepare(document, namespaceName, className,
             objects, properties, staticMembers, resourceFactories, out var dataDeclarations);
+        var nestedDeclarations = new StringBuilder();
+        DrawingXamlInlineThemeCompiler.PrepareControlProperties(document, namespaceName, className, objects, (template, name) =>
+        {
+            var code = Compile(new XDocument(template), namespaceName, name, objects, properties, attachedProperties,
+                bindingSources, bindingConverters, staticMembers: staticMembers, resourceFactories: resourceFactories);
+            nestedDeclarations.AppendLine(code[code.IndexOf("public static class ", StringComparison.Ordinal)..]);
+        });
         using var staticScope = DrawingXamlStaticMemberScope.Enter(staticMembers);
         using var resourceScope = DrawingXamlFactoryResource.Enter(resourceFactories);
         ArgumentNullException.ThrowIfNull(document);
@@ -137,7 +144,7 @@ public static class DrawingXamlTemplateCompiler
         }
 
         var factory = new List<string>();
-        var initialize = new List<string>();
+        var initialize = new TemplateInitialization();
         var names = new HashSet<string>(StringComparer.Ordinal);
         var nodeCount = 0;
         var ownedCount = 0;
@@ -182,7 +189,7 @@ public static class DrawingXamlTemplateCompiler
                 .Append(DrawingCssCompiler.Quote($"Template borrowed object provider '{key}' returned null."))
                 .Append(");\n");
         }
-        DrawingFactoryPhaseEmitter.Append(source, initialize, "            ");
+        DrawingFactoryPhaseEmitter.Append(source, initialize.Concat(initialize.InlineBindings), "            ");
         source.Append("        }");
         if (DrawingTemplateCodeDependencies.Assemblies is { } dependencies)
             source.Append("\n#if DEBUG\n        , typeof(").Append(className).Append("), new string[] { ")
@@ -197,7 +204,7 @@ public static class DrawingXamlTemplateCompiler
         source.Append(";\n    }\n");
         if (layout is not null) source.Append("    private static global::MicroSugar.Mxui.DrawControls.DrawingDataTemplateLayoutPlan CreateLayoutPlan() => ")
             .Append(layout).Append(";\n");
-        return source.Append("}\n").ToString() + dataDeclarations;
+        return source.Append("}\n").ToString() + dataDeclarations + nestedDeclarations;
     }
 
     /// <summary>Avalonia part names (x:Name="PART_LineUpButton") become the declared Mxui part names at build
@@ -242,7 +249,7 @@ public static class DrawingXamlTemplateCompiler
             new FormatException(message), "XAML", "<ControlTemplate>", DrawingCompilerDiagnostics.Template);
     }
 
-    private static bool TryResolveTarget(XElement root, string value,
+    internal static bool TryResolveTarget(XElement root, string value,
         IReadOnlyDictionary<string, DrawingXamlObjectSymbol> objects,
         out DrawingXamlObjectSymbol symbol)
     {
@@ -280,6 +287,11 @@ public static class DrawingXamlTemplateCompiler
         return names;
     }
 
+    private sealed class TemplateInitialization : List<string>
+    {
+        public List<string> InlineBindings { get; } = new();
+    }
+
     private static void CompileNode(XElement element, (int Id, DrawingXamlObjectSymbol Symbol)? parent,
         int childIndex, DrawingXamlObjectSymbol target,
         IReadOnlyDictionary<string, DrawingXamlObjectSymbol> objects,
@@ -289,7 +301,7 @@ public static class DrawingXamlTemplateCompiler
         IReadOnlyDictionary<string, DrawingXamlBindingConverterSymbol> bindingConverters,
         IReadOnlyDictionary<string, DrawingXamlObjectSymbol> visualNames,
         IReadOnlyDictionary<string, ResourceInfo> inheritedResources, List<ResourceInfo> objectResources,
-        List<string> factory, List<string> initialize, HashSet<string> names,
+        List<string> factory, TemplateInitialization initialize, HashSet<string> names,
         ref int nodeCount, ref int ownedCount, ref int presenterCount)
     {
         try
@@ -315,7 +327,7 @@ public static class DrawingXamlTemplateCompiler
         IReadOnlyDictionary<string, DrawingXamlBindingConverterSymbol> bindingConverters,
         IReadOnlyDictionary<string, DrawingXamlObjectSymbol> visualNames,
         IReadOnlyDictionary<string, ResourceInfo> inheritedResources, List<ResourceInfo> objectResources,
-        List<string> factory, List<string> initialize, HashSet<string> names,
+        List<string> factory, TemplateInitialization initialize, HashSet<string> names,
         ref int nodeCount, ref int ownedCount, ref int presenterCount)
     {
         if (!DrawingXamlObjectCompiler.TryResolveObject(element.Name, objects, out var symbol) ||
@@ -354,7 +366,7 @@ public static class DrawingXamlTemplateCompiler
         }
         else initialize.Add($"var {variable} = ({symbol.TypeName})context.Root;");
         if (inlines.Count != 0)
-            DrawingXamlInlineCompiler.Compile(inlines, variable, initialize, ref ownedCount, bindingSources, bindingConverters);
+            DrawingXamlInlineCompiler.Compile(inlines, variable, initialize, ref ownedCount, bindingSources, bindingConverters, deferred: initialize.InlineBindings);
 
         var resources = inheritedResources.ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
         var sections = element.Elements().Where(child =>
@@ -430,7 +442,7 @@ public static class DrawingXamlTemplateCompiler
                             declarationResources[dependency.Identity] = new ResourceInfo(null, false) { ScalarLiteral = captured };
                         }
                         info.FactoryResources = declarationResources;
-                        var validation = new List<string>();
+                        var validation = new TemplateInitialization();
                         var validationCount = 0;
                         _ = CompileOwnedObject(entry, objects, properties, info.FactoryResources,
                             validation, ref validationCount, null, null, bindingSources, bindingConverters, target, factoryClone: true);
@@ -486,6 +498,12 @@ public static class DrawingXamlTemplateCompiler
             if (DrawingXamlMultiBindingCompiler.TryCompileProperty(child, element, symbol, properties, seenProperties,
                 variable, initialize, bindingSources, bindingConverters, objects, visualNames, target)) continue;
             if (DrawingXamlDataTemplateCompiler.TryCollection(child, element, variable, seenProperties, initialize)) continue;
+            if (child.Annotation<DrawingXamlInlineThemeCompiler.InlineControlTemplate>() is { } inlineControl)
+            {
+                if (!seenProperties.Add("Template")) throw new FormatException("Duplicate Template property.");
+                initialize.Add($"context.Set({variable}, global::MicroSugar.Mxui.DrawControls.DrawingTemplatedControl.TemplateProperty, {inlineControl.Factory}());");
+                continue;
+            }
             if (child.Annotation<DrawingXamlDataTemplateCompiler.CompiledProperty>() is { } dataProperty)
             {
                 if (!symbol.Properties.Contains(dataProperty.Name) || !properties.TryGetValue(dataProperty.Name, out var field) ||
@@ -710,7 +728,7 @@ public static class DrawingXamlTemplateCompiler
         IReadOnlyDictionary<string, DrawingXamlBindingSourceSymbol> bindingSources,
         IReadOnlyDictionary<string, DrawingXamlBindingConverterSymbol> bindingConverters,
         DrawingXamlObjectSymbol templateTarget,
-        List<string> initialize, ref int ownedCount, bool requireBlueprint = false)
+        TemplateInitialization initialize, ref int ownedCount, bool requireBlueprint = false)
     {
         if (requireBlueprint && info.FactoryElement is null)
             throw new FormatException("A reusable object resource can reference only another reusable object resource.");
@@ -725,7 +743,7 @@ public static class DrawingXamlTemplateCompiler
         IReadOnlyDictionary<string, DrawingXamlObjectSymbol> objects,
         IReadOnlyDictionary<string, DrawingCssPropertySymbol> properties,
         IReadOnlyDictionary<string, ResourceInfo> resources,
-        List<string> initialize, ref int ownedCount, string? resourceOwner, string? resourceKey,
+        TemplateInitialization initialize, ref int ownedCount, string? resourceOwner, string? resourceKey,
         IReadOnlyDictionary<string, DrawingXamlBindingSourceSymbol> bindingSources,
         IReadOnlyDictionary<string, DrawingXamlBindingConverterSymbol> bindingConverters,
         DrawingXamlObjectSymbol templateTarget,
@@ -766,7 +784,7 @@ public static class DrawingXamlTemplateCompiler
             ? $"context.OwnGeneratedElement({variable});"
             : $"context.AddOwnedResource({resourceOwner}, {resourceKey!}, {variable});");
         if (inlines.Count != 0)
-            DrawingXamlInlineCompiler.Compile(inlines, variable, initialize, ref ownedCount, bindingSources, bindingConverters);
+            DrawingXamlInlineCompiler.Compile(inlines, variable, initialize, ref ownedCount, bindingSources, bindingConverters, deferred: initialize.InlineBindings);
         void CompileScalarValue(XObject location, string name, string value)
         {
             using var resourceLocation = DrawingXamlResourceKeys.EnterLocation(location);
@@ -911,6 +929,12 @@ public static class DrawingXamlTemplateCompiler
                 variable, initialize, bindingSources, bindingConverters, objects, cloneNameSymbols ??
                 new Dictionary<string, DrawingXamlObjectSymbol>())) continue;
             if (DrawingXamlDataTemplateCompiler.TryCollection(child, element, variable, seenProperties, initialize)) continue;
+            if (child.Annotation<DrawingXamlInlineThemeCompiler.InlineControlTemplate>() is { } inlineControl)
+            {
+                if (!seenProperties.Add("Template")) throw new FormatException("Duplicate Template property.");
+                initialize.Add($"{variable}.Template = {inlineControl.Factory}();");
+                continue;
+            }
             if (child.Annotation<DrawingXamlDataTemplateCompiler.CompiledProperty>() is { } dataProperty)
             {
                 if (!symbol.Properties.Contains(dataProperty.Name) || !properties.TryGetValue(dataProperty.Name, out var field) ||

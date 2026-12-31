@@ -127,7 +127,7 @@ public bool MicroSugar.Mxui.WinUI.ClipboardPlatform.SetText(string? text)
 public bool MicroSugar.Mxui.WinUI.DisplayProvider.IsSupported { get; }
 public bool MicroSugar.Mxui.WinUI.DragDropProvider.IsDragSourceSupported { get; }
 public bool MicroSugar.Mxui.WinUI.DragDropProvider.IsSupported { get; }
-public bool MicroSugar.Mxui.WinUI.FileDialogPlatform.AlignTo(MicroSugar.Mxui.FileDialogMode? mode)
+public bool MicroSugar.Mxui.WinUI.FileDialogPlatform.AlignTo(MicroSugar.Mxui.FileDialogMode mode)
 public bool MicroSugar.Mxui.WinUI.ImageMeasurer.IsSupported { get; }
 public bool MicroSugar.Mxui.WinUI.KeyboardProvider.IsKeyDown(MicroSugar.Mxui.Input.Key key)
 public bool MicroSugar.Mxui.WinUI.KeyboardProvider.IsSupported { get; }
@@ -160,8 +160,8 @@ public event System.EventHandler? MicroSugar.Mxui.WinUI.PanelHandler.PointerLock
 public nint MicroSugar.Mxui.WinUI.WinUITrayIcon.Handle { get; }
 public object? MicroSugar.Mxui.WinUI.FileDialogPlatform.Native { get; }
 public override MicroSugar.Mxui.ExternalOpenCapabilities MicroSugar.Mxui.WinUI.ExternalOpenProvider.Capabilities { get; }
-public override MicroSugar.Mxui.SystemUiPreferenceCapabilities? MicroSugar.Mxui.WinUI.SystemUiPreferencesProvider.Capabilities { get; }
-public override MicroSugar.Mxui.SystemUiPreferenceCapabilities? MicroSugar.Mxui.WinUI.SystemUiPreferencesProvider.NotificationCapabilities { get; }
+public override MicroSugar.Mxui.SystemUiPreferenceCapabilities MicroSugar.Mxui.WinUI.SystemUiPreferencesProvider.Capabilities { get; }
+public override MicroSugar.Mxui.SystemUiPreferenceCapabilities MicroSugar.Mxui.WinUI.SystemUiPreferencesProvider.NotificationCapabilities { get; }
 public override bool MicroSugar.Mxui.WinUI.MxuiDispatcher.IsInvokeRequired { get; }
 public sealed [EditorBrowsable(Never)] class MicroSugar.Mxui.Platform.WindowsInputPaneObservation implements System.IDisposable
 public sealed class MicroSugar.Mxui.PlatformPreferences.WindowsSystemLanguageSource base MicroSugar.Mxui.Localization.PlatformSystemLanguageSource

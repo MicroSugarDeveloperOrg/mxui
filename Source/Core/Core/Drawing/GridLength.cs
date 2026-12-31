@@ -5,7 +5,7 @@ namespace MicroSugar.Mxui;
 /// <list type="bullet">
 /// <item><see cref="Auto"/>：按子视图 <c>DesiredSize</c> 取实际尺寸。</item>
 /// <item><see cref="Pixel"/>：固定逻辑像素，<see cref="GridLength.Value"/> 即像素值。</item>
-/// <item><see cref="Star"/>：按权重瓜分 Grid 自身剩余空间。<see cref="GridLength.Value"/> 是权重（>0）。</item>
+/// <item><see cref="Star"/>：按权重瓜分 Grid 自身剩余空间。<see cref="GridLength.Value"/> 是权重（非负）。</item>
 /// </list>
 /// </summary>
 public enum GridUnitType

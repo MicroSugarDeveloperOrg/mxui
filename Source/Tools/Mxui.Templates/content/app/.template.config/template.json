@@ -42,7 +42,7 @@
       "datatype": "string",
       "type": "parameter",
       "replaces": "MxuiVersionParameter",
-      "defaultValue": "1.0.0-rc.3"
+      "defaultValue": "1.0.0-rc.4"
     },
     "platform": {
       "description": "Platform host; repeat the option for several. HarmonyOS needs DevEco Studio and is not part of all.",

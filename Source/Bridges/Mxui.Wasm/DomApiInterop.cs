@@ -12,6 +12,9 @@ public static partial class DomApiInterop
 {
     [JSImport("selectTextRange", __mxui)]
     internal static partial void SelectTextRange(JSObject editor, int start, int end, bool backward);
+    [JSImport("onTextEdit", __mxui)]
+    internal static partial int OnTextEdit(JSObject editor, [JSMarshalAs<JSType.Function<JSType.String, JSType.String, JSType.Number, JSType.String>>] Func<string, string, int, string> convert,
+        [JSMarshalAs<JSType.Function<JSType.String>>] Action<string> commit);
     [JSImport("editText", __mxui)]
     internal static partial int EditText(JSObject editor, string command, string value, bool query);
     [JSImport("getTextSelection", __mxui)]

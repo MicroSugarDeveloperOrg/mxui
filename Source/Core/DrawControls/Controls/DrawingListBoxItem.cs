@@ -55,11 +55,22 @@ public partial class DrawingListBoxItem : DrawingItemContainer, IDrawingListBoxI
         if (!IsInputEnabled) _pressed = false;
         base.OnEffectiveInputStateChanged();
     }
-    public override bool IsInputEnabled => base.IsInputEnabled && (((_context is { IsActive: true } context ? context.Scope as DrawingListBox : null) ?? _owner)?.IsItemEnabled(ItemIndex) ?? true);
+    // A newly mounted row has no index until the presenter synchronizes its containers.
+    // Keep the owner policy live; the snapshot is only for notifying descendants.
+    private bool _publishedItemEnabled = true;
+    private bool IsItemInputEnabled => ItemIndex < 0 ||
+        (((_context is { IsActive: true } context ? context.Scope as DrawingListBox : null) ?? _owner)?.IsItemEnabled(ItemIndex) ?? true);
+    public override bool IsInputEnabled => base.IsInputEnabled && IsItemInputEnabled;
     internal void SetOwner(DrawingListBox owner) => _owner = owner;
     internal void SetContext(IDrawingListBoxPresentationContext context) { _owner = null; _context = context; }
     internal void SynchronizeSelection(bool selected)
     {
+        var enabled = IsItemInputEnabled;
+        if (_publishedItemEnabled != enabled)
+        {
+            _publishedItemEnabled = enabled;
+            NotifyDescendantInputStateChanged();
+        }
         InvalidateItemState();
         if (IsSelected == selected && GetValueSource(IsSelectedProperty) == ValueSource.Local) return;
         _synchronizing = true;
