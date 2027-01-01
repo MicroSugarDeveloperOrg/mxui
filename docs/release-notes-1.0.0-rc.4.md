@@ -67,3 +67,6 @@
 
 - **Linux 的截图和录屏只在 GNOME X11 桌面上实测过**，Wayland 还没有实测。4K 录屏约 26 帧/秒。
 - **设了 `Trimming` 的文字不画下划线和 `Run` 的背景色**，文字没有被截断也一样。计划在 1.1.0 解决。
+- **页面里写的 `KeyBinding`、`PointerBinding` 只能绑定自己的 `DataContext`**，不能写 `RelativeSource`、`ElementName`。数据模板里要执行页面的命令时，改用 `Mxui.Interactivity` 的 `EventCommands`。计划在 1.1.0 解决。
+- **单行 `DrawingTextBox` 的 `TextAlignment` 设居中、靠右没有效果**，以前就是这样。改设 `HorizontalContentAlignment`。计划在 1.1.0 解决。
+- **`DrawingPath.GetPointAtDistance` 传入 `GetLength()` 的返回值时可能抛异常**，以前就是这样。改用 `CreateGeometrySnapshot()` 得到的快照取点。计划在 1.1.0 解决。
