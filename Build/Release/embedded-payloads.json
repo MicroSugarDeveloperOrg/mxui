@@ -63,6 +63,8 @@
           "Sdk/HarmonyOS/Source/Shared/ProjectHarmonyOSHostShared/ArkTS/MxuiHost.ets",
           "Sdk/HarmonyOS/Source/Shared/ProjectHarmonyOSHostShared/ArkTS/MxuiBlock.ets",
           "Sdk/HarmonyOS/Source/Shared/ProjectHarmonyOSHostShared/ArkTS/MxuiPaste.ets",
+          "Sdk/HarmonyOS/Source/Shared/ProjectHarmonyOSHostShared/ArkTS/MxuiServiceExtension.ets",
+          "Sdk/HarmonyOS/Source/Shared/ProjectHarmonyOSHostShared/ArkTS/MxuiServiceRegistry.ets",
           "Sdk/HarmonyOS/Source/Shared/ProjectHarmonyOSHostShared/ArkTS/MxuiServices.ets",
           "Sdk/HarmonyOS/Source/Shared/ProjectHarmonyOSHostShared/ArkTS/MxuiWeb.ets",
           "Sdk/HarmonyOS/Source/Shared/ProjectHarmonyOSHostShared/ArkTS/MxuiWindow.ets",
