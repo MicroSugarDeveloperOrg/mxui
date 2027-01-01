@@ -9,7 +9,7 @@ using DrawingDirection = MicroSugar.Mxui.Rendering.TextLayoutDirection;
 namespace MicroSugar.Mxui.Rendering.Direct2D;
 
 internal readonly record struct DirectWriteTextLine(DirectWriteNativeLayout Layout, int TextStart, int TextLength,
-    double Top, bool RightToLeft, bool UsesDirectionalEllipsis);
+    double Top, bool RightToLeft, bool UsesDirectionalEllipsis, bool IsTrimmed = false);
 
 internal sealed unsafe class DirectWriteTextLayout : TextLayout
 {
@@ -294,7 +294,7 @@ internal sealed unsafe class DirectWriteTextLayout : TextLayout
             var nativeLine = CreateVisibleLine(device, request, source, i == visibleCount - 1 && overflow, height, formats);
             nativeResult.Add(nativeLine with { Top = top });
             var nativeMetrics = nativeLine.Layout.LineMetrics.FirstOrDefault();
-            var trimmed = nativeLine.UsesDirectionalEllipsis || nativeMetrics.IsTrimmed;
+            var trimmed = nativeLine.IsTrimmed || nativeLine.UsesDirectionalEllipsis || nativeMetrics.IsTrimmed;
             var (left, width, exceedsWidth) = LineBounds(nativeLine.Layout, request.Constraint.Width,
                 request.Alignment, source.RightToLeft);
             overflow |= exceedsWidth;
@@ -319,6 +319,7 @@ internal sealed unsafe class DirectWriteTextLayout : TextLayout
         var text = source.Text;
         var visibleLength = source.Length;
         var directionalEllipsis = false;
+        var isTrimmed = false;
         if (request.Trimming != TextLayoutTrimming.None)
         {
             using var measureLease = CreateFormat(device,request, source.RightToLeft, TextLayoutWrapping.NoWrap, formats);
@@ -329,6 +330,7 @@ internal sealed unsafe class DirectWriteTextLayout : TextLayout
             {
                 (text, visibleLength) = Ellipsize(device, source.Text, request.Constraint.Width,
                     request.Trimming, source.RightToLeft, measureFormat);
+                isTrimmed = !double.IsPositiveInfinity(request.Constraint.Width);
                 directionalEllipsis = source.RightToLeft && text.Contains("\u200f…", StringComparison.Ordinal);
             }
         }
@@ -344,7 +346,7 @@ internal sealed unsafe class DirectWriteTextLayout : TextLayout
                 ? ToFloat(Math.Max(0.001, MeasureWidth(device, text, format))) : Constraint(request.Constraint.Width);
             var layout = new DirectWriteNativeLayout(device, text, format, width, lineHeight);
             return new DirectWriteTextLine(layout, source.Start, visibleLength, 0,
-                source.RightToLeft, directionalEllipsis);
+                source.RightToLeft, directionalEllipsis, isTrimmed);
         }
         finally { formatLease.Dispose(); }
     }

@@ -76,8 +76,14 @@ internal sealed class DrawingBindingWriteback : IDisposable
         try
         {
             var terminal = _resolveTerminal();
-            if (terminal is null || !DrawingBindingValueEvaluator.TryConvertBack(
-                _target, _property, _options, _target.GetValueWithoutAnimation(_property), out var value)) return;
+            if (terminal is null) return;
+            if (!DrawingBindingValueEvaluator.TryConvertBack(
+                _target, _property, _options, _target.GetValueWithoutAnimation(_property), out var value, out var conversionError))
+            {
+                if (conversionError is not null)
+                    _target.SetValidationErrors(_property, this, [new(conversionError, DataValidationErrorKind.SourceWrite)]);
+                return;
+            }
             _write(terminal, value);
             _target.ClearValidationErrors(_property, this);
         }

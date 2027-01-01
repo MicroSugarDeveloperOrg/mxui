@@ -47,9 +47,7 @@ public partial class DrawingTextBox
         public Rect? GetLocalInkBounds(IDrawingElement part)
         {
             if (!TryPartTransform(part, out var transform)) return null;
-            var inset = _owner!.ContentInset;
-            var clip = new Rect(inset.Left, inset.Top, _owner.ContentWidth, _owner.ContentHeight);
-            return DrawingEffectBounds.Transform(transform.Inverse(), clip);
+            return DrawingEffectBounds.Transform(transform.Inverse(), _owner!.TextClipBounds());
         }
         public void Present(IDrawingElement part, IDrawingContext drawing, Action<IDrawingTextBoxPresentationFrame> paint)
         {

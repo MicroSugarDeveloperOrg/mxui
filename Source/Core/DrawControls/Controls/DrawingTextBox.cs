@@ -47,11 +47,72 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
     private static double Clamp(double value, double min, double max) => Math.Max(min, Math.Min(value, max));
     private static int Clamp(int value, int min, int max) => Math.Max(min, Math.Min(value, max));
     private double ContentWidth => Math.Max(0, LayoutRect.Width - ContentInset.Horizontal);
-    private double AlignTextX(double available, double textWidth)
+    private TextLayoutDirection EffectiveDirection =>
+        Direction != TextLayoutDirection.Auto ? Direction :
+        FlowDirection == DrawingFlowDirection.RightToLeft ? TextLayoutDirection.RightToLeft :
+        TextLayoutDirection.Auto;
+    private TextLayoutAlignment EffectiveTextAlignment =>
+        GetValueSource(TextAlignmentProperty) != ValueSource.Default ? TextAlignment :
+        GetValueSource(HorizontalContentAlignmentProperty) != ValueSource.Default ? HorizontalContentAlignment switch
+        {
+            HorizontalAlignment.Center => TextLayoutAlignment.Center,
+            HorizontalAlignment.Right => TextLayoutAlignment.End,
+            _ => TextLayoutAlignment.Start
+        } : TextAlignment;
+    private string? _cachedAutoRtlText;
+    private bool _cachedAutoRtlResult;
+    private bool ResolveRightToLeft(string? text)
+    {
+        var direction = EffectiveDirection;
+        if (direction == TextLayoutDirection.RightToLeft) return true;
+        if (direction == TextLayoutDirection.LeftToRight) return false;
+        if (string.IsNullOrEmpty(text)) return false;
+        if (ReferenceEquals(text, _cachedAutoRtlText)) return _cachedAutoRtlResult;
+        if (text!.Length > RichTextDocument.MaximumTextLength || !MayContainRtl(text)) return false;
+        var rtl = new TextBidiParagraph(text, TextLayoutDirection.Auto).Direction == TextLayoutDirection.RightToLeft;
+        _cachedAutoRtlText = text;
+        _cachedAutoRtlResult = rtl;
+        return rtl;
+    }
+    private static bool MayContainRtl(string text)
+    {
+        var mayBeRtl = false;
+        for (var i = 0; i < text.Length; i++)
+        {
+            var c = text[i];
+            if (c is '\r' or '\n') return false;
+            if (c < '\u0590') continue;
+            // Exclude CJK, Hangul and fullwidth blocks where no RTL scripts exist.
+            if (c >= '\u2E80' && c <= '\uD7FF') continue;
+            if (c >= '\uF900' && c <= '\uFAFF') continue;
+            if (c >= '\uFF00') continue;
+            mayBeRtl = true;
+        }
+        return mayBeRtl;
+    }
+    private double SingleLineVisualWidth(TextLayout? layout) =>
+        layout is null ? 0 :
+        !IsMultiline && layout.Metrics.Lines.Count == 1
+            ? Math.Max(layout.Metrics.Size.Width, layout.Metrics.Lines[0].WidthIncludingTrailingWhitespace)
+            : layout.Metrics.Size.Width;
+    private double AlignTextX(double available, double textWidth, string? text)
     {
         var extra = Math.Max(0, available - textWidth);
-        return ContentInset.Left + (HorizontalContentAlignment == HorizontalAlignment.Right ? extra :
-            HorizontalContentAlignment == HorizontalAlignment.Center ? extra / 2 : 0);
+        var alignment = EffectiveTextAlignment;
+        if (alignment == TextLayoutAlignment.Center) return ContentInset.Left + extra / 2;
+        var rightToLeft = ResolveRightToLeft(text);
+        var offset = alignment == TextLayoutAlignment.End ? (rightToLeft ? 0 : extra) : (rightToLeft ? extra : 0);
+        return ContentInset.Left + offset;
+    }
+    private double ClampCaretX(double caretX, double available, double visualWidth)
+    {
+        if (available < 1) return caretX;
+        var rightEdge = ContentInset.Left + available - 1;
+        if (!IsMultiline && visualWidth <= available)
+            return Clamp(caretX, ContentInset.Left, rightEdge);
+        if (caretX > rightEdge && caretX <= ContentInset.Left + available + 0.5)
+            return rightEdge;
+        return caretX;
     }
     private Point _geometryOrigin;
     private FontDescriptor? _geometryFont;
@@ -71,10 +132,12 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
     public static readonly BindableProperty<DrawingTextBox, TextLayoutDirection> DirectionProperty =
         BindableProperty<DrawingTextBox, TextLayoutDirection>.Create(nameof(Direction), TextLayoutDirection.Auto,
             validateValue: static (_, value) => value is TextLayoutDirection.Auto or TextLayoutDirection.LeftToRight or TextLayoutDirection.RightToLeft,
+            propertyChanged: static (box, _, _) => box._ensureCaretVisible = true,
             options: BindablePropertyOptions.AffectsMeasure);
     public static readonly BindableProperty<DrawingTextBox, TextLayoutAlignment> TextAlignmentProperty =
         BindableProperty<DrawingTextBox, TextLayoutAlignment>.Create(nameof(TextAlignment), TextLayoutAlignment.Start,
             validateValue: static (_, value) => value is TextLayoutAlignment.Start or TextLayoutAlignment.Center or TextLayoutAlignment.End,
+            propertyChanged: static (box, _, _) => box._ensureCaretVisible = true,
             options: BindablePropertyOptions.AffectsMeasure);
     public static readonly BindableProperty<DrawingTextBox, double?> LineHeightProperty =
         BindableProperty<DrawingTextBox, double?>.Create(nameof(LineHeight), null,
@@ -86,6 +149,48 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
     public TextLayoutAlignment TextAlignment { get => GetValue(TextAlignmentProperty); set => SetValue(TextAlignmentProperty, value); }
     public double? LineHeight { get => GetValue(LineHeightProperty); set => SetValue(LineHeightProperty, value); }
     private bool IsMultiline => AcceptsReturn || Wrapping == TextLayoutWrapping.Wrap || Text.IndexOfAny(new[] { '\r', '\n' }) >= 0;
+    private double AlignTextY(double visualHeight)
+    {
+        var alignment = IsMultiline && GetValueSource(VerticalContentAlignmentProperty) == ValueSource.Default
+            ? VerticalAlignment.Top : VerticalContentAlignment;
+        var extraHeight = IsMultiline ? Math.Max(0, ContentHeight - visualHeight) : ContentHeight - visualHeight;
+        return ContentInset.Top + (alignment == VerticalAlignment.Bottom ? extraHeight : alignment == VerticalAlignment.Center ? extraHeight / 2 : 0);
+    }
+    private double EstimatedSingleLineHeight =>
+        _visualTextHeight > 0 ? _visualTextHeight :
+        _sampleLayout?.Metrics.Size.Height ?? Math.Max(1, LineHeight ?? TextStyle.FontSize * 1.2);
+
+    /// <summary>
+    /// Text paint, caret and ink clip rectangle. Single-line editors whose padded content area is shorter than one
+    /// line relax vertical clipping up to the inner border edge (matching HTML inputs) without changing horizontal
+    /// padding or touching borders, while tall single-line and multiline editors keep the exact content inset.
+    /// </summary>
+    internal Rect TextClipBounds(double? visualHeight = null)
+    {
+        var inset = ContentInset;
+        var contentHeight = ContentHeight;
+        var lineHeight = visualHeight ?? EstimatedSingleLineHeight;
+        if (IsMultiline || contentHeight >= lineHeight)
+            return new Rect(inset.Left, inset.Top, ContentWidth, contentHeight);
+        double innerTop = BorderThickness.Top + TextViewportInsets.Top;
+        double innerBottom = Math.Max(innerTop, LayoutRect.Height - BorderThickness.Bottom - TextViewportInsets.Bottom);
+        if (HostedScrollHostVerticalBounds() is { } host)
+        {
+            innerTop = Math.Max(innerTop, host.Top);
+            innerBottom = Math.Min(innerBottom, host.Bottom);
+        }
+        var top = Clamp(Math.Min(inset.Top, innerTop), 0, LayoutRect.Height);
+        var bottom = Clamp(Math.Max(inset.Top + contentHeight, innerBottom), top, LayoutRect.Height);
+        return new Rect(inset.Left, top, ContentWidth, Math.Max(0, bottom - top));
+    }
+
+    private Rect ClipCaretToContent(Rect caret, Rect clip)
+    {
+        if (IsMultiline || clip.Height <= 0) return caret;
+        var top = Clamp(caret.Y, clip.Top, clip.Bottom);
+        var bottom = Clamp(caret.Bottom, clip.Top, clip.Bottom);
+        return new Rect(caret.X, top, caret.Width, Math.Max(1, bottom - top));
+    }
     private double ContentHeight => Math.Max(0, LayoutRect.Height - ContentInset.Vertical);
     private string InputText(string value) => FilterLines(IsPassword ? value : TextCasing.Convert(value, CharacterCasing));
     private string FilterLines(string value) => AcceptsReturn ? value : value.Replace("\r", string.Empty).Replace("\n", string.Empty);
@@ -351,8 +456,17 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
     public Rect? CaretBounds => IsFocused && IsVisible && IsInputEnabled ? _caretBounds : null;
     /// <summary>Where native text input starts before the first focused paint measured the caret. Without it the platform's
     /// editor gets the focus one frame late and the keys pressed until then are lost.</summary>
-    internal Rect? InitialCaretBounds => IsFocused && IsVisible && IsInputEnabled && !IsDisposed
-        ? new Rect(ContentInset.Left, ContentInset.Top, 1, Math.Max(1, Math.Min(ContentHeight, LineHeight ?? TextStyle.FontSize * 1.2))) : null;
+    internal Rect? InitialCaretBounds
+    {
+        get
+        {
+            if (!IsFocused || !IsVisible || !IsInputEnabled || IsDisposed) return null;
+            var clip = TextClipBounds();
+            var lineHeight = Math.Max(1, LineHeight ?? TextStyle.FontSize * 1.2);
+            return new Rect(ClampCaretX(AlignTextX(ContentWidth, 0, Text), ContentWidth, 0),
+                clip.Top, 1, Math.Max(1, Math.Min(clip.Height, lineHeight)));
+        }
+    }
     public TextEditingState? EditingState
     {
         get
@@ -422,7 +536,7 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
             if ((args.Pointer.Modifiers & ModifierKeys.Shift) != 0) { deltaX += deltaY; deltaY = 0; }
             var oldX = _scroll; var oldY = _scrollY;
             _scroll = Clamp(_scroll - deltaX, 0, Math.Max(0, _visualTextWidth - ContentWidth + 2));
-            _scrollY = Clamp(_scrollY - deltaY, 0, Math.Max(0, _visualTextHeight - ContentHeight));
+            _scrollY = IsMultiline ? Clamp(_scrollY - deltaY, 0, Math.Max(0, _visualTextHeight - ContentHeight)) : 0;
             if (oldX == _scroll && oldY == _scrollY) return;
             _ensureCaretVisible = false; args.Handled = true; InvalidateVisual();
         });
@@ -544,7 +658,7 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
     }
     private bool CanAutoScroll(Point point)
         => point.X < ContentInset.Left && _scroll > 0 || point.X > ContentInset.Left + ContentWidth && _scroll < Math.Max(0, _visualTextWidth - ContentWidth + 2) ||
-            point.Y < ContentInset.Top && _scrollY > 0 || point.Y > ContentInset.Top + ContentHeight && _scrollY < Math.Max(0, _visualTextHeight - ContentHeight);
+            IsMultiline && (point.Y < ContentInset.Top && _scrollY > 0 || point.Y > ContentInset.Top + ContentHeight && _scrollY < Math.Max(0, _visualTextHeight - ContentHeight));
     private void UpdatePointerAutoScroll()
     {
         var clock = _pointerSelectionId is not null && _dragPointer is { } point && CanAutoScroll(point) &&
@@ -571,7 +685,7 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
             return outside == 0 ? 0 : Math.Sign(outside) * Math.Min(700, 90 + Math.Abs(outside) * 4) * seconds;
         }
         _scroll = Clamp(_scroll + Step(point.X, ContentInset.Left, ContentWidth), 0, Math.Max(0, _visualTextWidth - ContentWidth + 2));
-        _scrollY = Clamp(_scrollY + Step(point.Y, ContentInset.Top, ContentHeight), 0, Math.Max(0, _visualTextHeight - ContentHeight));
+        _scrollY = IsMultiline ? Clamp(_scrollY + Step(point.Y, ContentInset.Top, ContentHeight), 0, Math.Max(0, _visualTextHeight - ContentHeight)) : 0;
         _pendingPointer = HandleDragPoint(point); _editingVersion++; _ensureCaretVisible = true; InvalidateVisual();
         UpdatePointerAutoScroll(); return _autoScrollFrames is not null;
     }
@@ -1217,10 +1331,11 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
     private bool HasCurrentVisualNavigation()
     {
         var request = _visualLayout?.Request;
+        var expectedAlignment = IsMultiline ? EffectiveTextAlignment : TextLayoutAlignment.Start;
         return _visualNavigation is not null && _visualLayout?.IsDisposed == false &&
             request is not null && request.Text == DisplayText(Text) && Equals(request.Style, TextStyle) &&
-            request.Wrapping == Wrapping && request.Alignment == TextAlignment &&
-            request.Direction == Direction && request.LineHeight == LineHeight && _navigationWidth == ContentWidth &&
+            request.Wrapping == Wrapping && request.Alignment == expectedAlignment &&
+            request.Direction == EffectiveDirection && request.LineHeight == LineHeight && _navigationWidth == ContentWidth &&
             _pendingPointer is null;
     }
 
@@ -1253,12 +1368,10 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
     {
         if (context is not ITextLayoutContext text)
             throw new NotSupportedException("DrawingTextBox requires measured text layout support.");
-        using var state = context.Save();
-        context.ClipRectangle(new Rect(ContentInset.Left, ContentInset.Top, ContentWidth, ContentHeight));
-        LayoutEditor(text, paint, isPresenterActive);
+        LayoutEditor(text, paint, isPresenterActive, context);
     }
 
-    private void LayoutEditor(ITextLayoutContext text, Action<IDrawingTextBoxPresentationFrame>? paint, Func<bool>? isPresenterActive)
+    private void LayoutEditor(ITextLayoutContext text, Action<IDrawingTextBoxPresentationFrame>? paint, Func<bool>? isPresenterActive, IDrawingContext? clipContext = null)
     {
         var selection = Selection;
         var visual = _composition.Length == 0 ? Text :
@@ -1275,18 +1388,21 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
 
         if (IsMultiline && text is not IMultilineTextGeometryContext)
             throw new NotSupportedException("Multiline DrawingTextBox requires native multiline text geometry.");
+        var effectiveDirection = EffectiveDirection;
+        var effectiveAlignment = EffectiveTextAlignment;
         var layoutWidth = Wrapping == TextLayoutWrapping.Wrap ? Math.Max(0.001, available) : double.PositiveInfinity;
         if (IsMultiline && Wrapping == TextLayoutWrapping.NoWrap && visual.Length != 0)
         {
             var intrinsic = RetainLayout(text, new TextLayoutRequest(visual, TextStyle,
-                direction: Direction, lineHeight: LineHeight, language: Language, richText: rich, paragraphOptions: ParagraphOptions), ref _intrinsicLayout);
+                direction: effectiveDirection, lineHeight: LineHeight, language: Language, richText: rich, paragraphOptions: ParagraphOptions), ref _intrinsicLayout);
             layoutWidth = Math.Max(Math.Max(0.001, available), intrinsic.Metrics.Size.Width);
         }
         else if (live) { _intrinsicLayout?.Dispose(); _intrinsicLayout = null; }
         var visualLayout = visual.Length == 0 ? null : RetainLayout(text,
             new TextLayoutRequest(visual, TextStyle,
                 new Size(layoutWidth, double.PositiveInfinity),
-                Wrapping, TextAlignment, direction: Direction, lineHeight: LineHeight, language: Language, richText: rich, paragraphOptions: ParagraphOptions), ref _visualLayout);
+                Wrapping, IsMultiline ? effectiveAlignment : TextLayoutAlignment.Start,
+                direction: effectiveDirection, lineHeight: LineHeight, language: Language, richText: rich, paragraphOptions: ParagraphOptions), ref _visualLayout);
         if (live && visual.Length == 0) { _visualLayout?.Dispose(); _visualLayout = null; }
         if (paint is null && visualLayout is not null && !visualLayout.TryGetGeometry(out _))
         {
@@ -1308,13 +1424,10 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
             }
             else { _visualNavigation = null; _navigationMetrics = null; }
         }
-        var visualWidth = visualLayout?.Metrics.Size.Width ?? 0;
+        var visualWidth = SingleLineVisualWidth(visualLayout);
         var visualHeight = visualLayout?.Metrics.Size.Height ?? lineHeight;
-        var extraHeight = Math.Max(0, ContentHeight - visualHeight);
-        var alignment = IsMultiline && GetValueSource(VerticalContentAlignmentProperty) == ValueSource.Default
-            ? VerticalAlignment.Top : VerticalContentAlignment;
-        var y = ContentInset.Top + (alignment == VerticalAlignment.Bottom ? extraHeight : alignment == VerticalAlignment.Center ? extraHeight / 2 : 0);
-        var x = AlignTextX(available, visualWidth);
+        var y = AlignTextY(visualHeight);
+        var x = IsMultiline ? ContentInset.Left : AlignTextX(available, visualWidth, visual);
         if (live)
         {
             _visualTextWidth = visualWidth;
@@ -1400,15 +1513,18 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
         if (live)
         {
             var maxX = Math.Max(0, _visualTextWidth - available + 2);
-            var maxY = Math.Max(0, _visualTextHeight - ContentHeight);
+            var maxY = IsMultiline ? Math.Max(0, _visualTextHeight - ContentHeight) : 0;
             void Reveal(Rect bounds)
             {
                 var relativeX = x - ContentInset.Left + bounds.X;
-                var relativeY = y - ContentInset.Top + bounds.Y;
                 if (relativeX < _scroll) _scroll = relativeX;
                 else if (relativeX + 2 > _scroll + available) _scroll = relativeX + 2 - available;
-                if (relativeY < _scrollY) _scrollY = relativeY;
-                else if (relativeY + bounds.Height > _scrollY + ContentHeight) _scrollY = relativeY + bounds.Height - ContentHeight;
+                if (IsMultiline)
+                {
+                    var relativeY = y - ContentInset.Top + bounds.Y;
+                    if (relativeY < _scrollY) _scrollY = relativeY;
+                    else if (relativeY + bounds.Height > _scrollY + ContentHeight) _scrollY = relativeY + bounds.Height - ContentHeight;
+                }
             }
             if (_ensureCaretVisible) Reveal(caret);
             if (_semanticScrollTarget is { } target && _semanticScrollEditingVersion == _editingVersion)
@@ -1441,13 +1557,20 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
         var placeholderOrigin = new Point(x, y);
         if (visualLayout is null && !IsFocused && !string.IsNullOrEmpty(Placeholder) && PlaceholderBrush is not null)
         {
-            placeholderLayout = RetainLayout(text, new TextLayoutRequest(Placeholder!, TextStyle,
-                new Size(Math.Max(0.001, available), double.PositiveInfinity), Wrapping, TextAlignment,
-                direction: Direction, lineHeight: LineHeight), ref _placeholderLayout);
-            placeholderOrigin = new Point(AlignTextX(available, placeholderLayout.Metrics.Size.Width), y);
+            var placeholderText = Placeholder!;
+            var placeholderWidth = IsMultiline ? Math.Max(0.001, available) : double.PositiveInfinity;
+            placeholderLayout = RetainLayout(text, new TextLayoutRequest(placeholderText, TextStyle,
+                new Size(placeholderWidth, double.PositiveInfinity),
+                IsMultiline ? Wrapping : TextLayoutWrapping.NoWrap,
+                IsMultiline ? effectiveAlignment : TextLayoutAlignment.Start,
+                direction: effectiveDirection, lineHeight: LineHeight), ref _placeholderLayout);
+            placeholderOrigin = IsMultiline
+                ? new Point(ContentInset.Left, y)
+                : new Point(AlignTextX(available, SingleLineVisualWidth(placeholderLayout), placeholderText), y);
         }
+        var clip = TextClipBounds(visualHeight);
         // The blinking caret keeps its place while it is not painted: native text input follows it.
-        Rect? caretBounds = IsFocused ? new Rect(x + caret.X, y + caret.Y, 1, caret.Height) : null;
+        Rect? caretBounds = IsFocused ? ClipCaretToContent(new Rect(ClampCaretX(x + caret.X, available, visualWidth), y + caret.Y, 1, caret.Height), clip) : null;
         IReadOnlyList<Rect> compositionBounds = Array.Empty<Rect>();
         if (IsFocused && _composition.Length != 0 && Foreground is not null &&
             visualLayout is not null && text is ITextRangeGeometryContext compositionGeometry)
@@ -1455,25 +1578,27 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
                 .Select(segment => new Rect(x + segment.X, y + segment.Bottom - 1, segment.Width, 1)).ToArray());
         if (live && _caretBounds != caretBounds) { _caretBounds = caretBounds; if (IsFocused) InvalidateVisual(); }
         var version = _editingVersion;
+        using var clipState = clipContext?.Save();
+        clipContext?.ClipRectangle(clip);
         using (var frame = new TextPresentationFrame(text, visualLayout, placeholderLayout, visual,
-            new Rect(ContentInset.Left, ContentInset.Top, available, ContentHeight), new Point(x, y),
+            clip, new Point(x, y),
             placeholderOrigin, lineHeight, selectedBounds, compositionBounds, _caretHidden ? null : caretBounds, ResolveBrushPresentation(SelectionBrush), ResolveBrushPresentation(Foreground),
             ResolveBrushPresentation(CaretBrush), ResolveBrushPresentation(PlaceholderBrush), () => !IsDisposed && (isPresenterActive?.Invoke() ?? true) && _editingVersion == version &&
                 (!live || ReferenceEquals(visualLayout, _visualLayout))) { SelectionForeground = ResolveBrushPresentation(SelectionForegroundBrush) })
             paint(frame);
         if (!live || IsDisposed || isPresenterActive?.Invoke() == false || _editingVersion != version || !ReferenceEquals(visualLayout, _visualLayout)) return;
-        CaptureSemanticGeometry(text, visualLayout, visual, x, y, available, height);
+        CaptureSemanticGeometry(text, visualLayout, visual, x, y, clip, height);
         DrawSelectionHandles(text, text, visualLayout, visual, x, y, lineHeight);
         UpdateTouchMagnifier(text, visualLayout, new Point(x, y), caretBounds, selectedBounds);
         PrepareTouchToolbar(selectedBounds, caretBounds);
     }
     private void CaptureSemanticGeometry(ITextLayoutContext text, TextLayout? layout, string visual,
-        double x, double y, double available, double height)
+        double x, double y, Rect clip, double height)
     {
         var composing = _composition.Length != 0;
         if ((composing ? _editingGeometry : _semanticGeometry) is { } current &&
             ReferenceEquals(_geometryMetrics, layout?.Metrics ?? _sampleLayout?.Metrics) && current.Text == visual && _geometryScroll == _scroll && Equals(_geometryFont, TextStyle) && _geometryOrigin.Equals(new Point(x, y)) &&
-            current.ClipBounds.Equals(new Rect(ContentInset.Left, ContentInset.Top, available, Math.Max(0, height - ContentInset.Vertical)))) return;
+            current.ClipBounds.Equals(clip)) return;
         // Per-element native geometry queries are costly for unbounded pasted text. Value and
         // selection semantics stay available even when the retained geometry is intentionally absent.
         if (visual.Length > MaxRetainedGeometryTextLength ||
@@ -1498,7 +1623,7 @@ public partial class DrawingTextBox : DrawingTemplatedControl, IDrawingTextBox, 
                         .Select(rect => rect.Offset(x, y)).ToArray();
             }
             var captured = new DrawingSemanticTextGeometry(++_geometryVersion, visual,
-                new Rect(ContentInset.Left, ContentInset.Top, available, Math.Max(0, height - ContentInset.Vertical)), boundaries, carets, elements);
+                clip, boundaries, carets, elements);
             if (composing) { _editingGeometry = captured; _semanticGeometry = null; }
             else { _semanticGeometry = captured; _editingGeometry = null; }
             _geometryScroll = _scroll;

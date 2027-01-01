@@ -28,7 +28,7 @@ public partial class DrawingTextBox : IDrawingTextSelectionHandleStyle, IDrawing
     private Rect _selectionHandleViewport;
     private Point _selectionHandleScroll;
     private FontDescriptor? _selectionHandleFont;
-    private Rect SelectionHandleViewport => new(ContentInset.Left, ContentInset.Top, ContentWidth, ContentHeight);
+    private Rect SelectionHandleViewport => TextClipBounds();
     protected override void OnBindablePropertyValueChanged(BindableProperty property, object? oldValue, object? newValue)
     {
         if ((property.Options & (BindablePropertyOptions.AffectsMeasure | BindablePropertyOptions.AffectsArrange)) != 0 ||

@@ -34,14 +34,17 @@ internal static class MountedTextSnapshot
         using var scene = Create();
         var surface = new Surface(info);
         var renderer = scene.CreateRenderer();
-        var pair = host.Capture(new DrawingSnapshotOptions(new Size(304, 112)).SurfaceInfo, context =>
+        // Separate the two frames by a few pixels on the shared host surface: Cairo/Pixman RGB subpixel
+        // text filtering can bleed 1 px outside an integer clip edge and overwrite a flush neighbour.
+        const int FrameWidth = 152, FrameHeight = 112, Gap = 4, PairWidth = FrameWidth * 2 + Gap;
+        var pair = host.Capture(new DrawingSnapshotOptions(new Size(PairWidth, FrameHeight)).SurfaceInfo, context =>
         {
             surface.Context = context;
             renderer.Attach(surface);
             try
             {
                 renderer.Resize(info);
-                scene.Measure(152, 112);
+                scene.Measure(FrameWidth, FrameHeight);
                 scene.Arrange(rect);
                 using (context.Save())
                 {
@@ -52,17 +55,18 @@ internal static class MountedTextSnapshot
                 CollectionAssert.AreEqual(expected, image.CopyRgba32Pixels());
                 using (context.Save())
                 {
-                    context.ConcatTransform(DrawingTransform.Translation(152, 0));
+                    context.ConcatTransform(DrawingTransform.Translation(FrameWidth + Gap, 0));
                     context.ClipRectangle(rect);
                     renderer.Render(new(2, TimeSpan.Zero, TimeSpan.Zero));
                 }
             }
             finally { renderer.Detach(); }
         }).CopyRgba32Pixels();
-        for (int y = 0; y < 112; y++)
+        const int FrameRowBytes = FrameWidth * 4, SecondFrameByteOffset = (FrameWidth + Gap) * 4;
+        for (int y = 0; y < FrameHeight; y++)
         {
-            int offset = 304 * 4 * y;
-            Assert.IsTrue(pair.AsSpan(offset, 608).SequenceEqual(pair.AsSpan(offset + 608, 608)), $"Frame changed at y={y}");
+            int offset = PairWidth * 4 * y;
+            Assert.IsTrue(pair.AsSpan(offset, FrameRowBytes).SequenceEqual(pair.AsSpan(offset + SecondFrameByteOffset, FrameRowBytes)), $"Frame changed at y={y}");
         }
     }
 

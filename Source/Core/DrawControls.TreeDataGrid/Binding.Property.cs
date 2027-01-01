@@ -67,7 +67,12 @@ public abstract partial class DrawingTreeDataGridBinding
                     {
                         if (binding.IsSourceOnly)
                         {
-                            binding.Write(null, target.GetValueWithoutAnimation(property));
+                            if (!binding.TryWrite(null, target.GetValueWithoutAnimation(property), out var writeError))
+                            {
+                                if (!_disposed)
+                                    target.SetValidationErrors(property, this, [new(writeError!, DataValidationErrorKind.Conversion)]);
+                                continue;
+                            }
                             target.ClearValidationErrors(property, this);
                             continue;
                         }
@@ -103,7 +108,12 @@ public abstract partial class DrawingTreeDataGridBinding
             _updating = true;
             try
             {
-                binding.Write(null, target.GetValueWithoutAnimation(property));
+                if (!binding.TryWrite(null, target.GetValueWithoutAnimation(property), out var writeError))
+                {
+                    if (!_disposed)
+                        target.SetValidationErrors(property, this, [new(writeError!, DataValidationErrorKind.SourceWrite)]);
+                    return;
+                }
                 if (!_disposed)
                     target.ClearValidationErrors(property, this);
             }

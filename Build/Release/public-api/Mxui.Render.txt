@@ -1738,7 +1738,7 @@ public sealed class MicroSugar.Mxui.Rendering.Composition.CompositionVisualColle
 public sealed class MicroSugar.Mxui.Rendering.Composition.CompositionVisualSnapshot
 public sealed class MicroSugar.Mxui.Rendering.Composition.FencedGpuQueueSynchronization implements MicroSugar.Mxui.Rendering.Composition.IGpuFrameSynchronization
 public sealed class MicroSugar.Mxui.Rendering.Composition.GpuSurfaceDescriptor
-public sealed class MicroSugar.Mxui.Rendering.Composition.GpuSurfaceLease<TResource> where TResource : class! implements MicroSugar.Mxui.Rendering.Composition.IGpuReaderNotifications implements MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease implements System.IDisposable
+public sealed class MicroSugar.Mxui.Rendering.Composition.GpuSurfaceLease<TResource> where TResource : class! implements MicroSugar.Mxui.Rendering.Composition.IGpuSurfaceLease implements System.IDisposable
 public sealed class MicroSugar.Mxui.Rendering.Composition.GpuSurfaceReadFrame implements System.IDisposable
 public sealed class MicroSugar.Mxui.Rendering.Composition.GpuSurfaceWriteFrame implements System.IDisposable
 public sealed class MicroSugar.Mxui.Rendering.Composition.IndependentCompositionAnimationGroup
@@ -1804,7 +1804,7 @@ public sealed class MicroSugar.Mxui.Rendering.GpuTriangleTransferException base 
 public sealed class MicroSugar.Mxui.Rendering.GpuTriangleTransferStatus
 public sealed class MicroSugar.Mxui.Rendering.GraphicsAdapterIdentity implements System.IEquatable<MicroSugar.Mxui.Rendering.GraphicsAdapterIdentity!>
 public sealed class MicroSugar.Mxui.Rendering.GraphicsDeviceIdentity
-public sealed class MicroSugar.Mxui.Rendering.Hosting.DrawingContentView base MicroSugar.Mxui.PointerView implements MicroSugar.Mxui.IWindowProvisionalContentMeasure implements MicroSugar.Mxui.Input.INativeFocusScope implements MicroSugar.Mxui.Input.IPreservesTextInputFocus implements MicroSugar.Mxui.Input.ITextInputPreeditTarget
+public sealed class MicroSugar.Mxui.Rendering.Hosting.DrawingContentView base MicroSugar.Mxui.PointerView implements MicroSugar.Mxui.Input.INativeFocusScope implements MicroSugar.Mxui.Input.ITextInputPreeditTarget
 public sealed class MicroSugar.Mxui.Rendering.Hosting.RenderApplication
 public sealed class MicroSugar.Mxui.Rendering.Hosting.RenderBackendRegistration
 public sealed class MicroSugar.Mxui.Rendering.Hosting.RenderConfiguration implements MicroSugar.Mxui.IApplicationBuilderExtension

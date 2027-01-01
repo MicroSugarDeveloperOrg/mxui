@@ -10,7 +10,7 @@ namespace MicroSugar.Mxui.DrawControls;
 [MicroSugar.Mxui.Markup.ContentProperty(nameof(Items))]
 [DrawingTemplateContract]
 [DrawingTemplatePart("PART_DropDownButton", typeof(DrawingButton), DrawingTemplatePartRequirement.Optional)]
-[DrawingPseudoClasses("dropdown-open")]
+[DrawingPseudoClasses("dropdown-open", "placeholder-shown")]
 public class DrawingTreeSelect : DrawingTemplatedControl, IDrawingTreeSelect, IDrawingSemanticExpandCollapseElement, IDrawingSemanticValueElement, IDrawingSemanticSelectionProjection, IDrawingAsyncTree
 {
     public static readonly BindableProperty<DrawingTreeSelect, IEnumerable?> ItemsSourceProperty = BindableProperty<DrawingTreeSelect, IEnumerable?>.Create(nameof(ItemsSource), null, propertyChanged: static (c, _, _) => c.SourceChanged());
@@ -20,7 +20,7 @@ public class DrawingTreeSelect : DrawingTemplatedControl, IDrawingTreeSelect, ID
     public static readonly BindableProperty<DrawingTreeSelect, string> SearchTextProperty = BindableProperty<DrawingTreeSelect, string>.Create(nameof(SearchText), "", validateValue: static (_, v) => v is not null, propertyChanged: static (c, _, _) => c.RefreshItems());
     public static readonly BindableProperty<DrawingTreeSelect, bool> IsLeafSelectionOnlyProperty = BindableProperty<DrawingTreeSelect, bool>.Create(nameof(IsLeafSelectionOnly), false);
     public static readonly BindableProperty<DrawingTreeSelect, string?> PlaceholderTextProperty = BindableProperty<DrawingTreeSelect, string?>.Create(nameof(PlaceholderText), null,
-        propertyChanged: static (picker, _, _) => { picker.RefreshLabel(); picker.RefreshPopupAccessibility(); });
+        propertyChanged: static (picker, _, _) => { picker.RefreshLabel(); picker.InvalidateStyleStates(); picker.RefreshPopupAccessibility(); });
     public static readonly BindableProperty<DrawingTreeSelect, string?> AutomationNameProperty =
         BindableProperty<DrawingTreeSelect, string?>.Create(nameof(AutomationName), null,
             propertyChanged: static (picker, _, _) => picker.RefreshPopupAccessibility(), options: BindablePropertyOptions.AffectsRender);
@@ -231,7 +231,7 @@ public class DrawingTreeSelect : DrawingTemplatedControl, IDrawingTreeSelect, ID
         if (SelectedItem is { } selected) Walk(Source, new List<object?>(), (current, candidate) => { if (!ReferenceEquals(current, selected)) return false; path = candidate.ToArray(); return true; }, new(ReferenceIdentity.Instance));
         SelectedPath = path is null ? Array.Empty<object?>() : Array.AsReadOnly(path);
         if (IsDropDownOpen) SynchronizePopupSelection();
-        RefreshLabel(); InvalidateVisual(); RaisePropertyChanged(nameof(SelectedPath)); SelectionChanged?.Invoke(this, EventArgs.Empty);
+        RefreshLabel(); InvalidateStyleStates(); InvalidateVisual(); RaisePropertyChanged(nameof(SelectedPath)); SelectionChanged?.Invoke(this, EventArgs.Empty);
     }
     protected virtual string FormatSelectionLabel() => SelectedItem is null ? PlaceholderText ?? "" : Label(SelectedItem);
     protected virtual void SynchronizePopupSelection()
@@ -385,7 +385,11 @@ public class DrawingTreeSelect : DrawingTemplatedControl, IDrawingTreeSelect, ID
     protected override void OnEffectiveInputStateChanged()
     { if (!IsInputEnabled) _popup.Close(false); base.OnEffectiveInputStateChanged(); }
     protected override IEnumerable<string> GetStyleStates()
-    { foreach (var state in base.GetStyleStates()) yield return state; if (IsDropDownOpen) yield return "dropdown-open"; }
+    {
+        foreach (var state in base.GetStyleStates()) yield return state;
+        if (IsDropDownOpen) yield return "dropdown-open";
+        if (SelectedItem is null && !string.IsNullOrEmpty(PlaceholderText)) yield return "placeholder-shown";
+    }
     public DrawingSemanticRole SemanticRole => DrawingSemanticRole.ComboBox;
     public DrawingSemanticExpansionState SemanticExpansionState => IsDropDownOpen ? DrawingSemanticExpansionState.Expanded : DrawingSemanticExpansionState.Collapsed;
     public bool SetSemanticExpanded(bool expanded) { if (IsDisposed || !IsVisible || !IsInputEnabled) return false; IsDropDownOpen = expanded; return !IsDisposed && IsDropDownOpen == expanded; }

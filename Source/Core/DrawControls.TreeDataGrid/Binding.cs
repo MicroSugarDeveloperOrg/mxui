@@ -12,6 +12,12 @@ public abstract partial class DrawingTreeDataGridBinding
     public abstract bool CanWrite { get; }
 
     public abstract void Write(object? item, object? value);
+    internal virtual bool TryWrite(object? item, object? value, out string? error)
+    {
+        Write(item, value);
+        error = null;
+        return true;
+    }
     public abstract bool TryParse(string text, CultureInfo culture, out object? value);
     public abstract IDisposable Observe(object? item, Action changed);
 

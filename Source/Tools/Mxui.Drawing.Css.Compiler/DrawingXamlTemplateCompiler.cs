@@ -512,7 +512,9 @@ public static class DrawingXamlTemplateCompiler
                 initialize.Add($"context.Set({variable}, {field.ForOwner(symbol.TypeName).FieldName}, {dataProperty.Factory}({variable}));");
                 continue;
             }
-            if (DrawingXamlInputBindingCompiler.TrySection(child, element, variable, seenProperties, initialize, bindingSources, bindingConverters)) continue;
+            if (DrawingXamlInputBindingCompiler.TrySection(child, element, variable, seenProperties, initialize, bindingSources, bindingConverters,
+                    ownerSymbol: symbol, templateTargetSymbol: target, namedObjects: visualNames, objects: objects, properties: properties,
+                    resourceKinds: resources.ToDictionary(item => item.Key, item => item.Value.ScalarKind, StringComparer.Ordinal))) continue;
             var treeVisualOwned=ownedCount;
             if (DrawingXamlTreeDataGridCompiler.TrySection(child, element, symbol, variable, seenProperties, initialize, bindingSources, fallbackHost: "context.Owner", bindingConverters: bindingConverters,registerName:(name,value)=>{if(!names.Add(name))throw new FormatException("Duplicate column name.");initialize.Add($"context.RegisterName({DrawingCssCompiler.Quote(name)}, {value});");},compileVisual:visual=>CompileOwnedObject(visual,objects,properties,resources,initialize,ref treeVisualOwned,null,null,bindingSources,bindingConverters,target))){ownedCount=treeVisualOwned;continue;}
             if (DrawingXamlDataGridCompiler.TrySection(child, element, symbol, variable, seenProperties, initialize, bindingSources,
@@ -943,7 +945,10 @@ public static class DrawingXamlTemplateCompiler
                 initialize.Add($"{variable}.SetValue({field.ForOwner(symbol.TypeName).FieldName}, {dataProperty.Factory}({variable}));");
                 continue;
             }
-            if (DrawingXamlInputBindingCompiler.TrySection(child, element, variable, seenProperties, initialize, bindingSources, bindingConverters)) continue;
+            if (DrawingXamlInputBindingCompiler.TrySection(child, element, variable, seenProperties, initialize, bindingSources, bindingConverters,
+                    ownerSymbol: symbol, templateTargetSymbol: templateTarget, namedObjects: cloneNameSymbols, objects: objects, properties: properties,
+                    resourceKinds: resources.ToDictionary(item => item.Key, item => item.Value.ScalarKind, StringComparer.Ordinal),
+                    declarationLiterals: resources.Where(item => item.Value.ScalarLiteral is not null).ToDictionary(item => item.Key, item => item.Value.ScalarLiteral!, StringComparer.Ordinal))) continue;
             if (DrawingXamlGridCompiler.TrySection(child, element, symbol.TypeName, variable, seenProperties, initialize, bindingSources, bindingConverters)) continue;
             var treeVisualOwned=ownedCount;
             if (DrawingXamlTreeDataGridCompiler.TrySection(child, element, symbol, variable, seenProperties, initialize, bindingSources, fallbackHost: "context.Owner", bindingConverters: bindingConverters,registerName:(name,value)=>{if(inBlueprint)cloneNames!.Add((name,value));else initialize.Add($"context.RegisterName({DrawingCssCompiler.Quote(name)}, {value});");},compileVisual:visual=>CompileOwnedObject(visual,objects,properties,resources,initialize,ref treeVisualOwned,null,null,bindingSources,bindingConverters,templateTarget,blueprintChild:inBlueprint,inheritedCloneNames:cloneNames,inheritedCloneNameSymbols:cloneNameSymbols))){ownedCount=treeVisualOwned;continue;}

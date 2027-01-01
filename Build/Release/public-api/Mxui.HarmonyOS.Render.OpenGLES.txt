@@ -1,0 +1,28 @@
+package Mxui.HarmonyOS.Render.OpenGLES
+assembly lib/net10.0/Mxui.HarmonyOS.Render.OpenGLES.dll
+public MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost.OhosOpenGlesRenderSurfaceHost([long maximumTextureBytes = 67108864])
+public MicroSugar.Mxui.IPlatformView! MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost.PlatformView { get; }
+public MicroSugar.Mxui.Rendering.IDrawingSession! MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost.BeginGpuDraw(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info, MicroSugar.Mxui.Rendering.RenderFrame! frame)
+public MicroSugar.Mxui.Rendering.IRenderSurface! MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost.Surface { get; }
+public MicroSugar.Mxui.Rendering.RenderSurfaceInfo! MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost.Info { get; }
+public MicroSugar.Mxui.Rendering.TextLayout? MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost.CreateTextLayout(MicroSugar.Mxui.Rendering.TextLayoutRequest! request)
+public System.Exception? MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost.LastError { get; }
+public TFeature? MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost.GetFeature<TFeature>() where TFeature : class!, MicroSugar.Mxui.Rendering.IRenderSurfaceFeature!
+public bool MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost.IsAvailable { get; }
+public bool MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost.IsVisible { get; }
+public bool MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost.PreservesContents { get; }
+public event System.Action<System.Exception!>? MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost.RenderFailed
+public event System.EventHandler<MicroSugar.Mxui.Rendering.RenderSurfaceExposeEventArgs!>? MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost.Exposed
+public event System.EventHandler? MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost.Frame
+public event System.EventHandler? MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost.StateChanged
+public long MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost.SubmittedFrames { get; }
+public sealed class MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost implements MicroSugar.Mxui.Rendering.IRenderSurface implements MicroSugar.Mxui.Rendering.IRenderSurfaceExposeHost implements MicroSugar.Mxui.Rendering.IRenderSurfaceFailureFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceGpuDrawingFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceHost implements MicroSugar.Mxui.Rendering.IRenderSurfacePopupAlphaFeature implements MicroSugar.Mxui.Rendering.IRenderSurfaceTextLayoutFeature implements MicroSugar.Mxui.Rendering.ITextLayoutProvider implements MicroSugar.Mxui.Typography.IFontCoverageSource implements System.IDisposable
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.HarmonyOSOpenGlesRenderBuilderExtensions.UseNativeGPURender(this MicroSugar.Mxui.ApplicationBuilder! builder)
+public static class MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.HarmonyOSOpenGlesRenderBuilderExtensions
+public string! MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost.BackendName { get; }
+public void MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost.CancelFrame()
+public void MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost.Dispose()
+public void MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost.EnablePopupAlpha()
+public void MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost.RequestFrame()
+public void MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost.ResizeGpuDrawing(MicroSugar.Mxui.Rendering.RenderSurfaceInfo! info)
+public void MicroSugar.Mxui.HarmonyOS.Rendering.OpenGLES.OhosOpenGlesRenderSurfaceHost.SetFrame(MicroSugar.Mxui.Rect rect)

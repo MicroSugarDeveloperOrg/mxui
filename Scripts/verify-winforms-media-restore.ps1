@@ -1,7 +1,7 @@
 # Run on Windows with a fresh scratch directory. Remove the directory after reviewing the logs.
 param(
     [Parameter(Mandatory)][string]$OutputDirectory,
-    [string]$Version = '1.0.0-rc.4'
+    [string]$Version = '1.0.0-rc.5'
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
@@ -41,7 +41,7 @@ foreach ($platform in 'winforms', 'winui') {
         }
         # No unpublished packages are needed to check the new bridge's restore graph.
         foreach ($tfm in 'net10.0', 'net11.0') {
-            dotnet msbuild $project -t:CollectPackageReferences "-p:MxuiTargetFramework=$tfm" -p:MxuiVersion=1.0.0-rc.4
+            dotnet msbuild $project -t:CollectPackageReferences "-p:MxuiTargetFramework=$tfm" -p:MxuiVersion=1.0.0-rc.5
             if ($LASTEXITCODE) { throw "Native WinForms Media was blocked on $tfm" }
         }
         $xml = $xml.Replace('</PropertyGroup>', "<TargetFramework>net10.0-windows10.0.19041.0</TargetFramework></PropertyGroup>$media")

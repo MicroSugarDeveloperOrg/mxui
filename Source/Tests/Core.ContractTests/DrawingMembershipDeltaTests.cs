@@ -135,4 +135,89 @@ public class DrawingMembershipDeltaTests
         DrawingTree.MoveVisual(c, root.Children, 0);
         Assert.AreEqual((11d, 22d, 33d), (c.Width, a.Width, b.Width));
     }
+
+    [TestMethod]
+    public void BatchedMultiCollectionAndRepeatedSameCollectionMutationsMatchFreshTraversal()
+    {
+        using var root = new DrawingPanel();
+        var panels = Enumerable.Range(0, 6).Select(_ => new DrawingPanel()).ToArray();
+        foreach (var p in panels) root.Children.Add(p);
+        var buttons = Enumerable.Range(0, 12).Select(_ => new DrawingButton { Theme = null }).ToArray();
+        panels[0].Children.Add(buttons[0]);
+        panels[0].Children.Add(buttons[1]);
+        panels[1].Children.Add(buttons[2]);
+
+        using var live = Sheet(DrawingElement.WidthProperty).AttachScope(root);
+        using (DrawingStyles.BeginUpdate())
+        {
+            // Touch multiple distinct collections in one batch and mutate the same
+            // collections repeatedly before the batch flushes.
+            panels[0].Children.Remove(buttons[0]);
+            panels[0].Children.Add(buttons[0]); // remove then re-add
+            panels[0].Children.Clear();
+            panels[0].Children.Add(buttons[3]);
+            panels[0].Children.Remove(buttons[3]); // add then remove
+            panels[0].Children.Add(buttons[4]);
+
+            DrawingTree.MoveVisual(buttons[2], panels[1].Children, 0); // reorder then add
+            panels[1].Children.Add(buttons[5]);
+
+            panels[2].Children.Add(buttons[6]);
+            panels[3].Children.Add(buttons[7]);
+            panels[4].Children.Add(buttons[8]);
+            panels[5].Children.Add(buttons[9]);
+            panels[5].Children.Remove(buttons[9]);
+        }
+
+        using var reference = Sheet(DrawingElement.HeightProperty).AttachScope(root);
+        foreach (var button in buttons)
+        {
+            Assert.AreEqual(button.VisualParent != null, button.Width == 31d);
+            Assert.AreEqual(button.Height, button.Width);
+        }
+
+        // Disposing a scope while a batch has pending changes must remain clean.
+        using (DrawingStyles.BeginUpdate())
+        {
+            panels[2].Children.Add(buttons[10]);
+            live.Dispose();
+        }
+        using var afterDispose = Sheet(DrawingElement.WidthProperty).AttachScope(root);
+        panels[2].Children.Add(buttons[11]);
+        Assert.AreEqual(31d, buttons[11].Width);
+
+        foreach (var button in buttons) button.Dispose();
+        foreach (var p in panels) p.Dispose();
+    }
+
+    private sealed class DelegatingContainer(IDrawingElementCollection forwarded) : DrawingControl, IDrawingContainer
+    {
+        public IDrawingElementCollection Children => forwarded;
+    }
+
+    [TestMethod]
+    public void ContainerReturningAnotherContainersCollectionKeepsStylesCorrectAfterAddAndRemove()
+    {
+        using var root = new DrawingPanel();
+        using var owner = new DrawingPanel();
+        using var proxy = new DelegatingContainer(owner.Children);
+        using var initial = new DrawingButton { Theme = null };
+        using var added = new DrawingButton { Theme = null };
+        owner.Children.Add(initial);
+        root.Children.Add(owner);
+        root.Children.Add(proxy);
+
+        using var live = Sheet(DrawingElement.WidthProperty).AttachScope(root);
+        Assert.AreEqual(31d, initial.Width);
+
+        proxy.Children.Add(added);
+        Assert.AreEqual(31d, added.Width);
+
+        proxy.Children.Remove(added);
+        Assert.IsTrue(double.IsNaN(added.Width));
+        Assert.AreEqual(31d, initial.Width);
+
+        owner.Children.Remove(initial);
+        Assert.IsTrue(double.IsNaN(initial.Width));
+    }
 }

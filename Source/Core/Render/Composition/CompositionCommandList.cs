@@ -20,7 +20,8 @@ public sealed class CompositionCommandList
         => context is IBrushDrawingContext && context is IImageSamplingDrawingContext &&
            context is IImageBrushDrawingContext && context is IStyledStrokeDrawingContext &&
            context is IPathClipDrawingContext && context is ITextDrawingContext &&
-           context is ITextLayoutContext && context is IOpacityLayerDrawingContext && context is IRasterEffectLayerDrawingContext &&
+           context is ITextLayoutContext && context is ITextStrokeDrawingContext &&
+           context is IOpacityLayerDrawingContext && context is IRasterEffectLayerDrawingContext &&
            (context is not ITextHitTestContext || context is ITextRangeGeometryContext) &&
            (context is not IElementKeyedRasterEffectLayerDrawingContext || context is IBoundedRasterEffectLayerDrawingContext) &&
            (context is not ITextMaskDrawingContext || context is IMultilineTextGeometryContext) &&

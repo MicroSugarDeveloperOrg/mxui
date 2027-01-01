@@ -16,6 +16,7 @@ internal interface IDrawingTextBoxScrollSource
 /// </summary>
 public class DrawingTextBoxPresenter : DrawingElement, IDrawingTextBoxPresenter, IDrawingSpatialViewport
 {
+    static DrawingTextBoxPresenter() => ClipToBoundsProperty.OverrideMetadata<DrawingTextBoxPresenter, bool>(false);
     private IDrawingTextBoxPresentationContext? _context;
     internal IDrawingTextBoxScrollSource? ScrollSource { get; set; }
     protected override Rect? DefaultLocalInkBounds => _context is IDrawingPresentationInkBounds bounds &&

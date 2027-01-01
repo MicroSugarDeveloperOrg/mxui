@@ -9,6 +9,7 @@ public sealed class DrawingLogicalElementCollection : Collection<IDrawingElement
     /// <summary>Membership changed after the structural mutation committed.</summary>
     public event EventHandler? ContentsChanged;
     internal int StructureVersion { get; private set; }
+    internal IDrawingElement Owner => _owner;
     private void NotifyContentsChanged(DrawingNotificationBatch batch, int version, IDrawingElement[] removed, IDrawingElement? added)
     {
         if (ContentsChanged is null) return;

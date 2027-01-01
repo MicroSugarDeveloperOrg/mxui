@@ -34,6 +34,8 @@ var framework = new[] { "System.Private.CoreLib", "System.Runtime", "netstandard
     .Select(name => MetadataReference.CreateFromFile(Path.Combine(runtime, name + ".dll"))).ToArray();
 var compilation = CSharpCompilation.Create("ApiReader", references: framework,
     options: new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, metadataImportOptions: MetadataImportOptions.Public));
+var allCompilation = CSharpCompilation.Create("ApiMetadata", references: framework,
+    options: new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, metadataImportOptions: MetadataImportOptions.All));
 var paths = Directory.Exists(args[1]) ? Directory.GetFiles(args[1], "*.nupkg") : [args[1]];
 if (paths.Length == 0) throw new InvalidDataException("No packages found.");
 var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -84,6 +86,7 @@ foreach (var id in ids.Order(StringComparer.Ordinal))
             .ThenByDescending(other => other.Path.StartsWith("ref/", StringComparison.Ordinal))
             .First().Reference);
         var reader = compilation.AddReferences(references);
+        var allReader = allCompilation.AddReferences(references);
         // Keep the original display context for optional parameters and nullable
         // annotations. Binding everything there also turns numeric enum defaults
         // into named constants and changes unrelated '?' annotations.
@@ -91,7 +94,7 @@ foreach (var id in ids.Order(StringComparer.Ordinal))
             .GetAssemblyOrModuleSymbol(entry.Reference)!;
         lines.Add("assembly " + entry.Path);
         var members = new List<string>();
-        Visit(assembly.GlobalNamespace, members, reader);
+        Visit(assembly.GlobalNamespace, members, reader, allReader);
         foreach (var forwarded in assembly.GetForwardedTypes()) members.Add("forward " + Display(forwarded, typeFormat, reader));
         lines.AddRange(members.Order(StringComparer.Ordinal));
     }
@@ -118,6 +121,32 @@ return failures == 0 ? 0 : 3;
 
 static bool Visible(ISymbol symbol) => symbol.DeclaredAccessibility is
     Accessibility.Public or Accessibility.Protected or Accessibility.ProtectedOrInternal;
+
+static string MetadataName(ITypeSymbol type)
+{
+    var name = type.MetadataName;
+    for (var owner = type.ContainingType; owner is not null; owner = owner.ContainingType)
+        name = owner.MetadataName + "+" + name;
+    return type.ContainingNamespace is { IsGlobalNamespace: false } ns
+        ? ns.ToDisplayString() + "." + name
+        : name;
+}
+
+static bool VisibleType(ITypeSymbol type)
+{
+    for (ITypeSymbol? current = type; current is not null; current = current.ContainingType)
+        if (!Visible(current)) return false;
+    return true;
+}
+
+static bool VisibleInterface(INamedTypeSymbol contract, CSharpCompilation allReader)
+{
+    var definition = contract.OriginalDefinition;
+    INamedTypeSymbol? resolved = definition is IErrorTypeSymbol
+        ? allReader.GetTypeByMetadataName(MetadataName(definition))
+        : definition;
+    return resolved is null || VisibleType(resolved);
+}
 
 static string Marker(ISymbol symbol) => symbol.GetAttributes().Any(a =>
     a.AttributeClass?.ToDisplayString() == "System.ComponentModel.EditorBrowsableAttribute" &&
@@ -167,11 +196,11 @@ static string Display(ISymbol symbol, SymbolDisplayFormat format, CSharpCompilat
     return result.ToString();
 }
 
-void Visit(INamespaceOrTypeSymbol parent, List<string> lines, CSharpCompilation reader)
+void Visit(INamespaceOrTypeSymbol parent, List<string> lines, CSharpCompilation reader, CSharpCompilation allReader)
 {
     foreach (var symbol in parent.GetMembers())
     {
-        if (symbol is INamespaceSymbol ns) { Visit(ns, lines, reader); continue; }
+        if (symbol is INamespaceSymbol ns) { Visit(ns, lines, reader, allReader); continue; }
         if (!Visible(symbol) || symbol is IMethodSymbol { AssociatedSymbol: not null }) continue;
         var text = Marker(symbol) + Display(symbol, format, reader);
         if (symbol is INamedTypeSymbol type)
@@ -187,9 +216,9 @@ void Visit(INamespaceOrTypeSymbol parent, List<string> lines, CSharpCompilation 
             text = visibility + modifiers + (type.IsReadOnly ? "readonly " : "") + (type.IsRefLikeType ? "ref " : "") + text;
             if (type.EnumUnderlyingType is { } underlying) text += " : " + Display(underlying, typeFormat, reader);
             if (type.BaseType is { SpecialType: SpecialType.None } baseType) text += " base " + Display(baseType, typeFormat, reader);
-            foreach (var contract in type.Interfaces.Select(i => Display(i, typeFormat, reader)).Order(StringComparer.Ordinal))
+            foreach (var contract in type.Interfaces.Where(i => VisibleInterface(i, allReader)).Select(i => Display(i, typeFormat, reader)).Order(StringComparer.Ordinal))
                 text += " implements " + contract;
-            Visit(type, lines, reader);
+            Visit(type, lines, reader, allReader);
         }
         if (symbol is IPropertySymbol property)
         {

@@ -10,7 +10,7 @@
 
 Mxui 是 .NET 10 及以上版本的界面框架。用过 WPF 或 Avalonia 的话，它的标记、绑定、样式和控件模板都会很熟悉。
 
-> **1.0.0-rc.4 是候选版。** 到 1.0.0 之前，已有的公开接口不再变化。鸿蒙的包是预览版。
+> **1.0.0-rc.5 是候选版。** 到 1.0.0 之前，已有的公开接口不再变化。鸿蒙的包是预览版。
 
 ## 能做什么
 
@@ -26,7 +26,7 @@ Mxui 是 .NET 10 及以上版本的界面框架。用过 WPF 或 Avalonia 的话
 需要 .NET SDK 10.0.4xx 或 11。
 
 ```powershell
-dotnet new install MicroSugar.Mxui.Templates::1.0.0-rc.4
+dotnet new install MicroSugar.Mxui.Templates::1.0.0-rc.5
 dotnet new mxui.single -n MyApp
 cd MyApp
 dotnet run

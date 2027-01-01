@@ -22,10 +22,16 @@ public sealed class AntDesignMultiSelectLayout : DrawingPanel
     private bool _lastFocused, _lastEnabled, _lastHover;
     private static readonly string[] TokenNames = { "surface", "surface-disabled", "text", "text-disabled", "border", "primary", "primary-hover", "error", "warning", "placeholder", "fill-tertiary" };
     private static readonly BindableProperty<AntDesignMultiSelectLayout, Brush?>[] Tokens = TokenNames.Select((_, index) => BindableProperty<AntDesignMultiSelectLayout, Brush?>.Create("MultiSelectToken" + index, null)).ToArray();
+    private static readonly BindableProperty<AntDesignMultiSelectLayout, double> PlatformMinimumProperty =
+        BindableProperty<AntDesignMultiSelectLayout, double>.Create("MultiSelectPlatformMinimum", 0d, options: BindablePropertyOptions.AffectsMeasure);
+    private static readonly AdaptiveValue<double> PlatformMinimum = new(() => 0d,
+        new AdaptiveCase<double>(new AdaptiveCondition(platform: AdaptivePlatform.Android), DrawingStyleValueFactory.DynamicResource("antd.touch-target.android")),
+        new AdaptiveCase<double>(new AdaptiveCondition(platform: AdaptivePlatform.IOS), DrawingStyleValueFactory.DynamicResource("antd.touch-target.ios")));
     public AntDesignMultiSelectLayout()
     {
         AntDesignSelectMetrics.Attach(this);
         for (var i = 0; i < Tokens.Length; i++) SetDynamicResource(Tokens[i], "antd." + TokenNames[i]);
+        BindableValueSubscription.ApplyLocal(this, PlatformMinimumProperty, PlatformMinimum);
         Loaded += (_, _) => { _unloaded = false; Connect(); }; Unloaded += (_, _) => { _unloaded = true; Disconnect(); };
     }
     private Brush? Token(string name) => GetValue(Tokens[Array.IndexOf(TokenNames, name)]);
@@ -54,7 +60,7 @@ public sealed class AntDesignMultiSelectLayout : DrawingPanel
         if (e.PropertyName is nameof(DrawingMultiSelect.Selection) or nameof(DrawingMultiSelect.SelectedItems) or nameof(DrawingMultiSelect.Candidates) or nameof(DrawingMultiSelect.SelectedValues) or nameof(DrawingMultiSelect.SelectionCount)) return;
         if (_updating) return; _dirty = true; Update();
         if (e.PropertyName is nameof(FontSize)) _selection?.Synchronize();
-        if (e.PropertyName is "MultiSelectSize" or nameof(DrawingMultiSelect.Padding) or nameof(FontSize)) InvalidateMeasure();
+        if (e.PropertyName is "MultiSelectSize" or nameof(DrawingMultiSelect.Padding) or nameof(FontSize) or nameof(Height)) InvalidateMeasure();
     }
     private void StateChanged(object? sender, EventArgs e)
     {
@@ -88,9 +94,14 @@ public sealed class AntDesignMultiSelectLayout : DrawingPanel
             using var update = DrawingUpdates.Begin(owner); using var styles = DrawingStyles.BeginUpdate();
             var size = MultiSelectAssist.GetSize(owner); var variant = MultiSelectAssist.GetVariant(owner);
             var status = owner.HasValidationErrors ? InputStatus.Error : MultiSelectAssist.GetStatus(owner);
-            var h = GetValue(AntDesignSelectMetrics.Height) * AntDesignSelectMetrics.SizeScale(size); var tokenHeight = h - 8;
+            var platformMinimum = GetValue(PlatformMinimumProperty);
+            var isTouchPlatform = platformMinimum > 0;
+            var h = GetValue(AntDesignSelectMetrics.Height) * AntDesignSelectMetrics.SizeScale(size);
+            var tokenHeight = isTouchPlatform ? Math.Max(h - 8, 24d) : h - 8;
             var compact = tokenHeight <= 16d;
-            Set(owner, MinHeightProperty, h); Set(owner, FontSizeProperty, AntDesignSelectMetrics.FontSize(this, size));
+            var explicitHeight = owner.Height >= 0 && !double.IsInfinity(owner.Height);
+            Set(owner, MinHeightProperty, explicitHeight ? h : Math.Max(platformMinimum, h));
+            Set(owner, FontSizeProperty, AntDesignSelectMetrics.FontSize(this, size));
             Set(owner, DrawingMultiSelect.PaddingProperty, GetValue(AntDesignSelectMetrics.MultiplePadding));
             Set(owner, CornerRadiusProperty, AntDesignSelectMetrics.Corners(this, size, variant));
             Set(owner, BorderThicknessProperty, variant == InputVariant.Borderless ? Thickness.Zero : new Thickness(1d));
@@ -148,7 +159,7 @@ public sealed class AntDesignMultiSelectLayout : DrawingPanel
                 if (_overflow is not null)
                 {
                     Clear(_overflow, ClipToBoundsProperty);
-                    Clear(_overflow, HeightProperty);
+                    Set(_overflow, HeightProperty, tokenHeight, true);
                 }
                 if (_overflowText is not null)
                 {
@@ -169,24 +180,49 @@ public sealed class AntDesignMultiSelectLayout : DrawingPanel
     internal static bool HasExplicitFontSize(DrawingElement element)
         => element.GetValueSource(FontSizeProperty) is ValueSource.Local or ValueSource.Binding or ValueSource.Style or ValueSource.StyleTrigger or ValueSource.Template or ValueSource.Animation;
     protected override void OnBindablePropertyValueChanged(BindableProperty property, object? oldValue, object? newValue)
-    { base.OnBindablePropertyValueChanged(property, oldValue, newValue); if (Tokens.Contains(property) || AntDesignSelectMetrics.Contains(property)) { _dirty = true; Update(); } }
+    { base.OnBindablePropertyValueChanged(property, oldValue, newValue); if (property == PlatformMinimumProperty || Tokens.Contains(property) || AntDesignSelectMetrics.Contains(property)) { _dirty = true; Update(); InvalidateMeasure(); } }
     protected override Size MeasureOverride(Size constraint)
     {
         Connect(); Update();
         if (_owner is not { } owner || _selection is null) return Size.Zero;
-        var inset = owner.Padding; var border = owner.BorderThickness; var right = MultiSelectAssist.GetAllowClear(owner) && owner.HasSelection ? 44d : 24d;
+        var inset = owner.Padding; var border = owner.BorderThickness;
+        var isTouch = GetValue(PlatformMinimumProperty) > 0;
+        var toggleW = isTouch ? 32d : 20d;
+        var clearW = isTouch ? 32d : 14d;
+        var right = MultiSelectAssist.GetAllowClear(owner) && owner.HasSelection
+            ? (isTouch ? clearW + toggleW : 44d)
+            : (isTouch ? toggleW : 24d);
         _selection.Measure(Math.Max(0, constraint.Width - inset.Left - inset.Right - border.Horizontal - right), Math.Max(0, constraint.Height - inset.Top - inset.Bottom - border.Vertical));
-        _clear?.Measure(14, 14); _toggle?.Measure(20, 20);
+        _clear?.Measure(clearW, isTouch ? owner.MinHeight : 14);
+        _toggle?.Measure(toggleW, isTouch ? owner.MinHeight : 20);
         return new Size(_selection.DesiredSize.Width + inset.Left + inset.Right + border.Horizontal + right, Math.Max(owner.MinHeight, _selection.DesiredSize.Height + inset.Top + inset.Bottom + border.Vertical));
     }
     protected override void ArrangeOverride(Size size)
     {
         if (_owner is not { } owner || _selection is null) return;
-        var inset = owner.Padding; var border = owner.BorderThickness; var right = MultiSelectAssist.GetAllowClear(owner) && owner.HasSelection ? 44d : 24d;
+        var inset = owner.Padding; var border = owner.BorderThickness;
+        var isTouch = GetValue(PlatformMinimumProperty) > 0;
+        var toggleW = isTouch ? 32d : 20d;
+        var clearW = isTouch ? 32d : 14d;
+        var right = MultiSelectAssist.GetAllowClear(owner) && owner.HasSelection
+            ? (isTouch ? clearW + toggleW : 44d)
+            : (isTouch ? toggleW : 24d);
+        var innerWidth = Math.Max(0, size.Width - inset.Left - inset.Right - border.Horizontal - right);
+        var innerHeight = Math.Max(0, size.Height - inset.Top - inset.Bottom - border.Vertical);
+        var selectionHeight = Math.Min(innerHeight, _selection.DesiredSize.Height);
+        var selectionTop = inset.Top + border.Top + Math.Max(0, (innerHeight - selectionHeight) / 2d);
         _chrome?.Arrange(new Rect(0, 0, size.Width, size.Height));
-        _selection.Arrange(new Rect(inset.Left + border.Left, inset.Top + border.Top, Math.Max(0, size.Width - inset.Left - inset.Right - border.Horizontal - right), Math.Max(0, size.Height - inset.Top - inset.Bottom - border.Vertical)));
-        _toggle?.Arrange(new Rect(Math.Max(0, size.Width - 24), (size.Height - 20) / 2, 20, 20));
-        _clear?.Arrange(new Rect(Math.Max(0, size.Width - 42), (size.Height - 14) / 2, 14, 14));
+        _selection.Arrange(new Rect(inset.Left + border.Left, selectionTop, innerWidth, selectionHeight));
+        if (isTouch)
+        {
+            _toggle?.Arrange(new Rect(Math.Max(0, size.Width - toggleW), 0, toggleW, size.Height));
+            _clear?.Arrange(new Rect(Math.Max(0, size.Width - toggleW - clearW), 0, clearW, size.Height));
+        }
+        else
+        {
+            _toggle?.Arrange(new Rect(Math.Max(0, size.Width - 24), (size.Height - 20) / 2, 20, 20));
+            _clear?.Arrange(new Rect(Math.Max(0, size.Width - 42), (size.Height - 14) / 2, 14, 14));
+        }
     }
     private void Disconnect()
     {

@@ -5,6 +5,8 @@ import { image } from '@kit.ImageKit';
 import { util } from '@kit.ArkTS';
 import print from '@ohos.print';
 import mxuiHost from 'libmxui_sample_host.so';
+import { MxuiServiceExtension } from './MxuiServiceExtension';
+import { createMxuiServiceExtensions } from './MxuiServiceRegistry';
 
 interface PrintRequest {
   path: string;
@@ -79,6 +81,12 @@ async function stopBackgroundTask(context: common.UIAbilityContext): Promise<voi
 
 /** Requests of the optional managed bridges. Returns -1 for commands of other owners. */
 export class MxuiServices {
+  private readonly extensions: MxuiServiceExtension[];
+
+  constructor(extensions: MxuiServiceExtension[] = createMxuiServiceExtensions()) {
+    this.extensions = extensions;
+  }
+
   handle(kind: string, requestId: number, payload: string, context: common.UIAbilityContext): number {
     if (kind === 'permission') {
       abilityAccessCtrl.createAtManager().requestPermissionsFromUser(context, [payload as Permissions]).then((result) => {
@@ -116,6 +124,10 @@ export class MxuiServices {
         mxuiHost.resolveAsyncResult(requestId, -1, e.message ?? 'print failed');
       });
       return 0;
+    }
+    for (let i = 0; i < this.extensions.length; i++) {
+      const result = this.extensions[i].handle(kind, requestId, payload, context);
+      if (result !== -1) return result;
     }
     return -1;
   }

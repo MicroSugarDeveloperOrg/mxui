@@ -10,7 +10,10 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend
     {
         private sealed record Shadow(Shadow? Parent, int Depth, nint Canvas, nint Bitmap, int Width, int Height,
             Rect Bounds, Point Scale, double Sigma, double X, double Y, Color Color);
+        private sealed record CpuLayer(CpuLayer? Parent, int Depth, nint Canvas, nint Bitmap, int Width, int Height,
+            Rect Bounds, Point Scale, Func<byte[], int, int, double, byte[]> Process);
         private Shadow? _shadow;
+        private CpuLayer? _cpuLayer;
 
         public bool SupportsBlendMode(DrawingBlendMode mode) => mode is >= DrawingBlendMode.SourceOver and <= DrawingBlendMode.Luminosity;
 
@@ -30,6 +33,44 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend
         public IDrawingState PushBlur(double sigma, long budgetBytes) => Layer(1, DrawingBlendMode.SourceOver, null, sigma, budgetBytes);
         public IDrawingState PushBlur(double sigma, long budgetBytes, Rect sourceBounds)
             => Layer(1, DrawingBlendMode.SourceOver, sourceBounds, sigma, budgetBytes);
+
+        public DrawingPaintMask PushTextMask(TextLayout layout, Point origin, Rect bounds)
+        {
+            Check();
+            ArgumentNullException.ThrowIfNull(layout);
+            if (!NativeFinite(origin.X) || !NativeFinite(origin.Y))
+                throw new ArgumentOutOfRangeException(nameof(origin));
+            if (!NativeFinite(bounds.X) || !NativeFinite(bounds.Y) ||
+                !NativeFinite(bounds.Width) || !NativeFinite(bounds.Height) ||
+                !NativeFinite(bounds.Right) || !NativeFinite(bounds.Bottom) ||
+                bounds.Width < 0 || bounds.Height < 0)
+                throw new ArgumentOutOfRangeException(nameof(bounds));
+            if (layout is AdvancedTextLayout) _ = GetCaretBounds(layout, 0);
+            else _ = Native(layout);
+            var paintLayer = Layer(1, DrawingBlendMode.SourceOver, bounds, 0, long.MaxValue);
+            return new DrawingPaintMask(this, new TextMaskScope(this, paintLayer, layout, origin, bounds));
+        }
+
+        private static bool NativeFinite(double value)
+            => double.IsFinite(value) && value <= float.MaxValue && value >= -float.MaxValue;
+
+        private sealed class TextMaskScope(OhosDrawingContext owner, IDrawingState paintLayer, TextLayout layout, Point origin, Rect bounds) : IDrawingState
+        {
+            private OhosDrawingContext? _owner = owner;
+            public void Dispose()
+            {
+                if (Interlocked.Exchange(ref _owner, null) is not { } owner) return;
+                try
+                {
+                    if (!owner._disposed)
+                    {
+                        using (owner.Layer(1, DrawingBlendMode.DestinationIn, bounds, 0, long.MaxValue))
+                            DrawingTextCoverage.Draw(owner, layout, origin);
+                    }
+                }
+                finally { paintLayer.Dispose(); }
+            }
+        }
 
         private Rect ClipBounds()
         {
@@ -140,6 +181,160 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend
                 if (bitmap != 0) Abi.OH_Drawing_BitmapDestroy(bitmap);
                 throw;
             }
+        }
+
+        public IDrawingState PushColorMatrix(DrawingColorMatrix matrix, DrawingColorInterpolation interpolation,
+            Rect? sourceBounds, long budgetBytes)
+        {
+            Check();
+            if (interpolation is not (DrawingColorInterpolation.Srgb or DrawingColorInterpolation.LinearRgb))
+                throw new ArgumentOutOfRangeException(nameof(interpolation));
+            if (budgetBytes <= 0) throw new ArgumentOutOfRangeException(nameof(budgetBytes));
+            if (sourceBounds is Rect bounds) ValidateFiniteRect(bounds, nameof(sourceBounds));
+            if (matrix.IsIdentity) return Save();
+            return PushCpuLayer(sourceBounds, budgetBytes,
+                (raw, width, height, _) => ApplyColorFilterPremul(raw, width, height,
+                    img => DrawingColorFilterKernels.Apply(img, matrix, interpolation)));
+        }
+
+        public IDrawingState PushComponentTransfer(DrawingComponentTransfer transfer, DrawingColorInterpolation interpolation,
+            Rect? sourceBounds, long budgetBytes)
+        {
+            Check();
+            ArgumentNullException.ThrowIfNull(transfer);
+            if (interpolation is not (DrawingColorInterpolation.Srgb or DrawingColorInterpolation.LinearRgb))
+                throw new ArgumentOutOfRangeException(nameof(interpolation));
+            if (budgetBytes <= 0) throw new ArgumentOutOfRangeException(nameof(budgetBytes));
+            if (sourceBounds is Rect bounds) ValidateFiniteRect(bounds, nameof(sourceBounds));
+            if (transfer.IsIdentity) return Save();
+            return PushCpuLayer(sourceBounds, budgetBytes,
+                (raw, width, height, _) => ApplyColorFilterPremul(raw, width, height,
+                    img => DrawingColorFilterKernels.Apply(img, transfer, interpolation)));
+        }
+
+        public IDrawingState PushPixelEffect(DrawingPixelEffect effect, Rect? layerBounds, long budgetBytes)
+        {
+            Check();
+            ArgumentNullException.ThrowIfNull(effect);
+            if (budgetBytes <= 0) throw new ArgumentOutOfRangeException(nameof(budgetBytes));
+            if (layerBounds is Rect bounds) ValidateFiniteRect(bounds, nameof(layerBounds));
+            return PushCpuLayer(layerBounds, budgetBytes,
+                (raw, width, height, scale) => DrawingPixelEffects.Run(effect, raw, width, height, scale, bgra: false));
+        }
+
+        private IDrawingState PushCpuLayer(Rect? boundsArg, long budgetBytes, Func<byte[], int, int, double, byte[]> process)
+        {
+            Rect bounds = boundsArg ?? ClipBounds();
+            if (bounds.IsEmpty) return Save();
+            var (width, height) = Measure(bounds, 0, RasterScale, budgetBytes);
+            nint bitmap = shadows?.Take(width, height) ?? 0, child = 0;
+            try
+            {
+                if (bitmap == 0)
+                {
+                    bitmap = Require(Abi.OH_Drawing_BitmapCreate());
+                    var format = new OhosDrawingBitmapFormat { ColorFormat = OhosColorFormat.Rgba8888, AlphaFormat = OhosAlphaFormat.Premul };
+                    Abi.OH_Drawing_BitmapBuild(bitmap, (uint)width, (uint)height, (nint)(&format));
+                    Require(Abi.OH_Drawing_BitmapGetPixels(bitmap));
+                }
+                child = Require(Abi.OH_Drawing_CanvasCreate());
+                Abi.OH_Drawing_CanvasBind(child, bitmap);
+                Abi.OH_Drawing_CanvasClear(child, 0);
+                Abi.OH_Drawing_CanvasScale(child, (float)RasterScale.X, (float)RasterScale.Y);
+                Abi.OH_Drawing_CanvasTranslate(child, (float)-bounds.X, (float)-bounds.Y);
+                _cpuLayer = new CpuLayer(_cpuLayer, ++_saveDepth, canvas, bitmap, width, height, bounds, RasterScale, process);
+                canvas = child;
+                return new StateScope(this);
+            }
+            catch
+            {
+                if (child != 0) Abi.OH_Drawing_CanvasDestroy(child);
+                if (bitmap != 0) Abi.OH_Drawing_BitmapDestroy(bitmap);
+                throw;
+            }
+        }
+
+        private void FinishCpuLayer(CpuLayer layer)
+        {
+            _cpuLayer = layer.Parent;
+            Abi.OH_Drawing_CanvasDestroy(canvas);
+            canvas = layer.Canvas;
+            try
+            {
+                if (_disposed) return;
+                nint pixelsPtr = Require(Abi.OH_Drawing_BitmapGetPixels(layer.Bitmap));
+                int byteCount = checked(layer.Width * layer.Height * 4);
+                var raw = new byte[byteCount];
+                var nativeSpan = new Span<byte>((void*)pixelsPtr, byteCount);
+                nativeSpan.CopyTo(raw);
+                double scale = Math.Sqrt(layer.Scale.X * layer.Scale.Y);
+                byte[] filtered = layer.Process(raw, layer.Width, layer.Height, scale);
+                filtered.AsSpan(0, byteCount).CopyTo(nativeSpan);
+
+                Abi.OH_Drawing_CanvasSave(canvas);
+                try
+                {
+                    Abi.OH_Drawing_CanvasTranslate(canvas, (float)layer.Bounds.X, (float)layer.Bounds.Y);
+                    Abi.OH_Drawing_CanvasScale(canvas, (float)(1 / layer.Scale.X), (float)(1 / layer.Scale.Y));
+                    Abi.OH_Drawing_CanvasDrawBitmap(canvas, layer.Bitmap, 0, 0);
+                }
+                finally { Abi.OH_Drawing_CanvasRestore(canvas); }
+            }
+            finally
+            {
+                if (shadows == null || _disposed) Abi.OH_Drawing_BitmapDestroy(layer.Bitmap);
+                else shadows.Return(layer.Bitmap, layer.Width, layer.Height);
+            }
+        }
+
+        internal static byte[] ApplyColorMatrixPremul(byte[] premulRgba, int width, int height,
+            DrawingColorMatrix matrix, DrawingColorInterpolation interpolation)
+            => ApplyColorFilterPremul(premulRgba, width, height,
+                img => DrawingColorFilterKernels.Apply(img, matrix, interpolation));
+
+        internal static byte[] ApplyColorFilterPremul(byte[] premulRgba, int width, int height, Func<DrawingImage, DrawingImage> filter)
+        {
+            var straight = new byte[premulRgba.Length];
+            for (int i = 0; i < premulRgba.Length; i += 4)
+            {
+                int a = premulRgba[i + 3];
+                straight[i + 3] = (byte)a;
+                if (a == 0) continue;
+                if (a == 255)
+                {
+                    straight[i] = premulRgba[i];
+                    straight[i + 1] = premulRgba[i + 1];
+                    straight[i + 2] = premulRgba[i + 2];
+                }
+                else
+                {
+                    straight[i] = (byte)Math.Min(255, (premulRgba[i] * 255 + a / 2) / a);
+                    straight[i + 1] = (byte)Math.Min(255, (premulRgba[i + 1] * 255 + a / 2) / a);
+                    straight[i + 2] = (byte)Math.Min(255, (premulRgba[i + 2] * 255 + a / 2) / a);
+                }
+            }
+            var filtered = filter(DrawingImage.FromOwnedRgba32(width, height, straight));
+            var outStraight = filtered.PixelsForReadOnlyUse;
+            var outPremul = new byte[outStraight.Length];
+            for (int i = 0; i < outStraight.Length; i += 4)
+            {
+                int a = outStraight[i + 3];
+                outPremul[i + 3] = (byte)a;
+                if (a == 0) continue;
+                if (a == 255)
+                {
+                    outPremul[i] = outStraight[i];
+                    outPremul[i + 1] = outStraight[i + 1];
+                    outPremul[i + 2] = outStraight[i + 2];
+                }
+                else
+                {
+                    outPremul[i] = (byte)((outStraight[i] * a + 127) / 255);
+                    outPremul[i + 1] = (byte)((outStraight[i + 1] * a + 127) / 255);
+                    outPremul[i + 2] = (byte)((outStraight[i + 2] * a + 127) / 255);
+                }
+            }
+            return outPremul;
         }
 
         private void FinishShadow(Shadow shadow)

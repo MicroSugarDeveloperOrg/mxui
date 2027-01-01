@@ -1,5 +1,5 @@
 <ResourceDictionary xmlns="urn:mxui:drawing-resources" xmlns:d="using:MicroSugar.Mxui.DrawControls" xmlns:a="using:MicroSugar.Mxui.DrawControls.Styles" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <ControlTemplate x:Key="AntDesignTagClose" TargetType="{x:Type d:DrawingButton}"><a:AntDesignTagGlyph Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" /></ControlTemplate>
+  <ControlTemplate x:Key="AntDesignTagClose" TargetType="{x:Type d:DrawingButton}"><a:AntDesignTagGlyph Width="12" Height="12" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" /></ControlTemplate>
   <ControlTheme x:Key="{x:Type d:DrawingTag}" TargetType="{x:Type d:DrawingTag}">
     <Setter Property="Height" Value="22" /><Setter Property="FontSize" Value="12" /><Setter Property="Padding" Value="7,0" />
     <Setter Property="CornerRadius" Value="4" /><Setter Property="BorderThickness" Value="1" /><Setter Property="ClipToBounds" Value="False" />
@@ -7,12 +7,13 @@
     <Setter Property="a:TagAssist.Accent" Value="{DynamicResource antd.primary}" />
     <Setter Property="Template"><ControlTemplate>
       <a:AntDesignInlineLayout ClipToBounds="False">
-        <a:AntDesignInteractionBorder WaveEnabled="False" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+        <d:DrawingBorder x:Name="PART_CheckHit" Background="Transparent" Margin="{OnPlatform Default=0, Android='0,-4', IOS='0,-4'}" IsVisible="{TemplateBinding IsCheckable}" />
+        <a:AntDesignInteractionBorder WaveEnabled="False" ClipToBounds="{OnPlatform Default=True, Android=False, IOS=False}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" BackgroundSizing="{TemplateBinding BackgroundSizing}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
           <a:AntDesignInteractionBorder.Transitions><d:Transitions><d:BrushTransition Property="Background" Duration="0:0:0.2" /><d:BrushTransition Property="BorderBrush" Duration="0:0:0.2" /></d:Transitions></a:AntDesignInteractionBorder.Transitions>
-          <a:AntDesignTagLayout>
+          <a:AntDesignTagLayout ClipToBounds="{OnPlatform Default=True, Android=False, IOS=False}">
             <d:DrawingContentPresenter x:Name="PART_Icon" Content="{TemplateBinding a:TagAssist.Icon}" Foreground="{TemplateBinding Foreground}" VerticalContentAlignment="Center" IsHitTestVisible="False" />
             <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Foreground="{TemplateBinding Foreground}" VerticalContentAlignment="Center" IsHitTestVisible="False" />
-            <d:DrawingButton x:Name="PART_CloseButton" Theme="{x:Null}" Template="{StaticResource AntDesignTagClose}" Width="12" Height="12" VerticalAlignment="Center" Padding="0" BorderThickness="0" Background="Transparent" Foreground="{TemplateBinding Foreground}" Focusable="False" Cursor="Hand" IsVisible="{TemplateBinding IsClosable}" Command="{Binding CloseAction, RelativeSource={RelativeSource TemplatedParent}}" d:DrawingControlText.AutomationNameKey="Common.Close" />
+            <d:DrawingButton x:Name="PART_CloseButton" Theme="{x:Null}" Template="{StaticResource AntDesignTagClose}" Width="{OnPlatform Default=12, Android=24, IOS=24}" VerticalAlignment="{OnPlatform Default=Center, Android=Stretch, IOS=Stretch}" Margin="{OnPlatform Default=0, Android='-6,-5,-6,-5', IOS='-6,-5,-6,-5'}" Padding="0" BorderThickness="0" Background="Transparent" Foreground="{TemplateBinding Foreground}" Focusable="False" Cursor="Hand" IsVisible="{TemplateBinding IsClosable}" Command="{Binding CloseAction, RelativeSource={RelativeSource TemplatedParent}}" d:DrawingControlText.AutomationNameKey="Common.Close" />
           </a:AntDesignTagLayout>
         </a:AntDesignInteractionBorder>
         <d:DrawingFocusAdorner x:Name="PART_FocusAdorner" Opacity="0" Offset="2" BorderThickness="2" BorderBrush="{DynamicResource antd.focus}" CornerRadius="{TemplateBinding CornerRadius}" />

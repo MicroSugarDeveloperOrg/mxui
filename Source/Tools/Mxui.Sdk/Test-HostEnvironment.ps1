@@ -21,5 +21,7 @@ foreach ($hostOS in @('Windows', 'Linux', 'macOS')) {
         $results += [pscustomobject]@{ Host=$hostOS; Target=$platform; LocalRunCompatible=$expected }
     }
 }
-$results | ConvertTo-Json | Set-Content (Join-Path $repo 'Binary/SingleProject/checks/host-run-compatibility.json')
+$output = Join-Path $repo 'Binary/SingleProject/checks'
+New-Item -ItemType Directory -Force -Path $output | Out-Null
+$results | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $output 'host-run-compatibility.json')
 Write-Output 'Passed 27 simulated host/target diagnostic checks; no application or cross-host device was launched.'

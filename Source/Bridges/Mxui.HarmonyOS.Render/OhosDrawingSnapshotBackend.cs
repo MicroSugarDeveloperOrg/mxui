@@ -73,12 +73,16 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend(long maximumPixelB
     internal sealed partial class OhosDrawingContext(nint initialCanvas, OhosTextCache text, bool ownsText = false, OhosShadowPool? shadows = null) :
         IBoundedOpacityLayerDrawingContext,
         IBoundedRasterEffectLayerDrawingContext,
+        IColorFilterLayerDrawingContext,
+        IPixelEffectLayerDrawingContext,
         IBlendLayerDrawingContext,
         IDrawingRasterScaleContext,
         IImageSamplingDrawingContext,
+        IImageBrushDrawingContext,
         IStyledStrokeDrawingContext,
         IRoundedRectangleClipDrawingContext,
         ITextDrawingContext,
+        ITextMaskDrawingContext,
         IMultilineTextGeometryContext,
         IDrawingContext,
         IBrushDrawingContext,
@@ -264,6 +268,12 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend(long maximumPixelB
                 FinishShadow(shadow);
                 return;
             }
+            if (_cpuLayer is { } cpuLayer && cpuLayer.Depth == _saveDepth)
+            {
+                _saveDepth--;
+                FinishCpuLayer(cpuLayer);
+                return;
+            }
             _saveDepth--;
             Abi.OH_Drawing_CanvasRestore(canvas);
         }
@@ -371,6 +381,162 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend(long maximumPixelB
                 finally { Abi.OH_Drawing_CanvasDetachBrush(canvas); }
             }
             finally { Abi.OH_Drawing_RectDestroy(rect); }
+        }
+
+        public void FillRectangle(Rect bounds, DrawingImageBrush brush)
+        {
+            Check();
+            ArgumentNullException.ThrowIfNull(brush);
+            ValidateFiniteRect(bounds, nameof(bounds));
+            if (bounds.IsEmpty) return;
+            var tiles = ValidateImageBrushTiles(brush, bounds, nameof(bounds));
+            if (brush.Opacity <= 0) return;
+
+            using var state = Save();
+            ClipRectRaw(bounds, antiAlias: true);
+            using var opacity = brush.Opacity < 1
+                ? Layer(brush.Opacity, DrawingBlendMode.SourceOver, bounds, 0, long.MaxValue)
+                : null;
+            DrawImageBrushTiles(brush, tiles);
+        }
+
+        public void FillPath(DrawingPath path, Rect brushBounds, DrawingImageBrush brush, DrawingFillRule fillRule = DrawingFillRule.NonZero)
+        {
+            Check();
+            DrawingPathValidation.Fill(path, fillRule);
+            ArgumentNullException.ThrowIfNull(brush);
+            ValidateFiniteRect(brushBounds, nameof(brushBounds));
+            if (path.Commands.Count == 0 || brushBounds.IsEmpty) return;
+            var tiles = ValidateImageBrushTiles(brush, brushBounds, nameof(brushBounds));
+            if (brush.Opacity <= 0) return;
+
+            nint nativePath = Require(CreatePath(path, fillRule));
+            try
+            {
+                using var state = Save();
+                Abi.OH_Drawing_CanvasClipPath(canvas, nativePath, ClipOpIntersect, 1);
+                ClipRectRaw(brushBounds, antiAlias: true);
+                using var opacity = brush.Opacity < 1
+                    ? Layer(brush.Opacity, DrawingBlendMode.SourceOver, brushBounds, 0, long.MaxValue)
+                    : null;
+                DrawImageBrushTiles(brush, tiles);
+            }
+            finally
+            {
+                Abi.OH_Drawing_PathDestroy(nativePath);
+            }
+        }
+
+        private void ClipRectRaw(Rect bounds, bool antiAlias)
+        {
+            nint r = Require(CreateRect(bounds));
+            try { Abi.OH_Drawing_CanvasClipRect(canvas, r, ClipOpIntersect, antiAlias ? (byte)1 : (byte)0); }
+            finally { Abi.OH_Drawing_RectDestroy(r); }
+        }
+
+        private static void ValidateFiniteRect(Rect rect, string parameterName)
+        {
+            if (!NativeFinite(rect.X) || !NativeFinite(rect.Y) ||
+                !NativeFinite(rect.Width) || !NativeFinite(rect.Height) ||
+                !NativeFinite(rect.Right) || !NativeFinite(rect.Bottom) ||
+                rect.Width < 0 || rect.Height < 0)
+                throw new ArgumentOutOfRangeException(parameterName);
+        }
+
+        private static IEnumerable<DrawingImageBrushTile> ValidateImageBrushTiles(
+            DrawingImageBrush brush, Rect bounds, string boundsParameterName)
+        {
+            ValidateFiniteRect(brush.Source, nameof(brush));
+            if ((float)brush.Source.Width <= 0 || (float)brush.Source.Height <= 0)
+                throw new ArgumentOutOfRangeException(nameof(brush),
+                    "The non-empty image rectangle cannot be represented by OH_Drawing.");
+            var tiles = DrawingImageBrushProjection.EnumerateTiles(brush, bounds);
+            foreach (var tile in tiles)
+            {
+                ValidateFiniteRect(tile.Destination, boundsParameterName);
+                if ((float)tile.Destination.Width <= 0 || (float)tile.Destination.Height <= 0)
+                    throw new ArgumentOutOfRangeException(boundsParameterName,
+                        "The non-empty image rectangle cannot be represented by OH_Drawing.");
+                double scaleX = tile.Destination.Width / tile.Source.Width;
+                double scaleY = tile.Destination.Height / tile.Source.Height;
+                if (!NativeFinite(scaleX) || (float)scaleX <= 0 ||
+                    !NativeFinite(scaleY) || (float)scaleY <= 0 ||
+                    !NativeFinite(tile.Destination.X - tile.Source.X * (float)scaleX) ||
+                    !NativeFinite(tile.Destination.Y - tile.Source.Y * (float)scaleY))
+                    throw new ArgumentOutOfRangeException(boundsParameterName,
+                        "The source-to-destination image transform is outside the supported numeric range.");
+            }
+            return tiles;
+        }
+
+        private void DrawImageBrushTiles(DrawingImageBrush brush, IEnumerable<DrawingImageBrushTile> tiles)
+        {
+            bool nearest = brush.Sampling == ImageSampling.Nearest;
+            ref nint sampling = ref (nearest ? ref _nearest : ref _sampling);
+            if (sampling == 0) sampling = Require(Abi.OH_Drawing_SamplingOptionsCreate(nearest ? 0 : 1, 0));
+
+            var image = brush.Image;
+            var alpha = IsOpaque(image) ? OhosAlphaFormat.Opaque : OhosAlphaFormat.Unpremul;
+            nint src = Require(CreateRect(brush.Source));
+            try
+            {
+                fixed (byte* pixels = image.PixelsForReadOnlyUse)
+                {
+                    nint bitmap = OhosWindowBuffer.BindPixels(
+                        image.PixelWidth, image.PixelHeight, (nint)pixels, image.PixelWidth * 4, alpha);
+                    try
+                    {
+                        bool singleUnflipped = brush.TileModeX == DrawingImageTileMode.None &&
+                                               brush.TileModeY == DrawingImageTileMode.None;
+                        foreach (var tile in tiles)
+                        {
+                            if (singleUnflipped && !tile.FlipX && !tile.FlipY)
+                            {
+                                nint dst = Require(CreateRect(tile.Destination));
+                                try { Abi.OH_Drawing_CanvasDrawBitmapRect(canvas, bitmap, src, dst, sampling); }
+                                finally { Abi.OH_Drawing_RectDestroy(dst); }
+                                continue;
+                            }
+
+                            Abi.OH_Drawing_CanvasSave(canvas);
+                            try
+                            {
+                                // Internal tile boundaries are sampling partitions; keep them non-antialiased to avoid seams.
+                                ClipRectRaw(tile.Destination, antiAlias: false);
+                                if (tile.FlipX || tile.FlipY)
+                                {
+                                    Abi.OH_Drawing_CanvasTranslate(
+                                        canvas,
+                                        (float)(tile.Destination.X + (tile.FlipX ? tile.Destination.Width : 0)),
+                                        (float)(tile.Destination.Y + (tile.FlipY ? tile.Destination.Height : 0)));
+                                    Abi.OH_Drawing_CanvasScale(canvas, tile.FlipX ? -1f : 1f, tile.FlipY ? -1f : 1f);
+                                    nint localDst = Require(CreateRect(new Rect(0, 0, tile.Destination.Width, tile.Destination.Height)));
+                                    try { Abi.OH_Drawing_CanvasDrawBitmapRect(canvas, bitmap, src, localDst, sampling); }
+                                    finally { Abi.OH_Drawing_RectDestroy(localDst); }
+                                }
+                                else
+                                {
+                                    nint dst = Require(CreateRect(tile.Destination));
+                                    try { Abi.OH_Drawing_CanvasDrawBitmapRect(canvas, bitmap, src, dst, sampling); }
+                                    finally { Abi.OH_Drawing_RectDestroy(dst); }
+                                }
+                            }
+                            finally
+                            {
+                                Abi.OH_Drawing_CanvasRestore(canvas);
+                            }
+                        }
+                    }
+                    finally
+                    {
+                        Abi.OH_Drawing_BitmapDestroy(bitmap);
+                    }
+                }
+            }
+            finally
+            {
+                Abi.OH_Drawing_RectDestroy(src);
+            }
         }
 
         public void FillRectangle(Rect bounds, Brush brush)

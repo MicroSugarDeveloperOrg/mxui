@@ -436,7 +436,6 @@ internal static class DrawingPathHitTest
     internal static DrawingPathSample GetPointAtDistance(IReadOnlyList<FlattenedFigure> figures,
         double requestedDistance)
     {
-        var remaining = requestedDistance;
         var cumulative = 0d;
         var hasDrawableSegment = false;
 
@@ -450,21 +449,15 @@ internal static class DrawingPathHitTest
                 var end = figure.Points[(i + 1) % figure.Points.Count];
                 var length = Distance(start, end);
                 if (length == 0) continue;
-                if (double.IsInfinity(length) || double.IsInfinity(cumulative + length))
+                var endDistance = cumulative + length;
+                if (double.IsInfinity(length) || double.IsInfinity(endDistance))
                     throw new OverflowException("The flattened path length exceeds Double.MaxValue.");
                 hasDrawableSegment = true;
 
-                if (remaining <= length)
-                {
-                    var amount = remaining / length;
-                    var position = StableInterpolate(start, end, amount);
-                    TryDirection(start, end, out var tangentX, out var tangentY);
-                    return new DrawingPathSample(position, new Point(tangentX, tangentY),
-                        cumulative + remaining, figureIndex);
-                }
+                if (endDistance >= requestedDistance)
+                    return SampleSegment(start, end, length, cumulative, requestedDistance, figureIndex);
 
-                remaining -= length;
-                cumulative += length;
+                cumulative = endDistance;
             }
         }
 
@@ -495,11 +488,18 @@ internal static class DrawingPathHitTest
         }
 
         var segment = geometry.Segments[low];
-        var amount = (requestedDistance - segment.StartDistance) / segment.Length;
-        var position = StableInterpolate(segment.Start, segment.End, amount);
-        TryDirection(segment.Start, segment.End, out var tangentX, out var tangentY);
+        return SampleSegment(segment.Start, segment.End, segment.Length,
+            segment.StartDistance, requestedDistance, segment.FigureIndex);
+    }
+
+    private static DrawingPathSample SampleSegment(Point start, Point end, double length,
+        double startDistance, double requestedDistance, int figureIndex)
+    {
+        var amount = (requestedDistance - startDistance) / length;
+        var position = StableInterpolate(start, end, amount);
+        TryDirection(start, end, out var tangentX, out var tangentY);
         return new DrawingPathSample(position, new Point(tangentX, tangentY),
-            requestedDistance, segment.FigureIndex);
+            requestedDistance, figureIndex);
     }
 
     internal static FlattenedPathData CreateGeometryData(IReadOnlyList<FlattenedFigure> figures)

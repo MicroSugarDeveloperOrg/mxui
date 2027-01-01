@@ -28,7 +28,7 @@ public sealed class PendingShaderReplayTests
 
     private sealed class Target : IShaderEffectLayerDrawingContext, IBrushDrawingContext, IImageSamplingDrawingContext,
         IImageBrushDrawingContext, IStyledStrokeDrawingContext, IPathClipDrawingContext, ITextDrawingContext,
-        ITextLayoutContext, IOpacityLayerDrawingContext, IRasterEffectLayerDrawingContext
+        ITextLayoutContext, ITextStrokeDrawingContext, IOpacityLayerDrawingContext, IRasterEffectLayerDrawingContext
     {
         public bool Pending = true;
         public int Closed;
@@ -58,5 +58,6 @@ public sealed class PendingShaderReplayTests
         public void DrawText(string text, Point origin, Color color, FontDescriptor? style = null) => throw new NotSupportedException();
         public TextLayout CreateTextLayout(TextLayoutRequest request) => throw new NotSupportedException();
         public void DrawTextLayout(TextLayout layout, Point origin, Color color) => throw new NotSupportedException();
+        public void StrokeTextLayout(TextLayout layout, Point origin, Color color, DrawingStrokeStyle style) => throw new NotSupportedException();
     }
 }

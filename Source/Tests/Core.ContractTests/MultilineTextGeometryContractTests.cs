@@ -59,8 +59,11 @@ public class MultilineTextGeometryContractTests
     {
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new TextCaretPosition(-1));
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new TextCaretPosition(0, (TextCaretAffinity)7));
+        var untrimmedWithTrimming = new TextGeometryMap(new("abc", trimming: TextLayoutTrimming.CharacterEllipsis),
+            Metrics(new TextLineMetrics(0, 3, 0, 0, 30, 10, 8)));
+        Assert.AreEqual(0, untrimmedWithTrimming.LineFor(new(3, TextCaretAffinity.Upstream)));
         Assert.ThrowsExactly<NotSupportedException>(() => new TextGeometryMap(new("abc", trimming: TextLayoutTrimming.CharacterEllipsis),
-            Metrics(new TextLineMetrics(0, 3, 0, 0, 30, 10, 8))));
+            Metrics(new TextLineMetrics(0, 2, 0, 0, 30, 10, 8, isTrimmed: true))));
         Assert.ThrowsExactly<NotSupportedException>(() => new TextGeometryMap(new("abc"),
             new(new Size(30, 7), new[] { new TextLineMetrics(0, 3, 0, 0, 30, 10, 8) }, true)));
         Assert.ThrowsExactly<NotSupportedException>(() => new TextGeometryMap(new("A😀B"),

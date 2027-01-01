@@ -2,7 +2,7 @@
 	<PropertyGroup>
 		<TargetFramework>net10.0</TargetFramework>
 		<PackageId>Mxui.Sdk</PackageId>
-		<Version Condition="'$(Version)' == ''">1.0.0-rc.4</Version>
+		<Version Condition="'$(Version)' == ''">1.0.0-rc.5</Version>
 		<PackageType>MSBuildSdk</PackageType>
 		<Description>Opt-in Mxui single-project build SDK. Platform selection, sources, resources and references.</Description>
 		<IncludeBuildOutput>false</IncludeBuildOutput>
@@ -26,6 +26,7 @@
 		<None Include="../../Shared/ProjectHarmonyOSHostShared/**/*" Exclude="../../Shared/ProjectHarmonyOSHostShared/*.shproj" Pack="true" PackagePath="Sdk/HarmonyOS/Source/Shared/ProjectHarmonyOSHostShared/" />
 		<None Include="../../../Build/Mxui.Wasm.Startup.targets" Pack="true" PackagePath="Sdk/Mxui.Wasm.Startup.targets" />
 		<None Include="../../../Build/Tasks/MxuiPrepareWasmStartup.cs" Pack="true" PackagePath="Sdk/Tasks/" />
+		<None Include="../../../Build/Tasks/MxuiPrepareHarmonyOSExtensions.cs" Pack="true" PackagePath="Sdk/Tasks/" />
 		<None Include="$(_MxuiPublishedPackagesFile)" Pack="true" PackagePath="Sdk/PublishedPackages.props" Condition="'$(_MxuiPublishedPackagesFile)' != ''" />
 	</ItemGroup>
 	<Target Name="PackWasmLauncher" BeforeTargets="_GetPackageFiles">

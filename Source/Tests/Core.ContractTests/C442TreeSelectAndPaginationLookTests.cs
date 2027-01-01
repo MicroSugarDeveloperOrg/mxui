@@ -156,8 +156,8 @@ public class C442TreeSelectAndPaginationLookTests
         foreach (var (platform, expectedHeight) in new[]
         {
             (AdaptivePlatform.MacOS, 32d),
-            (AdaptivePlatform.IOS, 32d),
-            (AdaptivePlatform.Android, 32d),
+            (AdaptivePlatform.IOS, 44d),
+            (AdaptivePlatform.Android, 48d),
         })
         {
             using var scene = new DrawingScene(null) { AnimationsEnabled = false };
@@ -239,5 +239,53 @@ public class C442TreeSelectAndPaginationLookTests
         Assert.AreEqual(SolidColorOf(refHover.Foreground), prevHoverFg, "Hover foreground must remain unchanged.");
         Assert.AreEqual(SolidColorOf(refHover.Background), prevHoverBg, "Hover background must remain unchanged.");
         Assert.AreEqual(SolidColorOf(refHover.BorderBrush), prevHoverBorder, "Hover border must remain unchanged.");
+    }
+
+    [TestMethod]
+    [DataRow(false, false)]
+    [DataRow(true, false)]
+    [DataRow(false, true)]
+    [DataRow(true, true)]
+    public void ArrowLeavesRoomForSelectionAndPassesClicksToTrigger(bool cascader, bool dark)
+    {
+        using var scene = new DrawingScene(null) { AnimationsEnabled = false };
+        using var styles = AntDesignStyles.Attach(scene);
+        scene.RequestedThemeVariant = dark ? ThemeVariant.Dark : ThemeVariant.Light;
+        using var picker = CreatePicker(cascader);
+        picker.Width = 200;
+        picker.PlaceholderText = "Choose a node";
+        var node = new DrawingTreeViewItem { Header = new string('W', 60) };
+        picker.Items.Add(node);
+        scene.Content = new DrawingStack { Children = { picker } };
+        Layout(scene);
+
+        var button = picker.TemplateNameScope!.Find<DrawingButton>("PART_DropDownButton")!;
+        var arrow = picker.TemplateNameScope.Find<AntDesignInputGlyph>("PART_Arrow")!;
+        Assert.IsNotNull(arrow);
+        Assert.AreEqual(InputActionGlyph.Decrease, arrow.Kind);
+        Assert.IsFalse(arrow.IsHitTestVisible);
+        Assert.AreEqual(ResourceColor(picker, "antd.placeholder"), SolidColorOf(arrow.Foreground));
+        Assert.AreEqual(ResourceColor(picker, "antd.text-disabled"), SolidColorOf(button.Foreground));
+
+        picker.SelectedItem = node;
+        Layout(scene);
+        Assert.AreEqual(ResourceColor(picker, "antd.text"), SolidColorOf(button.Foreground));
+        var presenter = button.TemplateNameScope!.Find<DrawingContentPresenter>("PART_ContentPresenter")!;
+        var label = (DrawingTextBlock)presenter.PresentedContent!;
+        var bounds = DrawingVisualGeometry.GetBounds(scene, arrow)!.Value;
+        var owner = DrawingVisualGeometry.GetBounds(scene, picker)!.Value;
+        Assert.AreEqual(12d, bounds.Width, 0.01);
+        Assert.AreEqual(11d, owner.Right - bounds.Right, 0.01);
+        Assert.IsTrue(DrawingVisualGeometry.GetBounds(scene, label)!.Value.Right <= bounds.Left);
+        Assert.AreEqual(TextLayoutTrimming.CharacterEllipsis, label.EffectiveTrimming);
+
+        picker.SelectedItem = null;
+        Layout(scene);
+        Assert.AreEqual(ResourceColor(picker, "antd.text-disabled"), SolidColorOf(button.Foreground));
+        var x = bounds.Left + bounds.Width / 2;
+        var y = bounds.Top + bounds.Height / 2;
+        scene.OnPointerPressed(new PointerEventArgs(PointerPhase.Pressed, PointerDeviceType.Mouse) { X = x, Y = y, Button = MouseButton.Left });
+        scene.OnPointerReleased(new PointerEventArgs(PointerPhase.Released, PointerDeviceType.Mouse) { X = x, Y = y, Button = MouseButton.Left });
+        Assert.IsTrue(picker.IsDropDownOpen);
     }
 }

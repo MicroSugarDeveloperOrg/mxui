@@ -3,9 +3,15 @@ using System.Windows.Input;
 
 namespace MicroSugar.Mxui.Input;
 
+internal interface IDrawingInputBindingOwner
+{
+    void BindInputBindingValue(InputBinding binding, BindableProperty property, IBindableValueFactory factory);
+}
+
 /// <summary>A nonvisual command declaration. Hosts choose routing scope; it never registers a global shortcut.</summary>
 public abstract class InputBinding : BindableObject
 {
+    internal WeakReference<IDrawingInputBindingOwner>? DrawingOwner { get; set; }
     public static readonly BindableProperty<InputBinding, ICommand?> CommandProperty =
         BindableProperty<InputBinding, ICommand?>.Create(nameof(Command), null);
     public static readonly BindableProperty<InputBinding, object?> CommandParameterProperty =

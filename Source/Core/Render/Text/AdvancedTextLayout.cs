@@ -686,6 +686,61 @@ public sealed class AdvancedTextLayout : TextLayout
     {
         Validate(context); return GetTextRangeBoundsCore(context, start, length);
     }
+    internal IReadOnlyList<Rect> GetDecorationRangeBounds(ITextRangeGeometryContext context, int start, int length)
+    {
+        if (context is null) throw new ArgumentNullException(nameof(context));
+        ThrowIfDisposed();
+        context.GetCaretBounds(sample, 0);
+        if (start < 0 || length < 0 || start > Request.Text.Length - length)
+            throw new ArgumentOutOfRangeException(nameof(start));
+        if (length == 0) return Array.Empty<Rect>();
+        var end = start + length;
+        var result = new List<Rect>();
+        for (var lineIndex = 0; lineIndex < Metrics.LineCount; lineIndex++)
+        {
+            var line = Metrics.Lines[lineIndex];
+            if (line.Top + line.Height > Metrics.Size.Height + 0.001) continue;
+            var spans = new List<(double Left, double Right)>();
+            foreach (var item in items)
+            {
+                if (item.Line != lineIndex || item.Ellipsis || item.Length <= 0) continue;
+                var first = Math.Max(start, item.Start);
+                var last = Math.Min(end, item.Start + item.Length);
+                if (last <= first) continue;
+                if (item.Inline is not null)
+                {
+                    if (item.Width > 0) spans.Add((item.X, item.X + item.Width));
+                    continue;
+                }
+                var offset = item.NativePosition(first - item.Start);
+                var count = item.NativePosition(last - item.Start) - offset;
+                if (count <= 0) continue;
+                foreach (var rect in context.GetTextRangeBounds(item.Native, offset, count))
+                {
+                    var left = item.TranslateX(rect.X);
+                    var width = rect.Width * item.Ratio;
+                    if (width > 0) spans.Add((left, left + width));
+                }
+            }
+            if (spans.Count == 0) continue;
+            spans.Sort(static (a, b) => a.Left.CompareTo(b.Left));
+            var mergedLeft = spans[0].Left;
+            var mergedRight = spans[0].Right;
+            for (var i = 1; i < spans.Count; i++)
+            {
+                if (spans[i].Left <= mergedRight + 0.001)
+                    mergedRight = Math.Max(mergedRight, spans[i].Right);
+                else
+                {
+                    result.Add(new Rect(mergedLeft, line.Top, mergedRight - mergedLeft, line.Height));
+                    mergedLeft = spans[i].Left;
+                    mergedRight = spans[i].Right;
+                }
+            }
+            result.Add(new Rect(mergedLeft, line.Top, mergedRight - mergedLeft, line.Height));
+        }
+        return result.AsReadOnly();
+    }
     private IReadOnlyList<Rect> GetTextRangeBoundsCore(IMultilineTextGeometryContext? context, int start, int length)
     {
         Geometry.ValidateRange(start, length);

@@ -118,6 +118,8 @@ public sealed class BindableValueSubscription : IDisposable
         if (property.IsReadOnly) throw new ArgumentException("A factory cannot set a read-only property.", nameof(property));
         if (target is DrawControls.DrawingDataGridColumn { DataGrid: not null } column)
             column.SetMarkupValue(property, factory);
+        else if (target is Input.InputBinding inputBinding && inputBinding.DrawingOwner?.TryGetTarget(out var inputOwner) == true)
+            inputOwner.BindInputBindingValue(inputBinding, property, factory);
         else
             ApplyLocalValue(target, property, factory);
     }

@@ -22,14 +22,28 @@ public partial class DrawingTextBox : IDrawingTextBoxScrollSource
     public DrawingScrollViewer? ScrollViewer => IsScrollHosted ? _scrollHost : null;
     private bool IsScrollHosted => _scrollHost is { IsDisposed: false } && _hostedPresenter is { IsDisposed: false };
 
-    Size IDrawingTextBoxScrollSource.ScrollExtent => new(_visualTextWidth + 2, _visualTextHeight);
+    Size IDrawingTextBoxScrollSource.ScrollExtent => new(_visualTextWidth + 2, IsMultiline ? _visualTextHeight : Math.Min(_visualTextHeight, ContentHeight));
 
     void IDrawingTextBoxScrollSource.SetScrollOffset(double horizontal, double vertical)
     {
-        if (_pushingHostOffset || IsDisposed || (_scroll == horizontal && _scrollY == vertical)) return;
-        _scroll = horizontal; _scrollY = vertical;
+        var targetY = IsMultiline ? vertical : 0;
+        if (_pushingHostOffset || IsDisposed || (_scroll == horizontal && _scrollY == targetY)) return;
+        _scroll = horizontal; _scrollY = targetY;
         _ensureCaretVisible = false;
         InvalidateVisual();
+    }
+
+    /// <summary>The scroll viewer's vertical bounds in this control's coordinates while hosted.</summary>
+    internal (double Top, double Bottom)? HostedScrollHostVerticalBounds()
+    {
+        if (!IsScrollHosted) return null;
+        double y = 0;
+        IDrawingElement? node = _scrollHost;
+        for (; node is not null && !ReferenceEquals(node, this); node = node.VisualParent) y += node.LayoutRect.Y;
+        if (node is null) return null;
+        var top = Math.Max(0, y);
+        var bottom = Math.Min(LayoutRect.Height, y + _scrollHost!.LayoutRect.Height);
+        return (top, Math.Max(top, bottom));
     }
 
     /// <summary>The presenter's area in this control's coordinates while hosted (the visible text viewport).</summary>

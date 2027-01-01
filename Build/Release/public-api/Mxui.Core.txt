@@ -1836,6 +1836,9 @@ TCapability! MicroSugar.Mxui.ICapabilityRegistry.Get<TCapability>() where TCapab
 TPlatformView MicroSugar.Mxui.IViewHandler<TVirtualView, TPlatformView>.PlatformView { get; }
 TVirtualView MicroSugar.Mxui.IViewHandler<TVirtualView, TPlatformView>.VirtualView { get; }
 [EditorBrowsable(Never)] public MicroSugar.Mxui.Rendering.DrawingShader.DrawingShader(string! name, int valueCount, int imageCount, System.Collections.Generic.IReadOnlyDictionary<string!, string!>! sources)
+[EditorBrowsable(Never)] public static bool MicroSugar.Mxui.Data.BindingText.TryGetConversionError(object? value, out string! message)
+[EditorBrowsable(Never)] public static object? MicroSugar.Mxui.Data.BindingText.TryConvertBack(object? value, System.TypeCode targetType, bool nullable)
+[EditorBrowsable(Never)] public static object? MicroSugar.Mxui.Data.BindingText.TryConvertBackTimeSpan(object? value, bool nullable)
 bool MicroSugar.Mxui.Animations.IAnimationController.IsCanceled { get; }
 bool MicroSugar.Mxui.Animations.IAnimationController.IsCompleted { get; }
 bool MicroSugar.Mxui.Animations.IAnimationController.IsPaused { get; }
@@ -4288,7 +4291,7 @@ public abstract class MicroSugar.Mxui.Rendering.TextInlineObject
 public abstract class MicroSugar.Mxui.Rendering.Transform base MicroSugar.Mxui.BindableObject
 public abstract class MicroSugar.Mxui.SystemUiPreferencesProviderBase implements MicroSugar.Mxui.ISystemUiPreferences implements MicroSugar.Mxui.ISystemUiPreferencesProvider
 public abstract class MicroSugar.Mxui.ThemeTokenKey
-public abstract class MicroSugar.Mxui.View base MicroSugar.Mxui.MxObject implements MicroSugar.Mxui.IHitTest implements MicroSugar.Mxui.IView implements MicroSugar.Mxui.Input.ICommandBindingSource implements MicroSugar.Mxui.Input.ICommandTarget implements MicroSugar.Mxui.Input.IInputBindingHost implements System.ComponentModel.ISupportInitialize
+public abstract class MicroSugar.Mxui.View base MicroSugar.Mxui.MxObject implements MicroSugar.Mxui.IHitTest implements MicroSugar.Mxui.IView implements MicroSugar.Mxui.Input.ICommandTarget implements MicroSugar.Mxui.Input.IInputBindingHost implements System.ComponentModel.ISupportInitialize
 public abstract class MicroSugar.Mxui.ViewFocusBinding implements System.IDisposable
 public abstract class MicroSugar.Mxui.ViewHandler implements MicroSugar.Mxui.IViewHandler
 public abstract class MicroSugar.Mxui.ViewHandler<TVirtualView, TPlatformView> where TVirtualView : MicroSugar.Mxui.IVirtualView! where TPlatformView : MicroSugar.Mxui.IPlatformView! base MicroSugar.Mxui.ViewHandler implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<TVirtualView, TPlatformView>
@@ -6281,7 +6284,7 @@ public sealed class MicroSugar.Mxui.ClipboardSnapshot implements System.IDisposa
 public sealed class MicroSugar.Mxui.ColumnDefinitionCollection base MicroSugar.Mxui.GridTrackCollection<MicroSugar.Mxui.ColumnDefinition!>
 public sealed class MicroSugar.Mxui.CurrentDisplayChangedEventArgs base System.EventArgs
 public sealed class MicroSugar.Mxui.Data.AsyncDataValidator<T> implements MicroSugar.Mxui.Data.IAsyncDataValidationHost implements MicroSugar.Mxui.Data.IDataValidationHost implements MicroSugar.Mxui.Data.IDataValidationPendingHost implements System.IDisposable
-public sealed class MicroSugar.Mxui.Data.BindableProperty<TOwner, TProperty> where TOwner : class! base MicroSugar.Mxui.Data.BindableProperty implements MicroSugar.Mxui.Data.IReferenceIdentityBindableProperty
+public sealed class MicroSugar.Mxui.Data.BindableProperty<TOwner, TProperty> where TOwner : class! base MicroSugar.Mxui.Data.BindableProperty
 public sealed class MicroSugar.Mxui.Data.BindablePropertyKey<TOwner, TProperty> where TOwner : class! base MicroSugar.Mxui.Data.BindablePropertyKey
 public sealed class MicroSugar.Mxui.Data.Binding base MicroSugar.Mxui.Data.BindingBase implements System.IDisposable
 public sealed class MicroSugar.Mxui.Data.BindingIndexerDescriptor
@@ -6444,7 +6447,7 @@ public sealed class MicroSugar.Mxui.Media.RadialGradientBrush base MicroSugar.Mx
 public sealed class MicroSugar.Mxui.Media.SolidColorBrush base MicroSugar.Mxui.Media.Brush
 public sealed class MicroSugar.Mxui.MessageBox base MicroSugar.Mxui.MxObject implements MicroSugar.Mxui.IMessageBox implements MicroSugar.Mxui.IVirtualView
 public sealed class MicroSugar.Mxui.OpenFileDialog base MicroSugar.Mxui.MxObject implements MicroSugar.Mxui.IFileDialog implements MicroSugar.Mxui.IVirtualView
-public sealed class MicroSugar.Mxui.PagedItemsSource<T> implements MicroSugar.Mxui.IAsyncIndexedExportSource implements MicroSugar.Mxui.IAsyncIndexedItems implements MicroSugar.Mxui.IAsyncIndexedRanges implements MicroSugar.Mxui.IConfirmedPageCount implements System.Collections.ICollection implements System.Collections.IEnumerable implements System.Collections.IList implements System.Collections.Specialized.INotifyCollectionChanged implements System.ComponentModel.INotifyPropertyChanged implements System.IDisposable
+public sealed class MicroSugar.Mxui.PagedItemsSource<T> implements MicroSugar.Mxui.IAsyncIndexedExportSource implements MicroSugar.Mxui.IAsyncIndexedItems implements MicroSugar.Mxui.IAsyncIndexedRanges implements System.Collections.ICollection implements System.Collections.IEnumerable implements System.Collections.IList implements System.Collections.Specialized.INotifyCollectionChanged implements System.ComponentModel.INotifyPropertyChanged implements System.IDisposable
 public sealed class MicroSugar.Mxui.PaginationChangedEventArgs base System.EventArgs
 public sealed class MicroSugar.Mxui.PickedFile
 public sealed class MicroSugar.Mxui.PickedFileBookmark

@@ -146,7 +146,11 @@ public partial class DrawingTreeDataGrid
                     return false;
                 }
 
-                binding.Write(model, value);
+                if (!binding.TryWrite(model, value, out var writeError))
+                {
+                    cell.SetError(writeError!);
+                    return false;
+                }
                 if (!IsEditCurrent())
                 {
                     CancelEdit();

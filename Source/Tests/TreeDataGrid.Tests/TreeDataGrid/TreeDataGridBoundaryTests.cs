@@ -242,4 +242,70 @@ public sealed class TreeDataGridBoundaryTests
         Assert.AreEqual(0, reads);
         Assert.AreEqual(0, changes);
     }
+
+    private sealed class IntRowModel
+    {
+        public int Count { get; set; } = 72;
+    }
+
+    [TestMethod]
+    public void TreeDataGridImplicitTextWritebackProducesZeroFirstChanceExceptions()
+    {
+        using var host = new DrawingTreeDataGrid();
+        using var editor = new DrawingTextBox();
+        var model = new IntRowModel();
+        var converter = new DrawingBindingValueConverter(
+            static value => BindingText.Format(value),
+            static value => BindingText.TryConvertBack(value, TypeCode.Int32, false));
+        var options = new DrawingBindingValueOptions(false, null, false, null, converter, mode: BindingMode.TwoWay);
+
+        foreach (var useHost in new[] { false, true })
+        {
+            model.Count = 72;
+            var raw = new DrawingTreeDataGridBinding<IntRowModel, int>(r => r.Count, (r, v) => r.Count = v);
+            var bound = (useHost ? raw.WithOptions(options, host) : raw.WithOptions(options)).WithHost(host, static e => e.DataContext);
+            host.DataContext = model;
+            editor.SetBinding(DrawingTextBox.TextProperty, bound.ToPropertyBinding());
+            try
+            {
+                Assert.AreEqual("72", editor.Text);
+
+                var firstChance = 0;
+                var threadId = Environment.CurrentManagedThreadId;
+                void OnFirstChance(object? _, System.Runtime.ExceptionServices.FirstChanceExceptionEventArgs args)
+                {
+                    if (Environment.CurrentManagedThreadId == threadId) firstChance++;
+                }
+                AppDomain.CurrentDomain.FirstChanceException += OnFirstChance;
+                try
+                {
+                    editor.Text = "";
+                    Assert.AreEqual(72, model.Count);
+                    Assert.AreEqual(DataValidationErrorKind.SourceWrite, editor.ValidationErrors.Single().Kind);
+                    Assert.AreEqual("A value is required.", editor.ValidationErrors[0].Message);
+
+                    editor.Text = "abc";
+                    Assert.AreEqual(72, model.Count);
+                    Assert.AreEqual(DataValidationErrorKind.SourceWrite, editor.ValidationErrors.Single().Kind);
+
+                    editor.Text = "99999999999999999999";
+                    Assert.AreEqual(72, model.Count);
+                    Assert.AreEqual(DataValidationErrorKind.SourceWrite, editor.ValidationErrors.Single().Kind);
+
+                    editor.Text = "128";
+                    Assert.AreEqual(128, model.Count);
+                    Assert.IsFalse(editor.HasValidationErrors);
+                }
+                finally
+                {
+                    AppDomain.CurrentDomain.FirstChanceException -= OnFirstChance;
+                }
+                Assert.AreEqual(0, firstChance, $"TreeDataGrid writeback (useHost={useHost}) must not throw any FirstChanceException.");
+            }
+            finally
+            {
+                editor.ClearBinding(DrawingTextBox.TextProperty);
+            }
+        }
+    }
 }

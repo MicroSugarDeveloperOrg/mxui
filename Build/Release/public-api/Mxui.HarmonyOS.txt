@@ -1,0 +1,562 @@
+package Mxui.HarmonyOS
+assembly lib/net10.0/Mxui.HarmonyOS.dll
+MicroSugar.Mxui.HarmonyOS.HarmonyOSDeviceFormFactor.Phone = 1
+MicroSugar.Mxui.HarmonyOS.HarmonyOSDeviceFormFactor.Tablet = 2
+MicroSugar.Mxui.HarmonyOS.HarmonyOSDeviceFormFactor.Tv = 4
+MicroSugar.Mxui.HarmonyOS.HarmonyOSDeviceFormFactor.TwoInOne = 3
+MicroSugar.Mxui.HarmonyOS.HarmonyOSDeviceFormFactor.Unknown = 0
+MicroSugar.Mxui.HarmonyOS.OhosArkUINodeType.Button = 2
+MicroSugar.Mxui.HarmonyOS.OhosArkUINodeType.Custom = 6
+MicroSugar.Mxui.HarmonyOS.OhosArkUINodeType.Image = 5
+MicroSugar.Mxui.HarmonyOS.OhosArkUINodeType.Scroll = 1
+MicroSugar.Mxui.HarmonyOS.OhosArkUINodeType.Stack = 0
+MicroSugar.Mxui.HarmonyOS.OhosArkUINodeType.Text = 3
+MicroSugar.Mxui.HarmonyOS.OhosArkUINodeType.TextInput = 4
+MicroSugar.Mxui.HarmonyOS.OhosArkUINodeType.XComponent = 7
+[EditorBrowsable(Never)] public static string? MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboard.PastePromptPosition { get; }
+bool MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.RequestFocus(nint handle)
+bool MicroSugar.Mxui.HarmonyOS.IOhosClipboardBackend.IsChangedNotificationSupported { get; }
+bool MicroSugar.Mxui.HarmonyOS.IOhosClipboardBackend.IsDataSupported { get; }
+bool MicroSugar.Mxui.HarmonyOS.IOhosClipboardBackend.IsImageSupported { get; }
+bool MicroSugar.Mxui.HarmonyOS.IOhosClipboardBackend.IsTextSupported { get; }
+bool MicroSugar.Mxui.HarmonyOS.IOhosClipboardBackend.SetText(string? text)
+int MicroSugar.Mxui.HarmonyOS.IOhosClipboardBackend.SendDataRequest(bool write, long requestId, string! payload)
+int MicroSugar.Mxui.HarmonyOS.IOhosClipboardBackend.SendImageRequest(bool write, long requestId, string! payload)
+nint MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.CreateNode(MicroSugar.Mxui.HarmonyOS.OhosArkUINodeType nodeType)
+protected override MicroSugar.Mxui.AdaptiveEnvironmentSnapshot MicroSugar.Mxui.HarmonyOS.AdaptiveEnvironmentProvider.ReadCurrent()
+protected override MicroSugar.Mxui.IViewFocusAdapter! MicroSugar.Mxui.HarmonyOS.ViewHandlerProvider.FocusAdapter { get; }
+protected override MicroSugar.Mxui.IViewHandler? MicroSugar.Mxui.HarmonyOS.ViewHandlerProvider.OnCreateViewHandler(System.Type! type)
+protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.HarmonyOSFileDialogState!>! MicroSugar.Mxui.HarmonyOS.FileDialogHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.HarmonyOSMessageBoxState!>! MicroSugar.Mxui.HarmonyOS.MessageBoxHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow!>! MicroSugar.Mxui.HarmonyOS.WindowHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! MicroSugar.Mxui.HarmonyOS.ButtonHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! MicroSugar.Mxui.HarmonyOS.ImageHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! MicroSugar.Mxui.HarmonyOS.NativeViewHostHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! MicroSugar.Mxui.HarmonyOS.PanelHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! MicroSugar.Mxui.HarmonyOS.PopupHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! MicroSugar.Mxui.HarmonyOS.ScrollViewerHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! MicroSugar.Mxui.HarmonyOS.TextBlockHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! MicroSugar.Mxui.HarmonyOS.TextBoxHandler.CreatePlatformElement()
+protected override MicroSugar.Mxui.PlatformView<object!>! MicroSugar.Mxui.HarmonyOS.ForeignWindowHostStubHandler.CreatePlatformElement()
+protected override System.Threading.Tasks.Task<MicroSugar.Mxui.ExternalOpenResult>! MicroSugar.Mxui.HarmonyOS.ExternalOpenProvider.OpenCoreAsync(MicroSugar.Mxui.ExternalOpenRequest! request, System.Threading.CancellationToken cancellationToken)
+protected override string? MicroSugar.Mxui.HarmonyOS.SystemLanguageProvider.ReadLanguage()
+protected override void MicroSugar.Mxui.HarmonyOS.AdaptiveEnvironmentProvider.StartCore(long version)
+protected override void MicroSugar.Mxui.HarmonyOS.AdaptiveEnvironmentProvider.StopCore()
+protected override void MicroSugar.Mxui.HarmonyOS.ButtonHandler.ConnectHandler(MicroSugar.Mxui.IButton! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! platformView)
+protected override void MicroSugar.Mxui.HarmonyOS.ButtonHandler.DisconnectHandler(MicroSugar.Mxui.IButton! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! platformView)
+protected override void MicroSugar.Mxui.HarmonyOS.FileDialogHandler.ConnectHandler(MicroSugar.Mxui.IFileDialog! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.HarmonyOSFileDialogState!>! platformView)
+protected override void MicroSugar.Mxui.HarmonyOS.FileDialogHandler.DisconnectHandler(MicroSugar.Mxui.IFileDialog! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.HarmonyOSFileDialogState!>! platformView)
+protected override void MicroSugar.Mxui.HarmonyOS.ForeignWindowHostStubHandler.ConnectHandler(MicroSugar.Mxui.Hosting.IForeignWindowHost! virtualView, MicroSugar.Mxui.PlatformView<object!>! platformView)
+protected override void MicroSugar.Mxui.HarmonyOS.ForeignWindowHostStubHandler.DisconnectHandler(MicroSugar.Mxui.Hosting.IForeignWindowHost! virtualView, MicroSugar.Mxui.PlatformView<object!>! platformView)
+protected override void MicroSugar.Mxui.HarmonyOS.ImageHandler.ConnectHandler(MicroSugar.Mxui.IImage! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! platformView)
+protected override void MicroSugar.Mxui.HarmonyOS.ImageHandler.DisconnectHandler(MicroSugar.Mxui.IImage! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! platformView)
+protected override void MicroSugar.Mxui.HarmonyOS.MessageBoxHandler.ConnectHandler(MicroSugar.Mxui.IMessageBox! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.HarmonyOSMessageBoxState!>! platformView)
+protected override void MicroSugar.Mxui.HarmonyOS.MessageBoxHandler.DisconnectHandler(MicroSugar.Mxui.IMessageBox! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.HarmonyOSMessageBoxState!>! platformView)
+protected override void MicroSugar.Mxui.HarmonyOS.MxuiDispatcher.Post(System.Action! action)
+protected override void MicroSugar.Mxui.HarmonyOS.NativeViewHostHandler.ConnectHandler(MicroSugar.Mxui.Hosting.INativeViewHost! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! platformView)
+protected override void MicroSugar.Mxui.HarmonyOS.NativeViewHostHandler.DisconnectHandler(MicroSugar.Mxui.Hosting.INativeViewHost! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! platformView)
+protected override void MicroSugar.Mxui.HarmonyOS.PanelHandler.ConnectHandler(MicroSugar.Mxui.IPanel! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! platformView)
+protected override void MicroSugar.Mxui.HarmonyOS.PanelHandler.DisconnectHandler(MicroSugar.Mxui.IPanel! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! platformView)
+protected override void MicroSugar.Mxui.HarmonyOS.PopupHandler.ConnectHandler(MicroSugar.Mxui.IPopup! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! platformView)
+protected override void MicroSugar.Mxui.HarmonyOS.PopupHandler.DisconnectHandler(MicroSugar.Mxui.IPopup! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! platformView)
+protected override void MicroSugar.Mxui.HarmonyOS.ScrollViewerHandler.ConnectHandler(MicroSugar.Mxui.IScrollViewer! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! platformView)
+protected override void MicroSugar.Mxui.HarmonyOS.ScrollViewerHandler.DisconnectHandler(MicroSugar.Mxui.IScrollViewer! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! platformView)
+protected override void MicroSugar.Mxui.HarmonyOS.SystemLanguageProvider.StartCore()
+protected override void MicroSugar.Mxui.HarmonyOS.SystemLanguageProvider.StopCore()
+protected override void MicroSugar.Mxui.HarmonyOS.TextBlockHandler.ConnectHandler(MicroSugar.Mxui.ITextBlock! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! platformView)
+protected override void MicroSugar.Mxui.HarmonyOS.TextBlockHandler.DisconnectHandler(MicroSugar.Mxui.ITextBlock! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! platformView)
+protected override void MicroSugar.Mxui.HarmonyOS.TextBoxHandler.ConnectHandler(MicroSugar.Mxui.ITextBox! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! platformView)
+protected override void MicroSugar.Mxui.HarmonyOS.TextBoxHandler.DisconnectHandler(MicroSugar.Mxui.ITextBox! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! platformView)
+protected override void MicroSugar.Mxui.HarmonyOS.WindowHandler.ConnectHandler(MicroSugar.Mxui.IWindow! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow!>! platformView)
+protected override void MicroSugar.Mxui.HarmonyOS.WindowHandler.DisconnectHandler(MicroSugar.Mxui.IWindow! virtualView, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow!>! platformView)
+public MicroSugar.Mxui.CornerRadius MicroSugar.Mxui.HarmonyOS.OhosArkUINode.BorderCornerRadius { get; }
+public MicroSugar.Mxui.Display? MicroSugar.Mxui.HarmonyOS.DisplayProvider.FromPoint(double logicalX, double logicalY)
+public MicroSugar.Mxui.FileDialogMode MicroSugar.Mxui.HarmonyOS.HarmonyOSFileDialogState.Mode { get; set; }
+public MicroSugar.Mxui.HarmonyOS.AdaptiveEnvironmentProvider.AdaptiveEnvironmentProvider(MicroSugar.Mxui.IMxuiApplication! application)
+public MicroSugar.Mxui.HarmonyOS.ApplicationLifeCycle.ApplicationLifeCycle()
+public MicroSugar.Mxui.HarmonyOS.ButtonHandler.ButtonHandler()
+public MicroSugar.Mxui.HarmonyOS.DisplayProvider.DisplayProvider()
+public MicroSugar.Mxui.HarmonyOS.ExternalOpenProvider.ExternalOpenProvider()
+public MicroSugar.Mxui.HarmonyOS.FileDialogHandler.FileDialogHandler()
+public MicroSugar.Mxui.HarmonyOS.ForeignWindowHostStubHandler.ForeignWindowHostStubHandler()
+public MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncResponse.HarmonyOSAsyncResponse()
+public MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncResponse.HarmonyOSAsyncResponse(int StatusCode, string? PayloadJson)
+public MicroSugar.Mxui.HarmonyOS.HarmonyOSAvoidAreaPx MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.AvoidAreaPx { get; }
+public MicroSugar.Mxui.HarmonyOS.HarmonyOSAvoidAreaPx.HarmonyOSAvoidAreaPx()
+public MicroSugar.Mxui.HarmonyOS.HarmonyOSAvoidAreaPx.HarmonyOSAvoidAreaPx(int Left, int Top, int Right, int Bottom, [int KeyboardBottom = 0])
+public MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboardPlatform.HarmonyOSClipboardPlatform()
+public MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboardPlatform.HarmonyOSClipboardPlatform(MicroSugar.Mxui.HarmonyOS.IOhosClipboardBackend? backend)
+public MicroSugar.Mxui.HarmonyOS.HarmonyOSContext.UiSynchronizationContextScope.UiSynchronizationContextScope()
+public MicroSugar.Mxui.HarmonyOS.HarmonyOSDeviceFormFactor.HarmonyOSDeviceFormFactor()
+public MicroSugar.Mxui.HarmonyOS.HarmonyOSFileDialogState.HarmonyOSFileDialogState()
+public MicroSugar.Mxui.HarmonyOS.HarmonyOSMessageBoxState.HarmonyOSMessageBoxState()
+public MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.HarmonyOSWindow(long windowId, [nint nodeContentHandle = 0], [int widthPx = 0], [int heightPx = 0], [double density = 1])
+public MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow? MicroSugar.Mxui.HarmonyOS.HarmonyOSWindowRegistry.Primary { get; }
+public MicroSugar.Mxui.HarmonyOS.HarmonyOSWindowRegistry.HarmonyOSWindowRegistry()
+public MicroSugar.Mxui.HarmonyOS.ImageHandler.ImageHandler()
+public MicroSugar.Mxui.HarmonyOS.MessageBoxHandler.MessageBoxHandler()
+public MicroSugar.Mxui.HarmonyOS.MxuiDispatcher.MxuiDispatcher()
+public MicroSugar.Mxui.HarmonyOS.MxuiOhosHostApiV1.MxuiOhosHostApiV1()
+public MicroSugar.Mxui.HarmonyOS.MxuiOhosManagedCallbacksV1.MxuiOhosManagedCallbacksV1()
+public MicroSugar.Mxui.HarmonyOS.NativeViewHostHandler.NativeViewHostHandler()
+public MicroSugar.Mxui.HarmonyOS.OhosArkUINode.OhosArkUINode(MicroSugar.Mxui.HarmonyOS.OhosArkUINodeType nodeType, [MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend? backend = null])
+public MicroSugar.Mxui.HarmonyOS.OhosArkUINode? MicroSugar.Mxui.HarmonyOS.OhosArkUINode.Parent { get; }
+public MicroSugar.Mxui.HarmonyOS.OhosArkUINode? MicroSugar.Mxui.HarmonyOS.ScrollViewerHandler.ContentNode { get; }
+public MicroSugar.Mxui.HarmonyOS.OhosArkUINode? MicroSugar.Mxui.HarmonyOS.WindowHandler.ContentRoot { get; }
+public MicroSugar.Mxui.HarmonyOS.OhosArkUINodeType MicroSugar.Mxui.HarmonyOS.OhosArkUINode.NodeType { get; }
+public MicroSugar.Mxui.HarmonyOS.OhosArkUINodeType.OhosArkUINodeType()
+public MicroSugar.Mxui.HarmonyOS.OhosImageMeasurer.OhosImageMeasurer()
+public MicroSugar.Mxui.HarmonyOS.OhosTextMeasurer.OhosTextMeasurer()
+public MicroSugar.Mxui.HarmonyOS.PanelHandler.PanelHandler()
+public MicroSugar.Mxui.HarmonyOS.PointerMonitorProvider.PointerMonitorProvider()
+public MicroSugar.Mxui.HarmonyOS.PopupHandler.PopupHandler()
+public MicroSugar.Mxui.HarmonyOS.ScrollViewerHandler.ScrollViewerHandler()
+public MicroSugar.Mxui.HarmonyOS.SystemLanguageProvider.SystemLanguageProvider()
+public MicroSugar.Mxui.HarmonyOS.SystemThemeProvider.SystemThemeProvider()
+public MicroSugar.Mxui.HarmonyOS.TextBlockHandler.TextBlockHandler()
+public MicroSugar.Mxui.HarmonyOS.TextBoxHandler.TextBoxHandler()
+public MicroSugar.Mxui.HarmonyOS.ViewHandlerProvider.ViewHandlerProvider()
+public MicroSugar.Mxui.HarmonyOS.WindowHandler.WindowHandler()
+public MicroSugar.Mxui.IApplicationStateSource! MicroSugar.Mxui.HarmonyOS.ApplicationLifeCycle.ApplicationStateSource { get; }
+public MicroSugar.Mxui.Input.SoftKeyboardCapabilities MicroSugar.Mxui.HarmonyOS.TextBoxHandler.SoftKeyboardCapabilities { get; }
+public MicroSugar.Mxui.Input.SoftKeyboardResult MicroSugar.Mxui.HarmonyOS.TextBoxHandler.SetSoftKeyboardVisible(bool visible)
+public MicroSugar.Mxui.Media.Color? MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.SystemBarColor { get; }
+public MicroSugar.Mxui.Media.Color? MicroSugar.Mxui.HarmonyOS.OhosArkUINode.BackgroundColor { get; }
+public MicroSugar.Mxui.Media.Color? MicroSugar.Mxui.HarmonyOS.OhosArkUINode.BorderColor { get; }
+public MicroSugar.Mxui.Media.Color? MicroSugar.Mxui.HarmonyOS.OhosArkUINode.ForegroundColor { get; }
+public MicroSugar.Mxui.Media.ImageStretch MicroSugar.Mxui.HarmonyOS.OhosArkUINode.ImageStretch { get; }
+public MicroSugar.Mxui.MessageBoxButtons MicroSugar.Mxui.HarmonyOS.HarmonyOSMessageBoxState.Buttons { get; set; }
+public MicroSugar.Mxui.MessageBoxIcon MicroSugar.Mxui.HarmonyOS.HarmonyOSMessageBoxState.Icon { get; set; }
+public MicroSugar.Mxui.PointerMonitorMode MicroSugar.Mxui.HarmonyOS.PointerMonitorProvider.Mode { get; }
+public MicroSugar.Mxui.PointerState? MicroSugar.Mxui.HarmonyOS.PointerMonitorProvider.Poll()
+public MicroSugar.Mxui.Rect MicroSugar.Mxui.HarmonyOS.OhosArkUINode.LastLogicalFrame { get; }
+public MicroSugar.Mxui.Rendering.TextLayoutAlignment MicroSugar.Mxui.HarmonyOS.OhosArkUINode.TextAlignment { get; }
+public MicroSugar.Mxui.Rendering.TextLayoutDirection MicroSugar.Mxui.HarmonyOS.OhosArkUINode.Direction { get; }
+public MicroSugar.Mxui.Rendering.TextLayoutTrimming MicroSugar.Mxui.HarmonyOS.OhosArkUINode.Trimming { get; }
+public MicroSugar.Mxui.Rendering.TextLayoutWrapping MicroSugar.Mxui.HarmonyOS.OhosArkUINode.Wrapping { get; }
+public MicroSugar.Mxui.ScrollBarVisibility MicroSugar.Mxui.HarmonyOS.OhosArkUINode.HorizontalScrollBarVisibility { get; }
+public MicroSugar.Mxui.ScrollBarVisibility MicroSugar.Mxui.HarmonyOS.OhosArkUINode.VerticalScrollBarVisibility { get; }
+public MicroSugar.Mxui.Size MicroSugar.Mxui.HarmonyOS.OhosImageMeasurer.Measure(MicroSugar.Mxui.ImageSource! source)
+public MicroSugar.Mxui.Size MicroSugar.Mxui.HarmonyOS.OhosTextMeasurer.Measure(MicroSugar.Mxui.Rendering.TextLayoutRequest! request)
+public MicroSugar.Mxui.SystemTheme? MicroSugar.Mxui.HarmonyOS.SystemThemeProvider.GetCurrentTheme()
+public MicroSugar.Mxui.Thickness MicroSugar.Mxui.HarmonyOS.OhosArkUINode.BorderThickness { get; }
+public MicroSugar.Mxui.Typography.FontDescriptor? MicroSugar.Mxui.HarmonyOS.OhosArkUINode.TextStyle { get; }
+public System.Action? MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.Closed { get; set; }
+public System.Collections.Generic.ICollection<MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow!>! MicroSugar.Mxui.HarmonyOS.HarmonyOSWindowRegistry.All { get; }
+public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.Display!>! MicroSugar.Mxui.HarmonyOS.DisplayProvider.GetAllDisplays()
+public System.Collections.Generic.IReadOnlyList<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>! MicroSugar.Mxui.HarmonyOS.OhosArkUINode.Children { get; }
+public System.Func<bool>? MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.BackHandler { get; set; }
+public System.Threading.Tasks.Task<MicroSugar.Mxui.ClipboardImage?>! MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboardPlatform.GetImageAsync()
+public System.Threading.Tasks.Task<MicroSugar.Mxui.DataTransferPackage?>! MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboardPlatform.GetDataAsync(System.Collections.Generic.IReadOnlyList<string!>! formats, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<MicroSugar.Mxui.FileDialogResult?>! MicroSugar.Mxui.HarmonyOS.FileDialogHandler.ShowAsync(MicroSugar.Mxui.IVirtualView? owner)
+public System.Threading.Tasks.Task<MicroSugar.Mxui.FileImportBatch?>! MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboardPlatform.GetFileImportsAsync([System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<MicroSugar.Mxui.MessageBoxResult?>! MicroSugar.Mxui.HarmonyOS.MessageBoxHandler.ShowAsync(MicroSugar.Mxui.IVirtualView? owner)
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.HarmonyOS.ApplicationLifeCycle.OnStarting()
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.HarmonyOS.ApplicationLifeCycle.OnStopped()
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.HarmonyOS.ApplicationLifeCycle.OnStopping()
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.HarmonyOS.ApplicationLifeCycle.StartApplication(MicroSugar.Mxui.IVirtualView! mainView, MicroSugar.Mxui.ApplicationShutdownCallbacks! callbacks)
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboardPlatform.SetDataAsync(MicroSugar.Mxui.DataTransferPackage! data, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboardPlatform.SetFilesAsync(MicroSugar.Mxui.FileExportBatch! files, [System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)])
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboardPlatform.SetImageAsync(MicroSugar.Mxui.ClipboardImage! image)
+public System.Threading.Tasks.Task<bool>! MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboardPlatform.SetTextAsync(string? text)
+public System.Threading.Tasks.Task<string?>! MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboardPlatform.GetTextAsync()
+public bool MicroSugar.Mxui.HarmonyOS.ApplicationLifeCycle.AttachStage(long id, nint content, int width, int height, double density)
+public bool MicroSugar.Mxui.HarmonyOS.DisplayProvider.IsSupported { get; }
+public bool MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncResponse.Equals(MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncResponse other)
+public bool MicroSugar.Mxui.HarmonyOS.HarmonyOSAvoidAreaPx.Equals(MicroSugar.Mxui.HarmonyOS.HarmonyOSAvoidAreaPx other)
+public bool MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboardPlatform.CanPublishFiles { get; }
+public bool MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboardPlatform.IsChangedNotificationSupported { get; }
+public bool MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboardPlatform.IsImageSupported { get; }
+public bool MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboardPlatform.IsSupported { get; }
+public bool MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboardPlatform.IsTextSupported { get; }
+public bool MicroSugar.Mxui.HarmonyOS.HarmonyOSFileDialogState.AllowMultiple { get; set; }
+public bool MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.AutoSafeAreaPadding { get; }
+public bool MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.IsFocused { get; }
+public bool MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.IsVisible { get; }
+public bool MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.RequestBack()
+public bool MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.RouteDrag(int phase, double x, double y, string? text, string? html, [System.Collections.Generic.IReadOnlyList<string!>? fileUris = null], [MicroSugar.Mxui.Input.ModifierKeys modifiers = 0])
+public bool MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.SetSystemBars(MicroSugar.Mxui.Media.Color? color, bool autoSafeAreaPadding)
+public bool MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.UpdateAvoidArea(MicroSugar.Mxui.HarmonyOS.HarmonyOSAvoidAreaPx avoidArea)
+public bool MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.UpdateMetrics(int widthPx, int heightPx, double density)
+public bool MicroSugar.Mxui.HarmonyOS.HarmonyOSWindowRegistry.CompleteOpen(long token, long id)
+public bool MicroSugar.Mxui.HarmonyOS.HarmonyOSWindowRegistry.RequestClose(long id)
+public bool MicroSugar.Mxui.HarmonyOS.HarmonyOSWindowRegistry.TryGet(long windowId, out MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow? window)
+public bool MicroSugar.Mxui.HarmonyOS.HarmonyOSWindowRegistry.Unregister(long windowId)
+public bool MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.RequestFocus(nint handle)
+public bool MicroSugar.Mxui.HarmonyOS.OhosArkUINode.Focusable { get; }
+public bool MicroSugar.Mxui.HarmonyOS.OhosArkUINode.IsDecorative { get; }
+public bool MicroSugar.Mxui.HarmonyOS.OhosArkUINode.IsDisposed { get; }
+public bool MicroSugar.Mxui.HarmonyOS.OhosArkUINode.IsEnabled { get; }
+public bool MicroSugar.Mxui.HarmonyOS.OhosArkUINode.IsFocused { get; }
+public bool MicroSugar.Mxui.HarmonyOS.OhosArkUINode.IsPassword { get; }
+public bool MicroSugar.Mxui.HarmonyOS.OhosArkUINode.IsReadOnly { get; }
+public bool MicroSugar.Mxui.HarmonyOS.OhosArkUINode.IsRootContent { get; }
+public bool MicroSugar.Mxui.HarmonyOS.OhosArkUINode.IsVisible { get; }
+public bool MicroSugar.Mxui.HarmonyOS.OhosArkUINode.RemoveChild(MicroSugar.Mxui.HarmonyOS.OhosArkUINode! child)
+public bool MicroSugar.Mxui.HarmonyOS.OhosArkUINode.TryGetPlacement(out MicroSugar.Mxui.Rect bounds, out MicroSugar.Mxui.Rect visible)
+public bool MicroSugar.Mxui.HarmonyOS.OhosImageMeasurer.IsSupported { get; }
+public bool MicroSugar.Mxui.HarmonyOS.OhosTextMeasurer.IsSupported { get; }
+public bool MicroSugar.Mxui.HarmonyOS.PointerMonitorProvider.IsPointerDown(MicroSugar.Mxui.Input.MouseButton button)
+public bool MicroSugar.Mxui.HarmonyOS.PointerMonitorProvider.IsSupported { get; }
+public bool MicroSugar.Mxui.HarmonyOS.PopupHandler.Invoke(string! command, [object? args = null])
+public bool MicroSugar.Mxui.HarmonyOS.PopupHandler.IsNativeOpen { get; }
+public bool MicroSugar.Mxui.HarmonyOS.PopupHandler.NotifyHostDismissSignal()
+public bool MicroSugar.Mxui.HarmonyOS.SystemThemeProvider.IsSupported { get; }
+public bool MicroSugar.Mxui.HarmonyOS.TextBoxHandler.IsComposing { get; }
+public bool? MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.UseLightSystemBarIcons { get; }
+public bool? MicroSugar.Mxui.HarmonyOS.OhosArkUINode.ClipToBounds { get; }
+public class MicroSugar.Mxui.HarmonyOS.ButtonHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IClipBoundsSetter implements MicroSugar.Mxui.IFocusSetter implements MicroSugar.Mxui.IForegroundSetter implements MicroSugar.Mxui.IIntrinsicSizeReporter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!>
+public class MicroSugar.Mxui.HarmonyOS.ImageHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!> implements MicroSugar.Mxui.IClipBoundsSetter implements MicroSugar.Mxui.IFocusSetter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!>
+public class MicroSugar.Mxui.HarmonyOS.NativeViewHostHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!> implements MicroSugar.Mxui.IClipBoundsSetter implements MicroSugar.Mxui.IFocusSetter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!>
+public class MicroSugar.Mxui.HarmonyOS.PanelHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IBorderSetter implements MicroSugar.Mxui.IClipBoundsSetter implements MicroSugar.Mxui.IFocusSetter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!>
+public class MicroSugar.Mxui.HarmonyOS.PopupHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!>
+public class MicroSugar.Mxui.HarmonyOS.ScrollViewerHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IClipBoundsSetter implements MicroSugar.Mxui.IFocusSetter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!>
+public class MicroSugar.Mxui.HarmonyOS.TextBlockHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IClipBoundsSetter implements MicroSugar.Mxui.IFocusSetter implements MicroSugar.Mxui.IForegroundSetter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!>
+public class MicroSugar.Mxui.HarmonyOS.TextBoxHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IClipBoundsSetter implements MicroSugar.Mxui.IFocusSetter implements MicroSugar.Mxui.IForegroundSetter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!> implements MicroSugar.Mxui.Input.IKeyboardCompositionSource implements MicroSugar.Mxui.Input.ISoftKeyboardController
+public class MicroSugar.Mxui.HarmonyOS.ViewHandlerProvider base MicroSugar.Mxui.ViewHandlerProviderBase implements MicroSugar.Mxui.IViewHandlerProvider
+public class MicroSugar.Mxui.HarmonyOS.WindowHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow!>!> implements MicroSugar.Mxui.IBackgroundSetter implements MicroSugar.Mxui.IClipBoundsSetter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow!>!>
+public const uint MicroSugar.Mxui.HarmonyOS.HarmonyOSAbiConstants.AbiVersion = 1
+public delegate* unmanaged[Cdecl]<byte*, int> MicroSugar.Mxui.HarmonyOS.MxuiOhosHostApiV1.ExternalOpenUri
+public delegate* unmanaged[Cdecl]<delegate* unmanaged[Cdecl]<void*, void>, void*, void> MicroSugar.Mxui.HarmonyOS.MxuiOhosHostApiV1.PostToUiThread
+public delegate* unmanaged[Cdecl]<int*, float*, byte*, int, int> MicroSugar.Mxui.HarmonyOS.MxuiOhosHostApiV1.GetSystemConfig
+public delegate* unmanaged[Cdecl]<int, byte*, byte*, void> MicroSugar.Mxui.HarmonyOS.MxuiOhosHostApiV1.LogMessage
+public delegate* unmanaged[Cdecl]<int, float, byte*, void> MicroSugar.Mxui.HarmonyOS.MxuiOhosManagedCallbacksV1.OnConfigChanged
+public delegate* unmanaged[Cdecl]<int> MicroSugar.Mxui.HarmonyOS.MxuiOhosHostApiV1.IsUiThread
+public delegate* unmanaged[Cdecl]<long, byte*, int> MicroSugar.Mxui.HarmonyOS.MxuiOhosHostApiV1.ShowMessageBoxAsync
+public delegate* unmanaged[Cdecl]<long, int*, int*, float*, int> MicroSugar.Mxui.HarmonyOS.MxuiOhosHostApiV1.GetWindowMetrics
+public delegate* unmanaged[Cdecl]<long, int*, int*, int*, int*, int*, int> MicroSugar.Mxui.HarmonyOS.MxuiOhosHostApiV1.GetWindowAvoidArea
+public delegate* unmanaged[Cdecl]<long, int*, void> MicroSugar.Mxui.HarmonyOS.MxuiOhosManagedCallbacksV1.OnBackPressed
+public delegate* unmanaged[Cdecl]<long, int, byte*, int> MicroSugar.Mxui.HarmonyOS.MxuiOhosHostApiV1.OpenFileDialogAsync
+public delegate* unmanaged[Cdecl]<long, int, byte*, void> MicroSugar.Mxui.HarmonyOS.MxuiOhosManagedCallbacksV1.OnAsyncResult
+public delegate* unmanaged[Cdecl]<long, int, int, float, void> MicroSugar.Mxui.HarmonyOS.MxuiOhosManagedCallbacksV1.OnWindowSizeChanged
+public delegate* unmanaged[Cdecl]<long, int, int, int, int, int, void> MicroSugar.Mxui.HarmonyOS.MxuiOhosManagedCallbacksV1.OnAvoidAreaChanged
+public delegate* unmanaged[Cdecl]<long, int, int, uint, int, int> MicroSugar.Mxui.HarmonyOS.MxuiOhosHostApiV1.SetWindowSystemBars
+public delegate* unmanaged[Cdecl]<long, int, void> MicroSugar.Mxui.HarmonyOS.MxuiOhosManagedCallbacksV1.OnWindowFocusChanged
+public delegate* unmanaged[Cdecl]<long, void*, int, int, float, void> MicroSugar.Mxui.HarmonyOS.MxuiOhosManagedCallbacksV1.OnWindowStageCreated
+public delegate* unmanaged[Cdecl]<long, void> MicroSugar.Mxui.HarmonyOS.MxuiOhosManagedCallbacksV1.OnWindowStageDestroyed
+public delegate* unmanaged[Cdecl]<void> MicroSugar.Mxui.HarmonyOS.MxuiOhosManagedCallbacksV1.OnAbilityDestroyed
+public delegate* unmanaged[Cdecl]<void> MicroSugar.Mxui.HarmonyOS.MxuiOhosManagedCallbacksV1.OnBackground
+public delegate* unmanaged[Cdecl]<void> MicroSugar.Mxui.HarmonyOS.MxuiOhosManagedCallbacksV1.OnForeground
+public double MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.ClientHeight { get; }
+public double MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.ClientWidth { get; }
+public double MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.ContentInsetBottom { get; }
+public double MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.ContentInsetLeft { get; }
+public double MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.ContentInsetRight { get; }
+public double MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.ContentInsetTop { get; }
+public double MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.Density { get; }
+public double MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.KeyboardInsetBottom { get; }
+public double MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.SafeAreaBottom { get; }
+public double MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.SafeAreaLeft { get; }
+public double MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.SafeAreaRight { get; }
+public double MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.SafeAreaTop { get; }
+public double MicroSugar.Mxui.HarmonyOS.OhosArkUINode.HorizontalOffsetPx { get; }
+public double MicroSugar.Mxui.HarmonyOS.OhosArkUINode.Opacity { get; }
+public double MicroSugar.Mxui.HarmonyOS.OhosArkUINode.VerticalOffsetPx { get; }
+public double? MicroSugar.Mxui.HarmonyOS.OhosArkUINode.LineHeight { get; }
+public enum MicroSugar.Mxui.HarmonyOS.HarmonyOSDeviceFormFactor : int
+public enum MicroSugar.Mxui.HarmonyOS.OhosArkUINodeType : int
+public event System.Action<bool>? MicroSugar.Mxui.HarmonyOS.OhosArkUINode.NativeFocusChanged
+public event System.Action<string?>? MicroSugar.Mxui.HarmonyOS.OhosArkUINode.NativeTextChanged
+public event System.Action? MicroSugar.Mxui.HarmonyOS.OhosArkUINode.FrameChanged
+public event System.Action? MicroSugar.Mxui.HarmonyOS.OhosArkUINode.NativeClicked
+public event System.Action? MicroSugar.Mxui.HarmonyOS.OhosArkUINode.PlacementChanged
+public event System.EventHandler<MicroSugar.Mxui.DisplayChangedEventArgs!>? MicroSugar.Mxui.HarmonyOS.DisplayProvider.Changed
+public event System.EventHandler<MicroSugar.Mxui.PointerStateChangedEventArgs!>? MicroSugar.Mxui.HarmonyOS.PointerMonitorProvider.Changed
+public event System.EventHandler<MicroSugar.Mxui.ThemeChangedEventArgs!>? MicroSugar.Mxui.HarmonyOS.SystemThemeProvider.Changed
+public event System.EventHandler? MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboardPlatform.Changed
+public event System.EventHandler? MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.FocusChanged
+public event System.EventHandler? MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.KeyboardInsetChanged
+public event System.EventHandler? MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.MetricsChanged
+public event System.EventHandler? MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.VisibilityChanged
+public int MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncResponse.StatusCode { get; init; }
+public int MicroSugar.Mxui.HarmonyOS.HarmonyOSAvoidAreaPx.Bottom { get; init; }
+public int MicroSugar.Mxui.HarmonyOS.HarmonyOSAvoidAreaPx.KeyboardBottom { get; init; }
+public int MicroSugar.Mxui.HarmonyOS.HarmonyOSAvoidAreaPx.Left { get; init; }
+public int MicroSugar.Mxui.HarmonyOS.HarmonyOSAvoidAreaPx.Right { get; init; }
+public int MicroSugar.Mxui.HarmonyOS.HarmonyOSAvoidAreaPx.Top { get; init; }
+public int MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.HeightPx { get; }
+public int MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.WidthPx { get; }
+public int MicroSugar.Mxui.HarmonyOS.HarmonyOSWindowRegistry.Count { get; }
+public int MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.ApiVersion { get; }
+public int MicroSugar.Mxui.HarmonyOS.OhosArkUINode.ExtentHeightPx { get; }
+public int MicroSugar.Mxui.HarmonyOS.OhosArkUINode.ExtentWidthPx { get; }
+public int MicroSugar.Mxui.HarmonyOS.OhosArkUINode.HeightPx { get; }
+public int MicroSugar.Mxui.HarmonyOS.OhosArkUINode.LeftPx { get; }
+public int MicroSugar.Mxui.HarmonyOS.OhosArkUINode.MaxLength { get; }
+public int MicroSugar.Mxui.HarmonyOS.OhosArkUINode.TopPx { get; }
+public int MicroSugar.Mxui.HarmonyOS.OhosArkUINode.WidthPx { get; }
+public int MicroSugar.Mxui.HarmonyOS.OhosArkUINode.ZIndex { get; }
+public int? MicroSugar.Mxui.HarmonyOS.OhosArkUINode.MaxLines { get; }
+public interface MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend
+public interface MicroSugar.Mxui.HarmonyOS.IOhosClipboardBackend
+public long MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.WindowId { get; }
+public long MicroSugar.Mxui.HarmonyOS.OhosArkUINode.WindowId { get; }
+public nint MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.NodeContentHandle { get; }
+public nint MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.CreateNode(MicroSugar.Mxui.HarmonyOS.OhosArkUINodeType nodeType)
+public nint MicroSugar.Mxui.HarmonyOS.OhosArkUINode.EmbeddedNativeViewHandle { get; }
+public nint MicroSugar.Mxui.HarmonyOS.OhosArkUINode.NativeHandle { get; }
+public override MicroSugar.Mxui.ExternalOpenCapabilities MicroSugar.Mxui.HarmonyOS.ExternalOpenProvider.Capabilities { get; }
+public override bool MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncResponse.Equals(object obj)
+public override bool MicroSugar.Mxui.HarmonyOS.HarmonyOSAvoidAreaPx.Equals(object obj)
+public override bool MicroSugar.Mxui.HarmonyOS.MxuiDispatcher.IsInvokeRequired { get; }
+public override int MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncResponse.GetHashCode()
+public override int MicroSugar.Mxui.HarmonyOS.HarmonyOSAvoidAreaPx.GetHashCode()
+public override string MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncResponse.ToString()
+public override string MicroSugar.Mxui.HarmonyOS.HarmonyOSAvoidAreaPx.ToString()
+public readonly readonly struct MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncResponse implements System.IEquatable<MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncResponse>
+public readonly readonly struct MicroSugar.Mxui.HarmonyOS.HarmonyOSAvoidAreaPx implements System.IEquatable<MicroSugar.Mxui.HarmonyOS.HarmonyOSAvoidAreaPx>
+public readonly readonly struct MicroSugar.Mxui.HarmonyOS.HarmonyOSContext.UiSynchronizationContextScope implements System.IDisposable
+public sealed class MicroSugar.Mxui.HarmonyOS.AdaptiveEnvironmentProvider base MicroSugar.Mxui.AdaptiveEnvironmentProviderBase
+public sealed class MicroSugar.Mxui.HarmonyOS.ApplicationLifeCycle implements MicroSugar.Mxui.IApplicationLifeCycle implements MicroSugar.Mxui.IApplicationStateLifeCycle implements MicroSugar.Mxui.IHostedLifeCycle
+public sealed class MicroSugar.Mxui.HarmonyOS.DisplayProvider implements MicroSugar.Mxui.IDisplayProvider
+public sealed class MicroSugar.Mxui.HarmonyOS.ExternalOpenProvider base MicroSugar.Mxui.ExternalOpenProviderBase
+public sealed class MicroSugar.Mxui.HarmonyOS.FileDialogHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.HarmonyOSFileDialogState!>!> implements MicroSugar.Mxui.IFileDialogPresenter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.HarmonyOSFileDialogState!>!>
+public sealed class MicroSugar.Mxui.HarmonyOS.ForeignWindowHostStubHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.Hosting.IForeignWindowHost!, MicroSugar.Mxui.PlatformView<object!>!>
+public sealed class MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboardPlatform implements MicroSugar.Mxui.IClipboardDataProvider implements MicroSugar.Mxui.IClipboardFileExportProvider implements MicroSugar.Mxui.IClipboardFileImportProvider implements MicroSugar.Mxui.IClipboardProvider implements MicroSugar.Mxui.ITextClipboard implements System.IDisposable
+public sealed class MicroSugar.Mxui.HarmonyOS.HarmonyOSFileDialogState
+public sealed class MicroSugar.Mxui.HarmonyOS.HarmonyOSMessageBoxState
+public sealed class MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow implements System.IDisposable
+public sealed class MicroSugar.Mxui.HarmonyOS.HarmonyOSWindowRegistry
+public sealed class MicroSugar.Mxui.HarmonyOS.MessageBoxHandler base MicroSugar.Mxui.ViewHandler<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.HarmonyOSMessageBoxState!>!> implements MicroSugar.Mxui.IMessageBoxPresenter implements MicroSugar.Mxui.IViewHandler implements MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.HarmonyOSMessageBoxState!>!>
+public sealed class MicroSugar.Mxui.HarmonyOS.MxuiDispatcher base MicroSugar.Mxui.MxuiDispatcherBase
+public sealed class MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend implements MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend
+public sealed class MicroSugar.Mxui.HarmonyOS.OhosArkUINode implements System.IDisposable
+public sealed class MicroSugar.Mxui.HarmonyOS.OhosImageMeasurer implements MicroSugar.Mxui.ICapability implements MicroSugar.Mxui.IMeasureCapability<MicroSugar.Mxui.ImageSource!>
+public sealed class MicroSugar.Mxui.HarmonyOS.OhosTextMeasurer implements MicroSugar.Mxui.ICapability implements MicroSugar.Mxui.IMeasureCapability<MicroSugar.Mxui.Rendering.TextLayoutRequest!>
+public sealed class MicroSugar.Mxui.HarmonyOS.PointerMonitorProvider implements MicroSugar.Mxui.IPointerMonitorProvider
+public sealed class MicroSugar.Mxui.HarmonyOS.SystemLanguageProvider base MicroSugar.Mxui.Localization.PlatformSystemLanguageSource
+public sealed class MicroSugar.Mxui.HarmonyOS.SystemThemeProvider implements MicroSugar.Mxui.ISystemThemeProvider
+public static (long RequestId, System.Threading.Tasks.Task<MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncResponse>! Task) MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncRequests.Create()
+public static MicroSugar.Mxui.ApplicationBuilder! MicroSugar.Mxui.HarmonyOS.HarmonyOSApplicationRegistration.UseHarmonyOS(this MicroSugar.Mxui.ApplicationBuilder! builder)
+public static MicroSugar.Mxui.ApplicationShutdownCallbacks? MicroSugar.Mxui.HarmonyOS.HarmonyOSContext.ShutdownCallbacks { get; set; }
+public static MicroSugar.Mxui.HarmonyOS.HarmonyOSContext.UiSynchronizationContextScope MicroSugar.Mxui.HarmonyOS.HarmonyOSContext.EnterUiSynchronizationContext()
+public static MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow? MicroSugar.Mxui.HarmonyOS.MxuiPlatformCommands.ResolveWindow(MicroSugar.Mxui.HarmonyOS.OhosArkUINode! node)
+public static MicroSugar.Mxui.HarmonyOS.HarmonyOSWindowRegistry! MicroSugar.Mxui.HarmonyOS.HarmonyOSContext.Windows { get; }
+public static MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend? MicroSugar.Mxui.HarmonyOS.HarmonyOSArkUI.Backend { get; set; }
+public static MicroSugar.Mxui.HarmonyOS.IOhosClipboardBackend? MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboard.Backend { get; set; }
+public static MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend? MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.TryCreate()
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!>!>! MicroSugar.Mxui.HarmonyOS.NativeViewHostHandler.NativeViewHostCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!>!>! MicroSugar.Mxui.HarmonyOS.ButtonHandler.ButtonCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!>!>! MicroSugar.Mxui.HarmonyOS.ImageHandler.ImageCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!>!>! MicroSugar.Mxui.HarmonyOS.PanelHandler.PanelCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!>!>! MicroSugar.Mxui.HarmonyOS.PopupHandler.PopupCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!>!>! MicroSugar.Mxui.HarmonyOS.ScrollViewerHandler.ScrollViewerCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!>!>! MicroSugar.Mxui.HarmonyOS.TextBlockHandler.TextBlockCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!>!>! MicroSugar.Mxui.HarmonyOS.TextBoxHandler.TextBoxCommandMapper
+public static MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow!>!>!>! MicroSugar.Mxui.HarmonyOS.WindowHandler.WindowCommandMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.Hosting.INativeViewHost!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!>!>! MicroSugar.Mxui.HarmonyOS.NativeViewHostHandler.NativeViewHostMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IButton!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!>!>! MicroSugar.Mxui.HarmonyOS.ButtonHandler.ButtonMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IImage!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!>!>! MicroSugar.Mxui.HarmonyOS.ImageHandler.ImageMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPanel!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!>!>! MicroSugar.Mxui.HarmonyOS.PanelHandler.PanelMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IPopup!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!>!>! MicroSugar.Mxui.HarmonyOS.PopupHandler.PopupMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IScrollViewer!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!>!>! MicroSugar.Mxui.HarmonyOS.ScrollViewerHandler.ScrollViewerMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBlock!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!>!>! MicroSugar.Mxui.HarmonyOS.TextBlockHandler.TextBlockMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.ITextBox!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.OhosArkUINode!>!>!>! MicroSugar.Mxui.HarmonyOS.TextBoxHandler.TextBoxMapper
+public static MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IWindow!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow!>!>!>! MicroSugar.Mxui.HarmonyOS.WindowHandler.WindowMapper
+public static System.Func<string!, long, string!, int>? MicroSugar.Mxui.HarmonyOS.HarmonyOSHostCommands.Send { get; set; }
+public static System.Threading.Tasks.Task<MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncResponse>! MicroSugar.Mxui.HarmonyOS.HarmonyOSHostCommands.RequestAsync(string! command, string! payload, [System.Threading.CancellationToken token = default(System.Threading.CancellationToken)])
+public static bool MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncRequests.Cancel(long requestId)
+public static bool MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncRequests.Complete(long requestId, int statusCode, string? payloadJson)
+public static bool MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncRequests.CompleteFromUtf8(long requestId, int statusCode, byte* payloadJsonUtf8)
+public static bool MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncResponse.operator !=(MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncResponse left, MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncResponse right)
+public static bool MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncResponse.operator ==(MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncResponse left, MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncResponse right)
+public static bool MicroSugar.Mxui.HarmonyOS.HarmonyOSAvoidAreaPx.operator !=(MicroSugar.Mxui.HarmonyOS.HarmonyOSAvoidAreaPx left, MicroSugar.Mxui.HarmonyOS.HarmonyOSAvoidAreaPx right)
+public static bool MicroSugar.Mxui.HarmonyOS.HarmonyOSAvoidAreaPx.operator ==(MicroSugar.Mxui.HarmonyOS.HarmonyOSAvoidAreaPx left, MicroSugar.Mxui.HarmonyOS.HarmonyOSAvoidAreaPx right)
+public static bool MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboard.AllowPastePrompt { get; set; }
+public static bool MicroSugar.Mxui.HarmonyOS.HarmonyOSContext.HasHostApi { get; }
+public static bool MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.AttachToNodeContent(nint nodeContentHandle, nint rootNodeHandle)
+public static bool MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.DetachFromNodeContent(nint nodeContentHandle, nint rootNodeHandle)
+public static bool? MicroSugar.Mxui.HarmonyOS.HarmonyOSContext.IsAccessibilityEnabled { get; set; }
+public static class MicroSugar.Mxui.HarmonyOS.HarmonyOSAbiConstants
+public static class MicroSugar.Mxui.HarmonyOS.HarmonyOSApplicationRegistration
+public static class MicroSugar.Mxui.HarmonyOS.HarmonyOSArkUI
+public static class MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncRequests
+public static class MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboard
+public static class MicroSugar.Mxui.HarmonyOS.HarmonyOSContext
+public static class MicroSugar.Mxui.HarmonyOS.HarmonyOSErrors
+public static class MicroSugar.Mxui.HarmonyOS.HarmonyOSHostCommands
+public static class MicroSugar.Mxui.HarmonyOS.MxuiPlatformCommands
+public static float MicroSugar.Mxui.HarmonyOS.HarmonyOSContext.SystemFontScale { get; set; }
+public static readonly MicroSugar.Mxui.ICommandMapper! MicroSugar.Mxui.HarmonyOS.MxuiPlatformCommands.Default
+public static readonly MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.Hosting.IForeignWindowHost!, MicroSugar.Mxui.HarmonyOS.ForeignWindowHostStubHandler!>! MicroSugar.Mxui.HarmonyOS.ForeignWindowHostStubHandler.CommandMapper
+public static readonly MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.HarmonyOSFileDialogState!>!>!>! MicroSugar.Mxui.HarmonyOS.FileDialogHandler.FileDialogCommandMapper
+public static readonly MicroSugar.Mxui.ICommandMapper<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.HarmonyOSMessageBoxState!>!>!>! MicroSugar.Mxui.HarmonyOS.MessageBoxHandler.MessageBoxCommandMapper
+public static readonly MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.Hosting.IForeignWindowHost!, MicroSugar.Mxui.HarmonyOS.ForeignWindowHostStubHandler!>! MicroSugar.Mxui.HarmonyOS.ForeignWindowHostStubHandler.Mapper
+public static readonly MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IFileDialog!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.HarmonyOSFileDialogState!>!>!>! MicroSugar.Mxui.HarmonyOS.FileDialogHandler.FileDialogMapper
+public static readonly MicroSugar.Mxui.IPropertyMapper<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.IViewHandler<MicroSugar.Mxui.IMessageBox!, MicroSugar.Mxui.PlatformView<MicroSugar.Mxui.HarmonyOS.HarmonyOSMessageBoxState!>!>!>! MicroSugar.Mxui.HarmonyOS.MessageBoxHandler.MessageBoxMapper
+public static ref readonly MicroSugar.Mxui.HarmonyOS.MxuiOhosHostApiV1 MicroSugar.Mxui.HarmonyOS.HarmonyOSContext.HostApi { get; }
+public static void MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncRequests.CancelAll()
+public static void MicroSugar.Mxui.HarmonyOS.HarmonyOSContext.NotifyColorModeChanged(int colorMode)
+public static void MicroSugar.Mxui.HarmonyOS.HarmonyOSContext.NotifyDeviceChanged(MicroSugar.Mxui.HarmonyOS.HarmonyOSDeviceFormFactor form, double widthVp, int foldMode, bool pointer, [bool? reducedMotion = null], [MicroSugar.Mxui.HardwareKeyboardPresence keyboard = 0])
+public static void MicroSugar.Mxui.HarmonyOS.HarmonyOSContext.NotifyLanguageChanged()
+public static void MicroSugar.Mxui.HarmonyOS.HarmonyOSContext.RedirectBlockedInput(long windowId)
+public static void MicroSugar.Mxui.HarmonyOS.HarmonyOSContext.SetHostApi(in MicroSugar.Mxui.HarmonyOS.MxuiOhosHostApiV1 hostApi, [System.Reflection.Assembly? assets = null])
+public static void MicroSugar.Mxui.HarmonyOS.HarmonyOSContext.SetResourceManager(nint env, nint resourceManager)
+public static void MicroSugar.Mxui.HarmonyOS.HarmonyOSErrors.Log(System.Exception! error, [string! source = ""])
+public static void MicroSugar.Mxui.HarmonyOS.HarmonyOSErrors.Report(System.Exception! error, [string! source = ""])
+public static void MicroSugar.Mxui.HarmonyOS.MxuiPlatformCommands.ApplyFrame(MicroSugar.Mxui.HarmonyOS.OhosArkUINode! node, MicroSugar.Mxui.Rect rect)
+public string? MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncResponse.PayloadJson { get; init; }
+public string? MicroSugar.Mxui.HarmonyOS.HarmonyOSFileDialogState.InitialDirectory { get; set; }
+public string? MicroSugar.Mxui.HarmonyOS.HarmonyOSFileDialogState.SuggestedFileName { get; set; }
+public string? MicroSugar.Mxui.HarmonyOS.HarmonyOSFileDialogState.Title { get; set; }
+public string? MicroSugar.Mxui.HarmonyOS.HarmonyOSMessageBoxState.Detail { get; set; }
+public string? MicroSugar.Mxui.HarmonyOS.HarmonyOSMessageBoxState.Message { get; set; }
+public string? MicroSugar.Mxui.HarmonyOS.HarmonyOSMessageBoxState.Title { get; set; }
+public string? MicroSugar.Mxui.HarmonyOS.OhosArkUINode.Language { get; }
+public string? MicroSugar.Mxui.HarmonyOS.OhosArkUINode.Placeholder { get; }
+public string? MicroSugar.Mxui.HarmonyOS.OhosArkUINode.Text { get; }
+public struct MicroSugar.Mxui.HarmonyOS.MxuiOhosHostApiV1
+public struct MicroSugar.Mxui.HarmonyOS.MxuiOhosManagedCallbacksV1
+public uint MicroSugar.Mxui.HarmonyOS.MxuiOhosHostApiV1.AbiVersion
+public uint MicroSugar.Mxui.HarmonyOS.MxuiOhosHostApiV1.StructSize
+public uint MicroSugar.Mxui.HarmonyOS.MxuiOhosManagedCallbacksV1.AbiVersion
+public uint MicroSugar.Mxui.HarmonyOS.MxuiOhosManagedCallbacksV1.StructSize
+public void MicroSugar.Mxui.HarmonyOS.AdaptiveEnvironmentProvider.UpdateObservation(MicroSugar.Mxui.HarmonyOS.HarmonyOSDeviceFormFactor formFactor, double smallestWidthVp, [int foldMode = 0])
+public void MicroSugar.Mxui.HarmonyOS.ApplicationLifeCycle.DetachStage(long id)
+public void MicroSugar.Mxui.HarmonyOS.ApplicationLifeCycle.NotifyBackground()
+public void MicroSugar.Mxui.HarmonyOS.ApplicationLifeCycle.NotifyDestroyed()
+public void MicroSugar.Mxui.HarmonyOS.ApplicationLifeCycle.NotifyFocus(long id, bool focused)
+public void MicroSugar.Mxui.HarmonyOS.ApplicationLifeCycle.NotifyForeground()
+public void MicroSugar.Mxui.HarmonyOS.ButtonHandler.RaiseNativeClick()
+public void MicroSugar.Mxui.HarmonyOS.ButtonHandler.SetBackground(MicroSugar.Mxui.Media.Brush? brush)
+public void MicroSugar.Mxui.HarmonyOS.ButtonHandler.SetForeground(MicroSugar.Mxui.Media.Color? color)
+public void MicroSugar.Mxui.HarmonyOS.DisplayProvider.StartWatching()
+public void MicroSugar.Mxui.HarmonyOS.DisplayProvider.StopWatching()
+public void MicroSugar.Mxui.HarmonyOS.HarmonyOSAsyncResponse.Deconstruct(out int StatusCode, out string? PayloadJson)
+public void MicroSugar.Mxui.HarmonyOS.HarmonyOSAvoidAreaPx.Deconstruct(out int Left, out int Top, out int Right, out int Bottom, out int KeyboardBottom)
+public void MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboardPlatform.Dispose()
+public void MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboardPlatform.StartWatching()
+public void MicroSugar.Mxui.HarmonyOS.HarmonyOSClipboardPlatform.StopWatching()
+public void MicroSugar.Mxui.HarmonyOS.HarmonyOSContext.UiSynchronizationContextScope.Dispose()
+public void MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.Dispose()
+public void MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow.SetFocused(bool focused)
+public void MicroSugar.Mxui.HarmonyOS.HarmonyOSWindowRegistry.Clear()
+public void MicroSugar.Mxui.HarmonyOS.HarmonyOSWindowRegistry.Register(MicroSugar.Mxui.HarmonyOS.HarmonyOSWindow! window, [bool makePrimary = false])
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.AddChild(nint parent, nint child)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.BindEvents(nint handle, MicroSugar.Mxui.HarmonyOS.OhosArkUINode! node)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.ClearChildren(nint parent)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.ConfigureXComponent(nint handle, string! id, [int type = 0])
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.DisposeNode(nint handle)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.InsertChildAt(nint parent, nint child, int index)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.RemoveChild(nint parent, nint child)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetBackgroundColor(nint handle, MicroSugar.Mxui.Media.Color? color)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetBorder(nint handle, MicroSugar.Mxui.Thickness thickness, MicroSugar.Mxui.Media.Color? color, MicroSugar.Mxui.CornerRadius cornerRadius)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetClipToBounds(nint handle, bool clip)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetContentNode(nint host, nint content)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetDecorative(nint handle)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetDirection(nint handle, MicroSugar.Mxui.Rendering.TextLayoutDirection direction)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetEnabled(nint handle, bool enabled)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetExtentPx(nint handle, int widthPx, int heightPx)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetFocusable(nint handle, bool value)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetForegroundColor(nint handle, MicroSugar.Mxui.Media.Color? color)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetFramePx(nint handle, int leftPx, int topPx, int widthPx, int heightPx)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetImage(nint handle, nint pixelMap)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetImageStretch(nint handle, MicroSugar.Mxui.Media.ImageStretch stretch)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetLanguage(nint handle, string? language)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetLineHeight(nint handle, double? lineHeight)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetMaxLength(nint handle, int maxLength)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetMaxLines(nint handle, int? maxLines)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetOpacity(nint handle, double opacity)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetPassword(nint handle, bool isPassword)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetPlaceholder(nint handle, string? placeholder)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetReadOnly(nint handle, bool isReadOnly)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetScrollBarVisibility(nint handle, MicroSugar.Mxui.ScrollBarVisibility horizontal, MicroSugar.Mxui.ScrollBarVisibility vertical)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetScrollOffsetPx(nint handle, double horizontalPx, double verticalPx)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetText(nint handle, string? text)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetTextAlignment(nint handle, MicroSugar.Mxui.Rendering.TextLayoutAlignment alignment)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetTextStyle(nint handle, MicroSugar.Mxui.Typography.FontDescriptor! style)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetTrimming(nint handle, MicroSugar.Mxui.Rendering.TextLayoutTrimming trimming)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetVisible(nint handle, bool visible)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetWrapping(nint handle, MicroSugar.Mxui.Rendering.TextLayoutWrapping wrapping)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.SetZIndex(nint handle, int order)
+public void MicroSugar.Mxui.HarmonyOS.NativeOhosArkUINodeBackend.UnbindEvents(nint handle)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.AddChild(MicroSugar.Mxui.HarmonyOS.OhosArkUINode! child)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.ClearChildren()
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.ConfigureXComponent(string! id, [int type = 0])
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.Dispose()
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.InsertChild(MicroSugar.Mxui.HarmonyOS.OhosArkUINode! child, int index)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetBackgroundColor(MicroSugar.Mxui.Media.Color? color)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetBorder(MicroSugar.Mxui.Thickness thickness, MicroSugar.Mxui.Media.Color? color, MicroSugar.Mxui.CornerRadius cornerRadius)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetClipToBounds(bool clip)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetDirection(MicroSugar.Mxui.Rendering.TextLayoutDirection direction)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetEmbeddedNativeView(nint contentHandle)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetEnabled(bool enabled)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetExtentPx(int widthPx, int heightPx)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetForegroundColor(MicroSugar.Mxui.Media.Color? color)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetFrame(MicroSugar.Mxui.Rect logicalFrame, int leftPx, int topPx, int widthPx, int heightPx)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetImageStretch(MicroSugar.Mxui.Media.ImageStretch stretch)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetLanguage(string? language)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetLineHeight(double? lineHeight)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetMaxLength(int maxLength)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetMaxLines(int? maxLines)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetOpacity(double opacity)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetPassword(bool isPassword)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetPlaceholder(string? placeholder)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetReadOnly(bool isReadOnly)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetScrollBarVisibility(MicroSugar.Mxui.ScrollBarVisibility horizontal, MicroSugar.Mxui.ScrollBarVisibility vertical)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetScrollOffsetPx(double horizontalPx, double verticalPx)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetText(string? text)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetTextAlignment(MicroSugar.Mxui.Rendering.TextLayoutAlignment alignment)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetTextStyle(MicroSugar.Mxui.Typography.FontDescriptor! style)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetTrimming(MicroSugar.Mxui.Rendering.TextLayoutTrimming trimming)
+public void MicroSugar.Mxui.HarmonyOS.OhosArkUINode.SetWrapping(MicroSugar.Mxui.Rendering.TextLayoutWrapping wrapping)
+public void MicroSugar.Mxui.HarmonyOS.PanelHandler.SetBackground(MicroSugar.Mxui.Media.Brush? brush)
+public void MicroSugar.Mxui.HarmonyOS.PanelHandler.SetBorder(MicroSugar.Mxui.Thickness thickness, MicroSugar.Mxui.Media.Brush? brush, MicroSugar.Mxui.CornerRadius cornerRadius)
+public void MicroSugar.Mxui.HarmonyOS.PointerMonitorProvider.StartWatching()
+public void MicroSugar.Mxui.HarmonyOS.PointerMonitorProvider.StopWatching()
+public void MicroSugar.Mxui.HarmonyOS.PopupHandler.SetBackground(MicroSugar.Mxui.Media.Brush? brush)
+public void MicroSugar.Mxui.HarmonyOS.ScrollViewerHandler.SetBackground(MicroSugar.Mxui.Media.Brush? brush)
+public void MicroSugar.Mxui.HarmonyOS.SystemLanguageProvider.NotifyLanguageChanged()
+public void MicroSugar.Mxui.HarmonyOS.SystemThemeProvider.NotifyColorModeChanged(int colorMode)
+public void MicroSugar.Mxui.HarmonyOS.SystemThemeProvider.StartWatching()
+public void MicroSugar.Mxui.HarmonyOS.SystemThemeProvider.StopWatching()
+public void MicroSugar.Mxui.HarmonyOS.TextBlockHandler.SetBackground(MicroSugar.Mxui.Media.Brush? brush)
+public void MicroSugar.Mxui.HarmonyOS.TextBlockHandler.SetForeground(MicroSugar.Mxui.Media.Color? color)
+public void MicroSugar.Mxui.HarmonyOS.TextBoxHandler.RaiseNativeTextChanged(string? newText)
+public void MicroSugar.Mxui.HarmonyOS.TextBoxHandler.ResetSoftKeyboardPolicy()
+public void MicroSugar.Mxui.HarmonyOS.TextBoxHandler.SetBackground(MicroSugar.Mxui.Media.Brush? brush)
+public void MicroSugar.Mxui.HarmonyOS.TextBoxHandler.SetCompositionState(bool isComposing)
+public void MicroSugar.Mxui.HarmonyOS.TextBoxHandler.SetForeground(MicroSugar.Mxui.Media.Color? color)
+public void MicroSugar.Mxui.HarmonyOS.WindowHandler.LayoutAndAttach()
+public void MicroSugar.Mxui.HarmonyOS.WindowHandler.SetBackground(MicroSugar.Mxui.Media.Brush? brush)
+string? MicroSugar.Mxui.HarmonyOS.IOhosClipboardBackend.GetText()
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.AddChild(nint parent, nint child)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.BindEvents(nint handle, MicroSugar.Mxui.HarmonyOS.OhosArkUINode! node)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.ClearChildren(nint parent)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.ConfigureXComponent(nint handle, string! id, [int type = 0])
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.DisposeNode(nint handle)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.InsertChildAt(nint parent, nint child, int index)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.RemoveChild(nint parent, nint child)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetBackgroundColor(nint handle, MicroSugar.Mxui.Media.Color? color)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetBorder(nint handle, MicroSugar.Mxui.Thickness thickness, MicroSugar.Mxui.Media.Color? color, MicroSugar.Mxui.CornerRadius cornerRadius)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetClipToBounds(nint handle, bool clip)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetContentNode(nint host, nint content)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetDecorative(nint handle)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetDirection(nint handle, MicroSugar.Mxui.Rendering.TextLayoutDirection direction)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetEnabled(nint handle, bool enabled)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetExtentPx(nint handle, int widthPx, int heightPx)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetFocusable(nint handle, bool focusable)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetForegroundColor(nint handle, MicroSugar.Mxui.Media.Color? color)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetFramePx(nint handle, int leftPx, int topPx, int widthPx, int heightPx)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetImage(nint handle, nint pixelMap)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetImageStretch(nint handle, MicroSugar.Mxui.Media.ImageStretch stretch)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetLanguage(nint handle, string? language)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetLineHeight(nint handle, double? lineHeight)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetMaxLength(nint handle, int maxLength)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetMaxLines(nint handle, int? maxLines)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetOpacity(nint handle, double opacity)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetPassword(nint handle, bool isPassword)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetPlaceholder(nint handle, string? placeholder)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetReadOnly(nint handle, bool isReadOnly)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetScrollBarVisibility(nint handle, MicroSugar.Mxui.ScrollBarVisibility horizontal, MicroSugar.Mxui.ScrollBarVisibility vertical)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetScrollOffsetPx(nint handle, double horizontalPx, double verticalPx)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetText(nint handle, string? text)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetTextAlignment(nint handle, MicroSugar.Mxui.Rendering.TextLayoutAlignment alignment)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetTextStyle(nint handle, MicroSugar.Mxui.Typography.FontDescriptor! style)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetTrimming(nint handle, MicroSugar.Mxui.Rendering.TextLayoutTrimming trimming)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetVisible(nint handle, bool visible)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetWrapping(nint handle, MicroSugar.Mxui.Rendering.TextLayoutWrapping wrapping)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.SetZIndex(nint handle, int order)
+void MicroSugar.Mxui.HarmonyOS.IOhosArkUINodeBackend.UnbindEvents(nint handle)
+void MicroSugar.Mxui.HarmonyOS.IOhosClipboardBackend.StartWatching(System.Action! changed)
+void MicroSugar.Mxui.HarmonyOS.IOhosClipboardBackend.StopWatching()

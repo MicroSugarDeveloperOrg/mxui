@@ -114,6 +114,9 @@ public sealed class DrawingStyleBinding : IBindableValueFactory
             ? new Stream(this, drawing, target, property)
             : throw new ArgumentException("Drawing style bindings require a drawing scope.", nameof(target));
 
+    internal object EvaluateForTarget(DrawingElement drawing, BindableObject valueTarget, BindableProperty property)
+        => new Stream(this, drawing, valueTarget, property);
+
     private sealed class ObserverLease(IDisposable observer, IDisposable source) : IDisposable
     { public void Dispose() { try { observer.Dispose(); } finally { source.Dispose(); } } }
 

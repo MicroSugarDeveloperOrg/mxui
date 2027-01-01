@@ -1615,6 +1615,119 @@ public class DrawingPathTests
             "maximumPrimitiveSegments", "maximumIntersections");
     }
 
+    [TestMethod]
+    public void GetPointAtDistanceAcceptsExactGetLengthForIssue1Cubic()
+    {
+        var path = new DrawingPathBuilder()
+            .MoveTo(167.5, 116)
+            .CubicTo(207.5, 116, 165, 167, 205, 167)
+            .Build();
+        var length = path.GetLength();
+        var snapshot = path.CreateGeometrySnapshot();
+
+        Assert.AreEqual(length, snapshot.Length);
+
+        var direct = path.GetPointAtDistance(length);
+        var fromSnapshot = snapshot.GetPointAtDistance(snapshot.Length);
+
+        Assert.AreEqual(205d, direct.Position.X, 1e-12);
+        Assert.AreEqual(167d, direct.Position.Y, 1e-12);
+        AssertSample(direct, fromSnapshot.Position, fromSnapshot.Tangent, fromSnapshot.FigureIndex, 0d);
+        Assert.AreEqual(fromSnapshot.Distance, direct.Distance);
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => path.GetPointAtDistance(Math.BitIncrement(length)));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => snapshot.GetPointAtDistance(Math.BitIncrement(length)));
+    }
+
+    [TestMethod]
+    public void GetPointAtDistanceMatchesSnapshotAcross2000RandomCubicsAndPathShapes()
+    {
+        var random = new Random(20270101);
+        for (var i = 0; i < 2000; i++)
+        {
+            var x0 = random.NextDouble() * 500 - 250;
+            var y0 = random.NextDouble() * 500 - 250;
+            var c1x = random.NextDouble() * 500 - 250;
+            var c1y = random.NextDouble() * 500 - 250;
+            var c2x = random.NextDouble() * 500 - 250;
+            var c2y = random.NextDouble() * 500 - 250;
+            var x1 = random.NextDouble() * 500 - 250;
+            var y1 = random.NextDouble() * 500 - 250;
+            if (Math.Abs(x1 - x0) < 1e-3 && Math.Abs(y1 - y0) < 1e-3) x1 += 10;
+
+            var path = new DrawingPathBuilder()
+                .MoveTo(x0, y0)
+                .CubicTo(c1x, c1y, c2x, c2y, x1, y1)
+                .Build();
+            var length = path.GetLength();
+            var snapshot = path.CreateGeometrySnapshot();
+
+            Assert.AreEqual(length, snapshot.Length, $"Length mismatch on curve {i}.");
+
+            var endDirect = path.GetPointAtDistance(length);
+            var endSnapshot = snapshot.GetPointAtDistance(snapshot.Length);
+            Assert.AreEqual(x1, endDirect.Position.X, 1e-9, $"End X mismatch on curve {i}.");
+            Assert.AreEqual(y1, endDirect.Position.Y, 1e-9, $"End Y mismatch on curve {i}.");
+            AssertSample(endDirect, endSnapshot.Position, endSnapshot.Tangent, endSnapshot.FigureIndex, 0d);
+            Assert.AreEqual(endSnapshot.Distance, endDirect.Distance);
+
+            var mid = length * 0.5;
+            var midDirect = path.GetPointAtDistance(mid);
+            var midSnapshot = snapshot.GetPointAtDistance(mid);
+            AssertSample(midDirect, midSnapshot.Position, midSnapshot.Tangent, midSnapshot.FigureIndex, 0d);
+            Assert.AreEqual(midSnapshot.Distance, midDirect.Distance);
+
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => path.GetPointAtDistance(Math.BitIncrement(length)));
+        }
+
+        // Line, closed, multi-segment / multi-figure (including zero-length segment), and empty paths
+        var line = new DrawingPathBuilder().MoveTo(10, 20).LineTo(110, 20).Build();
+        AssertExactEndAndErrors(line, new Point(110, 20), new Point(1, 0), 0);
+
+        var closed = new DrawingPathBuilder().MoveTo(0, 0).LineTo(3, 0).LineTo(3, 4).Close().Build();
+        AssertExactEndAndErrors(closed, new Point(0, 0), new Point(-0.6, -0.8), 0);
+
+        var multi = new DrawingPathBuilder()
+            .MoveTo(0, 0).LineTo(0, 0).LineTo(10, 0).CubicTo(20, 0, 20, 10, 30, 10)
+            .MoveTo(50, 50).LineTo(50, 80).CubicTo(60, 90, 80, 90, 90, 80).Close()
+            .Build();
+        var multiSnap = multi.CreateGeometrySnapshot();
+        var multiLen = multi.GetLength();
+        Assert.AreEqual(multiLen, multiSnap.Length);
+        var multiEndDirect = multi.GetPointAtDistance(multiLen);
+        var multiEndSnap = multiSnap.GetPointAtDistance(multiSnap.Length);
+        Assert.AreEqual(50d, multiEndDirect.Position.X, 1e-12);
+        Assert.AreEqual(50d, multiEndDirect.Position.Y, 1e-12);
+        AssertSample(multiEndDirect, multiEndSnap.Position, multiEndSnap.Tangent, multiEndSnap.FigureIndex, 0d);
+        Assert.AreEqual(1, multiEndDirect.FigureIndex);
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => multi.GetPointAtDistance(Math.BitIncrement(multiLen)));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => multi.GetPointAtDistance(-1e-12));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => multi.GetPointAtDistance(double.NaN));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => multi.GetPointAtDistance(double.PositiveInfinity));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => multi.GetPointAtDistance(double.NegativeInfinity));
+
+        var empty = new DrawingPathBuilder().Build();
+        Assert.AreEqual(0d, empty.GetLength());
+        Assert.ThrowsExactly<InvalidOperationException>(() => empty.GetPointAtDistance(0));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => empty.GetPointAtDistance(-1));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => empty.GetPointAtDistance(double.NaN));
+    }
+
+    private static void AssertExactEndAndErrors(DrawingPath path, Point expectedEnd, Point expectedTangent, int expectedFigure)
+    {
+        var length = path.GetLength();
+        var snapshot = path.CreateGeometrySnapshot();
+        Assert.AreEqual(length, snapshot.Length);
+
+        var direct = path.GetPointAtDistance(length);
+        var snap = snapshot.GetPointAtDistance(snapshot.Length);
+        AssertSample(direct, expectedEnd, expectedTangent, expectedFigure, 1e-12);
+        AssertSample(direct, snap.Position, snap.Tangent, snap.FigureIndex, 0d);
+        Assert.AreEqual(snap.Distance, direct.Distance);
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => path.GetPointAtDistance(Math.BitIncrement(length)));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => path.GetPointAtDistance(-1));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => path.GetPointAtDistance(double.NaN));
+    }
+
     private static void AssertParameterNames(Type type, string methodName, Type[] parameterTypes,
         params string[] expectedNames)
     {

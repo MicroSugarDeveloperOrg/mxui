@@ -3,9 +3,11 @@ using MicroSugar.Mxui.Data;
 
 namespace MicroSugar.Mxui.DrawControls;
 
-public abstract partial class DrawingElement : IInputBindingHost, ICommandTarget, ICommandBindingSource
+public abstract partial class DrawingElement : IInputBindingHost, ICommandTarget, ICommandBindingSource, IDrawingInputBindingOwner
 {
     private InputBindingCollection? _inputBindings;
+    private WeakReference<IDrawingInputBindingOwner>? _inputBindingOwnerRef;
+    private List<InputBinding>? _ownedInputBindings;
     private int _inputBindingAttachDepth;
     private List<(InputBinding Target, BindableProperty Property, BindingBase Binding)>? _inputBindingLeases;
     private CommandBindingCollection? _commandBindings;
@@ -25,9 +27,33 @@ public abstract partial class DrawingElement : IInputBindingHost, ICommandTarget
                 // Defaults declared for this control type (InputDefaults) are materialized on first use;
                 // InputBindings.ResetToDefaults() restores them after the application edited the list.
                 _inputBindings = new(() => !IsDisposed && IsVisible && IsInputEnabled, () => InputDefaults.Create(GetType()));
-                _inputBindings.CollectionChanged += (_, _) => ReleaseRemovedInputBindings();
+                _inputBindings.CollectionChanged += (_, _) => { SyncInputBindingOwners(); ReleaseRemovedInputBindings(); };
+                SyncInputBindingOwners();
             }
             return _inputBindings;
+        }
+    }
+    private void SyncInputBindingOwners()
+    {
+        if (_ownedInputBindings is not null)
+            for (var i = _ownedInputBindings.Count - 1; i >= 0; i--)
+            {
+                var tracked = _ownedInputBindings[i];
+                if (IsDisposed || _inputBindings?.Contains(tracked) != true)
+                {
+                    if (ReferenceEquals(tracked.DrawingOwner, _inputBindingOwnerRef)) tracked.DrawingOwner = null;
+                    _ownedInputBindings.RemoveAt(i);
+                }
+            }
+        if (_inputBindings is null || IsDisposed) return;
+        var ownerRef = _inputBindingOwnerRef ??= new(this);
+        foreach (var item in _inputBindings)
+        {
+            if (!ReferenceEquals(item.DrawingOwner, ownerRef))
+            {
+                item.DrawingOwner = ownerRef;
+                (_ownedInputBindings ??= new()).Add(item);
+            }
         }
     }
     public void BindInputBinding(InputBinding binding, BindableProperty property,
@@ -35,8 +61,29 @@ public abstract partial class DrawingElement : IInputBindingHost, ICommandTarget
     {
         if (IsDisposed) throw new ObjectDisposedException(nameof(DrawingElement));
         if (!InputBindings.Contains(binding)) throw new ArgumentException("The declaration must belong to this owner.");
-        var expression = new DrawingInputBindingExpression(this, options, segments);
-        var lease = (binding, property, (BindingBase)expression);
+        AttachInputBinding(binding, property, new DrawingInputBindingExpression(this, options, segments));
+    }
+    void IDrawingInputBindingOwner.BindInputBindingValue(InputBinding binding, BindableProperty property, IBindableValueFactory factory)
+    {
+        if (IsDisposed) throw new ObjectDisposedException(nameof(DrawingElement));
+        if (!InputBindings.Contains(binding)) throw new ArgumentException("The declaration must belong to this owner.");
+        if (factory is IBindableValuePropertyMapper mapper) property = mapper.MapProperty(binding, property);
+        property.ValidateOwner(binding);
+        if (property.IsReadOnly) throw new ArgumentException("Input bindings cannot write a read-only property.");
+        var value = factory is DrawingStyleBinding styleBinding
+            ? styleBinding.EvaluateForTarget(this, binding, property)
+            : factory.Evaluate(this, property);
+        if (value is BindingBase expression) AttachInputBinding(binding, property, expression);
+        else if (value is IBindableValueSource source) AttachInputBinding(binding, property, BindableValueSubscription.FromSource(source));
+        else
+        {
+            BindableValueSubscription.ValidateValue(property, value);
+            binding.SetValue(property, value);
+        }
+    }
+    private void AttachInputBinding(InputBinding binding, BindableProperty property, BindingBase expression)
+    {
+        var lease = (binding, property, expression);
         var leases = _inputBindingLeases ??= new();
         leases.Add(lease);
         _inputBindingAttachDepth++;
@@ -64,11 +111,17 @@ public abstract partial class DrawingElement : IInputBindingHost, ICommandTarget
     private void ReleaseRemovedInputBindings()
     {
         // SetBinding must finish its property transition before removing its initial contribution.
-        if (_inputBindingAttachDepth != 0 || _inputBindingLeases is null) return;
+        if (_inputBindingAttachDepth != 0) return;
+        if (IsDisposed) SyncInputBindingOwners();
+        if (_inputBindingLeases is null) return;
         var cleanup = new DrawingNotificationBatch();
         foreach (var lease in _inputBindingLeases.ToArray())
             if (IsDisposed || _inputBindings?.Contains(lease.Target) != true)
-            { _inputBindingLeases.Remove(lease); cleanup.Run(lease.Binding.Dispose); }
+            {
+                _inputBindingLeases.Remove(lease);
+                if (ReferenceEquals(lease.Target.DrawingOwner, _inputBindingOwnerRef)) lease.Target.DrawingOwner = null;
+                cleanup.Run(lease.Binding.Dispose);
+            }
         cleanup.ThrowIfAny();
     }
     public bool TryInvokeInputBinding(KeyEventArgs args) => TryInvokeInputBinding(args, false);

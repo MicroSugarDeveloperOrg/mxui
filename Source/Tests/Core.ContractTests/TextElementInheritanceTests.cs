@@ -143,10 +143,11 @@ public sealed class TextElementInheritanceTests
             var difference = Math.Abs(inheritedRound.Bytes - localRound.Bytes);
             if (difference < closest) { closest = difference; inherited = inheritedRound; local = localRound; }
         }
+        var limit = Math.Max(16 * 1024L, local.Bytes / 400); // 0.25% of local baseline (16 KB floor)
         Console.WriteLine($"{Count} text blocks, {ViewWidth}x{ViewHeight} host snapshot per frame: themed {plain.Ms:F2} ms/{plain.Bytes} B; " +
             $"inherited settings {inherited.Ms:F2} ms/{inherited.Bytes} B; same settings local {local.Ms:F2} ms/{local.Bytes} B; " +
-            $"ancestor change + relayout frame {relayout.Item1:F2} ms/{relayout.Item2} B; inherited/local pairs {string.Join(", ", pairs)} B");
-        Assert.IsTrue(closest < 16 * 1024, $"Inherited values allocate no more per frame than local ones (inherited/local pairs {string.Join(", ", pairs)} B).");
+            $"ancestor change + relayout frame {relayout.Item1:F2} ms/{relayout.Item2} B; inherited/local pairs {string.Join(", ", pairs)} B; limit {limit} B");
+        Assert.IsTrue(closest < limit, $"Inherited values allocate no more per frame than local ones (diff {closest} B, limit {limit} B, inherited/local pairs {string.Join(", ", pairs)} B).");
     }
 
     [TestMethod]

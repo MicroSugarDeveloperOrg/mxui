@@ -1,6 +1,7 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MicroSugar.Mxui.HarmonyOS.Rendering;
 using MicroSugar.Mxui.Input;
+using MicroSugar.Mxui.Media;
 using MicroSugar.Mxui.Rendering;
 
 namespace MicroSugar.Mxui.HarmonyOS.Render.Tests;
@@ -469,10 +470,152 @@ public sealed class HarmonyOSSoftwareTests
         Assert.IsInstanceOfType<IBoundedOpacityLayerDrawingContext>(context);
         Assert.IsInstanceOfType<IBoundedRasterEffectLayerDrawingContext>(context);
         Assert.IsInstanceOfType<IRoundedRectangleClipDrawingContext>(context);
+        Assert.IsInstanceOfType<ITextMaskDrawingContext>(context);
+        Assert.IsInstanceOfType<IImageBrushDrawingContext>(context);
+        Assert.IsInstanceOfType<IColorFilterLayerDrawingContext>(context);
+        Assert.IsInstanceOfType<IPixelEffectLayerDrawingContext>(context);
         context.Dispose();
         Assert.ThrowsExactly<ObjectDisposedException>(() => context.Save());
         Assert.ThrowsExactly<ObjectDisposedException>(() => context.PushOpacity(0.5));
         Assert.ThrowsExactly<ObjectDisposedException>(() => context.DrawText("test", default, default));
+    }
+
+    [TestMethod]
+    public void ImageBrushValidatesArgumentsTileBudgetEmptyTargetsAndDisposedState()
+    {
+        var context = new OhosDrawingSnapshotBackend.OhosDrawingContext(1, new OhosTextCache());
+        var images = (object)context as IImageBrushDrawingContext;
+        Assert.IsNotNull(images, "HarmonyOS software drawing context must implement IImageBrushDrawingContext.");
+        var pixel = DrawingImage.FromRgba32(2, 2, new byte[16]);
+        var brush = new DrawingImageBrush(pixel, ImageStretch.Fill);
+        var tiled = new DrawingImageBrush(pixel, ImageStretch.None, DrawingImageTileMode.Repeat, DrawingImageTileMode.Repeat);
+        var path = new DrawingPathBuilder().MoveTo(0, 0).LineTo(10, 0).LineTo(10, 10).Close().Build();
+        var emptyPath = new DrawingPathBuilder().Build();
+
+        // Valid empty bounds / empty path return without touching native handles.
+        images.FillRectangle(new Rect(5, 5, 0, 10), brush);
+        images.FillPath(emptyPath, new Rect(0, 0, 10, 10), brush);
+        images.FillPath(path, new Rect(0, 0, 10, 0), brush);
+
+        Assert.ThrowsExactly<ArgumentNullException>(() => images.FillRectangle(new Rect(0, 0, 10, 10), null!));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => images.FillRectangle(new Rect(double.NaN, 0, 10, 10), brush));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => images.FillRectangle(new Rect(0, 0, -1, 10), brush));
+        Assert.ThrowsExactly<InvalidOperationException>(() => images.FillRectangle(new Rect(0, 0, 1000, 1000), tiled));
+
+        Assert.ThrowsExactly<ArgumentNullException>(() => images.FillPath(null!, new Rect(0, 0, 10, 10), brush));
+        Assert.ThrowsExactly<ArgumentNullException>(() => images.FillPath(path, new Rect(0, 0, 10, 10), null!));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => images.FillPath(path, new Rect(0, 0, 10, 10), brush, (DrawingFillRule)99));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => images.FillPath(path, new Rect(0, double.PositiveInfinity, 10, 10), brush));
+        Assert.ThrowsExactly<InvalidOperationException>(() => images.FillPath(path, new Rect(0, 0, 1000, 1000), tiled));
+
+        context.Dispose();
+        Assert.ThrowsExactly<ObjectDisposedException>(() => images.FillRectangle(new Rect(0, 0, 10, 10), brush));
+        Assert.ThrowsExactly<ObjectDisposedException>(() => images.FillPath(path, new Rect(0, 0, 10, 10), brush));
+    }
+
+    private sealed class InvertPixelEffect : DrawingPixelEffect
+    {
+        protected override void Process(DrawingPixelEffectContext context)
+        {
+            var src = context.Source;
+            var dst = context.Destination;
+            for (int i = 0; i < src.Length; i += 4)
+            {
+                byte a = src[i + 3];
+                dst[i] = (byte)(a - src[i]);
+                dst[i + 1] = (byte)(a - src[i + 1]);
+                dst[i + 2] = (byte)(a - src[i + 2]);
+                dst[i + 3] = a;
+            }
+        }
+    }
+
+    [TestMethod]
+    public void ColorFilterAndPixelEffectsValidateArgumentsAndAvoidNotSupportedExceptions()
+    {
+        var context = new OhosDrawingSnapshotBackend.OhosDrawingContext(1, new OhosTextCache());
+        var colorFilters = (object)context as IColorFilterLayerDrawingContext;
+        var pixelEffects = (object)context as IPixelEffectLayerDrawingContext;
+        Assert.IsNotNull(colorFilters, "HarmonyOS software drawing context must implement IColorFilterLayerDrawingContext so color filter effects do not throw NotSupportedException.");
+        Assert.IsNotNull(pixelEffects, "HarmonyOS software drawing context must implement IPixelEffectLayerDrawingContext so pixel effects do not throw NotSupportedException.");
+
+        var grayscale = DrawingColorMatrix.Grayscale(1);
+        var transfer = new DrawingComponentTransfer(DrawingTransferFunction.Linear(1, 0), DrawingTransferFunction.Identity, DrawingTransferFunction.Identity, DrawingTransferFunction.Identity);
+        var pixelEffect = new InvertPixelEffect();
+        var bounds = new Rect(0, 0, 32, 32);
+
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => colorFilters.PushColorMatrix(grayscale, (DrawingColorInterpolation)99, bounds, 1024 * 1024));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => colorFilters.PushColorMatrix(grayscale, DrawingColorInterpolation.Srgb, bounds, 0));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => colorFilters.PushColorMatrix(grayscale, DrawingColorInterpolation.Srgb, new Rect(0, 0, -1, 10), 1024 * 1024));
+
+        Assert.ThrowsExactly<ArgumentNullException>(() => colorFilters.PushComponentTransfer(null!, DrawingColorInterpolation.Srgb, bounds, 1024 * 1024));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => colorFilters.PushComponentTransfer(transfer, (DrawingColorInterpolation)99, bounds, 1024 * 1024));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => colorFilters.PushComponentTransfer(transfer, DrawingColorInterpolation.Srgb, bounds, -5));
+
+        Assert.ThrowsExactly<ArgumentNullException>(() => pixelEffects.PushPixelEffect(null!, bounds, 1024 * 1024));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => pixelEffects.PushPixelEffect(pixelEffect, bounds, 0));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => pixelEffects.PushPixelEffect(pixelEffect, new Rect(double.NaN, 0, 10, 10), 1024 * 1024));
+
+        context.Dispose();
+        Assert.ThrowsExactly<ObjectDisposedException>(() => colorFilters.PushColorMatrix(grayscale, DrawingColorInterpolation.Srgb, bounds, 1024 * 1024));
+        Assert.ThrowsExactly<ObjectDisposedException>(() => colorFilters.PushComponentTransfer(transfer, DrawingColorInterpolation.Srgb, bounds, 1024 * 1024));
+        Assert.ThrowsExactly<ObjectDisposedException>(() => pixelEffects.PushPixelEffect(pixelEffect, bounds, 1024 * 1024));
+
+        // Verify premultiplied RGBA round-trip through ApplyColorFilterPremul (opaque red -> grayscale; 50% alpha inverted).
+        byte[] premul = [255, 0, 0, 255, 128, 0, 0, 128];
+        byte[] gray = OhosDrawingSnapshotBackend.OhosDrawingContext.ApplyColorMatrixPremul(
+            premul, 2, 1, DrawingColorMatrix.Grayscale(1), DrawingColorInterpolation.Srgb);
+        Assert.AreEqual(gray[0], gray[1]);
+        Assert.AreEqual(gray[1], gray[2]);
+        Assert.AreEqual((byte)255, gray[3]);
+        Assert.IsTrue(gray[0] is >= 50 and <= 58, $"Expected ~54 gray for pure red, got {gray[0]}.");
+        Assert.AreEqual(gray[4], gray[5]);
+        Assert.AreEqual(gray[5], gray[6]);
+        Assert.AreEqual((byte)128, gray[7]);
+        Assert.IsTrue(gray[4] is >= 25 and <= 30, $"Expected ~27 premul gray for 50% red, got {gray[4]}.");
+    }
+
+    [TestMethod]
+    public void CompositionCommandListDoesNotRecordBackendsWithoutTextStroke()
+    {
+        using var context = new OhosDrawingSnapshotBackend.OhosDrawingContext(1, new OhosTextCache());
+        Assert.IsFalse(MicroSugar.Mxui.Rendering.Composition.CompositionCommandList.CanRecord(context),
+            "Backends without ITextStrokeDrawingContext must not be wrapped by a recorder that advertises text-stroke support.");
+
+        bool executed = false;
+        bool sawTextStroke = true;
+        var recorded = MicroSugar.Mxui.Rendering.Composition.CompositionCommandList.Record(context, ctx =>
+        {
+            executed = true;
+            sawTextStroke = ctx is ITextStrokeDrawingContext;
+        });
+        Assert.IsNull(recorded, "Record must return null and run the original painter directly.");
+        Assert.IsTrue(executed, "Original painter must still execute.");
+        Assert.IsFalse(sawTextStroke, "Painter must observe that the backend does not support ITextStrokeDrawingContext.");
+    }
+
+    private sealed class ForeignTextLayout()
+        : TextLayout(new TextLayoutRequest("gradient", MicroSugar.Mxui.Typography.FontDescriptor.Default),
+            new TextLayoutMetrics(new Size(64, 20), [], false))
+    {
+        protected override void DisposeCore() { }
+    }
+
+    [TestMethod]
+    public void TextMaskValidatesArgumentsLayoutOwnershipAndDisposedState()
+    {
+        var context = new OhosDrawingSnapshotBackend.OhosDrawingContext(1, new OhosTextCache());
+        var masks = (object)context as ITextMaskDrawingContext;
+        Assert.IsNotNull(masks, "HarmonyOS software drawing context must implement ITextMaskDrawingContext for gradient text.");
+        var foreign = new ForeignTextLayout();
+        var bounds = new Rect(0, 0, 64, 20);
+        Assert.ThrowsExactly<ArgumentNullException>(() => masks.PushTextMask(null!, default, bounds));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => masks.PushTextMask(foreign, new Point(double.NaN, 0), bounds));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => masks.PushTextMask(foreign, default, new Rect(0, 0, double.PositiveInfinity, 20)));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => masks.PushTextMask(foreign, default, new Rect(0, 0, -1, 20)));
+        Assert.ThrowsExactly<ArgumentException>(() => masks.PushTextMask(foreign, default, bounds));
+        context.Dispose();
+        Assert.ThrowsExactly<ObjectDisposedException>(() => masks.PushTextMask(foreign, default, bounds));
     }
 
     [TestMethod]

@@ -89,17 +89,39 @@ public abstract partial class DrawingTreeDataGridBinding
 
         public override void Write(object? item, object? value)
         {
+            if (!TryWrite(item, value, out var error))
+                throw new FormatException(error);
+        }
+
+        internal override bool TryWrite(object? item, object? value, out string? error)
+        {
+            error = null;
             if (!CanWrite)
                 throw new InvalidOperationException("The binding is read only.");
             var targetValue = value;
             if (ResourceHost is { } host)
             {
-                if (!DrawingBindingValueEvaluator.TryConvertBack(host, DrawingElement.DataContextProperty, options, value, out value))
+                if (!DrawingBindingValueEvaluator.TryConvertBack(host, DrawingElement.DataContextProperty, options, value, out value, out var conversionError))
+                {
+                    if (conversionError is not null)
+                    {
+                        error = conversionError;
+                        return false;
+                    }
                     throw new InvalidOperationException("The converter parameter resource is unavailable.");
+                }
             }
             else if (options.Converter is { } converter)
+            {
                 value = options.HasConverterParameter ? converter.ConvertBack(value, options.ConverterParameter) : converter.ConvertBack(value);
-            _innerBinding.Write(item, value);
+                if (BindingText.TryGetConversionError(value, out var conversionError))
+                {
+                    error = conversionError;
+                    return false;
+                }
+            }
+            if (!_innerBinding.TryWrite(item, value, out error))
+                return false;
             if (IsSourceOnly)
             {
                 if (item is null)
@@ -110,6 +132,7 @@ public abstract partial class DrawingTreeDataGridBinding
                     _snapshots.Add(item, new(targetValue));
                 }
             }
+            return true;
         }
 
         public override bool TryParse(string text, CultureInfo culture, out object? value) => _innerBinding.TryParse(text, culture, out value);
@@ -257,6 +280,7 @@ public abstract partial class DrawingTreeDataGridBinding
         }
 
         public override void Write(object? item, object? value) => _inner.Write(Resolve(), value);
+        internal override bool TryWrite(object? item, object? value, out string? error) => _inner.TryWrite(Resolve(), value, out error);
         public override bool TryParse(string text, CultureInfo culture, out object? value) => _inner.TryParse(text, culture, out value);
         public override IDisposable Observe(object? item, Action changed) => new HostObservation(this, changed);
         private sealed class HostObservation : IDisposable

@@ -257,8 +257,13 @@ internal static class DrawingBindingValueEvaluator
 {
     internal static bool TryConvertBack(DrawingElement target, BindableProperty property,
         DrawingBindingValueOptions? options, object? value, out object? result)
+        => TryConvertBack(target, property, options, value, out result, out _);
+
+    internal static bool TryConvertBack(DrawingElement target, BindableProperty property,
+        DrawingBindingValueOptions? options, object? value, out object? result, out string? error)
     {
         result = value;
+        error = null;
         if (options?.Converter is not { } converter) return true;
         if (options.HasConverterParameter)
         {
@@ -266,6 +271,12 @@ internal static class DrawingBindingValueEvaluator
             result = converter.ConvertBack(value, parameter);
         }
         else result = converter.ConvertBack(value);
+        if (BindingText.TryGetConversionError(result, out var conversionError))
+        {
+            result = null;
+            error = conversionError;
+            return false;
+        }
         return true;
     }
 

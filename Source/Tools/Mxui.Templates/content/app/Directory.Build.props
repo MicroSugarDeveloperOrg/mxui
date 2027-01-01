@@ -15,7 +15,7 @@
 		<ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
 		<MxuiVersion Condition="'$(MxuiVersion)' == ''">MxuiVersionParameter</MxuiVersion>
 		<MxuiExtensionsVersion Condition="'$(MxuiExtensionsVersion)' == ''">$(MxuiVersion)</MxuiExtensionsVersion>
-		<MxuiCompilerVersion Condition="'$(MxuiCompilerVersion)' == ''">1.0.0-rc.4</MxuiCompilerVersion>
+		<MxuiCompilerVersion Condition="'$(MxuiCompilerVersion)' == ''">1.0.0-rc.5</MxuiCompilerVersion>
 		<!-- A HarmonyOS application is always compiled ahead of time, also in Debug. -->
 		<MxuiEnableHotReload Condition="'$(MxuiHarmonyOSAot)' == 'true'">false</MxuiEnableHotReload>
 		<!-- Optional source-checkout mode: pass -p:MxuiSourceRoot=/absolute/path/to/mxui. -->

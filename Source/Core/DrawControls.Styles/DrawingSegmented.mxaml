@@ -12,10 +12,10 @@
     <Setter Property="HorizontalAlignment" Value="Left" />
     <Setter Property="VerticalAlignment" Value="Top" />
     <Setter Property="Template"><ControlTemplate>
-      <d:DrawingBorder Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" Padding="2">
+      <d:DrawingBorder Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{OnPlatform Default=2, Android='2,0', IOS='2,0'}">
         <d:DrawingSegmentedPresenter x:Name="PART_ItemsPresenter">
           <a:AntDesignSegmentedIndicator x:Name="PART_SelectionIndicator" d:DrawingSegmentedPresenter.IsSelectionIndicator="True" ZIndex="-1"
-              Background="{DynamicResource antd.segmented.selected}" CornerRadius="4" IsHitTestVisible="False" RenderTransformOrigin="0,0" Effects="drop-shadow(1,0,1,#0000000d)">
+              Background="{DynamicResource antd.segmented.selected}" CornerRadius="4" Margin="{OnPlatform Default=0, Android='0,2', IOS='0,2'}" IsHitTestVisible="False" RenderTransformOrigin="0,0" Effects="drop-shadow(1,0,1,#0000000d)">
             <d:DrawingFocusAdorner x:Name="PART_FocusAdorner" Opacity="0" IsInset="True" BorderThickness="1" BorderBrush="{DynamicResource antd.focus}"
                 CornerRadius="{Binding CornerRadius, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type a:AntDesignSegmentedIndicator}}}" />
           </a:AntDesignSegmentedIndicator>
@@ -38,6 +38,7 @@
     <Setter Property="Padding" Value="11,0" /><Setter Property="MinHeight" Value="28" /><Setter Property="FontSize" Value="{DynamicResource antd.font-size}" />
     <Setter Property="CornerRadius" Value="4" /><Setter Property="HorizontalContentAlignment" Value="Center" /><Setter Property="VerticalContentAlignment" Value="Center" />
     <Setter Property="Template"><ControlTemplate>
+      <a:AntDesignInlineLayout>
       <d:DrawingContentPresenter x:Name="PART_ContentPresenter" Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}"
           CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}">
         <d:DrawingContentPresenter.Transitions><d:Transitions>
@@ -45,11 +46,12 @@
           <d:BrushTransition Property="Foreground" Duration="0:0:0.2" Easing="QuadraticEaseInOut" />
         </d:Transitions></d:DrawingContentPresenter.Transitions>
       </d:DrawingContentPresenter>
+      </a:AntDesignInlineLayout>
     </ControlTemplate></Setter>
     <Style Selector="^:pointerover"><Setter Property="Background" Value="{DynamicResource antd.fill-tertiary}" /><Setter Property="Foreground" Value="{DynamicResource antd.text}" /></Style>
     <Style Selector="^:selected"><Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{DynamicResource antd.text}" /></Style>
     <Style Selector="^:disabled"><Setter Property="Foreground" Value="{DynamicResource antd.text-disabled}" /></Style>
-    <Style Selector="^[Size=Small]"><Setter Property="MinHeight" Value="20" /><Setter Property="Padding" Value="7,0" /><Setter Property="CornerRadius" Value="2" /></Style>
+    <Style Selector="^[Size=Small]"><Setter Property="MinHeight" Value="20" /><Setter Property="Padding" Value="7,0" /><Setter Property="CornerRadius" Value="2" /><Setter Property="d:DrawingTextElement.LineHeight" Value="20" /></Style>
     <Style Selector="^[Size=Large]"><Setter Property="MinHeight" Value="36" /><Setter Property="FontSize" Value="16" /><Setter Property="CornerRadius" Value="{DynamicResource antd.corner-radius}" /></Style>
     <Style Selector="^[IsRound=True]"><Setter Property="CornerRadius" Value="1000" /></Style>
   </ControlTheme>

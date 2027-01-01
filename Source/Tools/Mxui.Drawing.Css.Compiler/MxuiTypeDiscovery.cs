@@ -1299,15 +1299,21 @@ public sealed partial class MxuiTypeDiscovery
                 bindingContext = displayItemType ?? throw DrawingXamlObjectCompiler.WithLocation(expression.Location,
                     new FormatException("Cannot infer display item type. Specify x:ItemType."), "Binding", expression.Target, DrawingCompilerDiagnostics.Binding);
             }
+            var inputBindingOwner = element.Name.LocalName is "KeyBinding" or "PointerBinding" &&
+                element.Parent is { } inputSection &&
+                inputSection.Name.LocalName.EndsWith(".InputBindings", StringComparison.Ordinal)
+                ? inputSection.Parent : null;
+            var bindingOrigin = inputBindingOwner ?? element;
             XElement? bindingElement = null;
-            if (isTemplateBinding || binding.RelativeSource == "TemplatedParent") bindingContext = BindingTarget(element, templateOwner: true);
+            if (isTemplateBinding || binding.RelativeSource == "TemplatedParent") bindingContext = BindingTarget(bindingOrigin, templateOwner: true);
             else if (binding.ElementName is { } elementName)
-            { bindingContext = NamedBindingType(element, elementName); bindingElement = NamedBindingElement(element, elementName); }
-            else if (binding.RelativeSource == "Self") { bindingContext = control; bindingElement = element; }
+            { bindingContext = NamedBindingType(bindingOrigin, elementName); bindingElement = NamedBindingElement(bindingOrigin, elementName); }
+            else if (binding.RelativeSource == "Self")
+            { bindingContext = inputBindingOwner is not null ? BindingElementType(inputBindingOwner) : control; bindingElement = bindingOrigin; }
             else if (binding.RelativeSource == "Ancestor")
             {
                 bindingContext = Resolve(element, binding.AncestorType!);
-                bindingElement = AncestorBindingElement(element, bindingContext, binding.AncestorLevel ?? 1);
+                bindingElement = AncestorBindingElement(bindingOrigin, bindingContext, binding.AncestorLevel ?? 1);
                 var alias = AncestorAlias(bindingContext, configured);
                 expressionText = Regex.Replace(expressionText, @"(AncestorType\s*=\s*)(?:\{x:Type\s+[^}]+\}|[^,}\s]+)", match => match.Groups[1].Value + alias);
                 binding = DrawingXamlObjectCompiler.ParseBindingExpression(expressionText);

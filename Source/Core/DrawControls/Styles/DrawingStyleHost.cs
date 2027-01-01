@@ -24,9 +24,9 @@ internal sealed class DrawingStyleHost : IDisposable
     private readonly HashSet<DrawingControl> _typeCandidates = new(Identity<DrawingControl>.Instance);
     private HashSet<DrawingControl>? _pendingTypeCandidates;
     private readonly Dictionary<DrawingControl, IDisposable> _leases = new(Identity<DrawingControl>.Instance);
-    private readonly HashSet<IDrawingCollectionChangeNotifier> _collections = new(Identity<IDrawingCollectionChangeNotifier>.Instance);
+    private HashSet<IDrawingCollectionChangeNotifier>? _collections;
     private HashSet<IDrawingElement> _members = new(Identity<IDrawingElement>.Instance);
-    private readonly Dictionary<IDrawingCollectionChangeNotifier, (IDrawingElement Owner, HashSet<IDrawingElement> Children, int Version)> _membership = new(Identity<IDrawingCollectionChangeNotifier>.Instance);
+    private Dictionary<IDrawingCollectionChangeNotifier, (HashSet<IDrawingElement> Children, int Version)>? _membership;
     private Dictionary<IDrawingCollectionChangeNotifier, PendingChange>? _changes;
     private bool _disposed, _reconciling, _dirty;
     private Action? _refreshMembership;
@@ -56,7 +56,7 @@ internal sealed class DrawingStyleHost : IDisposable
         if (_disposed) return;
         if (_reconciling) { _dirty = true; return; }
         if (sender is not IDrawingCollectionChangeNotifier source ||
-            e is not DrawingMembershipChange change || !_membership.TryGetValue(source, out var edge))
+            e is not DrawingMembershipChange change || _membership is null || !_membership.TryGetValue(source, out var edge))
             _pendingFullMembership = true;
         else if (_pendingCollection is null || ReferenceEquals(source, _pendingCollection))
         {
@@ -131,6 +131,13 @@ internal sealed class DrawingStyleHost : IDisposable
         return result ?? EmptyMembers;
     }
 
+    private static IDrawingElement? OwnerOf(IDrawingCollectionChangeNotifier source) => source switch
+    {
+        DrawingElementCollection visual => visual.Owner,
+        DrawingLogicalElementCollection logical => logical.Owner,
+        _ => null
+    };
+
     private static int VersionOf(IDrawingCollectionChangeNotifier source) => source switch
     {
         DrawingElementCollection visual => visual.StructureVersion,
@@ -188,7 +195,7 @@ internal sealed class DrawingStyleHost : IDisposable
         // (for example through the ItemsControl's logical collection). Detached
         // branches retire their own sessions without rediscovering unrelated pages.
         // Unknown/custom edges continue to use full reconciliation.
-        if (_root.IsDisposed || _hasUntrackedEdges) return false;
+        if (_root.IsDisposed || _hasUntrackedEdges || _membership is null || _collections is null) return false;
         using var timing = Rendering.RenderPerformanceDiagnostics.Begin("Styles.Membership.Update", nameof(DrawingStyleHost));
         _reconciling = true;
         var completed = false;
@@ -205,6 +212,7 @@ internal sealed class DrawingStyleHost : IDisposable
 
             void Update(IDrawingCollectionChangeNotifier collection, PendingChange pending)
             {
+                var owner = OwnerOf(collection)!;
                 var previous = _membership[collection];
                 var version = VersionOf(collection);
                 if (!pending.Interrupted && pending.Version == version)
@@ -213,18 +221,18 @@ internal sealed class DrawingStyleHost : IDisposable
                     if (pending.Single is { } single)
                     {
                         foreach (var child in single.Removed)
-                            UpdateEdge(previous.Owner, child, false, ref children, ref additions, ref removals);
+                            UpdateEdge(owner, child, false, ref children, ref additions, ref removals);
                         if (single.Added is { } added)
-                            UpdateEdge(previous.Owner, added, true, ref children, ref additions, ref removals);
+                            UpdateEdge(owner, added, true, ref children, ref additions, ref removals);
                     }
                     else
                         foreach (var pair in pending.Final!)
-                            UpdateEdge(previous.Owner, pair.Key, pair.Value, ref children, ref additions, ref removals);
-                    _membership[collection] = (previous.Owner, children.Count == 0 ? EmptyMembers : children, version);
+                            UpdateEdge(owner, pair.Key, pair.Value, ref children, ref additions, ref removals);
+                    _membership[collection] = (children.Count == 0 ? EmptyMembers : children, version);
                     return;
                 }
-                var current = ReadMembers(previous.Owner, collection);
-                _membership[collection] = (previous.Owner, current, version);
+                var current = ReadMembers(owner, collection);
+                _membership[collection] = (current, version);
                 if (current.Count > 0)
                     foreach (var child in current) if (!previous.Children.Contains(child)) (additions ??= new()).Add(child);
                 if (previous.Children.Count > 0)
@@ -279,11 +287,10 @@ internal sealed class DrawingStyleHost : IDisposable
     private void Untrack(IDrawingElementCollection children, IDrawingElement owner)
     {
         // An empty or already disposed branch still owns its subscription.
-        if (children is IDrawingCollectionChangeNotifier source && _membership.TryGetValue(source, out var edge) &&
-            ReferenceEquals(edge.Owner, owner))
+        if (children is IDrawingCollectionChangeNotifier source && _membership is not null &&
+            ReferenceEquals(OwnerOf(source), owner) && _membership.Remove(source))
         {
-            _membership.Remove(source);
-            if (_collections.Remove(source)) source.ContentsChanged -= CollectionChanged;
+            if (_collections is not null && _collections.Remove(source)) source.ContentsChanged -= CollectionChanged;
         }
     }
 
@@ -301,6 +308,7 @@ internal sealed class DrawingStyleHost : IDisposable
             if (HasCurrentPathToRoot(element, path)) return;
         }
         retiring.Add(element);
+        if (_membership is null) return;
         if (element is IDrawingContainer visual && visual.Children is IDrawingCollectionChangeNotifier children &&
             _membership.TryGetValue(children, out var visualEdge))
             foreach (var child in visualEdge.Children) CollectRetiring(child, retiring, visited, path);
@@ -348,15 +356,22 @@ internal sealed class DrawingStyleHost : IDisposable
         // separately. The destination's stored snapshot can still be old during
         // the source callback, so check the tracked collection's live membership.
         return children is DrawingElementCollection or DrawingLogicalElementCollection &&
-            children is IDrawingCollectionChangeNotifier collection && _membership.TryGetValue(collection, out var edge) &&
-            ReferenceEquals(edge.Owner, owner) && children.Contains(child);
+            children is IDrawingCollectionChangeNotifier collection && _membership is not null &&
+            ReferenceEquals(OwnerOf(collection), owner) && _membership.ContainsKey(collection) &&
+            children.Contains(child);
     }
 
     private void TrackCollection(IDrawingElement owner, IDrawingCollectionChangeNotifier collection,
         HashSet<IDrawingCollectionChangeNotifier> collections)
     {
         collections.Add(collection);
-        _membership[collection] = (owner, ReadMembers(owner, collection), VersionOf(collection));
+        if (!ReferenceEquals(OwnerOf(collection), owner))
+        {
+            _hasUntrackedEdges = true;
+            return;
+        }
+        (_membership ??= new(Identity<IDrawingCollectionChangeNotifier>.Instance))[collection] =
+            (ReadMembers(owner, collection), VersionOf(collection));
     }
 
     private void Visit(IDrawingElement element, HashSet<IDrawingElement> nodes,
@@ -449,15 +464,22 @@ internal sealed class DrawingStyleHost : IDisposable
         var nodes = new HashSet<IDrawingElement>(Identity<IDrawingElement>.Instance);
         var targets = new HashSet<DrawingControl>(Identity<DrawingControl>.Instance);
         var collections = new HashSet<IDrawingCollectionChangeNotifier>(Identity<IDrawingCollectionChangeNotifier>.Instance);
-        _membership.Clear(); ClearPendingMembership();
+        _membership?.Clear(); ClearPendingMembership();
         _hasUntrackedEdges = false;
         Visit(_root, nodes, targets, collections);
         _members = nodes;
 
-        foreach (var collection in _collections.Except(collections, Identity<IDrawingCollectionChangeNotifier>.Instance).ToArray())
-        { collection.ContentsChanged -= CollectionChanged; _collections.Remove(collection); }
-        foreach (var collection in collections.Except(_collections, Identity<IDrawingCollectionChangeNotifier>.Instance).ToArray())
-        { collection.ContentsChanged += CollectionChanged; _collections.Add(collection); }
+        if (_collections is not null)
+        {
+            foreach (var collection in _collections.Except(collections, Identity<IDrawingCollectionChangeNotifier>.Instance).ToArray())
+            { collection.ContentsChanged -= CollectionChanged; _collections.Remove(collection); }
+        }
+        if (collections.Count > 0)
+        {
+            var tracked = _collections ??= new(Identity<IDrawingCollectionChangeNotifier>.Instance);
+            foreach (var collection in collections.Except(tracked, Identity<IDrawingCollectionChangeNotifier>.Instance).ToArray())
+            { collection.ContentsChanged += CollectionChanged; tracked.Add(collection); }
+        }
 
         var batch = new DrawingNotificationBatch();
         RetireSessions(_leases.Keys.Concat(_typeCandidates).Where(target => !targets.Contains(target)).Distinct(Identity<DrawingControl>.Instance), batch);
@@ -517,9 +539,12 @@ internal sealed class DrawingStyleHost : IDisposable
         _disposed = true;
         DrawingStyleUpdateBatch.Forget(this);
         _root.Disposed -= RootDisposed;
-        foreach (var collection in _collections) collection.ContentsChanged -= CollectionChanged;
-        _collections.Clear();
-        _members.Clear(); _membership.Clear(); ClearPendingMembership();
+        if (_collections is not null)
+        {
+            foreach (var collection in _collections) collection.ContentsChanged -= CollectionChanged;
+            _collections.Clear();
+        }
+        _members.Clear(); _membership?.Clear(); ClearPendingMembership();
         foreach (var target in _typeCandidates.ToArray()) RemoveTypeCandidate(target);
         _pendingTypeCandidates?.Clear();
         var batch = new DrawingNotificationBatch();

@@ -718,8 +718,8 @@ public class ClrValueDiscoveryContractTests
             """, discoveryContext: inputs.Context);
         Assert.AreEqual(0, result.Code, result.Errors);
         StringAssert.Contains(result.Generated, "BindingText.Format(value)");
-        StringAssert.Contains(result.Generated, "BindingText.ParseInteger(value, true)");
-        StringAssert.Contains(result.Generated, "BindingText.ParseDouble(value, false)");
+        StringAssert.Contains(result.Generated, "BindingText.TryConvertBack(value, global::System.TypeCode.Int32, true)");
+        StringAssert.Contains(result.Generated, "BindingText.TryConvertBack(value, global::System.TypeCode.Double, false)");
         inputs.AssertCompiles(result.Generated);
         var objectWrite = BuiltInCompilerMetadataContractTests.Compile("""
             <DrawingTextBox xmlns="urn:mxui:drawing" xmlns:e="using:Example" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:DataType="e:Model" Text="{Binding Tag, Mode=TwoWay}"/>
@@ -750,10 +750,10 @@ public class ClrValueDiscoveryContractTests
             </DrawingStack>
             """, discoveryContext: inputs.Context);
         Assert.AreEqual(0, result.Code, result.Errors);
-        StringAssert.Contains(result.Generated, "float.Parse");
-        StringAssert.Contains(result.Generated, "long.Parse");
-        StringAssert.Contains(result.Generated, "BindingText.ParseDecimal");
-        StringAssert.Contains(result.Generated, "ushort.Parse");
+        StringAssert.Contains(result.Generated, "BindingText.TryConvertBack(value, global::System.TypeCode.Single, false)");
+        StringAssert.Contains(result.Generated, "BindingText.TryConvertBack(value, global::System.TypeCode.Int64, true)");
+        StringAssert.Contains(result.Generated, "BindingText.TryConvertBack(value, global::System.TypeCode.Decimal, false)");
+        StringAssert.Contains(result.Generated, "BindingText.TryConvertBack(value, global::System.TypeCode.UInt16, false)");
         inputs.AssertCompiles(result.Generated);
     }
 

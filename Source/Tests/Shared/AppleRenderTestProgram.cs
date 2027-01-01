@@ -31,6 +31,10 @@ internal sealed partial class AppleRenderTestRunner
         Check(text.AutoDirectionIsResolvedIndependentlyForEveryParagraph);
         Check(text.RtlStartEndAndTrimmingKeepTheParagraphDirection);
         Check(text.AutoDirectionRecognizesSupplementaryRtlScripts);
+        Check(text.UntrimmedEllipsisLayoutSuppliesGeometryWhileTrimmedLayoutRejectsIt);
+        Check(text.TrimmedLineWidthIncludesEllipsisForLtrAndRtl);
+        Check(text.SingleLineDrawingTextBoxTextAlignmentMatchesCoreTextPixelsCaretAndHitTest);
+        Check(text.ShortSingleLineTextBoxRealCoreTextCentersSymmetricallyAndPreservesTallPixels);
         Check(image.FontWeightInk);
         Check(image.PlainLineEnd);
         Check(image.RichLineEnd);

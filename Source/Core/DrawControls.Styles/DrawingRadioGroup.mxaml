@@ -15,7 +15,8 @@
   <ControlTheme x:Key="{x:Type d:DrawingRadioGroupItem}" TargetType="{x:Type d:DrawingRadioGroupItem}">
     <Setter Property="Foreground" Value="{DynamicResource antd.text}" /><Setter Property="Background" Value="{DynamicResource antd.surface}" />
     <Setter Property="BorderBrush" Value="{DynamicResource antd.border}" /><Setter Property="BorderThickness" Value="1" />
-    <Setter Property="Height" Value="{DynamicResource antd.control-height}" /><Setter Property="FontSize" Value="{DynamicResource antd.font-size}" /><Setter Property="Padding" Value="0" />
+    <Setter Property="MinHeight" Value="{OnPlatform Default=0, Android={DynamicResource antd.touch-target.android}, IOS={DynamicResource antd.touch-target.ios}}" />
+    <Setter Property="Height" Value="{OnInteraction Default={DynamicResource antd.control-height}, Touch={DynamicResource antd.touch-target.coarse}}" /><Setter Property="FontSize" Value="{DynamicResource antd.font-size}" /><Setter Property="Padding" Value="0" />
     <Setter Property="HorizontalContentAlignment" Value="Left" /><Setter Property="VerticalContentAlignment" Value="Center" />
     <Setter Property="ClipToBounds" Value="False" /><Setter Property="Cursor" Value="Hand" />
     <Setter Property="Template"><ControlTemplate>

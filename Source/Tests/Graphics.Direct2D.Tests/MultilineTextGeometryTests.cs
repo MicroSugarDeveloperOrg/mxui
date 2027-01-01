@@ -313,7 +313,10 @@ public sealed class MultilineTextGeometryTests
         using var hidden = geometry.CreateTextLayout(new("abc\ndef", maxLines: 1));
         Assert.ThrowsExactly<NotSupportedException>(() => geometry.GetCaretBounds(hidden, 5));
         Assert.ThrowsExactly<NotSupportedException>(() => geometry.GetTextRangeBounds(hidden, 0, 7));
-        using var trimmed = geometry.CreateTextLayout(new("abc", trimming: TextLayoutTrimming.CharacterEllipsis));
+        using var untrimmed = geometry.CreateTextLayout(new("abc", trimming: TextLayoutTrimming.CharacterEllipsis));
+        Assert.AreEqual(0, geometry.HitTestText(untrimmed, Point.Zero).LineIndex);
+        using var trimmed = geometry.CreateTextLayout(new("abcdefghi", new FontDescriptor("Arial", 20), new Size(24, 40), trimming: TextLayoutTrimming.CharacterEllipsis));
+        Assert.IsTrue(trimmed.Metrics.Lines[0].IsTrimmed);
         Assert.ThrowsExactly<NotSupportedException>(() => geometry.HitTestText(trimmed, Point.Zero));
         layout.Dispose();
         Assert.ThrowsExactly<ObjectDisposedException>(() => geometry.HitTestText(layout, Point.Zero));
@@ -395,6 +398,29 @@ public sealed class MultilineTextGeometryTests
             new Size(spaced.Metrics.Size.Width + 2, 200), TextLayoutWrapping.Wrap));
         Assert.AreEqual(2, wrapped.Metrics.LineCount);
         Assert.IsTrue(geometry.GetCaretBounds(wrapped, 4).X > plain.Metrics.Size.Width);
+    }
+
+    [TestMethod]
+    public void LeftToRightTrimmingReportsIsTrimmedOnlyWhenTruncated()
+    {
+        using var backend = new Direct2DGpuDrawingBackend((_, _) => { });
+        using var session = backend.BeginGpuDraw(Info(), new(1, TimeSpan.Zero, TimeSpan.Zero));
+        var geometry = (IMultilineTextGeometryContext)session.Context;
+        var style = new FontDescriptor("Arial", 20);
+        const string text = "DirectWrite left-to-right trimming check";
+
+        foreach (var trimming in new[] { TextLayoutTrimming.CharacterEllipsis, TextLayoutTrimming.WordEllipsis })
+        {
+            using var truncated = geometry.CreateTextLayout(new(text, style, new Size(90, 40),
+                TextLayoutWrapping.NoWrap, trimming: trimming, direction: TextLayoutDirection.LeftToRight));
+            Assert.AreEqual(1, truncated.Metrics.LineCount);
+            Assert.IsTrue(truncated.Metrics.Lines[0].IsTrimmed, $"Expected IsTrimmed=true for {trimming} when width is insufficient.");
+
+            using var fits = geometry.CreateTextLayout(new(text, style, new Size(600, 40),
+                TextLayoutWrapping.NoWrap, trimming: trimming, direction: TextLayoutDirection.LeftToRight));
+            Assert.AreEqual(1, fits.Metrics.LineCount);
+            Assert.IsFalse(fits.Metrics.Lines[0].IsTrimmed, $"Expected IsTrimmed=false for {trimming} when width is sufficient.");
+        }
     }
 
     private static RenderSurfaceInfo Info(double scale = 1)

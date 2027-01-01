@@ -5,10 +5,18 @@
   <PropertyGroup>
     <_MxuiHarmonyOSRoot Condition="'$(MxuiSourceRoot)' != ''">$([MSBuild]::EnsureTrailingSlash('$(MxuiSourceRoot)'))</_MxuiHarmonyOSRoot>
     <_MxuiHarmonyOSRoot Condition="'$(_MxuiHarmonyOSRoot)' == ''">$(MSBuildThisFileDirectory)HarmonyOS/</_MxuiHarmonyOSRoot>
+    <_MxuiHarmonyOSTaskFile Condition="'$(MxuiSourceRoot)' != ''">$(_MxuiHarmonyOSRoot)Build/Tasks/MxuiPrepareHarmonyOSExtensions.cs</_MxuiHarmonyOSTaskFile>
+    <_MxuiHarmonyOSTaskFile Condition="'$(MxuiSourceRoot)' == ''">$(MSBuildThisFileDirectory)Tasks/MxuiPrepareHarmonyOSExtensions.cs</_MxuiHarmonyOSTaskFile>
     <OhosHapProjectDir Condition="'$(OhosHapProjectDir)' == '' and Exists('$(MSBuildProjectDirectory)/Platforms/HarmonyOS/hap/build-profile.json5')">$(MSBuildProjectDirectory)/Platforms/HarmonyOS/hap</OhosHapProjectDir>
+    <MxuiWarnMissingHarmonyOSPermissions Condition="'$(MxuiWarnMissingHarmonyOSPermissions)' == ''">true</MxuiWarnMissingHarmonyOSPermissions>
   </PropertyGroup>
   <Import Project="$(_MxuiHarmonyOSRoot)Source/Shared/ProjectHarmonyOSHostShared/ProjectHarmonyOSHostShared.projitems" Condition="'$(MxuiEnableHarmonyOSHost)' != 'false'" />
   <Import Project="$(_MxuiHarmonyOSRoot)Build/Mxui.HarmonyOS.Aot.targets" />
+
+  <UsingTask TaskName="MxuiPrepareHarmonyOSExtensions" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <Task><Code Type="Class" Language="cs" Source="$(_MxuiHarmonyOSTaskFile)" /></Task>
+  </UsingTask>
 
   <!-- Only NativeAOT builds link OpenSSL. Source builds use the libraries in the repository. -->
   <Import Project="$(_MxuiHarmonyOSRoot)Build/HarmonyOS/openssl/Version.props" />
@@ -35,6 +43,26 @@
     </ItemGroup>
     <Copy SourceFiles="@(_MxuiHarmonyOSHostFile)" DestinationFiles="@(_MxuiHarmonyOSHostFile->'$(OhosHapProjectDir)/mxui/%(HostDirectory)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
     <WriteLinesToFile File="$(OhosHapProjectDir)/mxui/App.cmake" Lines="set(MXUI_APP $(TargetName))" Overwrite="true" WriteOnlyWhenDifferent="true" />
+
+    <!-- Collect extension ArkTS items from direct ProjectReferences (NuGet packages contribute via buildTransitive/*.targets). -->
+    <MSBuild Projects="@(ProjectReference)"
+             Targets="GetMxuiHarmonyOSArkTS"
+             SkipNonexistentTargets="true"
+             Condition="'@(ProjectReference)' != ''">
+      <Output TaskParameter="TargetOutputs" ItemName="_MxuiProjectHarmonyOSArkTS" />
+    </MSBuild>
+    <MSBuild Projects="@(ProjectReference)"
+             Targets="GetMxuiHarmonyOSRequiredPermissions"
+             SkipNonexistentTargets="true"
+             Condition="'@(ProjectReference)' != ''">
+      <Output TaskParameter="TargetOutputs" ItemName="_MxuiProjectHarmonyOSRequiredPermission" />
+    </MSBuild>
+
+    <MxuiPrepareHarmonyOSExtensions
+      Extensions="@(MxuiHarmonyOSArkTS);@(_MxuiProjectHarmonyOSArkTS)"
+      RequiredPermissions="@(MxuiHarmonyOSRequiredPermission);@(_MxuiProjectHarmonyOSRequiredPermission)"
+      HapDirectory="$(OhosHapProjectDir)"
+      WarnMissingPermissions="$(MxuiWarnMissingHarmonyOSPermissions)" />
   </Target>
 
   <!-- dotnet build -t:MxuiHarmonyOSHap: NativeAOT library, then the HAP. The script puts the OHOS compiler on PATH. -->

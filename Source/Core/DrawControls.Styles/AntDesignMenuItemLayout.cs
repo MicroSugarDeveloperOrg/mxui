@@ -8,27 +8,86 @@ public sealed partial class AntDesignMenuItemLayout : DrawingPanel, IDrawingInpu
     public Type InputPolicyStateOwner => typeof(AntDesignMenuItemLayout);
     public static readonly BindableProperty<AntDesignMenuItemLayout, double> SlotGapProperty = BindableProperty<AntDesignMenuItemLayout, double>.Create(nameof(SlotGap), 8d, validateValue: static (_, value) => value >= 0 && !double.IsInfinity(value), options: BindablePropertyOptions.AffectsMeasure);
     public double SlotGap { get => GetValue(SlotGapProperty); set => SetValue(SlotGapProperty, value); }
+    private static readonly BindableProperty<AntDesignMenuItemLayout, double> PlatformMinimumProperty =
+        BindableProperty<AntDesignMenuItemLayout, double>.Create("MenuItemPlatformMinimum", 0d,
+            propertyChanged: static (layout, _, _) => layout.OnTouchMetricChanged(), options: BindablePropertyOptions.AffectsMeasure);
+    private static readonly AdaptiveValue<double> PlatformMinimum = new(() => 0d,
+        new AdaptiveCase<double>(new AdaptiveCondition(platform: AdaptivePlatform.Android), DrawingStyleValueFactory.DynamicResource("antd.touch-target.android")),
+        new AdaptiveCase<double>(new AdaptiveCondition(platform: AdaptivePlatform.IOS), DrawingStyleValueFactory.DynamicResource("antd.touch-target.ios")));
+    private static readonly BindableProperty<AntDesignMenuItemLayout, double> ItemHeightMetricProperty =
+        BindableProperty<AntDesignMenuItemLayout, double>.Create("MenuItemHeightMetric", 40d,
+            propertyChanged: static (layout, _, _) => layout.OnTouchMetricChanged(), options: BindablePropertyOptions.AffectsMeasure);
     private DrawingMenu? _menu;
+    private DrawingMenuItem? _minHeightOwner;
     private bool _unloaded;
     private DrawingMenuItem? _tipOwner;
     private readonly object _tipAppearance = new();
+    private readonly object _minHeightAppearance = new();
     private void ClearTip()
     { if (_tipOwner is { IsDisposed: false }) _tipOwner.ClearValueFromProvider(DrawingToolTip.TipProperty, _tipAppearance); _tipOwner = null; }
+    private void ClearTouchMinHeight()
+    {
+        if (_minHeightOwner is { } item)
+        {
+            item.PropertyChanged -= ItemChanged;
+            if (!item.IsDisposed) item.ClearValueFromProvider(MinHeightProperty, _minHeightAppearance);
+        }
+        _minHeightOwner = null;
+    }
+    private void ItemChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is nameof(Height) or nameof(DrawingMenuItem.PresentationMode) or nameof(DrawingMenuItem.IsGroupHeader))
+        { UpdateTouchMinHeight(); InvalidateMeasure(); }
+    }
+    private void UpdateTouchMinHeight()
+    {
+        var owner = !_unloaded && !IsDisposed ? Owner : null;
+        if (!ReferenceEquals(owner, _minHeightOwner))
+        {
+            ClearTouchMinHeight();
+            _minHeightOwner = owner;
+            if (owner is not null) owner.PropertyChanged += ItemChanged;
+        }
+        if (owner is null || owner.IsDisposed) return;
+        var platformMin = GetValue(PlatformMinimumProperty);
+        var explicitHeight = owner.Height >= 0 && !double.IsInfinity(owner.Height);
+        if (platformMin <= 0 || explicitHeight || owner.IsGroupHeader || owner.PresentationMode == DrawingMenuMode.Horizontal)
+        {
+            owner.ClearValueFromProvider(MinHeightProperty, _minHeightAppearance);
+            return;
+        }
+        var baseMin = GetValue(ItemHeightMetricProperty);
+        owner.SetValueFromProvider(MinHeightProperty, Math.Max(platformMin, baseMin), BindableValuePriority.ThemeTrigger, _minHeightAppearance);
+    }
     public AntDesignMenuItemLayout()
-    { SetDynamicResource(SlotGapProperty, AntDesignComponentTokens.MenuSlotGap.Name); ClipToBounds = true; Loaded += (_, _) => { _unloaded = false; Connect(); }; Unloaded += (_, _) => { _unloaded = true; Disconnect(); }; }
+    {
+        SetDynamicResource(SlotGapProperty, AntDesignComponentTokens.MenuSlotGap.Name);
+        SetDynamicResource(ItemHeightMetricProperty, AntDesignComponentTokens.MenuItemHeight.Name);
+        BindableValueSubscription.ApplyLocal(this, PlatformMinimumProperty, PlatformMinimum);
+        ClipToBounds = true;
+        Loaded += (_, _) => { _unloaded = false; Connect(); };
+        Unloaded += (_, _) => { _unloaded = true; Disconnect(); };
+    }
+    private void OnTouchMetricChanged()
+    {
+        UpdateTouchMinHeight();
+        InvalidateMeasure();
+    }
     private void Connect()
     {
+        UpdateTouchMinHeight();
         var menu = !_unloaded && !IsDisposed && VisualRoot is not null ? Owner?.NavigationMenu : null;
         if (ReferenceEquals(menu, _menu)) { ConnectCollapse(); return; }
-        Disconnect(); _menu = menu; if (menu is not null) menu.PropertyChanged += MenuChanged;
+        DisconnectMenu(); _menu = menu; if (menu is not null) menu.PropertyChanged += MenuChanged;
         ConnectCollapse();
         InvalidateMeasure();
     }
     private void MenuChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName is nameof(DrawingMenu.Mode) or nameof(DrawingMenu.IsInlineCollapsed) or "InlineIndent" or "GroupIndent") { InvalidateMeasure(); InvalidateArrange(); }
+        if (e.PropertyName is nameof(DrawingMenu.Mode) or nameof(DrawingMenu.IsInlineCollapsed) or "InlineIndent" or "GroupIndent") { UpdateTouchMinHeight(); InvalidateMeasure(); InvalidateArrange(); }
     }
-    private void Disconnect() { DisconnectCollapse(); ClearTip(); if (_menu is not null) _menu.PropertyChanged -= MenuChanged; _menu = null; }
+    private void DisconnectMenu() { DisconnectCollapse(); ClearTip(); if (_menu is not null) _menu.PropertyChanged -= MenuChanged; _menu = null; }
+    private void Disconnect() { ClearTouchMinHeight(); DisconnectMenu(); }
     public override void OnAncestryChanged() { base.OnAncestryChanged(); Connect(); }
     public override void OnTemplatedParentChanged(DrawingParentChangedEventArgs e) { base.OnTemplatedParentChanged(e); Connect(); }
     public override void OnVisualRootChanged(DrawingRootChangedEventArgs e) { ClearTip(); base.OnVisualRootChanged(e); Connect(); }

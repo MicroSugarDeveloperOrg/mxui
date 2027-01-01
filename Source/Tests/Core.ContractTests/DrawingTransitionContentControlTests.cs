@@ -787,7 +787,7 @@ public sealed class DrawingTransitionContentControlTests
         protected class Session(List<string> drawnTexts) : IDrawingSession,
             IBrushDrawingContext, IImageSamplingDrawingContext, IImageBrushDrawingContext,
             IStyledStrokeDrawingContext, IPathClipDrawingContext, ITextDrawingContext,
-            ITextRangeGeometryContext, IOpacityLayerDrawingContext, IRasterEffectLayerDrawingContext
+            ITextStrokeDrawingContext, ITextRangeGeometryContext, IOpacityLayerDrawingContext, IRasterEffectLayerDrawingContext
         {
             public IDrawingContext Context => this;
             public void Dispose() { }
@@ -813,6 +813,7 @@ public sealed class DrawingTransitionContentControlTests
             public void DrawText(string text, Point origin, Color color, MicroSugar.Mxui.Typography.FontDescriptor? style = null) => drawnTexts.Add(text);
             public TextLayout CreateTextLayout(TextLayoutRequest request) => new Layout(request);
             public void DrawTextLayout(TextLayout layout, Point origin, Color color) => drawnTexts.Add(layout.Request.Text);
+            public void StrokeTextLayout(TextLayout layout, Point origin, Color color, DrawingStrokeStyle style) => drawnTexts.Add(layout.Request.Text);
             public Rect GetCaretBounds(TextLayout layout, int position) => new(position * 8, 0, 1, 16);
             public int HitTestTextPosition(TextLayout layout, Point point) => Math.Clamp((int)(point.X / 8), 0, layout.Request.Text.Length);
             public IReadOnlyList<Rect> GetTextRangeBounds(TextLayout layout, int start, int length) => [new(start * 8, 0, length * 8, 16)];

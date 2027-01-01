@@ -614,13 +614,19 @@ public sealed class DrawingTemplateContext : IDisposable
             try
             {
                 var value = _target.GetValue(_property);
-                if (!DrawingBindingValueEvaluator.TryConvertBack(_target, _property, _options, value, out value) ||
-                    _disposed || _target.IsDisposed || _owner.IsDisposed) return;
+                if (!DrawingBindingValueEvaluator.TryConvertBack(_target, _property, _options, value, out value, out var conversionError))
+                {
+                    if (conversionError is not null && !_disposed && !_target.IsDisposed)
+                        _target.SetValidationErrors(_property, this, [new(conversionError, DataValidationErrorKind.SourceWrite)]);
+                    return;
+                }
+                if (_disposed || _target.IsDisposed || _owner.IsDisposed) return;
                 // A nullable toggle can represent Indeterminate even when its owner uses bool.
                 // Do not propagate a value the statically typed source cannot receive.
                 if (value is null ? _source.PropertyType.IsValueType && Nullable.GetUnderlyingType(_source.PropertyType) is null :
                     !_source.PropertyType.IsInstanceOfType(value)) return;
                 _owner.SetValue(_source, value);
+                if (!_disposed && !_target.IsDisposed) _target.ClearValidationErrors(_property, this);
                 // A property selector may replace this template synchronously during the source write.
                 if (_disposed || _target.IsDisposed) return;
                 DrawingBindingValueEvaluator.Evaluate(_target, _property, _observer?.ResolvedOptions ?? _options, true, _owner.GetValue(_source),
@@ -642,6 +648,7 @@ public sealed class DrawingTemplateContext : IDisposable
             _disposed = true;
             if (_plain) _context.StopPlainBinding(this);
             _observer?.Dispose();
+            if (!_target.IsDisposed) _target.ClearValidationErrors(_property, this);
             if (_mode == BindingMode.TwoWay)
             {
                 _target.BindablePropertySetCompleted -= TargetSetCompleted;
@@ -786,6 +793,7 @@ public sealed class DrawingTemplateContext : IDisposable
             if (_disposed) return;
             _disposed = true;
             _observer?.Dispose();
+            if (!_target.IsDisposed) _target.ClearValidationErrors(_property, this);
             _writeback?.Dispose();
             _sourceResolver?.Dispose();
         }
@@ -882,6 +890,7 @@ public sealed class DrawingTemplateContext : IDisposable
             if (_disposed) return;
             _disposed = true;
             _observer?.Dispose();
+            if (!_target.IsDisposed) _target.ClearValidationErrors(_property, this);
             _writeback?.Dispose();
         }
 

@@ -40,7 +40,10 @@ if ($PublishedSdkTestDirectory) {
         @('1.0.0-rc.3','1.0.0-rc.4','1.0.0-rc.4'),
         @('1.0.0-rc.4','','0.1.0-preview.12'),
         @('1.0.0-rc.4','1.0.0-rc.4','0.1.0-preview.12'),
-        @('1.0.0-rc.4','1.0.0-rc.5','1.0.0-rc.5'))) {
+        @('1.0.0-rc.4','1.0.0-rc.5','1.0.0-rc.5'),
+        @('1.0.0-rc.5','','1.0.0-rc.5'),
+        @('1.0.0-rc.5','1.0.0-rc.5','1.0.0-rc.5'),
+        @('1.0.0-rc.5','1.0.0-rc.6','1.0.0-rc.6'))) {
         $options = @("-p:MxuiVersion=$($case[0])",'-p:MxuiPlatform=HarmonyOS','-p:MxuiRenderMode=NativeGpu','-p:MxuiEnableVulkan=true')
         if ($case[1]) { $options += "-p:MxuiExtensionsVersion=$($case[1])" }
         $raw = & dotnet msbuild $consumer -nologo @options -getItem:PackageReference 2>&1
@@ -77,10 +80,16 @@ if ($PublishedSdkTestDirectory) {
         @('1.0.0-rc.1','WinForms','SkiaGpu','Mxui.WinForms.Render','1.0.0-rc.1','Mxui.WinForms.Render.Skia','0.1.0-preview.9'),
         @('1.0.0-rc.1','HarmonyOS','NativeGpu','Mxui.Controls','1.0.0-rc.1','Mxui.HarmonyOS.Render','0.1.0-preview.8'),
         @('1.0.0-rc.2','WinForms','SkiaGpu','Mxui.WinForms.Render','1.0.0-rc.2','Mxui.WinForms.Render.Skia','1.0.0-rc.2'),
-        @('1.0.0-rc.2','HarmonyOS','NativeGpu','Mxui.Controls','1.0.0-rc.2','Mxui.HarmonyOS.Render','0.1.0-preview.10'))) {
-        $raw = & dotnet msbuild $consumer -nologo "-p:MxuiVersion=$($case[0])" "-p:MxuiPlatform=$($case[1])" "-p:MxuiRenderMode=$($case[2])" -getItem:PackageReference 2>&1
+        @('1.0.0-rc.2','HarmonyOS','NativeGpu','Mxui.Controls','1.0.0-rc.2','Mxui.HarmonyOS.Render','0.1.0-preview.10'),
+        @('1.0.0-rc.3','HarmonyOS','NativeGpu','Mxui.Controls','1.0.0-rc.3','Mxui.HarmonyOS.Render','0.1.0-preview.11'),
+        @('1.0.0-rc.4','HarmonyOS','NativeGpu','Mxui.Controls','1.0.0-rc.4','Mxui.HarmonyOS.Render','0.1.0-preview.12'),
+        @('1.0.0-rc.5','WinForms','SkiaGpu','Mxui.WinForms.Render','1.0.0-rc.5','Mxui.WinForms.Render.Skia','1.0.0-rc.5'),
+        @('1.0.0-rc.5','HarmonyOS','NativeGpu','Mxui.Controls','1.0.0-rc.5','Mxui.HarmonyOS.Render','1.0.0-rc.5'))) {
+        $raw = & dotnet msbuild $consumer -nologo "-p:MxuiVersion=$($case[0])" "-p:MxuiPlatform=$($case[1])" "-p:MxuiRenderMode=$($case[2])" -getProperty:_MxuiHasPublishedPackageList -getItem:PackageReference 2>&1
         Check ($LASTEXITCODE -eq 0) "Package versions of $($case[0]) failed: $raw"
-        $references = ((($raw -join "`n") | ConvertFrom-Json -AsHashtable).Items).PackageReference
+        $eval = ($raw -join "`n") | ConvertFrom-Json -AsHashtable
+        Check ($eval.Properties._MxuiHasPublishedPackageList -eq 'true') "Published package list missing for $($case[0])."
+        $references = $eval.Items.PackageReference
         foreach ($index in 3,5) {
             $found = @($references | Where-Object Identity -EQ $case[$index])
             Check ($found.Count -eq 1 -and $found[0].Version -ceq $case[$index + 1]) "$($case[0]) / $($case[1]): $($case[$index]) resolved to '$($found.Version)' instead of $($case[$index + 1])."
@@ -99,7 +108,7 @@ if ($PublishedSdkTestDirectory) {
             Check ($versions.Count -eq 1 -and $versions[0].Version -match '^\[\d+(\.\d+){2,3}\]$') "The OpenSSL package version is not pinned for $($case -join ' / ')."
         }
     }
-    Write-Host 'Published SDK scope: 8 early Skia restore rejections, 2 Wasm selections, 3 unpublished and 3 published GPU backends, 6 version lists and 1 source selection passed.'
+    Write-Host 'Published SDK scope: 8 early Skia restore rejections, 2 Wasm selections, 3 unpublished and 3 published GPU backends, 10 version lists and 1 source selection passed.'
 }
 # Restore against a private synthetic feed. Read NuGet's graph, not just evaluated MSBuild items.
 function Test-IndependentPackageVersions {
@@ -223,6 +232,10 @@ function Test-PublishedLists {
     } finally { Remove-Item $root -Recurse -Force }
 }
 Test-PublishedLists
+
+$extensionsRoot = (& dotnet msbuild $project -nologo -getProperty:MxuiExtensionsSourceRoot 2>&1 | Out-String).Trim()
+Check ($LASTEXITCODE -eq 0) "Could not evaluate MxuiExtensionsSourceRoot: $extensionsRoot"
+Check (![string]::IsNullOrWhiteSpace($extensionsRoot)) 'MxuiExtensionsSourceRoot is not set. Set MxuiExtensionsSourceRoot to a checkout of mxui-extensions before running Test-Sdk.ps1.'
 
 # VS chooses its project system from the project body, before SDK evaluation.
 # Directory.Build.props supplies the root; the SDK only adds isolation below it.

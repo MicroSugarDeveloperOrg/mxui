@@ -14,7 +14,7 @@ internal sealed class TextGeometryMap
         _request = request;
         _metrics = metrics;
         _boundaries = StringInfo.ParseCombiningCharacters(request.Text).Concat(new[] { request.Text.Length }).ToArray();
-        if (request.Trimming != TextLayoutTrimming.None || metrics.Lines.Any(line => line.IsTrimmed ||
+        if (metrics.Lines.Any(line => line.IsTrimmed ||
                 line.Top + line.Height > metrics.Size.Height + 0.001))
             throw new NotSupportedException("Text geometry requires untrimmed, fully visible line boxes.");
         foreach (var line in metrics.Lines)

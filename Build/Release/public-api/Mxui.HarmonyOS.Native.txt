@@ -1,0 +1,4 @@
+package Mxui.HarmonyOS.Native
+assembly lib/net10.0/Mxui.HarmonyOS.Native.dll
+public static System.IDisposable! MicroSugar.Mxui.HarmonyOS.Native.OhosWindowLifetime.Retain(nint borrowedHandle)
+public static class MicroSugar.Mxui.HarmonyOS.Native.OhosWindowLifetime

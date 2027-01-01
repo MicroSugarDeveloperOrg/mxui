@@ -13,7 +13,7 @@ using DrawingDirection = MicroSugar.Mxui.Rendering.TextLayoutDirection;
 namespace MicroSugar.Mxui.Rendering.Win2D;
 
 internal readonly record struct WinUITextLine(CanvasTextLayout Layout, int TextStart, int TextLength,
-    double Top, bool RightToLeft, bool UsesDirectionalEllipsis);
+    double Top, bool RightToLeft, bool UsesDirectionalEllipsis, bool IsTrimmed = false);
 
 internal sealed class WinUITextLayout : TextLayout
 {
@@ -326,7 +326,7 @@ internal sealed class WinUITextLayout : TextLayout
             var nativeLine = CreateVisibleLine(device, request, source, i == visibleCount - 1 && overflow, height, formats);
             nativeResult.Add(nativeLine with { Top = top });
             var nativeMetrics = Win2DDirectWriteLayout.GetLineMetrics(nativeLine.Layout).FirstOrDefault();
-            var trimmed = nativeLine.UsesDirectionalEllipsis || nativeMetrics.IsTrimmed;
+            var trimmed = nativeLine.IsTrimmed || nativeLine.UsesDirectionalEllipsis || nativeMetrics.IsTrimmed;
             var (left, width) = LineBounds(nativeLine.Layout, request.Constraint.Width,
                 request.Alignment, source.RightToLeft);
             if (left < 0 || !double.IsPositiveInfinity(request.Constraint.Width) &&
@@ -353,6 +353,7 @@ internal sealed class WinUITextLayout : TextLayout
         var text = source.Text;
         var visibleLength = source.Length;
         var directionalEllipsis = false;
+        var isTrimmed = false;
         if (request.Trimming != TextLayoutTrimming.None)
         {
             using var measureLease = CreateFormat(request, source.RightToLeft, TextLayoutWrapping.NoWrap, formats);
@@ -363,6 +364,7 @@ internal sealed class WinUITextLayout : TextLayout
             {
                 (text, visibleLength) = Ellipsize(device, source.Text, request.Constraint.Width,
                     request.Trimming, source.RightToLeft, measureFormat);
+                isTrimmed = !double.IsPositiveInfinity(request.Constraint.Width);
                 directionalEllipsis = source.RightToLeft && text.Contains("\u200f…", StringComparison.Ordinal);
             }
         }
@@ -378,7 +380,7 @@ internal sealed class WinUITextLayout : TextLayout
                 ? ToFloat(Math.Max(0.001, MeasureWidth(device, text, format))) : Constraint(request.Constraint.Width);
             var layout = NewLayout(device, text, format, width, lineHeight);
             return new WinUITextLine(layout, source.Start, visibleLength, 0,
-                source.RightToLeft, directionalEllipsis);
+                source.RightToLeft, directionalEllipsis, isTrimmed);
         }
         finally { formatLease.Dispose(); }
     }

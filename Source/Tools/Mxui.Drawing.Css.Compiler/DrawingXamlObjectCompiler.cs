@@ -892,7 +892,9 @@ public static class DrawingXamlObjectCompiler
                 lines.Add($"{variable}.SetValue({templateSymbol.ForOwner(symbol.TypeName).FieldName}, {templateProperty.Factory}({variable}));");
                 continue;
             }
-            if (DrawingXamlInputBindingCompiler.TrySection(child, element, variable, seen, lines, bindingSources, bindingConverters, deferred)) continue;
+            if (DrawingXamlInputBindingCompiler.TrySection(child, element, variable, seen, lines, bindingSources, bindingConverters, deferred,
+                    ownerSymbol: symbol, namedObjects: namedObjects, objects: objects, properties: properties,
+                    resourceKinds: resources.ToDictionary(item => item.Key, item => item.Value.ScalarKind, StringComparer.Ordinal))) continue;
             if (DrawingXamlTextDecorationCompiler.TrySection(child, element, variable, seen, lines)) continue;
             var treeVisualId=nextId;
             if (DrawingXamlTreeDataGridCompiler.TrySection(child, element, symbol, variable, seen, lines, bindingSources, deferred, bindingConverters: bindingConverters,registerName:(name,value)=>{if(!seenNames.Add(name))throw new FormatException("Duplicate column name.");names.Add((name,value));},compileVisual:visual=>{var (value,_)=CompileElement(visual,objects,properties,attachedProperties,bindingSources,bindingConverters,namedObjects,resources,lines,deferred,ownedResources,ownedCollectionItems,objectResources,names,seenNames,ref treeVisualId,isResource:false,postOwnershipAttachments);ownedCollectionItems.Add(value);return value;})){nextId=treeVisualId;continue;}
@@ -1566,42 +1568,41 @@ public static class DrawingXamlObjectCompiler
     }
 
     /// <summary>Standard implicit text conversion for a string target: the value formats with the current culture; a
-    /// source-writing binding parses back (number, Boolean, date, time and character sources). Null when no implicit form applies.</summary>
+    /// source-writing binding parses back (number, Boolean, date, time and character sources) without throwing on empty,
+    /// malformed, or out-of-range input. Null when no implicit form applies.</summary>
     private static string? ImplicitTextConverter(DrawingCssValueKind sourceKind, bool sourceNullable, bool writesSource)
     {
         const string Text = "global::MicroSugar.Mxui.Data.BindingText";
         if (!writesSource)
             return $"new global::MicroSugar.Mxui.DrawControls.DrawingBindingValueConverter(static value => {Text}.Format(value))";
-        var parse = sourceKind switch
-        {
-            DrawingCssValueKind.Integer => "ParseInteger",
-            DrawingCssValueKind.Double or DrawingCssValueKind.Opacity => "ParseDouble",
-            DrawingCssValueKind.Decimal => "ParseDecimal",
-            DrawingCssValueKind.Boolean => "ParseBoolean",
-            DrawingCssValueKind.DateTime => "ParseDateTime",
-            DrawingCssValueKind.TimeSpan => "ParseTimeSpan",
-            DrawingCssValueKind.Character => "ParseCharacter",
-            _ => null
-        };
+        var nullable = sourceNullable ? "true" : "false";
         var converter = $"new global::MicroSugar.Mxui.DrawControls.DrawingBindingValueConverter(static value => {Text}.Format(value), ";
-        if (parse is not null)
-            return converter + $"static value => {Text}.{parse}(value, {(sourceNullable ? "true" : "false")}))";
+        if (sourceKind == DrawingCssValueKind.TimeSpan)
+            return converter + $"static value => {Text}.TryConvertBackTimeSpan(value, {nullable}))";
 
-        // These primitive source types already have precise binding-only CLR identities.
-        // Parse directly into that identity so large integers never round-trip through double.
-        var type = DrawingClrValueScope.Get(sourceKind)?["type"]?.GetValue<string>();
-        var style = type switch
+        var typeCode = sourceKind switch
         {
-            "float" => "Float",
-            "byte" or "sbyte" or "short" or "ushort" or "uint" or "long" or "ulong" => "Integer",
-            _ => null
+            DrawingCssValueKind.Integer => "Int32",
+            DrawingCssValueKind.Double or DrawingCssValueKind.Opacity => "Double",
+            DrawingCssValueKind.Decimal => "Decimal",
+            DrawingCssValueKind.Boolean => "Boolean",
+            DrawingCssValueKind.DateTime => "DateTime",
+            DrawingCssValueKind.Character => "Char",
+            _ => DrawingClrValueScope.Get(sourceKind)?["type"]?.GetValue<string>() switch
+            {
+                "float" => "Single",
+                "byte" => "Byte",
+                "sbyte" => "SByte",
+                "short" => "Int16",
+                "ushort" => "UInt16",
+                "uint" => "UInt32",
+                "long" => "Int64",
+                "ulong" => "UInt64",
+                _ => null
+            }
         };
-        if (style is null) return null;
-        const string NumberStyles = "global::System.Globalization.NumberStyles";
-        var number = $"{type}.Parse((string)value!, {NumberStyles}.{style} | {NumberStyles}.AllowThousands, global::System.Globalization.CultureInfo.CurrentCulture)";
-        return converter + (sourceNullable
-            ? $"static value => global::System.String.IsNullOrWhiteSpace(value as string) ? null : (object){number})"
-            : $"static value => {number})");
+        if (typeCode is null) return null;
+        return converter + $"static value => {Text}.TryConvertBack(value, global::System.TypeCode.{typeCode}, {nullable}))";
     }
 
     internal static string ApplyDefaultBindingMode(string value, DrawingCssPropertySymbol property)

@@ -5,9 +5,21 @@ namespace MicroSugar.Mxui.Drawing.Css.Compiler;
 /// <summary>Compiles Avalonia-shaped InputBindings sections to static nonvisual Core declarations.</summary>
 internal static class DrawingXamlInputBindingCompiler
 {
+    private static readonly IReadOnlyDictionary<string, DrawingXamlObjectSymbol> EmptyObjects =
+        new Dictionary<string, DrawingXamlObjectSymbol>(StringComparer.Ordinal);
+    private static readonly IReadOnlyDictionary<string, DrawingCssValueKind?> EmptyResources =
+        new Dictionary<string, DrawingCssValueKind?>(StringComparer.Ordinal);
+
     internal static bool TrySection(XElement section, XElement owner, string variable, HashSet<string> seen,
         List<string> lines, IReadOnlyDictionary<string, DrawingXamlBindingSourceSymbol> sources,
-        IReadOnlyDictionary<string, DrawingXamlBindingConverterSymbol> converters, List<string>? deferred = null, bool native = false)
+        IReadOnlyDictionary<string, DrawingXamlBindingConverterSymbol> converters, List<string>? deferred = null, bool native = false,
+        DrawingXamlObjectSymbol? ownerSymbol = null,
+        DrawingXamlObjectSymbol? templateTargetSymbol = null,
+        IReadOnlyDictionary<string, DrawingXamlObjectSymbol>? namedObjects = null,
+        IReadOnlyDictionary<string, DrawingXamlObjectSymbol>? objects = null,
+        IReadOnlyDictionary<string, DrawingCssPropertySymbol>? properties = null,
+        IReadOnlyDictionary<string, DrawingCssValueKind?>? resourceKinds = null,
+        IReadOnlyDictionary<string, string>? declarationLiterals = null)
     {
         if (section.Name != owner.Name.Namespace + (owner.Name.LocalName + ".InputBindings")) return false;
         try
@@ -45,15 +57,34 @@ internal static class DrawingXamlInputBindingCompiler
                     var field = "global::MicroSugar.Mxui.Input.InputBinding." + name + "Property";
                     var output = deferred ?? lines;
                     var expression = attribute.Value == "{Binding}" ? "{Binding .}" : attribute.Value;
-                    if (expression.StartsWith("{Binding ", StringComparison.Ordinal))
+                    if (expression.StartsWith("{Binding ", StringComparison.Ordinal) || expression.StartsWith("{Binding,", StringComparison.Ordinal))
                     {
                         if (native) throw new FormatException("Native InputBindings use explicit-source TypedBinding or a markup extension; native views have no drawing DataContext.");
                         var binding = DrawingXamlObjectCompiler.ParseBindingExpression(expression);
-                        if (binding.Mode is "TwoWay" or "OneWayToSource" || binding.HasExternalSource || binding.ElementName is not null || binding.RelativeSource is not null)
-                            throw new FormatException($"{type} currently accepts OneWay/OneTime DataContext bindings.");
-                        var args = DrawingXamlObjectCompiler.CompileBindingArguments(expression, kind, sources, converters, variable,
-                            new Dictionary<string, DrawingCssValueKind?>(), targetNullable: name is "Command" or "CommandParameter");
-                        output.Add($"{variable}.BindInputBinding({declaration}, {field}, {args});");
+                        if (binding.Mode is "TwoWay" or "OneWayToSource")
+                            throw new FormatException($"{type} currently accepts OneWay/OneTime bindings.");
+                        var targetNullable = name is "Command" or "CommandParameter";
+                        if (binding.ElementName is not null || binding.RelativeSource is not null)
+                        {
+                            if (ownerSymbol is null || objects is null || properties is null)
+                                throw new FormatException($"{type} source binding requires a drawing element context.");
+                            var sourceArgs = DrawingXamlObjectCompiler.CompileSourceBindingArguments(binding, kind, variable,
+                                ownerSymbol, templateTargetSymbol, namedObjects ?? EmptyObjects, objects, properties,
+                                sources, converters, resourceKinds ?? EmptyResources, declarationLiterals, targetNullable: targetNullable);
+                            output.Add($"global::MicroSugar.Mxui.Data.BindableValueSubscription.ApplyLocal({declaration}, {field}, global::MicroSugar.Mxui.DrawControls.DrawingStyleBinding.Source({sourceArgs}));");
+                        }
+                        else if (binding.HasExternalSource)
+                        {
+                            var resourceArgs = DrawingXamlObjectCompiler.CompileBindingArguments(expression, kind, sources, converters, variable,
+                                resourceKinds ?? EmptyResources, declarationLiterals, targetNullable: targetNullable);
+                            output.Add($"global::MicroSugar.Mxui.Data.BindableValueSubscription.ApplyLocal({declaration}, {field}, global::MicroSugar.Mxui.DrawControls.DrawingStyleBinding.ResourceSource({resourceArgs}));");
+                        }
+                        else
+                        {
+                            var args = DrawingXamlObjectCompiler.CompileBindingArguments(expression, kind, sources, converters, variable,
+                                new Dictionary<string, DrawingCssValueKind?>(), targetNullable: targetNullable);
+                            output.Add($"{variable}.BindInputBinding({declaration}, {field}, {args});");
+                        }
                     }
                     else if (attribute.Value.StartsWith("{StaticResource ", StringComparison.Ordinal) && attribute.Value.EndsWith('}'))
                         output.Add(native

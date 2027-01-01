@@ -67,6 +67,58 @@ public sealed class AndroidTextLayoutAccessTests
         return Task.CompletedTask;
     });
 
+    [TestMethod]
+    public Task TrimmedLineWidthIncludesEllipsisForLtrAndRtl() => OnUiThread(() =>
+    {
+        var backend = new AndroidDrawingSnapshotBackend();
+        backend.Capture(new RenderSurfaceInfo(new Size(240, 80), 240, 80, 1, 1, 1), context =>
+        {
+            var textContext = (ITextLayoutContext)context;
+            var font = new MicroSugar.Mxui.Typography.FontDescriptor(null, 16);
+            using var ellipsis = textContext.CreateTextLayout(new TextLayoutRequest("…", font));
+            var ellipsisWidth = ellipsis.Metrics.Lines.Single().Width;
+            Assert.IsTrue(ellipsisWidth > 4, $"Expected positive ellipsis width; got {ellipsisWidth}.");
+
+            foreach (var wrapping in new[] { TextLayoutWrapping.NoWrap, TextLayoutWrapping.Wrap })
+            foreach (var (text, direction, width) in new[]
+            {
+                ("this-is-a-very-long-filename.pdf", TextLayoutDirection.LeftToRight, 110d),
+                ("مرحبا بالعالم هذا نص طويل للاختبار", TextLayoutDirection.RightToLeft, 110d)
+            })
+            {
+                using var trimmed = textContext.CreateTextLayout(new TextLayoutRequest(text, font,
+                    new Size(width, 40), wrapping, TextLayoutAlignment.Start,
+                    TextLayoutTrimming.CharacterEllipsis, direction, maxLines: 1));
+                var line = trimmed.Metrics.Lines.Single();
+                Assert.IsTrue(line.IsTrimmed, $"Expected trimmed line for {wrapping}/{direction}.");
+                Assert.IsTrue(line.TextLength > 0 && line.TextLength < text.Length,
+                    $"Expected partial visible prefix for {wrapping}/{direction}; len={line.TextLength}.");
+
+                var visiblePrefix = text.Substring(line.TextStart, line.TextLength);
+                using var visibleOnly = textContext.CreateTextLayout(new TextLayoutRequest(visiblePrefix, font, direction: direction));
+                var visibleWidth = visibleOnly.Metrics.Lines.Single().Width;
+                Assert.IsTrue(line.Width > visibleWidth + ellipsisWidth * 0.5,
+                    $"{wrapping}/{direction} trimmed line width ({line.Width:F2}) must include ellipsis (~{ellipsisWidth:F2}) beyond visible text ({visibleWidth:F2}).");
+
+                var decorations = TextDecorationGeometry.GetBoundsWithBaseline(textContext, trimmed, 0, text.Length);
+                Assert.AreEqual(1, decorations.Count, $"{wrapping}/{direction} must produce one decoration box.");
+                Assert.AreEqual(visibleWidth, decorations[0].Bounds.Width, 0.05,
+                    $"{wrapping}/{direction} decoration width must match visible characters only, excluding ellipsis.");
+                if (direction == TextLayoutDirection.RightToLeft)
+                {
+                    Assert.AreEqual(line.Left + line.Width, decorations[0].Bounds.Right, 0.05);
+                    Assert.IsTrue(decorations[0].Bounds.Left > line.Left + ellipsisWidth * 0.5);
+                }
+                else
+                {
+                    Assert.AreEqual(line.Left, decorations[0].Bounds.Left, 0.05);
+                    Assert.IsTrue(decorations[0].Bounds.Right < line.Left + line.Width - ellipsisWidth * 0.5);
+                }
+            }
+        });
+        return Task.CompletedTask;
+    });
+
     private static Task OnUiThread(Func<Task> test)
     {
         var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
