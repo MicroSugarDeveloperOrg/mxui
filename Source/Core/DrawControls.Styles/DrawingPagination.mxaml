@@ -7,17 +7,20 @@
     <Style Selector="^:current:pointerover"><Setter Property="BorderBrush" Value="{DynamicResource antd.primary-hover}" /></Style>
     <Style Selector="^:current:pressed"><Setter Property="BorderBrush" Value="{DynamicResource antd.primary-active}" /></Style>
   </ControlTheme>
+  <ControlTheme x:Key="AntDesignPaginationNavigationButton" TargetType="{x:Type d:DrawingButton}" BasedOn="{StaticResource {x:Type d:DrawingButton}}">
+    <Style Selector="^ /template/ a|AntDesignInteractionBorder#PART_Container"><Setter Property="ShadowBrush" Value="Transparent" /></Style>
+  </ControlTheme>
   <ControlTheme x:Key="{x:Type d:DrawingPagination}" TargetType="{x:Type d:DrawingPagination}">
     <Setter Property="Template"><ControlTemplate>
       <a:AntDesignPaginationLayout ItemSpacing="{DynamicResource antd.pagination.spacing}" LineSpacing="{DynamicResource antd.pagination.spacing}">
         <d:DrawingTextBlock x:Name="PART_Summary" IsVisible="False" VerticalAlignment="Center" />
-        <d:DrawingButton x:Name="PART_Previous" IsEnabled="{TemplateBinding CanGoPrevious}" Content="‹" d:DrawingControlText.AutomationNameKey="Pagination.Previous" MinWidth="32" Height="32" Padding="0" BorderThickness="0" Background="Transparent" />
+        <d:DrawingButton x:Name="PART_Previous" Theme="{StaticResource AntDesignPaginationNavigationButton}" IsEnabled="{TemplateBinding CanGoPrevious}" Content="‹" d:DrawingControlText.AutomationNameKey="Pagination.Previous" MinWidth="32" Height="32" Padding="0" BorderThickness="0" Background="Transparent" />
         <d:DrawingStack x:Name="PART_SimpleInput" Orientation="Horizontal" Spacing="8" IsVisible="False">
           <d:DrawingNumericUpDown x:Name="PART_SimplePage" d:DrawingControlText.AutomationNameKey="Pagination.Jump" Width="48" Minimum="1" FormatString="0" a:InputNumberAssist.ShowControls="False" />
           <d:DrawingTextBlock x:Name="PART_SimpleTotal" VerticalAlignment="Center" />
         </d:DrawingStack>
         <d:DrawingPaginationPresenter x:Name="PART_Pages" Orientation="Horizontal" Spacing="{DynamicResource antd.pagination.spacing}" />
-        <d:DrawingButton x:Name="PART_Next" IsEnabled="{TemplateBinding CanGoNext}" Content="›" d:DrawingControlText.AutomationNameKey="Pagination.Next" MinWidth="32" Height="32" Padding="0" BorderThickness="0" Background="Transparent" />
+        <d:DrawingButton x:Name="PART_Next" Theme="{StaticResource AntDesignPaginationNavigationButton}" IsEnabled="{TemplateBinding CanGoNext}" Content="›" d:DrawingControlText.AutomationNameKey="Pagination.Next" MinWidth="32" Height="32" Padding="0" BorderThickness="0" Background="Transparent" />
         <d:DrawingComboBox x:Name="PART_PageSize" d:DrawingControlText.AutomationNameKey="Pagination.PageSize" IsVisible="{TemplateBinding ShowSizeChanger}" Width="110" />
         <d:DrawingNumericUpDown x:Name="PART_Jump" d:DrawingControlText.AutomationNameKey="Pagination.Jump" IsVisible="{TemplateBinding ShowQuickJumper}" Minimum="1" Width="110" FormatString="0" />
         <d:DrawingButton x:Name="PART_Go" IsVisible="{TemplateBinding ShowQuickJumper}" d:DrawingControlText.ContentKey="Pagination.Go" />

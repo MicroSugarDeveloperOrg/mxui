@@ -276,8 +276,7 @@ public sealed class Binding : BindingBase, IDisposable
             if (_target is BindableObject target && _targetBindableProperty is { } field) target.ClearValidationErrors(field, this);
             _validation?.Refresh();
         }
-        catch (Exception error) when (_target is BindableObject && _targetBindableProperty is not null &&
-            error is FormatException or OverflowException or TargetInvocationException)
+        catch (Exception error) when (_target is BindableObject && _targetBindableProperty is not null)
         { ((BindableObject)_target).SetValidationErrors(_targetBindableProperty, this, [new((error.InnerException ?? error).Message, DataValidationErrorKind.SourceWrite)]); }
     }
 

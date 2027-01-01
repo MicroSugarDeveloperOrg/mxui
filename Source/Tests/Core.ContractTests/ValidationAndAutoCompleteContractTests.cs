@@ -95,6 +95,58 @@ public class ValidationAndAutoCompleteContractTests
         field.Text = "fixed"; Assert.AreEqual("fixed", model.Text); Assert.IsFalse(field.HasValidationErrors);
         field.ClearBinding(DrawingTextBox.TextProperty); Assert.AreEqual(0, model.Subscribers);
     }
+    sealed class NumericModel : INotifyPropertyChanged
+    {
+        public int Count { get; set; } = 42;
+        public event PropertyChangedEventHandler? PropertyChanged;
+        public void Notify() => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Count)));
+    }
+    sealed class WrongTypeOrEmptyNumericConverter : IValueConverter
+    {
+        public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+            => value?.ToString() ?? "";
+        public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+            => value switch
+            {
+                "" => "", // wrong type (string) returned for int target -> PropertyInfo.SetValue throws ArgumentException
+                "cast" => throw new InvalidCastException("bad cast"),
+                "null" => null, // null returned for non-nullable int
+                string s => int.Parse(s, CultureInfo.InvariantCulture),
+                _ => value
+            };
+    }
+    [TestMethod]
+    public void CompatibilityBindingWrongTypeOrInvalidCastWriteBecomesSourceWriteValidationError()
+    {
+        using var field = new DrawingTextBox(); var model = new NumericModel();
+        var binding = new Binding(model, nameof(NumericModel.Count), BindingMode.TwoWay)
+            .SetConverter(new WrongTypeOrEmptyNumericConverter());
+        field.SetBinding(DrawingTextBox.TextProperty, binding);
+        Assert.AreEqual("42", field.Text);
+
+        // Wrong type returned by converter ("") must not escape as unhandled ArgumentException.
+        field.Text = "";
+        Assert.AreEqual(42, model.Count);
+        Assert.AreEqual(DataValidationErrorKind.SourceWrite, field.ValidationErrors.Single().Kind);
+
+        // InvalidCastException thrown by converter must not escape either.
+        field.Text = "cast";
+        Assert.AreEqual(42, model.Count);
+        Assert.AreEqual(DataValidationErrorKind.SourceWrite, field.ValidationErrors.Single().Kind);
+
+        // Valid write clears the validation error.
+        field.Text = "99";
+        Assert.AreEqual(99, model.Count);
+        Assert.IsFalse(field.HasValidationErrors);
+
+        // Returning null for non-nullable int via reflection SetValue sets default(int) (0) without throwing.
+        field.Text = "null";
+        Assert.AreEqual(0, model.Count);
+        Assert.IsFalse(field.HasValidationErrors);
+
+        field.ClearBinding(DrawingTextBox.TextProperty);
+    }
+
     [TestMethod]
     public void CompatibilityBindingSuspendsModelErrorsWhenTheDrawingRootUnloads()
     {

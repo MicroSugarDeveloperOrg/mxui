@@ -374,6 +374,483 @@ public sealed class DrawingTransitionContentControlTests
         Assert.AreEqual(0, compositor.Commit().Animations.Count);
     });
 
+    [TestMethod]
+    public void SlideTransitionSubPageTextBoxUpdatesCaretAndDrawnTextAfterFocusAndEdit()
+    {
+        using var surface = new RecordableSoftwareSurface(new Size(320, 200));
+        using var scene = new DrawingScene(null);
+        using var theme = AntDesignStyles.Attach(scene);
+        using var login = new DrawingBorder { Width = 320, Height = 200 };
+        using var textBox = new DrawingTextBox { Text = "100", Width = 240, Height = 36 };
+        using var unrelated = new DrawingTextBox { Text = "keep", Width = 240, Height = 36 };
+        var unrelatedDraws = 0;
+        var unrelatedPresenter = new SpyTextBoxPresenter(() => unrelatedDraws++);
+        unrelated.Theme = null;
+        unrelated.Template = new DrawingControlTemplate(_ => unrelatedPresenter, ctx => ctx.RegisterName("PART_TextPresenter", unrelatedPresenter));
+        using var subPage = new DrawingStack { Spacing = 8 };
+        subPage.Children.Add(textBox);
+        subPage.Children.Add(unrelated);
+        using var subHost = new DrawingContentControl();
+        using var home = new DrawingStack { Spacing = 8 };
+        home.Children.Add(subHost);
+        using var transition = new DrawingTransitionContentControl
+        {
+            PageTransition = DrawingPageTransition.Slide,
+            SlideEffect = DrawingSlideNavigationTransitionEffect.FromRight,
+            TransitionDuration = TimeSpan.FromMilliseconds(160),
+            Content = login
+        };
+        scene.Content = transition;
+
+        var renderer = scene.CreateRenderer();
+        renderer.Attach(surface);
+        renderer.Resize(surface.Info);
+        long frame = 0;
+        void Paint() => renderer.Render(new RenderFrame(++frame, TimeSpan.FromMilliseconds(frame * 16), TimeSpan.FromMilliseconds(16)));
+
+        try
+        {
+            scene.OnLoaded();
+            Paint();
+
+            transition.Content = home;
+            Paint();
+            Assert.IsTrue(transition.IsTransitioning);
+            scene.Compositor!.Tick(transition.TransitionDuration);
+            transition.CompleteTransition();
+            Assert.IsFalse(transition.IsTransitioning);
+            Paint();
+
+            subHost.Content = subPage;
+            Paint();
+            Assert.IsTrue(surface.DrawnTexts.Contains("100"), "Initial sub-page paint should render the initial text.");
+            Assert.IsNull(textBox.CaretBounds);
+            Assert.AreEqual(1, unrelatedDraws, "Unrelated presenter records once on initial paint.");
+
+            surface.DrawnTexts.Clear();
+            scene.OnGotFocus(EventArgs.Empty);
+            Assert.IsTrue(textBox.Focus());
+            scene.OnKeyDown(new KeyEventArgs(MicroSugar.Mxui.Input.Key.A, MicroSugar.Mxui.Input.ModifierKeys.Ctrl));
+            scene.OnTextInput(new MicroSugar.Mxui.Input.TextInputEventArgs("987654"));
+            Assert.IsTrue(textBox.IsFocused);
+            Assert.AreEqual("987654", textBox.Text);
+
+            Paint();
+
+            Assert.IsNotNull(textBox.CaretBounds,
+                $"C443: DrawingTextBox inside a post-transition sub-page kept CaretBounds == null after focus/edit (Rec={scene.CompositionContentRecordCount}, Rep={scene.CompositionContentReplayCount}).");
+            Assert.IsTrue(surface.DrawnTexts.Contains("987654"),
+                $"C443: Post-transition paint replayed stale text [{string.Join(", ", surface.DrawnTexts)}] instead of '987654'.");
+            Assert.AreEqual(1, unrelatedDraws, "Unrelated presenter must stay cached and not re-record.");
+        }
+        finally
+        {
+            renderer.Detach();
+        }
+    }
+
+    [TestMethod]
+    public void SlideTransitionListBoxSelectionUpdatesVisualWithoutRerecordingUnrelatedPresenter()
+    {
+        using var surface = new RecordableSoftwareSurface(new Size(320, 200));
+        using var scene = new DrawingScene(null);
+        using var theme = AntDesignStyles.Attach(scene);
+        using var login = new DrawingBorder { Width = 320, Height = 200 };
+        using var list = new DrawingListBox { Theme = null, ItemsSource = new[] { "A", "B" }, SelectedIndex = 0, Width = 140, Height = 80 };
+        var listPresenter = new SpyListBoxPresenter(list);
+        list.Template = new DrawingControlTemplate(_ => listPresenter, ctx => ctx.RegisterName("PART_ItemsPresenter", listPresenter));
+        using var unrelated = new DrawingListBox { Theme = null, ItemsSource = new[] { "X", "Y" }, SelectedIndex = 0, Width = 140, Height = 80 };
+        var unrelatedPresenter = new SpyListBoxPresenter(unrelated);
+        unrelated.Template = new DrawingControlTemplate(_ => unrelatedPresenter, ctx => ctx.RegisterName("PART_ItemsPresenter", unrelatedPresenter));
+
+        using var home = new DrawingStack { Spacing = 8 };
+        home.Children.Add(list);
+        home.Children.Add(unrelated);
+        using var transition = CreateSlideHost(login);
+        scene.Content = transition;
+
+        RunAfterSlide(scene, surface, transition, home, Paint =>
+        {
+            Assert.IsTrue(surface.DrawnTexts.Contains("list:0"));
+            Assert.AreEqual(1, listPresenter.DrawCount);
+            Assert.AreEqual(1, unrelatedPresenter.DrawCount);
+
+            surface.DrawnTexts.Clear();
+            list.SelectedIndex = 1;
+            list.InvalidateVisual();
+            Paint();
+
+            Assert.IsTrue(surface.DrawnTexts.Contains("list:1"),
+                $"C443: ListBox presenter stayed stale after selection change [{string.Join(", ", surface.DrawnTexts)}].");
+            Assert.AreEqual(2, listPresenter.DrawCount);
+            Assert.AreEqual(1, unrelatedPresenter.DrawCount, "Unrelated ListBox presenter must not re-record.");
+        });
+    }
+
+    [TestMethod]
+    public void SlideTransitionDataGridCellUpdateUpdatesVisual()
+    {
+        using var surface = new RecordableSoftwareSurface(new Size(360, 200));
+        using var scene = new DrawingScene(null);
+        using var theme = AntDesignStyles.Attach(scene);
+        using var login = new DrawingBorder { Width = 360, Height = 200 };
+        var row = new GridRow { Name = "Alpha" };
+        using var grid = new DrawingDataGrid { Width = 300, Height = 120, ItemsSource = new[] { row } };
+        grid.Columns.Add(new DrawingDataGridTextColumn
+        {
+            Header = "Name",
+            Binding = new DrawingDataGridValueAccessor<GridRow, string>(
+                static item => item.Name, static (item, value) => item.Name = value, propertyName: nameof(GridRow.Name))
+        });
+        var presenter = new SpyDataGridPresenter(grid);
+        grid.Theme = null;
+        grid.Template = new DrawingControlTemplate(_ => presenter, ctx => ctx.RegisterName("PART_DataGridPresenter", presenter));
+        using var unrelated = new DrawingDataGrid { Width = 300, Height = 40, ItemsSource = new[] { new GridRow { Name = "Keep" } } };
+        var unrelatedPresenter = new SpyDataGridPresenter(unrelated);
+        unrelated.Theme = null;
+        unrelated.Template = new DrawingControlTemplate(_ => unrelatedPresenter, ctx => ctx.RegisterName("PART_DataGridPresenter", unrelatedPresenter));
+
+        using var home = new DrawingStack { Spacing = 8 };
+        home.Children.Add(grid);
+        home.Children.Add(unrelated);
+        using var transition = CreateSlideHost(login);
+        scene.Content = transition;
+
+        RunAfterSlide(scene, surface, transition, home, Paint =>
+        {
+            Assert.IsTrue(surface.DrawnTexts.Contains("cell:Alpha"), "Initial DataGrid paint must render 'cell:Alpha'.");
+            Assert.AreEqual(1, presenter.DrawCount);
+            Assert.AreEqual(1, unrelatedPresenter.DrawCount);
+
+            surface.DrawnTexts.Clear();
+            row.Name = "Beta";
+            grid.InvalidateVisual();
+            Paint();
+
+            Assert.IsTrue(surface.DrawnTexts.Contains("cell:Beta"),
+                $"C443: DataGrid presenter stayed stale after cell update [{string.Join(", ", surface.DrawnTexts)}].");
+            Assert.AreEqual(2, presenter.DrawCount);
+            Assert.AreEqual(1, unrelatedPresenter.DrawCount, "Unrelated DataGrid presenter must not re-record.");
+        });
+    }
+
+    [TestMethod]
+    public void SlideTransitionTabControlSwitchUpdatesVisual()
+    {
+        using var surface = new RecordableSoftwareSurface(new Size(320, 200));
+        using var scene = new DrawingScene(null);
+        using var theme = AntDesignStyles.Attach(scene);
+        using var login = new DrawingBorder { Width = 320, Height = 200 };
+        using var tabs = new DrawingTabControl { Theme = null, ItemsSource = new[] { "One", "Two" }, SelectedIndex = 0, Width = 240, Height = 60 };
+        var strip = new SpyTabStripPresenter(tabs);
+        tabs.Template = new DrawingControlTemplate(_ => strip, ctx => ctx.RegisterName("PART_TabStrip", strip));
+        using var unrelated = new DrawingTabControl { Theme = null, ItemsSource = new[] { "U1", "U2" }, SelectedIndex = 0, Width = 240, Height = 60 };
+        var unrelatedStrip = new SpyTabStripPresenter(unrelated);
+        unrelated.Template = new DrawingControlTemplate(_ => unrelatedStrip, ctx => ctx.RegisterName("PART_TabStrip", unrelatedStrip));
+
+        using var home = new DrawingStack { Spacing = 8 };
+        home.Children.Add(tabs);
+        home.Children.Add(unrelated);
+        using var transition = CreateSlideHost(login);
+        scene.Content = transition;
+
+        RunAfterSlide(scene, surface, transition, home, Paint =>
+        {
+            Assert.IsTrue(surface.DrawnTexts.Contains("tab:0"));
+            Assert.AreEqual(1, strip.DrawCount);
+            Assert.AreEqual(1, unrelatedStrip.DrawCount);
+
+            surface.DrawnTexts.Clear();
+            tabs.SelectedIndex = 1;
+            Paint();
+
+            Assert.IsTrue(surface.DrawnTexts.Contains("tab:1"),
+                $"C443: TabControl strip presenter stayed stale after tab switch [{string.Join(", ", surface.DrawnTexts)}].");
+            Assert.AreEqual(2, strip.DrawCount);
+            Assert.AreEqual(1, unrelatedStrip.DrawCount, "Unrelated TabStrip presenter must not re-record.");
+        });
+    }
+
+    [TestMethod]
+    public void SlideTransitionMenuHoverUpdatesVisual()
+    {
+        using var surface = new RecordableSoftwareSurface(new Size(320, 200));
+        using var scene = new DrawingScene(null);
+        using var theme = AntDesignStyles.Attach(scene);
+        using var login = new DrawingBorder { Width = 320, Height = 200 };
+        using var menu = new DrawingMenu { Theme = null, Width = 240, Height = 40 };
+        var item0 = new DrawingMenuItem { Header = "File" };
+        var item1 = new DrawingMenuItem { Header = "Edit" };
+        menu.Items.Add(item0);
+        menu.Items.Add(item1);
+        var menuPresenter = new SpyMenuPresenter(menu);
+        menu.Template = new DrawingControlTemplate(_ => menuPresenter, ctx => ctx.RegisterName("PART_ItemsPresenter", menuPresenter));
+
+        using var home = new DrawingStack { Spacing = 8 };
+        home.Children.Add(menu);
+        using var transition = CreateSlideHost(login);
+        scene.Content = transition;
+
+        RunAfterSlide(scene, surface, transition, home, Paint =>
+        {
+            Assert.IsTrue(surface.DrawnTexts.Contains("menu:none"));
+            Assert.AreEqual(1, menuPresenter.DrawCount);
+
+            surface.DrawnTexts.Clear();
+            menuPresenter.HoveredHeader = "Edit";
+            menu.InvalidateVisual();
+            Paint();
+
+            Assert.IsTrue(surface.DrawnTexts.Contains("menu:Edit"),
+                $"C443: Menu presenter stayed stale after hover invalidation [{string.Join(", ", surface.DrawnTexts)}].");
+            Assert.AreEqual(2, menuPresenter.DrawCount);
+        });
+    }
+
+    [TestMethod]
+    public void SlideTransitionMultilineTextBoxDrawsUpdatesAndRespectsBackendCapability()
+    {
+        // 1. Underlying context WITHOUT IMultilineTextGeometryContext / ITextMaskDrawingContext: recorder must NOT claim them.
+        using (var basic = new RecordableSoftwareSurface(new Size(200, 100)))
+        using (var session = basic.BeginDraw())
+        {
+            bool sawMultiline = true, sawTextMask = true;
+            CompositionCommandList.Record(session.Context, rec =>
+            {
+                sawMultiline = rec is IMultilineTextGeometryContext;
+                sawTextMask = rec is ITextMaskDrawingContext;
+            });
+            Assert.IsFalse(sawMultiline, "Recorder must not expose IMultilineTextGeometryContext when the underlying context does not implement it.");
+            Assert.IsFalse(sawTextMask, "Recorder must not expose ITextMaskDrawingContext when the underlying context does not implement it.");
+        }
+
+        // 2. Underlying context WITH IMultilineTextGeometryContext & ITextMaskDrawingContext: multiline DrawingTextBox must draw and update after Slide.
+        using var surface = new RecordableMultilineSoftwareSurface(new Size(320, 200));
+        using var scene = new DrawingScene(null);
+        using var theme = AntDesignStyles.Attach(scene);
+        using var login = new DrawingBorder { Width = 320, Height = 200 };
+        using var editor = new DrawingTextBox { AcceptsReturn = true, Text = "Line 1\nLine 2", Width = 260, Height = 90 };
+        using var gradientLabel = new DrawingTextBlock
+        {
+            Text = "Grad",
+            Foreground = new LinearGradientBrush(new Point(0, 0), new Point(1, 0),
+                new[] { new GradientStop(0, Colors.Red), new GradientStop(1, Colors.Blue) }),
+            Width = 100, Height = 24
+        };
+        using var home = new DrawingStack { Spacing = 8 };
+        home.Children.Add(editor);
+        home.Children.Add(gradientLabel);
+        using var transition = CreateSlideHost(login);
+        scene.Content = transition;
+
+        RunAfterSlide(scene, surface, transition, home, Paint =>
+        {
+            Assert.IsTrue(surface.DrawnTexts.Contains("Line 1\nLine 2"), "Initial multiline paint must succeed without NotSupportedException.");
+            Assert.IsTrue(surface.TextMaskCount > 0, "Gradient text under composition must preserve ITextMaskDrawingContext during recording.");
+            var masksAfterFirst = surface.TextMaskCount;
+
+            surface.DrawnTexts.Clear();
+            scene.OnGotFocus(EventArgs.Empty);
+            Assert.IsTrue(editor.Focus());
+            scene.OnKeyDown(new KeyEventArgs(MicroSugar.Mxui.Input.Key.A, MicroSugar.Mxui.Input.ModifierKeys.Ctrl));
+            scene.OnTextInput(new MicroSugar.Mxui.Input.TextInputEventArgs("Edited\nLine 2"));
+            Paint();
+
+            Assert.IsNotNull(editor.CaretBounds, "Multiline DrawingTextBox must compute CaretBounds after post-transition focus/edit.");
+            Assert.IsTrue(surface.DrawnTexts.Contains("Edited\nLine 2"),
+                $"Multiline DrawingTextBox must redraw updated text [{string.Join(", ", surface.DrawnTexts)}].");
+            Assert.IsTrue(surface.TextMaskCount > masksAfterFirst, "Replaying cached gradient text must replay PushTextMask.");
+        });
+    }
+
+    private static DrawingTransitionContentControl CreateSlideHost(DrawingElement initial) => new()
+    {
+        PageTransition = DrawingPageTransition.Slide,
+        SlideEffect = DrawingSlideNavigationTransitionEffect.FromRight,
+        TransitionDuration = TimeSpan.FromMilliseconds(160),
+        Content = initial
+    };
+
+    private static void RunAfterSlide(DrawingScene scene, IRenderSurface surface, DrawingTransitionContentControl transition, DrawingElement second, Action<Action> verify)
+    {
+        var renderer = scene.CreateRenderer();
+        renderer.Attach(surface);
+        renderer.Resize(surface.Info);
+        long frame = 0;
+        void Paint() => renderer.Render(new RenderFrame(++frame, TimeSpan.FromMilliseconds(frame * 16), TimeSpan.FromMilliseconds(16)));
+        try
+        {
+            scene.OnLoaded();
+            Paint();
+            transition.Content = second;
+            Paint();
+            Assert.IsTrue(transition.IsTransitioning);
+            scene.Compositor!.Tick(transition.TransitionDuration);
+            transition.CompleteTransition();
+            Assert.IsFalse(transition.IsTransitioning);
+            Paint();
+            verify(Paint);
+        }
+        finally { renderer.Detach(); }
+    }
+
+    private sealed class GridRow
+    {
+        public string Name { get; set; } = "";
+    }
+
+    private sealed class SpyDataGridPresenter(DrawingDataGrid owner) : DrawingDataGridPresenter
+    {
+        public int DrawCount;
+        protected override void OnDraw(IDrawingContext context)
+        {
+            DrawCount++;
+            var first = owner.ItemsSource?.Cast<GridRow>().FirstOrDefault()?.Name ?? "";
+            ((ITextDrawingContext)context).DrawText($"cell:{first}", new Point(0, 0), Colors.Black);
+            base.OnDraw(context);
+        }
+    }
+
+    private sealed class SpyTextBoxPresenter(Action onDraw) : DrawingTextBoxPresenter
+    {
+        protected override void OnDraw(IDrawingContext context) { onDraw(); base.OnDraw(context); }
+    }
+
+    private sealed class SpyListBoxPresenter(DrawingListBox owner) : DrawingElement, IDrawingListBoxPresenter
+    {
+        public int DrawCount;
+        public double ViewportHeight => LayoutRect.Height;
+        public IDisposable Attach(IDrawingListBoxPresentationContext context) => new DummyLease();
+        public void Synchronize() { }
+        public void SynchronizeContainers() { }
+        public void RefreshItems() { }
+        public void ScrollIntoView(int index) { }
+        public IDrawingSemanticSelectionItemElement? GetSemanticItem(int index) => null;
+        public void RecordSourceChange(System.Collections.Specialized.NotifyCollectionChangedEventArgs change) { }
+        protected override void OnDraw(IDrawingContext context)
+        {
+            DrawCount++;
+            ((ITextDrawingContext)context).DrawText($"list:{owner.SelectedIndex}", new Point(0, 0), Colors.Black);
+        }
+        private sealed class DummyLease : IDisposable { public void Dispose() { } }
+    }
+
+    private sealed class SpyTabStripPresenter(DrawingTabControl owner) : DrawingElement, IDrawingTabStripPresenter
+    {
+        public int DrawCount;
+        public IDisposable Attach(IDrawingTabPresentationContext context) => new DummyLease();
+        public void RefreshHeaders() { }
+        public void RefreshPresentation(object? item = null) { }
+        public void SynchronizeLayout() { }
+        public void SynchronizeSelection() { }
+        public void SynchronizeCloseButtons() { }
+        public double ScrollOffset => 0;
+        public void ScrollBy(double delta) { }
+        public int HitTestItem(Point position) => -1;
+        public IDrawingSemanticSelectionItemElement? GetSemanticItem(int index) => null;
+        public void RecordSourceChange(System.Collections.Specialized.NotifyCollectionChangedEventArgs change) { }
+        protected override void OnDraw(IDrawingContext context)
+        {
+            DrawCount++;
+            ((ITextDrawingContext)context).DrawText($"tab:{owner.SelectedIndex}", new Point(0, 0), Colors.Black);
+        }
+        private sealed class DummyLease : IDisposable { public void Dispose() { } }
+    }
+
+    private sealed class SpyMenuPresenter(DrawingMenu owner) : DrawingPanel(DrawingChildRelationship.Visual), IDrawingMenuPresenter
+    {
+        public int DrawCount;
+        public string HoveredHeader = "none";
+        public IDisposable Attach(IDrawingMenuPresentationContext context) => new DummyLease();
+        public bool IsBorrowedChild(IDrawingElement child) => false;
+        public void PresentItems(IReadOnlyList<IDrawingElement> items) { }
+        public void EnsureVisible(IDrawingElement item) { }
+        public double ViewportHeight => LayoutRect.Height;
+        protected override void OnDraw(IDrawingContext context)
+        {
+            DrawCount++;
+            _ = owner.Items.Count;
+            ((ITextDrawingContext)context).DrawText($"menu:{HoveredHeader}", new Point(0, 0), Colors.Black);
+        }
+        private sealed class DummyLease : IDisposable { public void Dispose() { } }
+    }
+
+    private class RecordableSoftwareSurface(Size size) : IRenderSurface, IDrawingSurfaceFeature, IDisposable
+    {
+        public bool IsAvailable => true;
+        public RenderSurfaceInfo Info { get; } = new(size, (int)size.Width, (int)size.Height, 1, 1, 1);
+        public List<string> DrawnTexts { get; } = new();
+        public T? GetFeature<T>() where T : class, IRenderSurfaceFeature => this as T;
+        public virtual IDrawingSession BeginDraw() => new Session(DrawnTexts);
+        public void Dispose() { }
+
+        protected class Session(List<string> drawnTexts) : IDrawingSession,
+            IBrushDrawingContext, IImageSamplingDrawingContext, IImageBrushDrawingContext,
+            IStyledStrokeDrawingContext, IPathClipDrawingContext, ITextDrawingContext,
+            ITextRangeGeometryContext, IOpacityLayerDrawingContext, IRasterEffectLayerDrawingContext
+        {
+            public IDrawingContext Context => this;
+            public void Dispose() { }
+            public IDrawingState Save() => State.Instance;
+            public IDrawingState PushOpacity(double opacity) => State.Instance;
+            public IDrawingState PushBlur(double sigma, long budget) => State.Instance;
+            public IDrawingState PushDropShadow(double sigma, double x, double y, Color color, long budget) => State.Instance;
+            public void ConcatTransform(DrawingTransform transform) { }
+            public void ClipRectangle(Rect bounds) { }
+            public void FillPath(IDrawingPath path, Color color, DrawingFillRule rule = DrawingFillRule.NonZero) { }
+            public void StrokePath(IDrawingPath path, Color color, double width = 1) { }
+            public void FillRectangle(Rect bounds, Color color) { }
+            public void FillEllipse(Rect bounds, Color color) { }
+            public void DrawLine(Point start, Point end, Color color, double width = 1) { }
+            public void FillRectangle(Rect bounds, Brush brush) { }
+            public void FillPath(DrawingPath path, Rect bounds, Brush brush, DrawingFillRule rule = DrawingFillRule.NonZero) { }
+            public void FillRectangle(Rect bounds, DrawingImageBrush brush) { }
+            public void FillPath(DrawingPath path, Rect bounds, DrawingImageBrush brush, DrawingFillRule rule = DrawingFillRule.NonZero) { }
+            public void DrawImage(DrawingImage image, Rect source, Rect destination) { }
+            public void DrawImage(DrawingImage image, Rect source, Rect destination, ImageSampling sampling) { }
+            public void StrokePath(DrawingPath path, Color color, DrawingStrokeStyle style) { }
+            public void ClipPath(DrawingPath path, DrawingFillRule rule = DrawingFillRule.NonZero) { }
+            public void DrawText(string text, Point origin, Color color, MicroSugar.Mxui.Typography.FontDescriptor? style = null) => drawnTexts.Add(text);
+            public TextLayout CreateTextLayout(TextLayoutRequest request) => new Layout(request);
+            public void DrawTextLayout(TextLayout layout, Point origin, Color color) => drawnTexts.Add(layout.Request.Text);
+            public Rect GetCaretBounds(TextLayout layout, int position) => new(position * 8, 0, 1, 16);
+            public int HitTestTextPosition(TextLayout layout, Point point) => Math.Clamp((int)(point.X / 8), 0, layout.Request.Text.Length);
+            public IReadOnlyList<Rect> GetTextRangeBounds(TextLayout layout, int start, int length) => [new(start * 8, 0, length * 8, 16)];
+
+            protected sealed class State : IDrawingState
+            {
+                public static readonly State Instance = new();
+                public void Dispose() { }
+            }
+
+            protected sealed class Layout(TextLayoutRequest request)
+                : TextLayout(request, new TextLayoutMetrics(new Size(Math.Max(8, request.Text.Length * 8), 16),
+                    [new TextLineMetrics(0, request.Text.Length, 0, 0, Math.Max(8, request.Text.Length * 8), 16, 12)]))
+            {
+                protected override void DisposeCore() { }
+            }
+        }
+    }
+
+    private sealed class RecordableMultilineSoftwareSurface(Size size) : RecordableSoftwareSurface(size)
+    {
+        public int TextMaskCount;
+        public override IDrawingSession BeginDraw() => new MultilineSession(DrawnTexts, () => TextMaskCount++);
+
+        private sealed class MultilineSession(List<string> drawnTexts, Action onTextMask)
+            : Session(drawnTexts), IMultilineTextGeometryContext, ITextMaskDrawingContext, IColorFilterLayerDrawingContext, IPixelEffectLayerDrawingContext
+        {
+            public Rect GetCaretBounds(TextLayout layout, TextCaretPosition position) => new(position.TextPosition * 8, 0, 1, 16);
+            public TextHitTestResult HitTestText(TextLayout layout, Point point)
+                => new(new TextCaretPosition(Math.Clamp((int)(point.X / 8), 0, layout.Request.Text.Length)), 0, true);
+            public DrawingPaintMask PushTextMask(TextLayout layout, Point origin, Rect bounds)
+            { onTextMask(); return new DrawingPaintMask(this, State.Instance); }
+            public IDrawingState PushColorMatrix(DrawingColorMatrix matrix, DrawingColorInterpolation space, Rect? bounds, long budget) => State.Instance;
+            public IDrawingState PushComponentTransfer(DrawingComponentTransfer transfer, DrawingColorInterpolation space, Rect? bounds, long budget) => State.Instance;
+            public IDrawingState PushPixelEffect(DrawingPixelEffect effect, Rect? bounds, long budget) => State.Instance;
+        }
+    }
+
     private sealed class Fixture : IDisposable
     {
         internal readonly Tree Tree;

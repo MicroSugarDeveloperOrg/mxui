@@ -24,6 +24,7 @@ public static partial class DrawingTree
         public IDrawingElement? LogicalParent;
         public IDrawingElement? TemplatedParent;
         public DrawingTemplatedControl? TemplateOwner;
+        public DrawingTemplatedControl? PresenterOwner;
         public long VisualVersion;
         public long LogicalVersion;
         public long TemplatedVersion;
@@ -50,6 +51,10 @@ public static partial class DrawingTree
         => TryGetLinks(element, out var links) ? links.TemplateOwner : null;
     internal static void SetTemplateOwner(IDrawingElement element, DrawingTemplatedControl? owner)
         => GetLinks(element).TemplateOwner = owner;
+    internal static DrawingTemplatedControl? GetPresenterOwner(IDrawingElement element)
+        => TryGetLinks(element, out var links) ? links.PresenterOwner : null;
+    internal static void SetPresenterOwner(IDrawingElement element, DrawingTemplatedControl? owner)
+        => GetLinks(element).PresenterOwner = owner;
     [ThreadStatic] private static bool _mutating;
     public static IDrawingElement? GetVisualParent(IDrawingElement element)
     {

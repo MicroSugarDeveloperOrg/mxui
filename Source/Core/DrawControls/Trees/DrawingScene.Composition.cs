@@ -54,6 +54,10 @@ public sealed partial class DrawingScene : IDrawingCompositionHost
     {
         public IDisposable? Lifetime { get; set; }
         public long ContentVersion { get; set; } = -1;
+        public IDrawingRenderRevision? PresenterOwner { get; set; }
+        public long PresenterOwnerVersion { get; set; } = -1;
+        public IDrawingRenderRevision? TemplateOwner { get; set; }
+        public long TemplateOwnerVersion { get; set; } = -1;
         public CompositionCommandList? Content { get; set; }
         public DrawingPath? RoundedContentClip { get; set; }
     }
@@ -266,7 +270,10 @@ public sealed partial class DrawingScene : IDrawingCompositionHost
     private void ClearContent(CompositionContentEntry entry)
     {
         _compositionCacheBytes -= entry.Content?.EstimatedBytes ?? 0;
-        entry.Content = null; entry.ContentVersion = -1; entry.RoundedContentClip = null;
+        entry.Content = null; entry.ContentVersion = -1;
+        entry.PresenterOwner = null; entry.PresenterOwnerVersion = -1;
+        entry.TemplateOwner = null; entry.TemplateOwnerVersion = -1;
+        entry.RoundedContentClip = null;
     }
     private void DrawElementContent(IDrawingContext context, IDrawingElement element, DrawingPath? roundedClip)
     {
@@ -282,7 +289,9 @@ public sealed partial class DrawingScene : IDrawingCompositionHost
         // Ordinary 2D trees have no registered composition visuals. In that case
         // no ancestor can own cached commands: do not walk to the root twice for
         // every template part, or query a third-party composition cache policy.
+        // Live native/retained presentation contexts own their own host peers and must not be wrapped by command recording.
         if (_compositionElements.Count == 0 || _compositionCacheBudget == 0 ||
+            context is IDrawingNativeTextPresentationContext or IDrawingRichTextBlockPresentationContext or IDrawingDataTemplateLayoutDrawingContext or IDrawingRetainedContentPresentationContext ||
             element is not IDrawingRenderRevision revisionOwner || !Owns(element) || !HasCompositionAncestor(element))
         { DrawElementContent(context, element, roundedClip); return; }
         if (!_compositionContent.TryGetValue(element, out var entry))
@@ -296,7 +305,13 @@ public sealed partial class DrawingScene : IDrawingCompositionHost
                 cleanup.Run(() => RemoveContent(element)); cleanup.ThrowIfAny(); throw;
             }
         }
+        IDrawingRenderRevision? presenterOwner = DrawingTree.GetPresenterOwner(element);
+        IDrawingRenderRevision? templateOwner = DrawingTree.GetTemplateOwner(element);
+        var presenterVersion = presenterOwner?.DrawingContentVersion ?? -1;
+        var templateVersion = templateOwner?.DrawingContentVersion ?? -1;
         if (entry.Content is { IsValid: true } cached && entry.ContentVersion == revisionOwner.DrawingContentVersion &&
+            ReferenceEquals(entry.PresenterOwner, presenterOwner) && entry.PresenterOwnerVersion == presenterVersion &&
+            ReferenceEquals(entry.TemplateOwner, templateOwner) && entry.TemplateOwnerVersion == templateVersion &&
             ReferenceEquals(entry.RoundedContentClip, roundedClip))
         {
             if (cached.ReplayWithPendingShaders(context)) RequestShaderFrame(element);
@@ -310,8 +325,15 @@ public sealed partial class DrawingScene : IDrawingCompositionHost
         if (content is not null && content.IsValid && Owns(element) && HasCompositionAncestor(element) &&
             _compositionContent.TryGetValue(element, out var currentEntry) && ReferenceEquals(entry, currentEntry) &&
             revision == revisionOwner.DrawingContentVersion &&
+            ReferenceEquals(DrawingTree.GetPresenterOwner(element), presenterOwner) && (presenterOwner?.DrawingContentVersion ?? -1) == presenterVersion &&
+            ReferenceEquals(DrawingTree.GetTemplateOwner(element), templateOwner) && (templateOwner?.DrawingContentVersion ?? -1) == templateVersion &&
             content.EstimatedBytes <= _compositionCacheBudget - _compositionCacheBytes)
-        { entry.Content = content; entry.ContentVersion = revision; entry.RoundedContentClip = roundedClip; _compositionCacheBytes += content.EstimatedBytes; }
+        {
+            entry.Content = content; entry.ContentVersion = revision;
+            entry.PresenterOwner = presenterOwner; entry.PresenterOwnerVersion = presenterVersion;
+            entry.TemplateOwner = templateOwner; entry.TemplateOwnerVersion = templateVersion;
+            entry.RoundedContentClip = roundedClip; _compositionCacheBytes += content.EstimatedBytes;
+        }
     }
     private void DrawChildComposition(IDrawingContext context, IDrawingElement element, RenderSurfaceInfo info, int activeLayers)
     {
