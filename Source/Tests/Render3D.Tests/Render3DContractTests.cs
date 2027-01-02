@@ -67,6 +67,125 @@ public sealed partial class Render3DContractTests
             string.Join('\n', violations));
     }
 
+    [TestMethod]
+    public void EveryPlatformBridgeRender3DRegistrationProvidesCreateSession()
+    {
+        // Self-check that the scanner catches omitted or null createSession while accepting positional 5th arg and named createSession:.
+        Assert.AreEqual(1, FindRegistrationsMissingCreateSession("new Render3DBackendRegistration(\"X\", _ => new A(), _ => new B())").Count);
+        Assert.AreEqual(1, FindRegistrationsMissingCreateSession("new Render3DBackendRegistration(\"X\", _ => new A(), _ => new B(), createSession: null)").Count);
+        Assert.AreEqual(1, FindRegistrationsMissingCreateSession("new Render3DBackendRegistration(\"X\", _ => new A(), _ => new B(), null, null)").Count);
+        Assert.AreEqual(0, FindRegistrationsMissingCreateSession("new Render3DBackendRegistration(\"X\", _ => new A(), _ => new B(), createSession: _ => new TriangleSurfaceSession())").Count);
+        Assert.AreEqual(0, FindRegistrationsMissingCreateSession("new Render3DBackendRegistration(\"X\", _ => new A(), _ => new B(), r => r, _ => new S())").Count);
+
+        var bridgesRoot = Path.Combine(FindSourceRoot(), "Bridges");
+        var totalRegistrations = 0;
+        var bridgesSeen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var violations = new List<string>();
+        foreach (var file in Directory.EnumerateFiles(bridgesRoot, "*.cs", SearchOption.AllDirectories))
+        {
+            var rel = Path.GetRelativePath(bridgesRoot, file).Replace('\\', '/');
+            if (rel.Contains("/obj/", StringComparison.OrdinalIgnoreCase) || rel.Contains("/bin/", StringComparison.OrdinalIgnoreCase))
+                continue;
+            var text = File.ReadAllText(file);
+            if (!text.Contains("Render3DBackendRegistration(", StringComparison.Ordinal)) continue;
+            var found = FindAllRender3DRegistrations(text);
+            totalRegistrations += found.Count;
+            if (found.Count > 0) bridgesSeen.Add(rel.Split('/')[0]);
+            foreach (var (line, snippet) in FindRegistrationsMissingCreateSession(text))
+                violations.Add($"Source/Bridges/{rel}:{line}: {snippet}");
+        }
+        Assert.IsTrue(bridgesSeen.Count >= 8, $"Expected at least 8 platform Render3D bridges, found {bridgesSeen.Count}: {string.Join(", ", bridgesSeen)}");
+        Assert.IsTrue(totalRegistrations >= 9, $"Expected at least 9 Render3DBackendRegistration calls, found {totalRegistrations}.");
+        Assert.AreEqual(0, violations.Count,
+            "Every platform bridge Render3DBackendRegistration must provide a non-null createSession so DrawingViewport3D works with UseRender3D() without manual SessionFactory (C467):\n" +
+            string.Join('\n', violations));
+    }
+
+    private static List<(int Line, string Snippet)> FindAllRender3DRegistrations(string source)
+    {
+        var cleaned = StripCommentsAndStrings(source);
+        var hits = new List<(int, string)>();
+        const string needle = "new Render3DBackendRegistration(";
+        var idx = 0;
+        while ((idx = cleaned.IndexOf(needle, idx, StringComparison.Ordinal)) >= 0)
+        {
+            var openParen = idx + needle.Length - 1;
+            var args = SplitArguments(cleaned, openParen, out var closeParen);
+            var line = 1;
+            for (var k = 0; k < idx; k++) if (source[k] == '\n') line++;
+            var end = Math.Min(source.Length, (closeParen > openParen ? closeParen + 1 : openParen + 80));
+            hits.Add((line, source[idx..end].Replace('\r', ' ').Replace('\n', ' ').Trim()));
+            idx = openParen + 1;
+        }
+        return hits;
+    }
+
+    private static List<(int Line, string Snippet)> FindRegistrationsMissingCreateSession(string source)
+    {
+        var cleaned = StripCommentsAndStrings(source);
+        var hits = new List<(int, string)>();
+        const string needle = "new Render3DBackendRegistration(";
+        var idx = 0;
+        while ((idx = cleaned.IndexOf(needle, idx, StringComparison.Ordinal)) >= 0)
+        {
+            var openParen = idx + needle.Length - 1;
+            var args = SplitArguments(cleaned, openParen, out var closeParen);
+            var hasCreateSession = false;
+            for (var a = 0; a < args.Count; a++)
+            {
+                var trimmed = args[a].Trim();
+                if (trimmed.StartsWith("createSession:", StringComparison.Ordinal))
+                {
+                    var val = trimmed["createSession:".Length..].Trim();
+                    hasCreateSession = val.Length > 0 && !string.Equals(val, "null", StringComparison.Ordinal);
+                }
+                else if (a == 4 && !trimmed.Contains(':', StringComparison.Ordinal))
+                {
+                    hasCreateSession = trimmed.Length > 0 && !string.Equals(trimmed, "null", StringComparison.Ordinal);
+                }
+            }
+            if (!hasCreateSession)
+            {
+                var line = 1;
+                for (var k = 0; k < idx; k++) if (source[k] == '\n') line++;
+                var end = Math.Min(source.Length, (closeParen > openParen ? closeParen + 1 : openParen + 80));
+                hits.Add((line, source[idx..end].Replace('\r', ' ').Replace('\n', ' ').Trim()));
+            }
+            idx = openParen + 1;
+        }
+        return hits;
+    }
+
+    private static List<string> SplitArguments(string text, int openParen, out int closeParen)
+    {
+        var args = new List<string>();
+        var depth = 0;
+        var start = openParen + 1;
+        closeParen = -1;
+        for (var i = openParen + 1; i < text.Length; i++)
+        {
+            var ch = text[i];
+            if (ch is '(' or '[' or '{') depth++;
+            else if (ch is ')' or ']' or '}')
+            {
+                if (depth == 0)
+                {
+                    closeParen = i;
+                    var last = text[start..i];
+                    if (args.Count > 0 || !string.IsNullOrWhiteSpace(last)) args.Add(last);
+                    return args;
+                }
+                depth--;
+            }
+            else if (ch == ',' && depth == 0)
+            {
+                args.Add(text[start..i]);
+                start = i + 1;
+            }
+        }
+        return args;
+    }
+
     private static string FindSourceRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);

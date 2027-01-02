@@ -16,7 +16,7 @@
 
 - **3D 场景里用 `Mesh3DContent` 的节点，`Material3D` 的颜色、贴图和透明度现在有效**，以前只看创建网格时给的值。
 - **3D 场景超过批次上限后，内容减少到上限以内会自动恢复**，不用再调用 `RetryRendering()`。
-- **WinUI 的 GPU 渲染下，用 `UseRender3D()` 注册的 `DrawingViewport3D` 现在能画出来**，不用再自己设 `SessionFactory`。
+- **WinUI 和浏览器的 GPU 渲染下，用 `UseRender3D()` 注册的 `DrawingViewport3D` 现在能画出来**，不用再自己设 `SessionFactory`。
 - **安卓的 Release 构建里，3D 的半透明材质不再画成不透明，自发光也正常**。
 - **浏览器里使用颜色滤镜**（`DrawingColorMatrixEffect`、`DrawingComponentTransferEffect`）不再让这个元素和它后面的内容消失，Canvas2D、CanvasKit 和 DOM 模式都已支持。DOM 模式下使用 `DrawingPixelEffect` 时照常显示原来的内容，没有特效，不再整页空白。
 - **鸿蒙的软件渲染**支持文字描边、边缘模式和文字选项。
@@ -31,4 +31,5 @@
 
 除上面已修复的，与 [1.0.0-rc.5](release-notes-1.0.0-rc.5.md) 相同。蓝牙的包仍然没有与真实的设备连接过。
 
+- **`DrawingViewport3D` 要用 GPU 渲染**（`NativeGpu` 或 `SkiaGpu`）。`Software` 模式下只有 WinUI 能画 3D，其他平台是空白，`RenderError` 也是空的，可以用 `IsGpuPresented` 判断有没有画出来。
 - **.NET 10 的 iOS 模拟器 Release 构建**，在较大的 `async` 方法里直接写 `new Camera3D(...)`，视角和距离可能被传错。这是 .NET 10 的问题，.NET 11 没有。把构造放进一个普通方法再调用就正常。
