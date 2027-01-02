@@ -21,13 +21,13 @@ internal sealed partial class WasmDrawingSession : IDrawingSession, IPathClipDra
     , IBoundedRasterEffectLayerDrawingContext, IExternalImageDrawingContext, ITextMaskDrawingContext, IProjectiveDrawingContext
     , IRoundedRectangleDrawingContext
 #if MXUI_WEBGL2
-    , IColorFilterLayerDrawingContext, IShaderEffectLayerDrawingContext
+    , IShaderEffectLayerDrawingContext
 #endif
 #if MXUI_WEBGL2 || MXUI_WASM_SKIA
     , MicroSugar.Mxui.Rendering.Composition.IAdvancedColorDrawingContext
 #endif
 #if !MXUI_WASM_DOM
-    , IRoundedRectangleClipDrawingContext, IPixelEffectLayerDrawingContext
+    , IRoundedRectangleClipDrawingContext, IColorFilterLayerDrawingContext, IPixelEffectLayerDrawingContext
 #endif
 {
     // Browser system fonts do not expose the resolved face or its glyph indices.
@@ -75,6 +75,9 @@ internal sealed partial class WasmDrawingSession : IDrawingSession, IPathClipDra
     private readonly WasmTextLayoutCache _textLayoutCache;
     private readonly long _generation;
     private readonly int _pixelWidth, _pixelHeight;
+#if MXUI_WASM_DOM
+    private readonly double _logicalWidth, _logicalHeight;
+#endif
     private readonly double _scaleX, _scaleY;
     private readonly int _threadId = Environment.CurrentManagedThreadId;
     private bool _disposed;
@@ -100,6 +103,7 @@ internal sealed partial class WasmDrawingSession : IDrawingSession, IPathClipDra
         _generation = info.Generation;
         _pixelWidth = info.PixelWidth; _pixelHeight = info.PixelHeight;
 #if MXUI_WASM_DOM
+        _logicalWidth = info.LogicalSize.Width; _logicalHeight = info.LogicalSize.Height;
         _scaleX = _scaleY = 1; // CSS pixels; the browser applies device density.
 #else
         _scaleX = info.ScaleX; _scaleY = info.ScaleY;
@@ -265,9 +269,11 @@ internal sealed partial class WasmDrawingSession : IDrawingSession, IPathClipDra
 
     private IDrawingState ColorLayer(float[] values, DrawingColorInterpolation interpolation, Rect? bounds, long budget)
     {
+        CheckAccess();
         if (interpolation is not (DrawingColorInterpolation.Srgb or DrawingColorInterpolation.LinearRgb))
             throw new ArgumentOutOfRangeException(nameof(interpolation));
         if (budget <= 0) throw new ArgumentOutOfRangeException(nameof(budget));
+        if (bounds is Rect supplied) Validate(supplied);
         return _states.Save(() =>
         {
             var rect = bounds.GetValueOrDefault();
@@ -275,6 +281,86 @@ internal sealed partial class WasmDrawingSession : IDrawingSession, IPathClipDra
                 interpolation == DrawingColorInterpolation.LinearRgb, bounds.HasValue, rect.X, rect.Y, rect.Width, rect.Height, budget);
             return () => WasmDrawingInterop.PopRasterEffect(ImmediateSession);
         });
+    }
+#elif !MXUI_WASM_DOM
+    public IDrawingState PushColorMatrix(DrawingColorMatrix matrix, DrawingColorInterpolation interpolation,
+        Rect? sourceBounds, long budgetBytes)
+    {
+        CheckAccess();
+        if (interpolation is not (DrawingColorInterpolation.Srgb or DrawingColorInterpolation.LinearRgb))
+            throw new ArgumentOutOfRangeException(nameof(interpolation));
+        if (budgetBytes <= 0) throw new ArgumentOutOfRangeException(nameof(budgetBytes));
+        if (sourceBounds is Rect supplied) Validate(supplied);
+        if (matrix.IsIdentity) return Save();
+        return PushCpuColorFilter(sourceBounds, budgetBytes,
+            image => DrawingColorFilterKernels.Apply(image, matrix, interpolation));
+    }
+
+    public IDrawingState PushComponentTransfer(DrawingComponentTransfer transfer, DrawingColorInterpolation interpolation,
+        Rect? sourceBounds, long budgetBytes)
+    {
+        CheckAccess();
+        ArgumentNullException.ThrowIfNull(transfer);
+        if (interpolation is not (DrawingColorInterpolation.Srgb or DrawingColorInterpolation.LinearRgb))
+            throw new ArgumentOutOfRangeException(nameof(interpolation));
+        if (budgetBytes <= 0) throw new ArgumentOutOfRangeException(nameof(budgetBytes));
+        if (sourceBounds is Rect supplied) Validate(supplied);
+        if (transfer.IsIdentity) return Save();
+        return PushCpuColorFilter(sourceBounds, budgetBytes,
+            image => DrawingColorFilterKernels.Apply(image, transfer, interpolation));
+    }
+
+    private IDrawingState PushCpuColorFilter(Rect? bounds, long budget, Func<DrawingImage, DrawingImage> apply)
+        => ClippedLayer.Push(this, bounds, () => _states.Save(() =>
+        {
+            var r = bounds.GetValueOrDefault();
+            var info = WasmDrawingInterop.PushPixelLayer(ImmediateSession, bounds.HasValue, r.X, r.Y, r.Width, r.Height, budget);
+            return () =>
+            {
+                byte[] result = Array.Empty<byte>();
+                try
+                {
+                    var width = checked((int)info[0]);
+                    var height = checked((int)info[1]);
+                    var pixels = new byte[checked(width * height * 4)];
+                    WasmDrawingInterop.ReadPixelLayer(ImmediateSession, pixels);
+                    result = ApplyColorFilterPremul(pixels, width, height, apply);
+                }
+                finally { WasmDrawingInterop.PopPixelLayer(_session, result); }
+            };
+        }));
+
+    private static byte[] ApplyColorFilterPremul(byte[] premul, int width, int height, Func<DrawingImage, DrawingImage> apply)
+    {
+        for (int i = 0; i < premul.Length; i += 4)
+        {
+            int a = premul[i + 3];
+            if (a == 0) { premul[i] = premul[i + 1] = premul[i + 2] = 0; continue; }
+            if (a == 255) continue;
+            premul[i] = (byte)Math.Min(255, (premul[i] * 255 + (a >> 1)) / a);
+            premul[i + 1] = (byte)Math.Min(255, (premul[i + 1] * 255 + (a >> 1)) / a);
+            premul[i + 2] = (byte)Math.Min(255, (premul[i + 2] * 255 + (a >> 1)) / a);
+        }
+        var filtered = apply(DrawingImage.FromOwnedRgba32(width, height, premul));
+        var straight = filtered.PixelsForReadOnlyUse;
+        var output = new byte[straight.Length];
+        for (int i = 0; i < straight.Length; i += 4)
+        {
+            int a = straight[i + 3];
+            output[i + 3] = (byte)a;
+            if (a == 0) continue;
+            if (a == 255)
+            {
+                output[i] = straight[i];
+                output[i + 1] = straight[i + 1];
+                output[i + 2] = straight[i + 2];
+                continue;
+            }
+            output[i] = (byte)((straight[i] * a + 127) / 255);
+            output[i + 1] = (byte)((straight[i + 1] * a + 127) / 255);
+            output[i + 2] = (byte)((straight[i + 2] * a + 127) / 255);
+        }
+        return output;
     }
 #endif
 

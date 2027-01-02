@@ -181,6 +181,36 @@ float geomSchlick(float NdotX, float rough) {
     return NdotX / max(NdotX * (1.0 - k) + k, 1e-5);
 }
 
+vec3 evalProceduralStudioEnv(vec3 R, float roughness, vec3 sky, vec3 ground) {
+    float blur = roughness * roughness;
+    float ry = R.y;
+    float domeT = clamp(ry * 0.5 + 0.5, 0.0, 1.0);
+    float wrapSky = mix(smoothstep(0.08, 0.72, domeT), domeT, 0.35 + 0.45 * blur);
+    vec3 floorColor = mix(ground, sky, 0.22);
+    vec3 baseEnv = mix(floorColor, sky, wrapSky);
+
+    float zenithExp = mix(7.0, 1.4, blur);
+    float overhead = pow(clamp(ry, 0.0, 1.0), zenithExp) * mix(0.85, 0.25, blur);
+
+    vec3 keyDir = vec3(0.6797, 0.2199, 0.6997);
+    vec3 fillDir = vec3(-0.7621, -0.1805, 0.6217);
+    float panelExp = mix(6.0, 1.6, blur);
+    float keyPanel = pow(clamp(dot(R, keyDir), 0.0, 1.0), panelExp) * mix(0.85, 0.32, blur);
+    float fillPanel = pow(clamp(dot(R, fillDir), 0.0, 1.0), panelExp) * mix(0.55, 0.24, blur);
+
+    float band = exp(-(ry + 0.12) * (ry + 0.12) * mix(7.0, 1.8, blur)) * mix(0.38, 0.16, blur);
+    return baseEnv * (1.0 + band) + sky * (overhead + keyPanel) + mix(ground, sky, 0.75) * fillPanel;
+}
+
+vec3 envBrdfApprox(vec3 F0, float roughness, float NdotV) {
+    const vec4 c0 = vec4(-1.0, -0.0275, -0.572, 0.022);
+    const vec4 c1 = vec4( 1.0,  0.0425,  1.040, -0.040);
+    vec4 r = roughness * c0 + c1;
+    float a004 = min(r.x * r.x, exp2(-9.28 * NdotV)) * r.x + r.y;
+    vec2 ab = vec2(-1.04, 1.04) * a004 + r.zw;
+    return F0 * ab.x + vec3(ab.y);
+}
+
 vec3 perturbNormal(vec3 N, vec3 pos, vec2 uv, vec3 mapN, float scale) {
     vec3 dp1 = dFdx(pos);
     vec3 dp2 = dFdy(pos);
@@ -246,14 +276,27 @@ void main() {
         N = perturbNormal(N, vWorldPos, vUv, texture(normalMap, vUv).xyz, normalScale);
     }
 
-    float hemi = N.y * 0.5 + 0.5;
-    vec3 ambient = mix(ambientGround.xyz, ambientSky.xyz, hemi) * ambientSky.w;
-    vec3 total = albedo * ambient;
-
     float metallic = clamp(pbrParams.x, 0.0, 1.0);
     float roughness = clamp(pbrParams.y, 0.04, 1.0);
     vec3 F0 = mix(vec3(0.04), albedo, metallic);
     float NdotV = max(dot(N, V), 1e-4);
+
+    float hemi = N.y * 0.5 + 0.5;
+    float ambInt = max(ambientSky.w, 0.0);
+    vec3 diffuseEnv = mix(ambientGround.xyz, ambientSky.xyz, hemi) * ambInt;
+    vec3 total;
+    if (pbrParams.z > 1.5) {
+        vec3 F_env = F0 + (max(vec3(1.0 - roughness), F0) - F0) * pow(clamp(1.0 - NdotV, 0.0, 1.0), 5.0);
+        vec3 kD_env = (1.0 - F_env) * (1.0 - metallic);
+        vec3 R = reflect(-V, N);
+        vec3 studioEnv = evalProceduralStudioEnv(R, roughness, ambientSky.xyz, ambientGround.xyz);
+        vec3 specBrdf = envBrdfApprox(F0, roughness, NdotV);
+        float envScale = (ambInt * 3.40) / (1.0 + ambInt * 0.62);
+        vec3 specEnv = studioEnv * specBrdf * envScale;
+        total = kD_env * albedo * diffuseEnv + specEnv;
+    } else {
+        total = albedo * diffuseEnv;
+    }
 
     for (int i = 0; i < 4; i++) {
         if (i >= lightCount || lightConeFlags[i].z < 0.5) continue;

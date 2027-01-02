@@ -5,6 +5,9 @@
 	</PropertyGroup>
 	<ItemGroup>
 		<InternalsVisibleTo Include="Mxui.Render3D" />
+		<InternalsVisibleTo Include="Mxui.Render3D.Direct3D11" />
+		<InternalsVisibleTo Include="Mxui.WinUI.Render3D" />
+		<InternalsVisibleTo Include="Mxui.Wasm.Render3D" />
 		<ProjectReference Include="..\Core\Core.csproj" />
 		<!-- Render exposes spans and numerics directly; do not rely on a caller's
 		     stale/transitive restore graph to provide the netstandard contracts. -->

@@ -23,7 +23,7 @@ This page takes you from nothing to a running application.
 ## Create an application
 
 ```powershell
-dotnet new install MicroSugar.Mxui.Templates::1.0.0-rc.5
+dotnet new install MicroSugar.Mxui.Templates::1.0.0-rc.6
 dotnet new mxui.single -n MyApp
 cd MyApp
 dotnet run

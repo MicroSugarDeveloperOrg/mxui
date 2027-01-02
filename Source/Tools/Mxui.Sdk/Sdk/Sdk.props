@@ -44,8 +44,8 @@
     <!-- The HAP host loads the application as a shared library. -->
     <OutputType Condition="'$(OutputType)' == '' and '$(MxuiPlatform)' == 'HarmonyOS'">Library</OutputType>
     <OutputType Condition="'$(OutputType)' == ''">Exe</OutputType>
-    <MxuiVersion Condition="'$(MxuiVersion)' == ''">1.0.0-rc.5</MxuiVersion>
-    <MxuiCompilerVersion Condition="'$(MxuiCompilerVersion)' == ''">1.0.0-rc.5</MxuiCompilerVersion>
+    <MxuiVersion Condition="'$(MxuiVersion)' == ''">1.0.0-rc.6</MxuiVersion>
+    <MxuiCompilerVersion Condition="'$(MxuiCompilerVersion)' == ''">1.0.0-rc.6</MxuiCompilerVersion>
   </PropertyGroup>
   <Import Project="Platforms.props" />
   <Import Project="WasmCompilation.props" />

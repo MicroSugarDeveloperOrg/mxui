@@ -89,6 +89,36 @@ float GeomSchlick(float NdotX, float rough) {
     return NdotX / max(NdotX * (1.0f - k) + k, 1e-5f);
 }
 
+float3 EvalProceduralStudioEnv(float3 R, float roughness, float3 sky, float3 ground) {
+    float blur = roughness * roughness;
+    float ry = R.y;
+    float domeT = saturate(ry * 0.5f + 0.5f);
+    float wrapSky = lerp(smoothstep(0.08f, 0.72f, domeT), domeT, 0.35f + 0.45f * blur);
+    float3 floorColor = lerp(ground, sky, 0.22f);
+    float3 baseEnv = lerp(floorColor, sky, wrapSky);
+
+    float zenithExp = lerp(7.0f, 1.4f, blur);
+    float overhead = pow(saturate(ry), zenithExp) * lerp(0.85f, 0.25f, blur);
+
+    float3 keyDir = float3(0.6797f, 0.2199f, 0.6997f);
+    float3 fillDir = float3(-0.7621f, -0.1805f, 0.6217f);
+    float panelExp = lerp(6.0f, 1.6f, blur);
+    float keyPanel = pow(saturate(dot(R, keyDir)), panelExp) * lerp(0.85f, 0.32f, blur);
+    float fillPanel = pow(saturate(dot(R, fillDir)), panelExp) * lerp(0.55f, 0.24f, blur);
+
+    float band = exp(-(ry + 0.12f) * (ry + 0.12f) * lerp(7.0f, 1.8f, blur)) * lerp(0.38f, 0.16f, blur);
+    return baseEnv * (1.0f + band) + sky * (overhead + keyPanel) + lerp(ground, sky, 0.75f) * fillPanel;
+}
+
+float3 EnvBrdfApprox(float3 F0, float roughness, float NdotV) {
+    float4 c0 = float4(-1.0f, -0.0275f, -0.572f, 0.022f);
+    float4 c1 = float4( 1.0f,  0.0425f,  1.040f, -0.040f);
+    float4 r = roughness * c0 + c1;
+    float a004 = min(r.x * r.x, exp2(-9.28f * NdotV)) * r.x + r.y;
+    float2 ab = float2(-1.04f, 1.04f) * a004 + r.zw;
+    return F0 * ab.x + float3(ab.y, ab.y, ab.y);
+}
+
 MeshPSIn MeshVS(MeshVSIn v) {
     MeshPSIn o;
     float4 wp = mul(float4(v.position, 1.0f), world);
@@ -181,14 +211,28 @@ float4 MeshPS(MeshPSIn input) : SV_TARGET {
         N = PerturbNormal(N, input.worldPos, input.uv, normalMap.Sample(linearSampler, input.uv).xyz, normalParams.x);
     }
 
-    float hemi = N.y * 0.5f + 0.5f;
-    float3 ambient = lerp(ambientGround.xyz, ambientSky.xyz, hemi) * ambientSky.w;
-    float3 total = albedo * ambient;
-
     float metallic = saturate(pbrParams.x);
     float roughness = clamp(pbrParams.y, 0.04f, 1.0f);
     float3 F0 = lerp(float3(0.04f, 0.04f, 0.04f), albedo, metallic);
     float NdotV = max(dot(N, V), 1e-4f);
+
+    float hemi = N.y * 0.5f + 0.5f;
+    float ambInt = max(ambientSky.w, 0.0f);
+    float3 diffuseEnv = lerp(ambientGround.xyz, ambientSky.xyz, hemi) * ambInt;
+    float3 total;
+    if (pbrParams.z > 1.5f) {
+        float oneMinusR = 1.0f - roughness;
+        float3 F_env = F0 + (max(float3(oneMinusR, oneMinusR, oneMinusR), F0) - F0) * pow(saturate(1.0f - NdotV), 5.0f);
+        float3 kD_env = (1.0f - F_env) * (1.0f - metallic);
+        float3 R = reflect(-V, N);
+        float3 studioEnv = EvalProceduralStudioEnv(R, roughness, ambientSky.xyz, ambientGround.xyz);
+        float3 specBrdf = EnvBrdfApprox(F0, roughness, NdotV);
+        float envScale = (ambInt * 3.40f) / (1.0f + ambInt * 0.62f);
+        float3 specEnv = studioEnv * specBrdf * envScale;
+        total = kD_env * albedo * diffuseEnv + specEnv;
+    } else {
+        total = albedo * diffuseEnv;
+    }
 
     int lightCount = (int)(counts.y + 0.5f);
     [unroll]

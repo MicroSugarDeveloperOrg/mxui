@@ -462,4 +462,374 @@ public sealed class Scene3DRenderingPipelineTests
             return true;
         }
     }
+
+    [TestMethod]
+    public void Mesh3DContentMergesMaterialColorTextureAndTransparencyAcrossAllThreePaths()
+    {
+        var meshTex = new GpuTextureData(1, 1, new byte[] { 10, 20, 30, 255 });
+        var matTex = new GpuTextureData(1, 1, new byte[] { 200, 210, 220, 255 });
+        var camera = new Camera3D(new Vector3(0, 0, 10), Vector3.Zero, Vector3.UnitY);
+
+        static (GpuScene3DSubmission sub, IReadOnlyList<GpuTriangleBatch> legacy, IReadOnlyList<GpuTriangleBatch> unfiltered, Scene3DCompiledFrame compiled)
+            CompileAllThree(Scene3DGraph graph, Camera3D cam)
+        {
+            var compiled = Scene3DFrameCompiler.Compile(graph, cam, 1.5f);
+            var sub = Scene3DSubmissionBuilder.Build(compiled);
+            var legacy = compiled.ToLegacyTriangleBatches();
+            var unfiltered = Render3DContent.GetBatches(graph);
+            return (sub, legacy, unfiltered, compiled);
+        }
+
+        // 1. Default material or default white BaseColor keeps mesh color, texture, and alphaMode identically.
+        {
+            var meshColor = new Vector4(0.25f, 0.55f, 0.85f, 1f);
+            var cube = Mesh3DContent.CreateCube(color: meshColor, texture: meshTex);
+            var g1 = new Scene3DGraph();
+            var n1 = g1.CreateNode("NoMat");
+            n1.Mesh = cube;
+
+            var g2 = new Scene3DGraph();
+            var n2 = g2.CreateNode("WhiteMat");
+            n2.Mesh = cube;
+            n2.Material = new Material3D(MaterialShadingModel.PbrMetallicRoughness, baseColor: Vector4.One, metallicFactor: 0.4f);
+
+            foreach (var g in new[] { g1, g2 })
+            {
+                var (sub, legacy, unfiltered, _) = CompileAllThree(g, camera);
+                foreach (var b in new[] { sub.Meshes[0].Batch, legacy[0], unfiltered[0] })
+                {
+                    Assert.AreEqual(meshColor, b.Tint);
+                    Assert.AreSame(meshTex, b.Texture);
+                    Assert.AreEqual(GpuMeshAlphaMode.Opaque, b.AlphaMode);
+                    Assert.AreEqual(cube.Batch.GeometryId, b.GeometryId);
+                }
+                Assert.IsTrue(sub.Meshes[0].Material.DepthWrite);
+            }
+        }
+
+        // 2. Non-white Material3D.BaseColor replaces mesh color without multiplying (prevents darkening workaround).
+        {
+            var color = new Vector4(0.5f, 0.6f, 0.7f, 1f);
+            var cube = Mesh3DContent.CreateCube(color: color, texture: meshTex);
+            var g = new Scene3DGraph();
+            var n = g.CreateNode("Colored");
+            n.Mesh = cube;
+            n.Material = new Material3D(MaterialShadingModel.PbrMetallicRoughness, baseColor: color);
+
+            var (sub, legacy, unfiltered, _) = CompileAllThree(g, camera);
+            foreach (var b in new[] { sub.Meshes[0].Batch, legacy[0], unfiltered[0] })
+            {
+                Assert.AreEqual(color, b.Tint);
+                Assert.AreSame(meshTex, b.Texture); // Material has no texture -> keep mesh texture.
+                Assert.AreEqual(GpuMeshAlphaMode.Opaque, b.AlphaMode);
+                Assert.AreEqual(cube.Batch.GeometryId, b.GeometryId);
+            }
+        }
+
+        // 3. Material BaseColorTexture overrides mesh texture (even when BaseColor is default white);
+        //    and material BaseColor + BaseColorTexture + AlphaMode.Blend all take effect (issue #33 repro).
+        {
+            var glassColor = new Vector4(0.92f, 0.97f, 1.0f, 0.42f);
+            var cube = Mesh3DContent.CreateCube(color: Vector4.One, texture: meshTex);
+            var g = new Scene3DGraph();
+            var n = g.CreateNode("ReactorVessel");
+            n.Mesh = cube;
+            n.Material = new Material3D(
+                MaterialShadingModel.PbrMetallicRoughness,
+                baseColor: glassColor,
+                baseColorTexture: matTex,
+                alphaMode: MaterialAlphaMode.Blend);
+
+            var (sub, legacy, unfiltered, compiled) = CompileAllThree(g, camera);
+            Assert.AreEqual(0, compiled.OpaqueMeshes.Count);
+            Assert.AreEqual(1, compiled.TransparentMeshes.Count);
+            Assert.IsFalse(sub.Meshes[0].Material.DepthWrite);
+            foreach (var b in new[] { sub.Meshes[0].Batch, legacy[0], unfiltered[0] })
+            {
+                Assert.AreEqual(glassColor, b.Tint);
+                Assert.AreSame(matTex, b.Texture);
+                Assert.AreEqual(GpuMeshAlphaMode.Blend, b.AlphaMode);
+                Assert.AreEqual(cube.Batch.GeometryId, b.GeometryId);
+            }
+        }
+
+        // 4. Material texture overrides mesh texture while default white BaseColor keeps mesh color.
+        {
+            var meshColor = new Vector4(0.3f, 0.7f, 0.4f, 1f);
+            var cube = Mesh3DContent.CreateCube(color: meshColor, texture: meshTex);
+            var g = new Scene3DGraph();
+            var n = g.CreateNode("TexOverride");
+            n.Mesh = cube;
+            n.Material = new Material3D(baseColorTexture: matTex);
+
+            var (sub, legacy, unfiltered, _) = CompileAllThree(g, camera);
+            foreach (var b in new[] { sub.Meshes[0].Batch, legacy[0], unfiltered[0] })
+            {
+                Assert.AreEqual(meshColor, b.Tint);
+                Assert.AreSame(matTex, b.Texture);
+                Assert.AreEqual(GpuMeshAlphaMode.Opaque, b.AlphaMode);
+            }
+        }
+
+        // 5. Either side requesting transparency blends, disables depth write, and participates in back-to-front sorting.
+        {
+            var g = new Scene3DGraph();
+            var cubeData = Render3DContent.Cube(Matrix4x4.Identity)[0];
+
+            // Near transparent via Material.BaseColor alpha (< 1) even with AlphaMode.Opaque default
+            var near = g.CreateNode("NearByMatAlpha");
+            near.Position = new Vector3d(0, 0, 2);
+            near.Mesh = Mesh3DContent.CreateCube(color: Vector4.One);
+            near.Material = new Material3D(baseColor: new Vector4(0.1f, 0.8f, 0.9f, 0.4f));
+
+            // Far transparent via Mesh AlphaMode.Blend with opaque Material3D
+            var far = g.CreateNode("FarByMeshBlend");
+            far.Position = new Vector3d(0, 0, -4);
+            far.Mesh = new Mesh3DContent(cubeData.Vertices.Span, cubeData.Indices.Span, color: new Vector4(0.9f, 0.2f, 0.1f, 0.5f), alphaMode: GpuMeshAlphaMode.Blend);
+            far.Material = new Material3D(baseColor: new Vector4(0.8f, 0.3f, 0.2f, 1f), alphaMode: MaterialAlphaMode.Opaque);
+
+            var (sub, legacy, unfiltered, compiled) = CompileAllThree(g, camera);
+            Assert.AreEqual(0, compiled.OpaqueMeshes.Count);
+            Assert.AreEqual(2, compiled.TransparentMeshes.Count);
+            // Back-to-front: far (-4) must precede near (+2).
+            Assert.AreEqual(far.Id, compiled.TransparentMeshes[0].NodeId);
+            Assert.AreEqual(near.Id, compiled.TransparentMeshes[1].NodeId);
+
+            Assert.AreEqual(2, sub.Meshes.Count);
+            Assert.IsFalse(sub.Meshes[0].Material.DepthWrite);
+            Assert.IsFalse(sub.Meshes[1].Material.DepthWrite);
+            Assert.AreEqual(GpuMeshAlphaMode.Blend, sub.Meshes[0].Batch.AlphaMode);
+            Assert.AreEqual(GpuMeshAlphaMode.Blend, sub.Meshes[1].Batch.AlphaMode);
+            Assert.AreEqual(new Vector4(0.8f, 0.3f, 0.2f, 1f), sub.Meshes[0].Batch.Tint);
+            Assert.AreEqual(new Vector4(0.1f, 0.8f, 0.9f, 0.4f), sub.Meshes[1].Batch.Tint);
+
+            Assert.AreEqual(2, legacy.Count);
+            Assert.AreEqual(sub.Meshes[0].Batch.Tint, legacy[0].Tint);
+            Assert.AreEqual(GpuMeshAlphaMode.Blend, legacy[0].AlphaMode);
+            Assert.AreEqual(sub.Meshes[1].Batch.Tint, legacy[1].Tint);
+            Assert.AreEqual(GpuMeshAlphaMode.Blend, legacy[1].AlphaMode);
+
+            Assert.AreEqual(2, unfiltered.Count);
+            Assert.IsTrue(unfiltered.All(b => b.AlphaMode == GpuMeshAlphaMode.Blend));
+        }
+
+        // 6. XRayOpacity scales effective alpha on default white material (preserving mesh color) and colored material.
+        {
+            var meshColor = new Vector4(0.4f, 0.5f, 0.6f, 1f);
+            var g = new Scene3DGraph();
+            var n = g.CreateNode("XRay");
+            n.Mesh = Mesh3DContent.CreateCube(color: meshColor);
+            n.Material = new Material3D(xRayOpacity: 0.35f);
+
+            var (sub, legacy, unfiltered, compiled) = CompileAllThree(g, camera);
+            Assert.AreEqual(1, compiled.TransparentMeshes.Count);
+            var expected = new Vector4(0.4f, 0.5f, 0.6f, 0.35f);
+            foreach (var b in new[] { sub.Meshes[0].Batch, legacy[0], unfiltered[0] })
+            {
+                Assert.AreEqual(expected, b.Tint);
+                Assert.AreEqual(GpuMeshAlphaMode.Blend, b.AlphaMode);
+            }
+        }
+
+        // 7. MaterialAlphaMode.Mask merges Material3D.AlphaCutoff across all three paths;
+        //    non-Mask materials preserve Mesh3DContent's own AlphaCutoff.
+        {
+            var cubeData = Render3DContent.Cube(Matrix4x4.Identity)[0];
+            var cutoutMesh = new Mesh3DContent(cubeData.Vertices.Span, cubeData.Indices.Span, color: Vector4.One, alphaCutoff: 0.35f);
+
+            var gMask = new Scene3DGraph();
+            var nMask = gMask.CreateNode("MaskFromMat");
+            nMask.Mesh = cutoutMesh;
+            nMask.Material = new Material3D(alphaMode: MaterialAlphaMode.Mask, alphaCutoff: 0.62f);
+
+            var (subM, legacyM, unfilteredM, compiledM) = CompileAllThree(gMask, camera);
+            Assert.AreEqual(1, compiledM.OpaqueMeshes.Count);
+            Assert.AreEqual(0, compiledM.TransparentMeshes.Count);
+            foreach (var b in new[] { subM.Meshes[0].Batch, legacyM[0], unfilteredM[0] })
+            {
+                Assert.AreEqual(GpuMeshAlphaMode.Opaque, b.AlphaMode);
+                Assert.AreEqual(0.62f, b.AlphaCutoff, 1e-6f);
+                Assert.AreEqual(cutoutMesh.Batch.GeometryId, b.GeometryId);
+            }
+
+            var gKeep = new Scene3DGraph();
+            var nKeep = gKeep.CreateNode("KeepMeshCutoff");
+            nKeep.Mesh = cutoutMesh;
+            nKeep.Material = new Material3D(baseColor: new Vector4(0.3f, 0.6f, 0.9f, 1f), alphaMode: MaterialAlphaMode.Opaque);
+
+            var (subK, legacyK, unfilteredK, _) = CompileAllThree(gKeep, camera);
+            foreach (var b in new[] { subK.Meshes[0].Batch, legacyK[0], unfilteredK[0] })
+            {
+                Assert.AreEqual(GpuMeshAlphaMode.Opaque, b.AlphaMode);
+                Assert.AreEqual(0.35f, b.AlphaCutoff, 1e-6f);
+                Assert.AreEqual(new Vector4(0.3f, 0.6f, 0.9f, 1f), b.Tint);
+                Assert.AreEqual(cutoutMesh.Batch.GeometryId, b.GeometryId);
+            }
+        }
+    }
+
+    [TestMethod]
+    public void IncludeInSceneBoundsAndTryGetFitBoundsExcludeGroundSubtreeAndKeepWorldBounds()
+    {
+        // #34 example: 4m x 4m ground + child markers excluded from fit bounds, 1.44m instrument included.
+        var graph = new Scene3DGraph();
+        var ground = graph.CreateNode("Ground4m");
+        ground.Scale = new Vector3d(4.0, 0.04, 4.0);
+        ground.Position = new Vector3d(0.0, -0.02, 0.0);
+        ground.Mesh = Mesh3DContent.CreateCube();
+        ground.IncludeInSceneBounds = false;
+
+        // Child of excluded parent inherits exclusion from TryGetFitBounds (even when sticking outside the 4m ground).
+        var groundGridMarker = graph.CreateNode("GroundCornerPost", ground);
+        groundGridMarker.Position = new Vector3d(0.75, 0.5, 0.75);
+        groundGridMarker.Scale = new Vector3d(0.05, 0.5, 0.05);
+        groundGridMarker.Mesh = Mesh3DContent.CreateCube();
+        Assert.IsTrue(groundGridMarker.IncludeInSceneBounds);
+
+        var instrument = graph.CreateNode("Instrument144");
+        instrument.Scale = new Vector3d(0.8, 1.44, 0.8);
+        instrument.Position = new Vector3d(0.0, 0.72, 0.0);
+        instrument.Mesh = Mesh3DContent.CreateCube();
+
+        Assert.IsTrue(graph.TryGetWorldBounds(out var worldBounds));
+        Assert.IsTrue(worldBounds.Size.X > 4.0, "World bounds must still include the 4m ground and its child marker.");
+        Assert.IsTrue(worldBounds.Size.Z > 4.0);
+
+        Assert.IsTrue(graph.TryGetFitBounds(out var fitBounds));
+        Assert.AreEqual(0.8, fitBounds.Size.X, 1e-4);
+        Assert.AreEqual(1.44, fitBounds.Size.Y, 1e-4);
+        Assert.AreEqual(0.8, fitBounds.Size.Z, 1e-4);
+        Assert.AreEqual(0.72, fitBounds.Center.Y, 1e-4);
+
+        // When every renderable node is excluded, TryGetFitBounds returns false while TryGetWorldBounds still succeeds.
+        instrument.IncludeInSceneBounds = false;
+        Assert.IsFalse(graph.TryGetFitBounds(out _));
+        Assert.IsTrue(graph.TryGetWorldBounds(out var stillWorldBounds));
+        Assert.IsTrue(stillWorldBounds.Size.X > 4.0);
+    }
+
+    [TestMethod]
+    public void RenderOrderKeepsConcentricReactorGlassAndLiquidStableAcross360OrbitAndInstancedBatches()
+    {
+        // #34 example: concentric reactor vessel (outer glass + inner liquid with tiny 0.02m center offset).
+        var graph = new Scene3DGraph();
+        var glassColor = new Vector4(0.20f, 0.85f, 0.95f, 0.40f);
+        var liquidColor = new Vector4(0.95f, 0.25f, 0.15f, 0.65f);
+
+        // Deliberately create outer glass BEFORE inner liquid so traversal order opposes desired draw order.
+        var glass = graph.CreateNode("ReactorGlass");
+        glass.Position = new Vector3d(0, 0.02, 0);
+        glass.Scale = new Vector3d(1.2, 1.4, 1.2);
+        glass.Mesh = Mesh3DContent.CreateCube(color: Vector4.One);
+        glass.Material = new Material3D(MaterialShadingModel.Unlit, baseColor: glassColor, alphaMode: MaterialAlphaMode.Blend);
+
+        var liquid = graph.CreateNode("ReactorLiquid");
+        liquid.Position = new Vector3d(0, -0.02, 0);
+        liquid.Scale = new Vector3d(1.0, 1.0, 1.0);
+        liquid.Mesh = Mesh3DContent.CreateCube(color: Vector4.One);
+        liquid.Material = new Material3D(MaterialShadingModel.Unlit, baseColor: liquidColor, alphaMode: MaterialAlphaMode.Blend);
+
+        // Verify RenderOrder does NOT inherit to child nodes.
+        glass.RenderOrder = 10;
+        var childOfGlass = graph.CreateNode("GlassCap", glass);
+        Assert.AreEqual(0, childOfGlass.RenderOrder);
+
+        static Vector3 CompositeSourceOver(IReadOnlyList<GpuSceneMeshDraw> draws)
+        {
+            var dst = Vector3.Zero;
+            for (var i = 0; i < draws.Count; i++)
+            {
+                var c = draws[i].Batch.Tint;
+                var a = c.W;
+                dst = new Vector3(c.X, c.Y, c.Z) * a + dst * (1f - a);
+            }
+            return dst;
+        }
+
+        // Without RenderOrder (both 0), top vs bottom camera flips draw order and causes a large color jump.
+        glass.RenderOrder = 0;
+        liquid.RenderOrder = 0;
+        var camAbove = new Camera3D(new Vector3(0, 4, 0.5f), Vector3.Zero, Vector3.UnitY);
+        var camBelow = new Camera3D(new Vector3(0, -4, 0.5f), Vector3.Zero, Vector3.UnitY);
+        var aboveDefault = Scene3DFrameCompiler.Compile(graph, camAbove, 1f);
+        var belowDefault = Scene3DFrameCompiler.Compile(graph, camBelow, 1f);
+        Assert.AreNotEqual(aboveDefault.TransparentMeshes[0].NodeId, belowDefault.TransparentMeshes[0].NodeId,
+            "Without explicit RenderOrder, concentric offset transparent meshes flip order across elevation.");
+        var colorAboveDefault = CompositeSourceOver(Scene3DSubmissionBuilder.Build(aboveDefault).Meshes);
+        var colorBelowDefault = CompositeSourceOver(Scene3DSubmissionBuilder.Build(belowDefault).Meshes);
+        Assert.IsTrue(Vector3.Distance(colorAboveDefault, colorBelowDefault) > 0.25f,
+            "Without RenderOrder, flipping glass/liquid order visibly jumps the blended color.");
+
+        // With explicit RenderOrder (liquid=0, glass=10), draw order and blended color NEVER jump across full 360° x 3 elevations.
+        liquid.RenderOrder = 0;
+        glass.RenderOrder = 10;
+        Assert.AreEqual(liquidColor, Render3DContent.GetBatches(graph)[0].Tint);
+        Assert.AreEqual(glassColor, Render3DContent.GetBatches(graph)[1].Tint);
+
+        Vector3? expectedColor = null;
+        foreach (var elevDeg in new[] { -35.0, 0.0, 35.0 })
+        {
+            var elev = elevDeg * Math.PI / 180.0;
+            for (var azDeg = 0; azDeg < 360; azDeg += 15)
+            {
+                var az = azDeg * Math.PI / 180.0;
+                var radius = 4.0;
+                var pos = new Vector3(
+                    (float)(radius * Math.Cos(elev) * Math.Sin(az)),
+                    (float)(radius * Math.Sin(elev)),
+                    (float)(radius * Math.Cos(elev) * Math.Cos(az)));
+                var cam = new Camera3D(pos, Vector3.Zero, Vector3.UnitY);
+
+                var compiled = Scene3DFrameCompiler.Compile(graph, cam, 1f);
+                Assert.AreEqual(2, compiled.TransparentMeshes.Count);
+                Assert.AreEqual(liquid.Id, compiled.TransparentMeshes[0].NodeId, $"Order flipped at elev={elevDeg}, az={azDeg}");
+                Assert.AreEqual(glass.Id, compiled.TransparentMeshes[1].NodeId, $"Order flipped at elev={elevDeg}, az={azDeg}");
+
+                var sub = Scene3DSubmissionBuilder.Build(compiled);
+                Assert.AreEqual(liquidColor, sub.Meshes[0].Batch.Tint);
+                Assert.AreEqual(glassColor, sub.Meshes[1].Batch.Tint);
+                Assert.IsFalse(sub.Meshes[0].Material.DepthWrite);
+                Assert.IsFalse(sub.Meshes[1].Material.DepthWrite);
+
+                var blended = CompositeSourceOver(sub.Meshes);
+                expectedColor ??= blended;
+                Assert.AreEqual(0f, Vector3.Distance(expectedColor.Value, blended), 1e-6f,
+                    $"Color jumped at elev={elevDeg}, az={azDeg}");
+
+                var legacy = compiled.ToLegacyTriangleBatches();
+                Assert.AreEqual(liquidColor, legacy[0].Tint);
+                Assert.AreEqual(glassColor, legacy[1].Tint);
+            }
+        }
+
+        // Instanced meshes: stable-sorted by RenderOrder between batches, NEVER sorted per-instance inside a batch.
+        var instGraph = new Scene3DGraph();
+        var proto = Mesh3DContent.CreateCube(color: Vector4.One);
+        var instData = new[]
+        {
+            new MeshInstance3D(Matrix4x4d.CreateTranslation(new Vector3d(0, 0, 2)), Vector4.One, userId: 1),
+            new MeshInstance3D(Matrix4x4d.CreateTranslation(new Vector3d(0, 0, -4)), Vector4.One, userId: 2),
+            new MeshInstance3D(Matrix4x4d.CreateTranslation(new Vector3d(0, 0, 0)), Vector4.One, userId: 3)
+        };
+        var glassArray = instGraph.CreateNode("GlassArray");
+        glassArray.RenderOrder = 10;
+        glassArray.InstancedMesh = new InstancedMesh3D(proto, instData, new Material3D(baseColor: glassColor, alphaMode: MaterialAlphaMode.Blend));
+
+        var liquidArrayA = instGraph.CreateNode("LiquidArrayA");
+        liquidArrayA.RenderOrder = 0;
+        liquidArrayA.InstancedMesh = new InstancedMesh3D(proto, instData, new Material3D(baseColor: liquidColor, alphaMode: MaterialAlphaMode.Blend));
+
+        var liquidArrayB = instGraph.CreateNode("LiquidArrayB");
+        liquidArrayB.RenderOrder = 0;
+        liquidArrayB.InstancedMesh = new InstancedMesh3D(proto, instData, new Material3D(baseColor: liquidColor, alphaMode: MaterialAlphaMode.Blend));
+
+        var instCompiled = Scene3DFrameCompiler.Compile(instGraph, new Camera3D(new Vector3(0, 0, 10), Vector3.Zero, Vector3.UnitY), 1f);
+        Assert.AreEqual(3, instCompiled.InstancedMeshes.Count);
+        Assert.AreEqual(liquidArrayA.Id, instCompiled.InstancedMeshes[0].NodeId);
+        Assert.AreEqual(liquidArrayB.Id, instCompiled.InstancedMeshes[1].NodeId);
+        Assert.AreEqual(glassArray.Id, instCompiled.InstancedMeshes[2].NodeId);
+        // Instance indices inside each batch remain in exact original order [0, 1, 2] (no per-instance depth sort).
+        CollectionAssert.AreEqual(new[] { 0, 1, 2 }, instCompiled.InstancedMeshes[0].VisibleInstanceIndices.ToArray());
+        CollectionAssert.AreEqual(new[] { 0, 1, 2 }, instCompiled.InstancedMeshes[2].VisibleInstanceIndices.ToArray());
+    }
 }

@@ -19,6 +19,9 @@ if (new URLSearchParams(location.search).has("theme")) {
 globalThis.focusEditor = el => el.focus();
 if (new URLSearchParams(location.search).has("firstMeasure")) dotnet.withEnvironmentVariable("MXUI_FIRST_MEASURE", "1");
 if (new URLSearchParams(location.search).has("pixels")) dotnet.withEnvironmentVariable("MXUI_PIXELS", "1");
+if (new URLSearchParams(location.search).has("colorFilters")) dotnet.withEnvironmentVariable("MXUI_COLOR_FILTERS", "1");
+const domEffects = new URLSearchParams(location.search).get("domEffects");
+if (domEffects) dotnet.withEnvironmentVariable("MXUI_DOM_EFFECTS", domEffects);
 if (new URLSearchParams(location.search).has("lineEnd")) dotnet.withEnvironmentVariable("MXUI_LINE_END", "1");
 const backend = new URLSearchParams(location.search).get("text");
 if (backend) dotnet.withEnvironmentVariable("MXUI_TEXT_CONTRACT", backend);

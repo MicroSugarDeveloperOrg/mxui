@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Runtime.InteropServices;
 using MicroSugar.Mxui.HarmonyOS.Native;
+using MicroSugar.Mxui.Media;
 using MicroSugar.Mxui.Rendering;
 using MicroSugar.Mxui.Typography;
 
@@ -33,14 +34,14 @@ internal sealed class OhosTextCache(bool detached = false)
         return AdvancedTextLayout.CreateFromShaper(run => OhosSoftwareTextLayout.Create(this, run), request);
     }
 
-    internal void Paint(nint canvas, string value, FontDescriptor style, Point origin, uint ink)
+    internal void Paint(nint canvas, string value, FontDescriptor style, Point origin, uint ink, DrawingTextOptions options = default)
     {
         if (!_lines.TryGetValue((value, style), out var node))
         {
             var layout = OhosSoftwareTextLayout.Create(this, new TextLayoutRequest(value, style, maxLines: 1), ink);
             if (value.Length > 4096)
             {
-                using (layout) layout.Paint(canvas, origin, ink);
+                using (layout) layout.Paint(canvas, origin, ink, options);
                 return;
             }
             while (_lines.Count >= 128 || _characters + value.Length > 32768)
@@ -60,7 +61,7 @@ internal sealed class OhosTextCache(bool detached = false)
             _recent.Remove(node);
             _recent.AddFirst(node);
         }
-        node.Value.Paint(canvas, origin, ink);
+        node.Value.Paint(canvas, origin, ink, options);
     }
 
     internal OhosSoftwareTextLayout Validate(TextLayout layout)
@@ -108,6 +109,12 @@ internal sealed unsafe class OhosSoftwareTextLayout : SurfaceTextLayout
     // Such runs have no advance, but can still have a valid caret height.
     internal static double Advance(double value) => double.IsFinite(value) && value > 0 ? value : 0;
 
+    // OH_Drawing rounds LineMetrics.height to the nearest integer (e.g. 12.992 + 3.416 = 16.408 -> 16.0),
+    // while TypographyPaint still draws descenders down to ascent + descent. Preserve the unrounded ink
+    // bottom in Metrics.Size.Height without altering OH_Drawing's inter-line spacing (top += line.Height).
+    internal static double LineInkBottom(double top, double lineHeight, double ascent, double descent)
+        => top + Math.Max(Advance(lineHeight), Advance(ascent) + Advance(descent));
+
     internal static OhosSoftwareTextLayout Create(OhosTextCache owner, TextLayoutRequest request, uint ink = 0xff000000)
     {
         nint paragraph = Shape(owner, request, ink);
@@ -116,7 +123,7 @@ internal sealed unsafe class OhosSoftwareTextLayout : SurfaceTextLayout
             var lines = new TextLineMetrics[checked((int)Abi.OH_Drawing_TypographyGetLineCount(paragraph))];
             bool exceeded = Abi.OH_Drawing_TypographyDidExceedMaxLines(paragraph) != 0;
             bool overflow = exceeded;
-            double top = 0, width = 0;
+            double top = 0, width = 0, inkHeight = 0;
             for (int i = 0; i < lines.Length; i++)
             {
                 Line line = default;
@@ -139,6 +146,7 @@ internal sealed unsafe class OhosSoftwareTextLayout : SurfaceTextLayout
                 line.Width = Advance(line.Width);
                 line.Height = Advance(line.Height);
                 line.Ascent = Advance(line.Ascent);
+                line.Descent = Advance(line.Descent);
                 if (!double.IsFinite(line.X)) line.X = 0;
                 int start = Math.Clamp((int)line.Start, 0, request.Text.Length);
                 int end = Math.Clamp((int)line.End, start, request.Text.Length);
@@ -149,11 +157,13 @@ internal sealed unsafe class OhosSoftwareTextLayout : SurfaceTextLayout
                 lines[i] = MeasureLine(request.Text, start, end, line.X, top, line.Width, line.Height,
                     line.Ascent, trimmed, request.Direction == TextLayoutDirection.RightToLeft, trailing);
                 width = Math.Max(width, lines[i].OuterLeft + lines[i].WidthIncludingTrailingWhitespace);
+                inkHeight = Math.Max(inkHeight, LineInkBottom(top, line.Height, line.Ascent, line.Descent));
                 top += line.Height;
                 overflow |= lines[i].OuterLeft < 0;
             }
-            var metrics = new TextLayoutMetrics(new Size(width, top), lines, overflow ||
-                width > request.Constraint.Width || top > request.Constraint.Height);
+            double totalHeight = Math.Max(top, inkHeight);
+            var metrics = new TextLayoutMetrics(new Size(width, totalHeight), lines, overflow ||
+                width > request.Constraint.Width || totalHeight > request.Constraint.Height);
             return new OhosSoftwareTextLayout(owner, request, metrics, paragraph) { _color = ink };
         }
         catch { Abi.OH_Drawing_DestroyTypography(paragraph); throw; }
@@ -180,7 +190,7 @@ internal sealed unsafe class OhosSoftwareTextLayout : SurfaceTextLayout
         finally { Abi.OH_Drawing_TypographyDestroyTextBox(boxes); }
     }
 
-    private static nint Shape(OhosTextCache owner, TextLayoutRequest request, uint color)
+    private static nint Shape(OhosTextCache owner, TextLayoutRequest request, uint color, nint foregroundBrush = 0, nint foregroundPen = 0)
     {
         nint paragraphStyle = 0, style = 0, handler = 0, value = 0, paragraph = 0;
         var families = OhosTextStyle.Families(request.Style, OhosTextStyle.Register, out bool usesAssets);
@@ -188,7 +198,12 @@ internal sealed unsafe class OhosSoftwareTextLayout : SurfaceTextLayout
         {
             paragraphStyle = Required(Abi.OH_Drawing_CreateTypographyStyle());
             style = Required(Abi.OH_Drawing_CreateTextStyle());
-            Abi.OH_Drawing_SetTextStyleColor(style, color);
+            if (foregroundPen != 0)
+                Abi.OH_Drawing_SetTextStyleForegroundPen(style, foregroundPen);
+            else if (foregroundBrush != 0)
+                Abi.OH_Drawing_SetTextStyleForegroundBrush(style, foregroundBrush);
+            else
+                Abi.OH_Drawing_SetTextStyleColor(style, color);
             OhosTextStyle.Apply(style, request.Style, families);
             bool bounded = double.IsFinite(request.Constraint.Width) && request.Constraint.Width < 1000000;
             bool wrap = request.Wrapping == TextLayoutWrapping.Wrap;
@@ -242,8 +257,26 @@ internal sealed unsafe class OhosSoftwareTextLayout : SurfaceTextLayout
 
     protected override void ValidateGeometryGeneration() => Validate(_owner, _generation);
 
-    internal void Paint(nint canvas, Point origin, uint color)
+    internal void Paint(nint canvas, Point origin, uint color, DrawingTextOptions options = default)
     {
+        if (options.Rendering == TextRenderingMode.Alias)
+        {
+            nint brush = Abi.OH_Drawing_BrushCreate(), aliased = 0;
+            if (brush == 0) throw new InvalidOperationException("Cannot create text brush.");
+            try
+            {
+                Abi.OH_Drawing_BrushSetAntiAlias(brush, 0);
+                Abi.OH_Drawing_BrushSetColor(brush, color);
+                aliased = Shape((OhosTextCache)_owner, Request, color, foregroundBrush: brush);
+                Abi.OH_Drawing_TypographyPaint(aliased, canvas, origin.X, origin.Y);
+            }
+            finally
+            {
+                if (aliased != 0) Abi.OH_Drawing_DestroyTypography(aliased);
+                Abi.OH_Drawing_BrushDestroy(brush);
+            }
+            return;
+        }
         if (_color != color)
         {
             if (OhosTextCache.SupportsRecolor)
@@ -257,6 +290,41 @@ internal sealed unsafe class OhosSoftwareTextLayout : SurfaceTextLayout
             _color = color;
         }
         Abi.OH_Drawing_TypographyPaint(_paragraph, canvas, origin.X, origin.Y);
+    }
+
+    internal void PaintStroke(nint canvas, Point origin, uint color, DrawingStrokeStyle style, DrawingTextOptions options)
+    {
+        nint pen = Abi.OH_Drawing_PenCreate(), effect = 0, stroked = 0;
+        if (pen == 0) throw new InvalidOperationException("Cannot create text stroke pen.");
+        try
+        {
+            Abi.OH_Drawing_PenSetAntiAlias(pen, options.Rendering == TextRenderingMode.Alias ? (byte)0 : (byte)1);
+            Abi.OH_Drawing_PenSetWidth(pen, (float)style.Width);
+            Abi.OH_Drawing_PenSetColor(pen, color);
+            Abi.OH_Drawing_PenSetCap(pen, style.Cap switch { DrawingLineCap.Square => 1, DrawingLineCap.Round => 2, _ => 0 });
+            Abi.OH_Drawing_PenSetJoin(pen, style.Join switch { DrawingLineJoin.Round => 1, DrawingLineJoin.Bevel => 2, _ => 0 });
+            Abi.OH_Drawing_PenSetMiterLimit(pen, (float)style.MiterLimit);
+            int count = style.DashPattern.Count;
+            if (count > 0)
+            {
+                Span<float> pattern = count <= 64 ? stackalloc float[count] : new float[count];
+                for (int i = 0; i < count; i++) pattern[i] = (float)style.DashPattern[i];
+                fixed (float* values = pattern)
+                {
+                    effect = Abi.OH_Drawing_CreateDashPathEffect((nint)values, count, (float)style.DashOffset);
+                    if (effect == 0) throw new InvalidOperationException("Cannot create text stroke dash effect.");
+                }
+                Abi.OH_Drawing_PenSetPathEffect(pen, effect);
+            }
+            stroked = Shape((OhosTextCache)_owner, Request, color, foregroundPen: pen);
+            Abi.OH_Drawing_TypographyPaint(stroked, canvas, origin.X, origin.Y);
+        }
+        finally
+        {
+            if (stroked != 0) Abi.OH_Drawing_DestroyTypography(stroked);
+            if (effect != 0) Abi.OH_Drawing_PathEffectDestroy(effect);
+            Abi.OH_Drawing_PenDestroy(pen);
+        }
     }
 
     private int Boundary(int index)

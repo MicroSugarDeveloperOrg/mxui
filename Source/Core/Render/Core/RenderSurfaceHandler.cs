@@ -34,6 +34,7 @@ public sealed class RenderSurfaceHandler : IViewHandler
         _host = host ?? throw new ArgumentNullException(nameof(host));
         _controller = new RenderSurfaceController(host);
         _controller.Failed += OnFailed;
+        _controller.RecoveryChanged += OnRecoveryChanged;
     }
     public IVirtualView? VirtualView => _view;
     public IPlatformView? PlatformView => _disconnected ? null : _host.PlatformView;
@@ -97,6 +98,11 @@ public sealed class RenderSurfaceHandler : IViewHandler
     }
     private void OnFailed(object? sender, EventArgs args)
         => _view?.OnRenderFailed(_controller.LastError!);
+    private void OnRecoveryChanged(object? sender, EventArgs args)
+    {
+        if (_controller.LastError is null && _view is RenderSurfaceView surfaceView)
+            surfaceView.ClearRenderError();
+    }
     public void DisconnectHandler()
     {
         if (_disconnected) return;
@@ -106,6 +112,7 @@ public sealed class RenderSurfaceHandler : IViewHandler
         finally
         {
             _controller.Failed -= OnFailed;
+            _controller.RecoveryChanged -= OnRecoveryChanged;
             if (_view?.Handler == this) _view.Handler = null;
             _view = null; _sourceRenderer = null; _adaptedRenderer = null;
             _host.Dispose();

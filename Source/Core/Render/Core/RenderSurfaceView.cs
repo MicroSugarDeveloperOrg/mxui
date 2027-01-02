@@ -29,6 +29,7 @@ public abstract class RenderSurfaceView : View, IRenderSurfaceView
     public Exception? LastRenderError { get; private set; }
     public event EventHandler? RenderFailed;
     public void OnRenderFailed(Exception error) { LastRenderError = error; RenderFailed?.Invoke(this, EventArgs.Empty); }
+    internal void ClearRenderError() => LastRenderError = null;
     public void InvalidateVisual() => Handler?.Invoke(RenderSurfaceCommands.InvalidateVisual);
     public void RetryRendering()
     {

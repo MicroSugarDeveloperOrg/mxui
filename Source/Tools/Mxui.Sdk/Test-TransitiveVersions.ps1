@@ -1,5 +1,5 @@
 # Restore against the actual GTK release packages. The supplied source may be an offline mirror.
-param([Parameter(Mandatory)][string]$Source, [string]$Version='1.0.0-rc.5')
+param([Parameter(Mandatory)][string]$Source, [string]$Version='1.0.0-rc.6')
 $ErrorActionPreference = 'Stop'
 $root = Join-Path ([IO.Path]::GetTempPath()) "mxui-transitive-$([guid]::NewGuid())"
 $release = Join-Path $PSScriptRoot '../../../Build/Release'

@@ -141,6 +141,24 @@ float evalShadow(vec3 worldPos,float NdotL){
  }
  return mix(1.0,1.0-shadowParams.z,occ/9.0);
 }
+vec3 evalProceduralStudioEnv(vec3 R,float roughness,vec3 sky,vec3 ground){
+ float blur=roughness*roughness;float ry=R.y;
+ float domeT=clamp(ry*0.5+0.5,0.0,1.0);
+ float wrapSky=mix(smoothstep(0.08,0.72,domeT),domeT,0.35+0.45*blur);
+ vec3 floorColor=mix(ground,sky,0.22);vec3 baseEnv=mix(floorColor,sky,wrapSky);
+ float zenithExp=mix(7.0,1.4,blur);float overhead=pow(clamp(ry,0.0,1.0),zenithExp)*mix(0.85,0.25,blur);
+ vec3 keyDir=vec3(0.6797,0.2199,0.6997),fillDir=vec3(-0.7621,-0.1805,0.6217);
+ float panelExp=mix(6.0,1.6,blur);
+ float keyPanel=pow(clamp(dot(R,keyDir),0.0,1.0),panelExp)*mix(0.85,0.32,blur);
+ float fillPanel=pow(clamp(dot(R,fillDir),0.0,1.0),panelExp)*mix(0.55,0.24,blur);
+ float band=exp(-(ry+0.12)*(ry+0.12)*mix(7.0,1.8,blur))*mix(0.38,0.16,blur);
+ return baseEnv*(1.0+band)+sky*(overhead+keyPanel)+mix(ground,sky,0.75)*fillPanel;
+}
+vec3 envBrdfApprox(vec3 F0,float roughness,float NdotV){
+ const vec4 c0=vec4(-1.0,-0.0275,-0.572,0.022),c1=vec4(1.0,0.0425,1.040,-0.040);
+ vec4 r=roughness*c0+c1;float a004=min(r.x*r.x,exp2(-9.28*NdotV))*r.x+r.y;
+ vec2 ab=vec2(-1.04,1.04)*a004+r.zw;return F0*ab.x+vec3(ab.y);
+}
 void main(){
  for(int i=0;i<6;i++){if(i<clipCount&&dot(clipPlanes[i].xyz,vWorldPos)+clipPlanes[i].w<0.0)discard;}
  vec4 bs=texture(image,vUv)*vColor;if(bs.a<pbrParams.w)discard;
@@ -149,8 +167,15 @@ void main(){
  vec3 N=length(vNormal)>1e-6?normalize(vNormal):vec3(0.0,1.0,0.0);
  vec3 V=normalize(cameraPos.xyz-vWorldPos+vec3(0.0,0.0,1e-6));if(dot(N,V)<0.0)N=-N;
  if(normalScale>0.001){N=perturbNormal(N,vWorldPos,vUv,texture(normalMap,vUv).xyz,normalScale);}
- vec3 total=albedo*mix(ambientGround.xyz,ambientSky.xyz,N.y*0.5+0.5)*ambientSky.w;
  float met=clamp(pbrParams.x,0.0,1.0),rough=clamp(pbrParams.y,0.04,1.0);vec3 F0=mix(vec3(0.04),albedo,met);float nv=max(dot(N,V),1e-4);
+ float ambInt=max(ambientSky.w,0.0);vec3 diffEnv=mix(ambientGround.xyz,ambientSky.xyz,N.y*0.5+0.5)*ambInt;vec3 total;
+ if(pbrParams.z>1.5){
+  vec3 F_env=F0+(max(vec3(1.0-rough),F0)-F0)*pow(clamp(1.0-nv,0.0,1.0),5.0);
+  vec3 kD_env=(1.0-F_env)*(1.0-met);vec3 R=reflect(-V,N);
+  vec3 studioEnv=evalProceduralStudioEnv(R,rough,ambientSky.xyz,ambientGround.xyz);
+  vec3 specBrdf=envBrdfApprox(F0,rough,nv);float envScale=(ambInt*3.40)/(1.0+ambInt*0.62);
+  total=kD_env*albedo*diffEnv+studioEnv*specBrdf*envScale;
+ }else{total=albedo*diffEnv;}
  for(int i=0;i<4;i++){if(i>=lightCount||lightConeFlags[i].z<0.5)continue;vec3 L;float att=1.0;
   if(lightPosDir[i].w<0.5){L=normalize(lightPosDir[i].xyz);}else{vec3 tl=lightPosDir[i].xyz-vWorldPos;float d=length(tl);L=tl/max(d,1e-5);float rg=lightSpotRange[i].w;if(rg>0.0){float rt=clamp(1.0-d/rg,0.0,1.0);att=rt*rt;}if(lightPosDir[i].w>1.5){float th=dot(-L,normalize(lightSpotRange[i].xyz));att*=clamp((th-lightConeFlags[i].y)/max(lightConeFlags[i].x-lightConeFlags[i].y,1e-4),0.0,1.0);}}
   float nl=max(dot(N,L),0.0);if(nl<=0.0)continue;

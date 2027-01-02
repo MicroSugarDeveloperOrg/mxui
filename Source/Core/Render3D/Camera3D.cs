@@ -129,7 +129,7 @@ public sealed class Camera3D
             return false;
         var rel = (worldPoint - WorldPosition).ToVector3();
         var vp = CameraRelativeViewProjection((float)(viewport.Width / viewport.Height));
-        var clip = Vector4.Transform(new Vector4(rel, 1f), vp);
+        var clip = Vector4.Transform(Vector4Factory.Create(rel, 1f), vp);
         if (clip.W <= 1e-6f || float.IsNaN(clip.W) || float.IsInfinity(clip.W))
             return false;
         var ndcX = (double)clip.X / clip.W;

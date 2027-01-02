@@ -43,7 +43,10 @@ if ($PublishedSdkTestDirectory) {
         @('1.0.0-rc.4','1.0.0-rc.5','1.0.0-rc.5'),
         @('1.0.0-rc.5','','1.0.0-rc.5'),
         @('1.0.0-rc.5','1.0.0-rc.5','1.0.0-rc.5'),
-        @('1.0.0-rc.5','1.0.0-rc.6','1.0.0-rc.6'))) {
+        @('1.0.0-rc.5','1.0.0-rc.6','1.0.0-rc.6'),
+        @('1.0.0-rc.6','','1.0.0-rc.6'),
+        @('1.0.0-rc.6','1.0.0-rc.6','1.0.0-rc.6'),
+        @('1.0.0-rc.6','1.0.0-rc.7','1.0.0-rc.7'))) {
         $options = @("-p:MxuiVersion=$($case[0])",'-p:MxuiPlatform=HarmonyOS','-p:MxuiRenderMode=NativeGpu','-p:MxuiEnableVulkan=true')
         if ($case[1]) { $options += "-p:MxuiExtensionsVersion=$($case[1])" }
         $raw = & dotnet msbuild $consumer -nologo @options -getItem:PackageReference 2>&1
@@ -84,7 +87,9 @@ if ($PublishedSdkTestDirectory) {
         @('1.0.0-rc.3','HarmonyOS','NativeGpu','Mxui.Controls','1.0.0-rc.3','Mxui.HarmonyOS.Render','0.1.0-preview.11'),
         @('1.0.0-rc.4','HarmonyOS','NativeGpu','Mxui.Controls','1.0.0-rc.4','Mxui.HarmonyOS.Render','0.1.0-preview.12'),
         @('1.0.0-rc.5','WinForms','SkiaGpu','Mxui.WinForms.Render','1.0.0-rc.5','Mxui.WinForms.Render.Skia','1.0.0-rc.5'),
-        @('1.0.0-rc.5','HarmonyOS','NativeGpu','Mxui.Controls','1.0.0-rc.5','Mxui.HarmonyOS.Render','1.0.0-rc.5'))) {
+        @('1.0.0-rc.5','HarmonyOS','NativeGpu','Mxui.Controls','1.0.0-rc.5','Mxui.HarmonyOS.Render','1.0.0-rc.5'),
+        @('1.0.0-rc.6','WinForms','SkiaGpu','Mxui.WinForms.Render','1.0.0-rc.6','Mxui.WinForms.Render.Skia','1.0.0-rc.6'),
+        @('1.0.0-rc.6','HarmonyOS','NativeGpu','Mxui.Controls','1.0.0-rc.6','Mxui.HarmonyOS.Render','1.0.0-rc.6'))) {
         $raw = & dotnet msbuild $consumer -nologo "-p:MxuiVersion=$($case[0])" "-p:MxuiPlatform=$($case[1])" "-p:MxuiRenderMode=$($case[2])" -getProperty:_MxuiHasPublishedPackageList -getItem:PackageReference 2>&1
         Check ($LASTEXITCODE -eq 0) "Package versions of $($case[0]) failed: $raw"
         $eval = ($raw -join "`n") | ConvertFrom-Json -AsHashtable
@@ -108,7 +113,7 @@ if ($PublishedSdkTestDirectory) {
             Check ($versions.Count -eq 1 -and $versions[0].Version -match '^\[\d+(\.\d+){2,3}\]$') "The OpenSSL package version is not pinned for $($case -join ' / ')."
         }
     }
-    Write-Host 'Published SDK scope: 8 early Skia restore rejections, 2 Wasm selections, 3 unpublished and 3 published GPU backends, 10 version lists and 1 source selection passed.'
+    Write-Host 'Published SDK scope: 8 early Skia restore rejections, 2 Wasm selections, 3 unpublished and 3 published GPU backends, 12 version lists and 1 source selection passed.'
 }
 # Restore against a private synthetic feed. Read NuGet's graph, not just evaluated MSBuild items.
 function Test-IndependentPackageVersions {
@@ -469,6 +474,30 @@ foreach ($hostPlatform in $platforms | Where-Object { $_ -ne 'Wasm' }) {
 }
 $raw = & dotnet msbuild $project -nologo -t:MxuiDescribeTarget -p:MxuiPlatform=Wasm -p:MxuiEnableVulkan=true -v:q 2>&1
 Check ($LASTEXITCODE -ne 0 -and ($raw -join "`n").Contains('MXUISDK009')) 'Wasm Vulkan needs an explicit unsupported diagnostic.'
+foreach ($hostPlatform in @('WinForms','WinUI','GTK3','GTK4','Android','iOS','macOS','Wasm')) {
+    $off3d = Probe @("-p:MxuiPlatform=$hostPlatform", '-p:MxuiRenderMode=Software')
+    Check (!$off3d.Properties.DefineConstants.Contains('MXUI_RENDER_3D')) "Render3D macro leaked when disabled on $hostPlatform."
+    Check (@($off3d.Items.ProjectReference | Where-Object Source -like '*.Render3D.csproj').Count -eq 0) "Render3D bridge leaked when disabled on $hostPlatform."
+    $on3d = Probe @("-p:MxuiPlatform=$hostPlatform", '-p:MxuiRenderMode=Software', '-p:MxuiEnableRender3D=true')
+    Check ($on3d.Properties.DefineConstants.Contains('MXUI_RENDER_3D')) "Render3D macro missing on $hostPlatform."
+    Check (@($on3d.Items.ProjectReference | Where-Object Source -like '*.Render3D.csproj').Count -eq 1) "Render3D bridge missing on $hostPlatform."
+    Check (@($on3d.Items.ProjectReference | Where-Object Source -like '*Render3D.Vulkan*').Count -eq 0) "Unexpected Vulkan bridge when only MxuiEnableRender3D is enabled on $hostPlatform."
+    if ($hostPlatform -ne 'Wasm') {
+        $both = Probe @("-p:MxuiPlatform=$hostPlatform", '-p:MxuiRenderMode=NativeGpu', '-p:MxuiEnableRender3D=true', '-p:MxuiEnableVulkan=true')
+        Check ($both.Properties.DefineConstants.Contains('MXUI_RENDER_3D') -and $both.Properties.DefineConstants.Contains('MXUI_RENDER_VULKAN')) "Combined Render3D+Vulkan macros missing on $hostPlatform."
+        Check (@($both.Items.ProjectReference | Where-Object Source -like '*Render3D.Vulkan*').Count -eq 1) "Vulkan must take precedence when both MxuiEnableRender3D and MxuiEnableVulkan are enabled on $hostPlatform."
+        Check (@($both.Items.ProjectReference | Where-Object Source -like '*.Render3D.csproj').Count -eq 0) "Non-Vulkan Render3D bridge must not duplicate Vulkan on $hostPlatform."
+    }
+}
+$harmonyBoth = Probe @('-p:MxuiPlatform=HarmonyOS', '-p:MxuiRenderMode=NativeGpu', '-p:MxuiEnableRender3D=true', '-p:MxuiEnableVulkan=true')
+Check (@($harmonyBoth.Items.ProjectReference | Where-Object Source -like '*Mxui.HarmonyOS.Render3D.Vulkan.csproj').Count -eq 1) 'HarmonyOS Vulkan precedence failed when MxuiEnableRender3D=true.'
+foreach ($unsupported3d in @(
+    @('-p:MxuiPlatform=LinuxDrm','-p:MxuiRenderMode=Software','-p:MxuiEnableRender3D=true'),
+    @('-p:MxuiPlatform=HarmonyOS','-p:MxuiRenderMode=Software','-p:MxuiEnableRender3D=true'),
+    @('-p:MxuiPlatform=Wasm','-p:MxuiRenderMode=Dom','-p:MxuiEnableRender3D=true'))) {
+    $raw = & dotnet msbuild $project -nologo -t:MxuiDescribeTarget @unsupported3d -v:q 2>&1
+    Check ($LASTEXITCODE -ne 0 -and ($raw -join "`n").Contains('MXUISDK043')) "Expected MXUISDK043 for $($unsupported3d -join ' ')."
+}
 $raw = & dotnet msbuild $project -nologo -t:MxuiDescribeTarget -p:Platform=WinForms-x86-SkiaGpu -p:RuntimeIdentifier=win-x64 -v:q 2>&1
 Check ($LASTEXITCODE -ne 0 -and ($raw -join "`n").Contains('MXUISDK008')) 'Conflicting IDE CPU/RID selection needs MXUISDK008.'
 # Model NuGet buildTransitive timing: its compiler targets import from the base

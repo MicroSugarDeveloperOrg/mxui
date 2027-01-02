@@ -46,7 +46,7 @@ internal static class BuiltInDrawingEffectHandlers
 
     internal sealed class ShaderHandler : DrawingEffectHandler<DrawingShaderEffect>
     {
-        private sealed class PassThrough : IDrawingState
+        internal sealed class PassThrough : IDrawingState
         {
             internal static readonly PassThrough Instance = new();
             public void Dispose() { }
@@ -72,17 +72,16 @@ internal static class BuiltInDrawingEffectHandlers
                 : PassThrough.Instance;
     }
 
-    private sealed class PixelHandler : DrawingEffectHandler<DrawingPixelEffect>
+    internal sealed class PixelHandler : DrawingEffectHandler<DrawingPixelEffect>
     {
         public override int LayerCount => 1;
         public override bool IsRaster => true;
         protected override bool TryExpandBounds(DrawingPixelEffect effect, Rect sourceBounds, out Rect bounds)
         { bounds = DrawingEffectBounds.Union(sourceBounds, effect.GetSourceBounds(sourceBounds)); return true; }
         protected override IDrawingState Push(DrawingPixelEffect effect, IDrawingContext context, long budgetBytes, Rect? sourceBounds)
-        {
-            var layer = context as IPixelEffectLayerDrawingContext ?? throw new NotSupportedException("This drawing backend does not support pixel effects.");
-            return layer.PushPixelEffect(effect, sourceBounds is Rect ink ? DrawingEffectBounds.Union(ink, effect.GetSourceBounds(ink)) : null, budgetBytes);
-        }
+            => context is IPixelEffectLayerDrawingContext layer
+                ? layer.PushPixelEffect(effect, sourceBounds is Rect ink ? DrawingEffectBounds.Union(ink, effect.GetSourceBounds(ink)) : null, budgetBytes)
+                : ShaderHandler.PassThrough.Instance;
     }
 
     private static IColorFilterLayerDrawingContext ColorFilters(IDrawingContext context)

@@ -3,7 +3,7 @@ using MicroSugar.Mxui.Rendering.Composition;
 namespace MicroSugar.Mxui.Rendering.ThreeD;
 /// <summary>Engine-independent producer into a GPU 2D host's ordered target.
 /// Optional background rendering explicitly selects same-device submission or copied-frame transport.</summary>
-public sealed class TriangleSurfaceSession : IRender3DSession
+public sealed class TriangleSurfaceSession : IRender3DSession, IRenderSurfaceContentChangeSource
 {
     private readonly int _thread = Environment.CurrentManagedThreadId;
     private readonly Render3DViewportOptions _options;
@@ -62,6 +62,12 @@ public sealed class TriangleSurfaceSession : IRender3DSession
     public Render3DFrameDiagnostics Diagnostics { get; } = new();
 
     public event EventHandler? FrameRequested;
+    private event EventHandler? ContentChanged;
+    event EventHandler? IRenderSurfaceContentChangeSource.ContentChanged
+    {
+        add => ContentChanged += value;
+        remove => ContentChanged -= value;
+    }
     public TriangleSurfaceSession(Render3DViewportOptions? options = null)
     {
         _options = options ?? new();
@@ -194,6 +200,7 @@ public sealed class TriangleSurfaceSession : IRender3DSession
         CancelRetry();
         _version++;
         _dirty = true;
+        ContentChanged?.Invoke(this, EventArgs.Empty);
         FrameRequested?.Invoke(this, EventArgs.Empty);
     }
 
@@ -546,6 +553,7 @@ public sealed class TriangleSurfaceSession : IRender3DSession
         {
             if (_content is Scene3DGraph graph) graph.Changed -= OnSceneGraphChanged;
             _disposed = true;
+            ContentChanged = null;
             FrameRequested = null;
         }
     }

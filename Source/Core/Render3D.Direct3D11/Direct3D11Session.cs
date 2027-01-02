@@ -7,7 +7,7 @@ namespace MicroSugar.Mxui.Rendering.ThreeD.Direct3D11;
 
 /// <summary>Optional 3D texture producer on an explicitly supplied graphics device. Does not
 /// create a device, own presentation, copy software pixels or affect default 2D rendering.</summary>
-public sealed class Direct3D11Session : IRender3DSession, IRender3DDeviceFailureSource
+public sealed class Direct3D11Session : IRender3DSession, IRender3DDeviceFailureSource, IRenderSurfaceContentChangeSource
 {
     private readonly int _thread = Environment.CurrentManagedThreadId;
     private readonly Render3DViewportOptions _options;
@@ -30,6 +30,12 @@ public sealed class Direct3D11Session : IRender3DSession, IRender3DDeviceFailure
     public Render3DCapabilities Capabilities { get; } = new("D3D11 / shared-device texture", true, true, true);
     public Render3DFrameDiagnostics Diagnostics { get; } = new();
     public event EventHandler? FrameRequested;
+    private event EventHandler? ContentChanged;
+    event EventHandler? IRenderSurfaceContentChangeSource.ContentChanged
+    {
+        add => ContentChanged += value;
+        remove => ContentChanged -= value;
+    }
     public Direct3D11Session(Render3DViewportOptions? options = null) { _options = options ?? new(); }
     /// <param name="options">Output dimensions and allocation budget.</param>
     /// <param name="dispatchToOwner">Optional explicit background recording. Must post
@@ -53,7 +59,7 @@ public sealed class Direct3D11Session : IRender3DSession, IRender3DDeviceFailure
     private void OnSceneGraphChanged(object? sender, EventArgs e) { if (!_disposed) Invalidate(); }
     private void Check()
     { if (_disposed) throw new ObjectDisposedException(nameof(Direct3D11Session)); if (_thread != Environment.CurrentManagedThreadId) throw new InvalidOperationException("Use the graphics UI thread."); }
-    private void Invalidate() { _version++; _dirty = true; FrameRequested?.Invoke(this, EventArgs.Empty); }
+    private void Invalidate() { _version++; _dirty = true; ContentChanged?.Invoke(this, EventArgs.Empty); FrameRequested?.Invoke(this, EventArgs.Empty); }
     public bool IsDeviceLost(Exception error)
     {
         if (error is AggregateException aggregate) return aggregate.Flatten().InnerExceptions.Any(IsDeviceLost);
@@ -218,5 +224,5 @@ public sealed class Direct3D11Session : IRender3DSession, IRender3DDeviceFailure
         _ready = null; _next = 0; Diagnostics.AllocatedBytes = 0;
     }
     public void Detach() { Check(); try { Clear(); } finally { _background?.Dispose(); _background = null; _device = null; _info = null; _dirty = true; } }
-    public void Dispose() { if (_disposed) return; Check(); try { Detach(); } finally { if (_content is Scene3DGraph graph) graph.Changed -= OnSceneGraphChanged; _disposed = true; FrameRequested = null; } }
+    public void Dispose() { if (_disposed) return; Check(); try { Detach(); } finally { if (_content is Scene3DGraph graph) graph.Changed -= OnSceneGraphChanged; _disposed = true; ContentChanged = null; FrameRequested = null; } }
 }

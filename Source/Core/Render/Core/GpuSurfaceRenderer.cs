@@ -19,9 +19,41 @@ public interface IGpuSurfaceProducer : IDisposable
 
 /// <summary>Engine output presenter suitable for Viewport3D.Renderer. One lifecycle and one presentation
 /// owner. A supplied fallback is used explicitly when GPU allocation/import is unavailable.</summary>
-public sealed class GpuSurfaceRenderer : IRenderSurfaceRenderer, IRenderSurfaceRecoveryFeature
+public sealed class GpuSurfaceRenderer : IRenderSurfaceRenderer, IRenderSurfaceRecoveryFeature, IRenderSurfaceContentChangeSource
 {
+    internal static Func<IGpuSurfaceProducer, EventHandler, IDisposable?>? SubscribeFallbackProducerChange;
     private readonly IGpuSurfaceProducer _producer;
+    private EventHandler? _fallbackHandlers;
+    private IDisposable? _fallbackSubscription;
+
+    event EventHandler? IRenderSurfaceContentChangeSource.ContentChanged
+    {
+        add
+        {
+            if (_producer is IRenderSurfaceContentChangeSource source) { source.ContentChanged += value; return; }
+            _fallbackHandlers += value;
+            EnsureFallbackChangeSubscribed();
+        }
+        remove
+        {
+            if (_producer is IRenderSurfaceContentChangeSource source) { source.ContentChanged -= value; return; }
+            _fallbackHandlers -= value;
+            if (_fallbackHandlers is null)
+            {
+                _fallbackSubscription?.Dispose();
+                _fallbackSubscription = null;
+            }
+        }
+    }
+
+    internal void EnsureFallbackChangeSubscribed()
+    {
+        if (_producer is IRenderSurfaceContentChangeSource || _fallbackHandlers is null || _fallbackSubscription is not null)
+            return;
+        _fallbackSubscription = SubscribeFallbackProducerChange?.Invoke(_producer, OnFallbackProducerChanged);
+    }
+
+    private void OnFallbackProducerChanged(object? sender, EventArgs args) => _fallbackHandlers?.Invoke(this, args);
     public bool IsRecovering => (_producer as IRenderSurfaceRecoveryFeature)?.IsRecovering == true;
     public bool IsRecoveryReady => (_producer as IRenderSurfaceRecoveryFeature)?.IsRecoveryReady ?? true;
     public bool RequestRecovery() => (_producer as IRenderSurfaceRecoveryFeature)?.RequestRecovery() ?? true;

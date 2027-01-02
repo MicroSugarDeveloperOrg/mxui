@@ -9,7 +9,7 @@ namespace MicroSugar.Mxui.Wasm.Rendering.ThreeD;
 
 /// <summary>Optional same-context depth cube. No timer, readPixels, cross-canvas transfer,
 /// per-frame target allocation, or third-party engine dependency.</summary>
-public sealed partial class WasmWebGl3DSession : IRender3DSession, IRender3DDeviceFailureSource
+public sealed partial class WasmWebGl3DSession : IRender3DSession, IRender3DDeviceFailureSource, IRenderSurfaceContentChangeSource
 {
     private readonly int _thread = Environment.CurrentManagedThreadId;
     private readonly Render3DViewportOptions _options;
@@ -26,13 +26,19 @@ public sealed partial class WasmWebGl3DSession : IRender3DSession, IRender3DDevi
     public Render3DCapabilities Capabilities { get; private set; } = new("Wasm / same-context WebGL2 depth cube", true, true, true);
     public Render3DFrameDiagnostics Diagnostics { get; } = new();
     public event EventHandler? FrameRequested;
+    private event EventHandler? ContentChanged;
+    event EventHandler? IRenderSurfaceContentChangeSource.ContentChanged
+    {
+        add => ContentChanged += value;
+        remove => ContentChanged -= value;
+    }
     public WasmWebGl3DSession(Render3DViewportOptions? options = null) => _options = options ?? new();
     private void Check()
     {
         if (_thread != Environment.CurrentManagedThreadId) throw new InvalidOperationException("WebGL session belongs to the browser device thread.");
         if (_disposed) throw new ObjectDisposedException(nameof(WasmWebGl3DSession));
     }
-    public Camera3D Camera { get => _camera; set { Check(); _camera = value ?? throw new ArgumentNullException(nameof(value)); _version++; _dirty = true; FrameRequested?.Invoke(this, EventArgs.Empty); } }
+    public Camera3D Camera { get => _camera; set { Check(); _camera = value ?? throw new ArgumentNullException(nameof(value)); _version++; _dirty = true; ContentChanged?.Invoke(this, EventArgs.Empty); FrameRequested?.Invoke(this, EventArgs.Empty); } }
     public IRender3DContent? Content
     {
         get => _content;
@@ -43,13 +49,13 @@ public sealed partial class WasmWebGl3DSession : IRender3DSession, IRender3DDevi
             if (_content is Scene3DGraph oldGraph) oldGraph.Changed -= OnSceneGraphChanged;
             _content = value;
             if (_content is Scene3DGraph newGraph) newGraph.Changed += OnSceneGraphChanged;
-            _version++; _dirty = true; FrameRequested?.Invoke(this, EventArgs.Empty);
+            _version++; _dirty = true; ContentChanged?.Invoke(this, EventArgs.Empty); FrameRequested?.Invoke(this, EventArgs.Empty);
         }
     }
     private void OnSceneGraphChanged(object? sender, EventArgs e)
     {
         if (_disposed) return;
-        _version++; _dirty = true; FrameRequested?.Invoke(this, EventArgs.Empty);
+        _version++; _dirty = true; ContentChanged?.Invoke(this, EventArgs.Empty); FrameRequested?.Invoke(this, EventArgs.Empty);
     }
     public bool IsDeviceLost(Exception error) => error is WebGlDeviceLostException ||
         error is AggregateException aggregate && aggregate.Flatten().InnerExceptions.Any(IsDeviceLost);
@@ -148,5 +154,5 @@ public sealed partial class WasmWebGl3DSession : IRender3DSession, IRender3DDevi
             () => { if (pipeline is not null) _host!.DisposePipeline(pipeline); },
             () => pipeline?.Dispose());
     }
-    public void Dispose() { if (_disposed) return; Check(); try { Detach(); } finally { if (_content is Scene3DGraph graph) graph.Changed -= OnSceneGraphChanged; _disposed = true; FrameRequested = null; } }
+    public void Dispose() { if (_disposed) return; Check(); try { Detach(); } finally { if (_content is Scene3DGraph graph) graph.Changed -= OnSceneGraphChanged; _disposed = true; ContentChanged = null; FrameRequested = null; } }
 }

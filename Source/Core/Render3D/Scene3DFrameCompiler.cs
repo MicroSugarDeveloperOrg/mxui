@@ -43,10 +43,12 @@ public sealed class Scene3DCompiledMesh
     public Bounds3Dd WorldBounds { get; }
     public bool IsSelected { get; }
     public bool IsHighlighted { get; }
+    internal int RenderOrder { get; }
 
     internal Scene3DCompiledMesh(
         SceneNodeId nodeId, Matrix4x4d worldMatrix, Matrix4x4 cameraRelativeWorld, Material3D material,
-        Mesh3DContent? mesh, Geometry3D? geometry, Bounds3Dd worldBounds, bool isSelected, bool isHighlighted)
+        Mesh3DContent? mesh, Geometry3D? geometry, Bounds3Dd worldBounds, bool isSelected, bool isHighlighted,
+        int renderOrder = 0)
     {
         NodeId = nodeId;
         WorldMatrix = worldMatrix;
@@ -57,6 +59,7 @@ public sealed class Scene3DCompiledMesh
         WorldBounds = worldBounds;
         IsSelected = isSelected;
         IsHighlighted = isHighlighted;
+        RenderOrder = renderOrder;
     }
 }
 
@@ -69,10 +72,12 @@ public sealed class Scene3DCompiledInstancedMesh
     public IReadOnlyList<int> VisibleInstanceIndices { get; }
     public IReadOnlyList<Matrix4x4> CameraRelativeTransforms { get; }
     public IReadOnlyList<Vector4> InstanceColors { get; }
+    internal int RenderOrder { get; }
 
     internal Scene3DCompiledInstancedMesh(
         SceneNodeId nodeId, InstancedMesh3D source, Material3D material, Matrix4x4d nodeWorldMatrix,
-        IReadOnlyList<int> visibleInstanceIndices, IReadOnlyList<Matrix4x4> cameraRelativeTransforms, IReadOnlyList<Vector4> instanceColors)
+        IReadOnlyList<int> visibleInstanceIndices, IReadOnlyList<Matrix4x4> cameraRelativeTransforms, IReadOnlyList<Vector4> instanceColors,
+        int renderOrder = 0)
     {
         NodeId = nodeId;
         Source = source;
@@ -81,6 +86,7 @@ public sealed class Scene3DCompiledInstancedMesh
         VisibleInstanceIndices = visibleInstanceIndices;
         CameraRelativeTransforms = cameraRelativeTransforms;
         InstanceColors = instanceColors;
+        RenderOrder = renderOrder;
     }
 }
 
@@ -151,6 +157,19 @@ public sealed class Scene3DCompiledFrame
     /// Reports explicit degradation if Lines, Points, ClipPlanes, or excess instances cannot be represented.</summary>
     public IReadOnlyList<GpuTriangleBatch> ToLegacyTriangleBatches(int maxBatches = 1024, long maxStagingBytes = 32L * 1024 * 1024)
     {
+        try
+        {
+            return ToLegacyTriangleBatchesCore(maxBatches, maxStagingBytes);
+        }
+        catch (Exception error)
+        {
+            Scene3DContentError.Mark(error);
+            throw;
+        }
+    }
+
+    private IReadOnlyList<GpuTriangleBatch> ToLegacyTriangleBatchesCore(int maxBatches, long maxStagingBytes)
+    {
         var batches = new List<GpuTriangleBatch>(OpaqueMeshes.Count + TransparentMeshes.Count);
         var degraded = new List<string>();
         long staging = 0;
@@ -180,12 +199,12 @@ public sealed class Scene3DCompiledFrame
                 GpuTriangleBatch? batch = null;
                 if (item.Mesh is not null)
                 {
-                    batch = item.Mesh.Batch.WithWorld(item.Mesh.Batch.World * world);
+                    batch = Scene3DSubmissionBuilder.ResolveMeshContentBatch(item.Mesh.Batch, world, item.Material);
                 }
                 else if (item.Geometry is not null && item.Geometry.TryCreateBasicMeshArrays(out var v, out var idx))
                 {
                     var m = item.Material;
-                    var alphaMode = m.IsTransparent ? GpuMeshAlphaMode.Blend : GpuMeshAlphaMode.Opaque;
+                    var alphaMode = m.IsTransparent || m.BaseColor.W < 0.999f ? GpuMeshAlphaMode.Blend : GpuMeshAlphaMode.Opaque;
                     var tint = m.BaseColor;
                     if (alphaMode == GpuMeshAlphaMode.Opaque) tint = new(tint.X, tint.Y, tint.Z, 1f);
                     else tint = new(tint.X, tint.Y, tint.Z, tint.W * m.XRayOpacity);
@@ -225,6 +244,19 @@ public sealed class Scene3DCompiledFrame
 public static class Scene3DFrameCompiler
 {
     public static Scene3DCompiledFrame Compile(Scene3DGraph graph, Camera3D camera, float aspect, Scene3DCompileOptions? options = null)
+    {
+        try
+        {
+            return CompileCore(graph, camera, aspect, options);
+        }
+        catch (Exception error)
+        {
+            Scene3DContentError.Mark(error);
+            throw;
+        }
+    }
+
+    private static Scene3DCompiledFrame CompileCore(Scene3DGraph graph, Camera3D camera, float aspect, Scene3DCompileOptions? options)
     {
         if (graph is null) throw new ArgumentNullException(nameof(graph));
         if (camera is null) throw new ArgumentNullException(nameof(camera));
@@ -288,9 +320,11 @@ public static class Scene3DFrameCompiler
                 var item = new Scene3DCompiledMesh(
                     node.Id, world, relWorld, material, node.Mesh, node.Geometry,
                     hasBounds ? worldBounds : new(world.Translation, world.Translation),
-                    node.IsSelected, node.IsHighlighted);
+                    node.IsSelected, node.IsHighlighted, node.RenderOrder);
 
-                var isTransparent = material.IsTransparent || (node.Mesh is not null && node.Mesh.Batch.AlphaMode == GpuMeshAlphaMode.Blend);
+                var isTransparent = material.IsTransparent
+                    || material.BaseColor.W < 0.999f
+                    || (node.Mesh is not null && node.Mesh.Batch.AlphaMode == GpuMeshAlphaMode.Blend);
                 if (isTransparent) transparent.Add(item);
                 else opaque.Add(item);
 
@@ -334,7 +368,7 @@ public static class Scene3DFrameCompiler
                     stagingBytes = checked(stagingBytes + instBytes);
                     if (stagingBytes > budgets.MaximumStagingBytes)
                         throw new InvalidOperationException($"Scene staging budget exceeded ({budgets.MaximumStagingBytes} bytes).");
-                    instanced.Add(new(node.Id, inst, inst.Material ?? material, world, indices, transforms, colors));
+                    instanced.Add(new(node.Id, inst, inst.Material ?? material, world, indices, transforms, colors, node.RenderOrder));
                     diagnostics.VisibleInstances += indices.Count;
                 }
             }
@@ -364,15 +398,36 @@ public static class Scene3DFrameCompiler
             }
         }
 
-        // Sort transparent meshes back-to-front by projected center depth.
+        // Sort transparent meshes by explicit RenderOrder ascending, then back-to-front by projected center depth.
         if (transparent.Count > 1)
         {
-            transparent.Sort((a, b) =>
+            var keyed = new (Scene3DCompiledMesh Mesh, float Depth, int Order)[transparent.Count];
+            for (var i = 0; i < transparent.Count; i++)
+                keyed[i] = (transparent[i], ProjectedDepth(transparent[i].WorldBounds.Center, camPos, vp), i);
+            Array.Sort(keyed, (a, b) =>
             {
-                var da = ProjectedDepth(a.WorldBounds.Center, camPos, vp);
-                var db = ProjectedDepth(b.WorldBounds.Center, camPos, vp);
-                return options.ReversedZ ? da.CompareTo(db) : db.CompareTo(da);
+                var orderCmp = a.Mesh.RenderOrder.CompareTo(b.Mesh.RenderOrder);
+                if (orderCmp != 0) return orderCmp;
+                var depthCmp = options.ReversedZ ? a.Depth.CompareTo(b.Depth) : b.Depth.CompareTo(a.Depth);
+                return depthCmp != 0 ? depthCmp : a.Order.CompareTo(b.Order);
             });
+            for (var i = 0; i < keyed.Length; i++)
+                transparent[i] = keyed[i].Mesh;
+        }
+
+        // Stable-sort instanced batches by RenderOrder ascending only (preserve traversal order on ties; never sort per-instance).
+        if (instanced.Count > 1)
+        {
+            var keyedInst = new (Scene3DCompiledInstancedMesh Batch, int Order)[instanced.Count];
+            for (var i = 0; i < instanced.Count; i++)
+                keyedInst[i] = (instanced[i], i);
+            Array.Sort(keyedInst, static (a, b) =>
+            {
+                var orderCmp = a.Batch.RenderOrder.CompareTo(b.Batch.RenderOrder);
+                return orderCmp != 0 ? orderCmp : a.Order.CompareTo(b.Order);
+            });
+            for (var i = 0; i < keyedInst.Length; i++)
+                instanced[i] = keyedInst[i].Batch;
         }
 
         diagnostics.EstimatedStagingBytes = stagingBytes;
@@ -385,7 +440,7 @@ public static class Scene3DFrameCompiler
 
         static float ProjectedDepth(Vector3d center, Vector3d cameraPos, Matrix4x4 matrix)
         {
-            var p = Vector4.Transform(new Vector4((center - cameraPos).ToVector3(), 1f), matrix);
+            var p = Vector4.Transform(Vector4Factory.Create((center - cameraPos).ToVector3(), 1f), matrix);
             return p.W > 0 ? p.Z / p.W : float.PositiveInfinity;
         }
 
@@ -408,8 +463,24 @@ public static class Scene3DFrameCompiler
     /// <summary>Produces legacy world-space GpuTriangleBatches directly from a Scene3DGraph without camera culling.</summary>
     internal static IReadOnlyList<GpuTriangleBatch> CompileLegacyUnfiltered(Scene3DGraph graph)
     {
+        try
+        {
+            return CompileLegacyUnfilteredCore(graph);
+        }
+        catch (Exception error)
+        {
+            Scene3DContentError.Mark(error);
+            throw;
+        }
+    }
+
+    private static IReadOnlyList<GpuTriangleBatch> CompileLegacyUnfilteredCore(Scene3DGraph graph)
+    {
         graph.UpdateWorldTransforms();
-        var batches = new List<GpuTriangleBatch>();
+        var opaqueBatches = new List<GpuTriangleBatch>();
+        var transparentBatches = new List<(GpuTriangleBatch Batch, int RenderOrder, int Order)>();
+        var instancedBatches = new List<(List<GpuTriangleBatch> Items, int RenderOrder, int Order)>();
+        var totalBatches = 0;
         long staging = 0;
         var primaryDirLight = graph.Lights.FirstOrDefault(l => l.Enabled && l.Kind == LightKind3D.Directional);
         var stack = new Stack<Scene3DNode>();
@@ -425,45 +496,73 @@ public static class Scene3DFrameCompiler
             var world = node.WorldMatrix.ToMatrix4x4();
             if (node.Mesh is not null)
             {
-                if (batches.Count >= graph.Budgets.MaximumBatches)
-                    throw new InvalidOperationException($"Scene render batch budget exceeded ({graph.Budgets.MaximumBatches}).");
-                var b = node.Mesh.Batch.WithWorld(node.Mesh.Batch.World * world);
-                AddBatch(b);
+                var b = Scene3DSubmissionBuilder.ResolveMeshContentBatch(node.Mesh.Batch, world, node.Material ?? Material3D.Default);
+                AccountBatch(b);
+                if (b.AlphaMode == GpuMeshAlphaMode.Blend) transparentBatches.Add((b, node.RenderOrder, transparentBatches.Count));
+                else opaqueBatches.Add(b);
             }
             else if (node.Geometry is not null && node.Geometry.TryCreateBasicMeshArrays(out var v, out var idx))
             {
-                if (batches.Count >= graph.Budgets.MaximumBatches)
-                    throw new InvalidOperationException($"Scene render batch budget exceeded ({graph.Budgets.MaximumBatches}).");
                 var m = node.Material ?? Material3D.Default;
-                var alphaMode = m.IsTransparent ? GpuMeshAlphaMode.Blend : GpuMeshAlphaMode.Opaque;
+                var alphaMode = m.IsTransparent || m.BaseColor.W < 0.999f ? GpuMeshAlphaMode.Blend : GpuMeshAlphaMode.Opaque;
                 var tint = alphaMode == GpuMeshAlphaMode.Opaque ? new Vector4(m.BaseColor.X, m.BaseColor.Y, m.BaseColor.Z, 1f) : new Vector4(m.BaseColor.X, m.BaseColor.Y, m.BaseColor.Z, m.BaseColor.W * m.XRayOpacity);
                 var b = new GpuTriangleBatch(v, idx, world, tint, m.BaseColorTexture, primaryDirLight?.Direction ?? m.LightDirection, Math.Min(16f, primaryDirLight?.Intensity ?? m.LightIntensity), m.Ambient, m.AlphaCutoff, alphaMode);
-                AddBatch(b);
+                AccountBatch(b);
+                if (alphaMode == GpuMeshAlphaMode.Blend) transparentBatches.Add((b, node.RenderOrder, transparentBatches.Count));
+                else opaqueBatches.Add(b);
             }
 
             if (node.InstancedMesh is { } inst)
             {
                 var proto = inst.PrototypeMesh.Batch;
                 var span = inst.Instances;
+                List<GpuTriangleBatch>? group = null;
                 for (var i = 0; i < span.Length; i++)
                 {
                     if (!span[i].Visible) continue;
-                    if (batches.Count >= graph.Budgets.MaximumBatches)
-                        throw new InvalidOperationException($"Scene render batch budget exceeded ({graph.Budgets.MaximumBatches}).");
                     var instWorld = (span[i].Transform * node.WorldMatrix).ToMatrix4x4();
-                    AddBatch(proto.WithWorld(proto.World * instWorld));
+                    var b = proto.WithWorld(proto.World * instWorld);
+                    AccountBatch(b);
+                    (group ??= new List<GpuTriangleBatch>()).Add(b);
                 }
+                if (group is not null)
+                    instancedBatches.Add((group, node.RenderOrder, instancedBatches.Count));
             }
         }
+
+        if (transparentBatches.Count > 1)
+        {
+            transparentBatches.Sort(static (a, b) =>
+            {
+                var cmp = a.RenderOrder.CompareTo(b.RenderOrder);
+                return cmp != 0 ? cmp : a.Order.CompareTo(b.Order);
+            });
+        }
+
+        if (instancedBatches.Count > 1)
+        {
+            instancedBatches.Sort(static (a, b) =>
+            {
+                var cmp = a.RenderOrder.CompareTo(b.RenderOrder);
+                return cmp != 0 ? cmp : a.Order.CompareTo(b.Order);
+            });
+        }
+
+        var batches = new List<GpuTriangleBatch>(totalBatches);
+        batches.AddRange(opaqueBatches);
+        for (var i = 0; i < transparentBatches.Count; i++) batches.Add(transparentBatches[i].Batch);
+        for (var i = 0; i < instancedBatches.Count; i++) batches.AddRange(instancedBatches[i].Items);
         return batches;
 
-        void AddBatch(GpuTriangleBatch b)
+        void AccountBatch(GpuTriangleBatch b)
         {
+            if (totalBatches >= graph.Budgets.MaximumBatches)
+                throw new InvalidOperationException($"Scene render batch budget exceeded ({graph.Budgets.MaximumBatches}).");
             var bytes = (long)b.Vertices.Length * 4 + (long)b.Indices.Length * 4 + (b.Texture?.Pixels.Length ?? 0);
             staging = checked(staging + bytes);
             if (staging > graph.Budgets.MaximumStagingBytes)
                 throw new InvalidOperationException($"Scene staging budget exceeded ({graph.Budgets.MaximumStagingBytes} bytes).");
-            batches.Add(b);
+            totalBatches++;
         }
     }
 }

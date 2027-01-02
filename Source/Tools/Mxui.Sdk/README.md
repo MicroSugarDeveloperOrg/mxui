@@ -735,7 +735,31 @@ Skia 和 Vulkan 的桥在 [mxui-extensions](https://github.com/MicroSugarDevelop
 
 SDK 在软件模式中不注册或初始化可选 GPU 后端，不自动选择 Skia；GPU 失败不自动切换软件。平台原有的软件绘制承载语义保持不变。Wasm 的 SkiaSoftware 使用 CPU Skia 并通过 Canvas2D 提交像素，SkiaGpu 使用 CanvasKit。CPU Skia 需要对应 .NET 目标的 wasm-tools 来链接 SkiaSharp 和 HarfBuzzSharp 的原生库。底层平台的硬件及驱动能力限制继续适用。
 
-默认引用可通过 `MxuiEnableDefaultReferences=false` 关闭，应用自行提供包及 `Use` 注册。SDK 不隐式增加 3D、Vulkan、媒体等可选功能。
+默认引用可通过 `MxuiEnableDefaultReferences=false` 关闭，应用自行提供包及 `Use` 注册。SDK 默认不隐式增加 3D、Vulkan、媒体等可选功能。
+
+### 可选 3D 开关（`MxuiEnableRender3D`）
+
+在项目文件中设置 `<MxuiEnableRender3D>true</MxuiEnableRender3D>`（默认 `false`）后，SDK 会：
+
+- 定义 `MXUI_RENDER_3D` 编译宏；
+- 按当前 `MxuiPlatform` 自动引入对应的基座平台 3D 桥包（`WinForms` → `Mxui.WinForms.Render3D`、`WinUI` → `Mxui.WinUI.Render3D`、`GTK3` → `Mxui.GTK.Render3D`、`GTK4` → `Mxui.GTK4.Render3D`、`macOS` → `Mxui.macOS.Render3D`、`iOS` → `Mxui.iOS.Render3D`、`Android` → `Mxui.Android.Render3D`、`Wasm` 非 Dom 模式 → `Mxui.Wasm.Render3D`），不再需要按平台手写条件 `<PackageReference>`；
+- 不隐式引入 `mxui-extensions` 中的扩展包（例如使用 `DrawingViewport3D` 时只需在 `.csproj` 中写一次无平台条件的 `<PackageReference Include="Mxui.DrawControls.3D" ... />`）；
+- 与 `MxuiEnableVulkan=true` 同时开启时，**Vulkan 优先**（仅引用 `.Render3D.Vulkan`，不再重复引入非 Vulkan 的 `.Render3D`）；
+- `LinuxDrm`、未开启 `MxuiEnableVulkan` 的 `HarmonyOS`、以及 `Wasm` 的 `Dom` 模式没有对应的基座 3D 桥包，直接报 `MXUISDK043`。
+
+**应用入口注册**：每个平台 3D 桥包均已提供一行即可完成注册的 `builder.UseRender3D()`（Wasm 还支持 `builder.UseRender3D(worker: true)`），无需手写 `Render3DBackendRegistration`。显卡初始化或渲染出错时不会静默降级，应用可在 `RenderFailed` 中显式切换为软件渲染会话（如 `TriangleSurfaceSession`）。
+
+只开 `MxuiEnableRender3D` 时写 `builder.UseRender3D()`。同时开了 `MxuiEnableVulkan` 时引用的是 Vulkan 桥包，注册方法是 `builder.UseVulkanRender()`；两个宏都会定义，所以先判断 Vulkan：
+
+```csharp
+#if MXUI_RENDER_VULKAN
+builder.UseVulkanRender();
+#elif MXUI_RENDER_3D
+builder.UseRender3D();
+#endif
+```
+
+**透明绘制顺序提示**：普通透明网格与实例化网格（`InstancedMesh`）分属不同渲染通道，不能交错排序；同心透明物体（例如外层玻璃与内层液体）可通过将两层同为普通网格或同为 `InstancedMesh` 并设置不同的 `Scene3DNode.RenderOrder` 固定先后顺序。
 
 ## 资源与生成代码
 

@@ -203,10 +203,11 @@ public sealed class CompositionCommandList
                 r => r.PushShader(r.Context is IShaderEffectLayerDrawingContext { SupportsShaderEffects: true } layer
                     ? layer.PushShaderEffect(effect, element, bounds, budget) : r.Context.Save()));
         public IDrawingState PushPixelEffect(DrawingPixelEffect effect, Rect? bounds, long budget)
-            => ScopeFor(Pixels(Live).PushPixelEffect(effect, bounds, budget),
-                r => r.States.Push(Pixels(r.Context).PushPixelEffect(effect, bounds, budget)));
-        private static IPixelEffectLayerDrawingContext Pixels(IDrawingContext context) => context as IPixelEffectLayerDrawingContext
-            ?? throw new NotSupportedException("This drawing backend does not support pixel effects.");
+            => Live is IPixelEffectLayerDrawingContext layer
+                ? ScopeFor(layer.PushPixelEffect(effect, bounds, budget),
+                    r => r.States.Push(r.Context is IPixelEffectLayerDrawingContext replay
+                        ? replay.PushPixelEffect(effect, bounds, budget) : r.Context.Save()))
+                : Save();
         public IDrawingState PushBlur(double sigma, long budget) => ScopeFor(((IRasterEffectLayerDrawingContext)Live).PushBlur(sigma, budget),
             r => r.States.Push(((IRasterEffectLayerDrawingContext)r.Context).PushBlur(sigma, budget)));
         public IDrawingState PushDropShadow(double sigma, double x, double y, Color color, long budget) =>

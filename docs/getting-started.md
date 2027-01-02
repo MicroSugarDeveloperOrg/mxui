@@ -21,7 +21,7 @@
 ## 建一个应用
 
 ```powershell
-dotnet new install MicroSugar.Mxui.Templates::1.0.0-rc.5
+dotnet new install MicroSugar.Mxui.Templates::1.0.0-rc.6
 dotnet new mxui.single -n MyApp
 cd MyApp
 dotnet run

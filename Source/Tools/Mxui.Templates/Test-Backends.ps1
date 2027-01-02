@@ -15,7 +15,7 @@ function Checked([string[]]$Arguments) {
     if ($LASTEXITCODE -ne 0) { throw ($output -join "`n") }
     return $output
 }
-$templateVersion = ([xml](Get-Content -LiteralPath "$PSScriptRoot/Mxui.Templates.csproj" -Raw)).Project.PropertyGroup.Version
+$templateVersion = ([xml](Get-Content -LiteralPath "$PSScriptRoot/Mxui.Templates.csproj" -Raw)).Project.PropertyGroup.Version.InnerText
 $null = Checked @('new','install',"$repo/Binary/packages/MicroSugar.Mxui.Templates.$templateVersion.nupkg",'--debug:custom-hive',$hive)
 $hosts = @('WinForms','WinUI','GTK','GTK4','Android','iOS','macOS','Wasm')
 $modes = [ordered]@{ software='Software'; nativegpu='NativeGpu'; skia='SkiaSoftware'; skiagpu='SkiaGpu'; vulkan='NativeGpu' }

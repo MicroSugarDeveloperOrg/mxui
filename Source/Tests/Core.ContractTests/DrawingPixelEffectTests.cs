@@ -38,4 +38,33 @@ public sealed class DrawingPixelEffectTests
         Assert.AreEqual(2, effect.Calls);
         Assert.AreEqual(1.5, DrawingPixelEffects.ScaleOf(1.5, 0, 0, 1.5), 1e-9); Assert.AreEqual(2, DrawingPixelEffects.ScaleOf(0, 2, -2, 0), 1e-9);
     }
+
+    [TestMethod]
+    public void BackendsWithoutPixelReadbackDrawOriginalContentWithoutThrowing()
+    {
+        var context = new NoPixelContext();
+        using var scene = new DrawingScene(null);
+        var effect = new Spread();
+        Assert.IsTrue(scene.EffectHandlers.TryGet(effect, out var handler));
+        using (handler.Push(effect, context, 1 << 20, new Rect(0, 0, 20, 20)))
+            context.FillRectangle(new Rect(0, 0, 20, 20), Colors.Red);
+        Assert.AreEqual(1, context.Fills);
+        Assert.AreEqual(0, effect.Calls);
+    }
+
+    private sealed class NoPixelContext : IDrawingContext
+    {
+        internal int Fills;
+        private sealed class State : IDrawingState { public void Dispose() { } }
+        public IDrawingState Save() => new State();
+        public void ConcatTransform(DrawingTransform transform) { }
+        public void ClipRectangle(Rect bounds) { }
+        public void FillRectangle(Rect bounds, Color color) => Fills++;
+        public void FillEllipse(Rect bounds, Color color) { }
+        public void FillPath(IDrawingPath path, Color color, DrawingFillRule rule = DrawingFillRule.NonZero) { }
+        public void StrokePath(IDrawingPath path, Color color, double width = 1) { }
+        public void DrawLine(Point start, Point end, Color color, double width = 1) { }
+        public void DrawImage(DrawingImage image, Rect source, Rect destination) { }
+        public void DrawText(string text, Point origin, Color color, string? fontFamily = null, double fontSize = 14, bool bold = false, bool italic = false) { }
+    }
 }

@@ -473,9 +473,11 @@ public bool MicroSugar.Mxui.Rendering.ThreeD.Scene3DCompiledMesh.IsHighlighted {
 public bool MicroSugar.Mxui.Rendering.ThreeD.Scene3DCompiledMesh.IsSelected { get; }
 public bool MicroSugar.Mxui.Rendering.ThreeD.Scene3DGraph.RemoveLight(MicroSugar.Mxui.Rendering.ThreeD.Light3D! light)
 public bool MicroSugar.Mxui.Rendering.ThreeD.Scene3DGraph.RemoveNode(MicroSugar.Mxui.Rendering.ThreeD.SceneNodeId id)
+public bool MicroSugar.Mxui.Rendering.ThreeD.Scene3DGraph.TryGetFitBounds(out MicroSugar.Mxui.Rendering.ThreeD.Bounds3Dd bounds, [uint layerMask = 4294967295])
 public bool MicroSugar.Mxui.Rendering.ThreeD.Scene3DGraph.TryGetNode(MicroSugar.Mxui.Rendering.ThreeD.SceneNodeId id, out MicroSugar.Mxui.Rendering.ThreeD.Scene3DNode? node)
 public bool MicroSugar.Mxui.Rendering.ThreeD.Scene3DGraph.TryGetWorldBounds(out MicroSugar.Mxui.Rendering.ThreeD.Bounds3Dd bounds, [uint layerMask = 4294967295])
 public bool MicroSugar.Mxui.Rendering.ThreeD.Scene3DNode.HasRenderablePayload { get; }
+public bool MicroSugar.Mxui.Rendering.ThreeD.Scene3DNode.IncludeInSceneBounds { get; set; }
 public bool MicroSugar.Mxui.Rendering.ThreeD.Scene3DNode.IsEffectivelyVisible { get; }
 public bool MicroSugar.Mxui.Rendering.ThreeD.Scene3DNode.IsHighlighted { get; set; }
 public bool MicroSugar.Mxui.Rendering.ThreeD.Scene3DNode.IsPickable { get; set; }
@@ -602,6 +604,7 @@ public int MicroSugar.Mxui.Rendering.ThreeD.Scene3DCompileDiagnostics.VisibleMes
 public int MicroSugar.Mxui.Rendering.ThreeD.Scene3DCompileDiagnostics.VisiblePointPrimitives { get; }
 public int MicroSugar.Mxui.Rendering.ThreeD.Scene3DGraph.NodeCount { get; }
 public int MicroSugar.Mxui.Rendering.ThreeD.Scene3DGraph.UpdateWorldTransforms()
+public int MicroSugar.Mxui.Rendering.ThreeD.Scene3DNode.RenderOrder { get; set; }
 public int MicroSugar.Mxui.Rendering.ThreeD.Scene3DPickResult.InstanceIndex { get; }
 public int MicroSugar.Mxui.Rendering.ThreeD.Scene3DPickResult.TriangleIndex { get; }
 public int MicroSugar.Mxui.Rendering.ThreeD.Scene3DSpatialIndex.BvhNodeCount { get; }

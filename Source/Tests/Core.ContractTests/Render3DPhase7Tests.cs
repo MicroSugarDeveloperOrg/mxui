@@ -26,7 +26,7 @@ public sealed partial class Render3DPhase7Tests
         [
             (MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DMeshVertex, "5CAB068D49ABDE215673C83E8ADC7F43F51928D5B0412F3272C27C7458AC8FE3"),
             (MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DMeshInstancedVertex, "BB291528CDFAAF264FC6E8DC37B9D8AF80C9FEC21CB8225142E8F9F4C6895DC8"),
-            (MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DMeshFragment, "4A2D6EF148D1937E307F611534B8D353077AA870B11BC0E31CAAE6745258FB6A"),
+            (MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DMeshFragment, "61886F7F8B421CCAABB4E0840184382595ADB703EFE44C85C092AE05E2B92C9D"),
             (MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DLinePointVertex, "7B65F509951D5156CD8461BD55219BFB7CA56571CCE0B1C408EDE2CCBC1F5B0D"),
             (MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DLinePointFragment, "C01A14544563118641DBBF68AEB16880D8A7836A5E85C490C1E5ECD7F8C7A18A")
         ];
@@ -54,12 +54,12 @@ public sealed partial class Render3DPhase7Tests
             MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DPhase7DrawConstantBytes
         });
 
-        // fxc.exe 10.0.26100.0 /WX /O3, two independent compiles byte-identical.
+        // fxc.exe 10.0.26100.9457 /WX /O3, two independent compiles byte-identical.
         (byte[] Bytes, string ExpectedSha256)[] assets =
         [
             (MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DPhase7MeshVertex, "0B21835C26CA338B047DFBF134A1F231D350A6528EDDEF677A33F928356FBE81"),
             (MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DPhase7MeshInstancedVertex, "AA3EF37B224BFB51FF65D9521CD178D4CA9C6B4B1E8AB5B6DB2E5C1C8AF626BD"),
-            (MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DPhase7MeshFragment, "24BAA2F09F4309043E377CA87DC626C3A4E4C913984B56B9FB53AC9B0119C4EA"),
+            (MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DPhase7MeshFragment, "373C44CA83F5CE5D9D39EBDAD26323BF93843B17E696FAC7549AFDFF0C7BEF31"),
             (MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DPhase7ShadowFragment, "F9A43EA99DE01B94E2078A1126D15D7A80E9500320E7DE8A6A52D5F9875D461C"),
             (MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DPhase7LinePointVertex, "EE04F8D430F112AF87A5416417CF10E43374465742B73A8E813E319986C80499"),
             (MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.Direct3DPhase7LinePointFragment, "9B887736D72E35728445D7F102388D479D0212DC588EF135702A60815FECDD72")
@@ -88,10 +88,10 @@ public sealed partial class Render3DPhase7Tests
 
         (byte[] Bytes, string ExpectedSha256)[] assets =
         [
-            (MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.VulkanMeshVertex, "A30188097A7679C57020B2E8E4CD20A7616EA9DB5957AC286275887657B0E713"),
-            (MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.VulkanMeshFragment, "2E192A5F998F81943931F65E5CE669A3BCCA2B0D0C8103B20BBA007DAC17910A"),
-            (MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.VulkanLinePointVertex, "AE9D8252C5D0A4E545F917CE790241C38DE9E839D0228A8B3F644E1A617F1EB5"),
-            (MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.VulkanLinePointFragment, "D55FA143785D6A087A88A0EC4A605420411149CE4D56F084C03EDE12E4309E5B")
+            (MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.VulkanMeshVertex, "7859F561A60A452ACF325FB586CF178F4CA57D74EEE96F556B902F2E407AD00A"),
+            (MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.VulkanMeshFragment, "20DACF82672E67318395AFBC180077406A98E7BB5038E507C8EDCC911E560308"),
+            (MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.VulkanLinePointVertex, "E6E535BC793538106429F4393B87315A589A3D477F38FC027C85504569E61D04"),
+            (MicroSugar.Mxui.Rendering.Shaders.Scene3DShaders.VulkanLinePointFragment, "ECDAC33D554ED4366F3B0E4F6D3819D7B528D94F8D5CD593DC468CBAA6B4BEC8")
         ];
 
         foreach (var (bytes, expected) in assets)

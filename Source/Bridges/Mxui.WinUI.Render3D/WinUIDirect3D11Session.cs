@@ -8,7 +8,7 @@ namespace MicroSugar.Mxui.WinUI.Rendering.ThreeD;
 
 /// <summary>Optional depth-tested cube on the actual Win2D D3D11 device. One ordered immediate queue,
 /// no CPU readback, no frame timer, no per-frame shaders/buffers/targets, no extra presentation host.</summary>
-public sealed class WinUIDirect3D11Session : IRender3DSession, IRender3DDeviceFailureSource
+public sealed class WinUIDirect3D11Session : IRender3DSession, IRender3DDeviceFailureSource, IRenderSurfaceContentChangeSource
 {
     private readonly int _thread = Environment.CurrentManagedThreadId;
     private readonly Render3DViewportOptions _options;
@@ -31,6 +31,12 @@ public sealed class WinUIDirect3D11Session : IRender3DSession, IRender3DDeviceFa
     public Render3DCapabilities Capabilities { get; } = new("WinUI / same-device Direct3D11 depth cube", true, true, true);
     public Render3DFrameDiagnostics Diagnostics { get; } = new();
     public event EventHandler? FrameRequested;
+    private event EventHandler? ContentChanged;
+    event EventHandler? IRenderSurfaceContentChangeSource.ContentChanged
+    {
+        add => ContentChanged += value;
+        remove => ContentChanged -= value;
+    }
     public bool IsDeviceLost(Exception error)
     {
         if (error is AggregateException aggregate) return aggregate.Flatten().InnerExceptions.Any(IsDeviceLost);
@@ -42,7 +48,7 @@ public sealed class WinUIDirect3D11Session : IRender3DSession, IRender3DDeviceFa
     public WinUIDirect3D11Session(Action<Action> dispatchToOwner,Render3DViewportOptions? options=null):this(options)
     { _dispatch=dispatchToOwner??throw new ArgumentNullException(nameof(dispatchToOwner)); }
     private void Check() { if (_thread != Environment.CurrentManagedThreadId) throw new InvalidOperationException("3D session belongs to its surface UI/device thread."); if (_disposed) throw new ObjectDisposedException(nameof(WinUIDirect3D11Session)); }
-    public Camera3D Camera { get => _camera; set { Check(); _camera = value ?? throw new ArgumentNullException(nameof(value)); _version++; _dirty = true; FrameRequested?.Invoke(this, EventArgs.Empty); } }
+    public Camera3D Camera { get => _camera; set { Check(); _camera = value ?? throw new ArgumentNullException(nameof(value)); _version++; _dirty = true; ContentChanged?.Invoke(this, EventArgs.Empty); FrameRequested?.Invoke(this, EventArgs.Empty); } }
     public IRender3DContent? Content
     {
         get => _content; set
@@ -52,13 +58,13 @@ public sealed class WinUIDirect3D11Session : IRender3DSession, IRender3DDeviceFa
             if (_content is Scene3DGraph oldGraph) oldGraph.Changed -= OnSceneGraphChanged;
             _content = value;
             if (_content is Scene3DGraph newGraph) newGraph.Changed += OnSceneGraphChanged;
-            _version++; _dirty = true; FrameRequested?.Invoke(this, EventArgs.Empty);
+            _version++; _dirty = true; ContentChanged?.Invoke(this, EventArgs.Empty); FrameRequested?.Invoke(this, EventArgs.Empty);
         }
     }
     private void OnSceneGraphChanged(object? sender, EventArgs e)
     {
         if (_disposed) return;
-        _version++; _dirty = true; FrameRequested?.Invoke(this, EventArgs.Empty);
+        _version++; _dirty = true; ContentChanged?.Invoke(this, EventArgs.Empty); FrameRequested?.Invoke(this, EventArgs.Empty);
     }
     public void Attach(IRenderSurfaceGpuFeature device)
     {
@@ -211,6 +217,6 @@ public sealed class WinUIDirect3D11Session : IRender3DSession, IRender3DDeviceFa
         try { if (releasePipeline) _pipeline?.Dispose(); } catch (Exception e) { error ??= e; } finally { if (releasePipeline) _pipeline = null; Diagnostics.AllocatedBytes = 0; }
         if (error is not null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(error).Throw();
     }
-    public void Dispose() { if (_disposed) return; Check(); try { Detach(); } finally { if (_content is Scene3DGraph graph) graph.Changed -= OnSceneGraphChanged; _disposed = true; FrameRequested = null; } }
+    public void Dispose() { if (_disposed) return; Check(); try { Detach(); } finally { if (_content is Scene3DGraph graph) graph.Changed -= OnSceneGraphChanged; _disposed = true; ContentChanged = null; FrameRequested = null; } }
     private sealed record Slot(IGpuSurfaceLease Lease, WinUIDirect3D11Interop.Target Target);
 }

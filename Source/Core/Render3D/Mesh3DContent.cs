@@ -36,34 +36,97 @@ public sealed class Scene3DContent : IRender3DContent
     }
 }
 
+internal static class Scene3DContentError
+{
+    static Scene3DContentError()
+    {
+        GpuSurfaceRenderer.SubscribeFallbackProducerChange = static (producer, handler) =>
+        {
+            if (producer is not IRender3DView view) return null;
+            view.FrameRequested += handler;
+            return new ViewChangeLease(view, handler);
+        };
+    }
+
+    private sealed class ViewChangeLease(IRender3DView view, EventHandler handler) : IDisposable
+    {
+        private IRender3DView? _view = view;
+        private EventHandler? _handler = handler;
+        public void Dispose()
+        {
+            var v = System.Threading.Interlocked.Exchange(ref _view, null);
+            var h = System.Threading.Interlocked.Exchange(ref _handler, null);
+            if (v is not null && h is not null) v.FrameRequested -= h;
+        }
+    }
+
+    internal static bool IsContentError(Exception error) =>
+        error is InvalidOperationException
+            or ArgumentException
+            or InvalidDataException
+            or FormatException
+            or OverflowException
+            or NotSupportedException
+        && !GraphicsDeviceLoss.Matches(error)
+        && error is not GpuRenderingException;
+
+    internal static void Mark(Exception error)
+    {
+        if (IsContentError(error))
+            RenderSurfaceController.MarkContentError(error);
+    }
+}
+
 public static class Render3DContent
 {
     private static readonly float[] CubeVertices = CreateCube();
     private static readonly uint[] CubeIndices = Enumerable.Range(0, 36).Select(i => (uint)i).ToArray();
-    public static IReadOnlyList<GpuTriangleBatch> GetBatches(IRender3DContent? content) => content switch
+    public static IReadOnlyList<GpuTriangleBatch> GetBatches(IRender3DContent? content)
     {
-        null => Array.Empty<GpuTriangleBatch>(),
-        Mesh3DContent mesh => Array.AsReadOnly(new[] { mesh.Batch }),
-        Scene3DContent scene => scene.Batches,
-        Scene3DGraph graph => Scene3DFrameCompiler.CompileLegacyUnfiltered(graph),
-        Cube3DContent cube => cube.Batches,
-        _ => throw new NotSupportedException("Select a session adapter for this engine-owned content.")};
+        try
+        {
+            return content switch
+            {
+                null => Array.Empty<GpuTriangleBatch>(),
+                Mesh3DContent mesh => Array.AsReadOnly(new[] { mesh.Batch }),
+                Scene3DContent scene => scene.Batches,
+                Scene3DGraph graph => Scene3DFrameCompiler.CompileLegacyUnfiltered(graph),
+                Cube3DContent cube => cube.Batches,
+                _ => throw new NotSupportedException("Select a session adapter for this engine-owned content.")
+            };
+        }
+        catch (Exception error)
+        {
+            Scene3DContentError.Mark(error);
+            throw;
+        }
+    }
 
     /// <summary>Resolves batches and view-projection for legacy BasicMesh backends.
     /// For Scene3DGraph this automatically applies double-precision Camera-Relative compilation and frustum culling.</summary>
     public static void ResolveSubmission(IRender3DContent? content, Camera3D camera, float aspect, out IReadOnlyList<GpuTriangleBatch> batches, out Matrix4x4 viewProjection, out Scene3DCompiledFrame? compiledFrame)
     {
-        if (camera is null) throw new ArgumentNullException(nameof(camera));
-        if (content is Scene3DGraph graph)
+        try
         {
-            compiledFrame = Scene3DFrameCompiler.Compile(graph, camera, aspect);
-            batches = compiledFrame.ToLegacyTriangleBatches();
-            viewProjection = compiledFrame.ViewProjection;
-            return;
+            if (camera is null) throw new ArgumentNullException(nameof(camera));
+            if (content is Scene3DGraph graph)
+            {
+                compiledFrame = Scene3DFrameCompiler.Compile(graph, camera, aspect);
+                batches = compiledFrame.ToLegacyTriangleBatches();
+                viewProjection = compiledFrame.ViewProjection;
+                GpuTriangleBatch.ValidateViewProjection(viewProjection);
+                return;
+            }
+            compiledFrame = null;
+            batches = GetBatches(content);
+            viewProjection = camera.ViewProjection(aspect);
+            GpuTriangleBatch.ValidateViewProjection(viewProjection);
         }
-        compiledFrame = null;
-        batches = GetBatches(content);
-        viewProjection = camera.ViewProjection(aspect);
+        catch (Exception error)
+        {
+            Scene3DContentError.Mark(error);
+            throw;
+        }
     }
 
     /// <summary>Compiles a full multi-primitive <see cref="GpuScene3DSubmission"/> when content is a <see cref="Scene3DGraph"/>
@@ -78,27 +141,37 @@ public static class Render3DContent
         out Matrix4x4 viewProjection,
         out Scene3DCompiledFrame? compiledFrame)
     {
-        if (camera is null) throw new ArgumentNullException(nameof(camera));
-        if (content is Scene3DGraph graph)
+        try
         {
-            compiledFrame = Scene3DFrameCompiler.Compile(graph, camera, aspect);
-            viewProjection = compiledFrame.ViewProjection;
-            if (supportsSceneSubmission)
+            if (camera is null) throw new ArgumentNullException(nameof(camera));
+            if (content is Scene3DGraph graph)
             {
-                sceneSubmission = Scene3DSubmissionBuilder.Build(compiledFrame);
-                legacyBatches = Array.Empty<GpuTriangleBatch>();
+                compiledFrame = Scene3DFrameCompiler.Compile(graph, camera, aspect);
+                viewProjection = compiledFrame.ViewProjection;
+                GpuTriangleBatch.ValidateViewProjection(viewProjection);
+                if (supportsSceneSubmission)
+                {
+                    sceneSubmission = Scene3DSubmissionBuilder.Build(compiledFrame);
+                    legacyBatches = Array.Empty<GpuTriangleBatch>();
+                }
+                else
+                {
+                    sceneSubmission = null;
+                    legacyBatches = compiledFrame.ToLegacyTriangleBatches();
+                }
+                return;
             }
-            else
-            {
-                sceneSubmission = null;
-                legacyBatches = compiledFrame.ToLegacyTriangleBatches();
-            }
-            return;
+            compiledFrame = null;
+            sceneSubmission = null;
+            legacyBatches = GetBatches(content);
+            viewProjection = camera.ViewProjection(aspect);
+            GpuTriangleBatch.ValidateViewProjection(viewProjection);
         }
-        compiledFrame = null;
-        sceneSubmission = null;
-        legacyBatches = GetBatches(content);
-        viewProjection = camera.ViewProjection(aspect);
+        catch (Exception error)
+        {
+            Scene3DContentError.Mark(error);
+            throw;
+        }
     }
     private static readonly GpuTriangleBatch CubeBatch = new(CubeVertices, CubeIndices, Matrix4x4.Identity, Vector4.One);
     public static IReadOnlyList<GpuTriangleBatch> Cube(Matrix4x4 world) => Array.AsReadOnly(new[] { CubeBatch.WithWorld(world) });

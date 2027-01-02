@@ -336,10 +336,7 @@ internal sealed unsafe partial class MetalDrawingSession : IDrawingSession, IAbo
         if (layout.IsDisposed) throw new ObjectDisposedException(nameof(layout));
         DrawingGlyphLayoutValidation.Validate(_text, layout, _layoutOwner, _info.Generation);
         var size = layout.Metrics.Size; if (size.Width <= 0 || size.Height <= 0) return;
-        var fitted = DrawingGlyphBitmapPlacement.Fit(origin, _state.Matrix, _info.ScaleX, _info.ScaleY);
-        using var fittingClip = !fitted.Equals(origin) ? Save() : null;
-        if (fittingClip is not null) ClipRectangle(new Rect(origin.X, origin.Y, size.Width, size.Height));
-        origin = fitted;
+        origin = DrawingGlyphBitmapPlacement.Fit(origin, _state.Matrix, _info.ScaleX, _info.ScaleY);
         var raster = DrawingGlyphBitmapPlacement.RasterScale(_state.Matrix, _info.ScaleX, _info.ScaleY);
         var width = GlyphTileSize / raster.X; var height = GlyphTileSize / raster.Y;
         // Select visible tiles before iterating, including rotated or mirrored text.
@@ -355,13 +352,16 @@ internal sealed unsafe partial class MetalDrawingSession : IDrawingSession, IAbo
         {
             var x = column * width; var y = row * height;
             var region = new Rect(x, y, Math.Min(width, size.Width - x), Math.Min(height, size.Height - y));
-            var destination = new Rect(origin.X + x, origin.Y + y, region.Width, region.Height);
+            var tileWidth = Math.Ceiling(Math.Min(GlyphTileSize, region.Width * raster.X)) / raster.X;
+            var tileHeight = Math.Ceiling(Math.Min(GlyphTileSize, region.Height * raster.Y)) / raster.Y;
+            var destination = new Rect(origin.X + x, origin.Y + y, tileWidth, tileHeight);
             if (Intersection(Map(_state.Matrix, destination), _state.Clip).IsEmpty) continue;
             var texture = _device.Glyphs(layout, region, raster.X, raster.Y, _text, foreground, _layoutOwner, _info.Generation);
-            // Rasterizers ceil the physical extent; crop that padding in UV space.
-            // A mask pixel must retain its physical pitch at fractional DPI.
+            // Rasterizers ceil the physical extent; preserve the full rasterized tile at its
+            // native 1:1 physical pitch so fractional-height bottom/right rows are not dropped.
             Quad(destination, tint, foreground is null ? 7 : 2, texture: texture, uvRect: new Rect(0, 0,
-                region.Width * raster.X / texture.Width, region.Height * raster.Y / texture.Height));
+                Math.Min(1d, tileWidth * raster.X / texture.Width),
+                Math.Min(1d, tileHeight * raster.Y / texture.Height)));
         }
     }
     public Rect GetCaretBounds(TextLayout layout, int position) {

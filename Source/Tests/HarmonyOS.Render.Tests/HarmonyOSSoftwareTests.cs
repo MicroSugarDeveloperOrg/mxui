@@ -576,22 +576,69 @@ public sealed class HarmonyOSSoftwareTests
     }
 
     [TestMethod]
-    public void CompositionCommandListDoesNotRecordBackendsWithoutTextStroke()
+    public void CompositionCommandListRecordsHarmonyOSSoftwareContext()
     {
         using var context = new OhosDrawingSnapshotBackend.OhosDrawingContext(1, new OhosTextCache());
-        Assert.IsFalse(MicroSugar.Mxui.Rendering.Composition.CompositionCommandList.CanRecord(context),
-            "Backends without ITextStrokeDrawingContext must not be wrapped by a recorder that advertises text-stroke support.");
+        Assert.IsTrue(MicroSugar.Mxui.Rendering.Composition.CompositionCommandList.CanRecord(context),
+            "HarmonyOS software context implements ITextStrokeDrawingContext and must be recordable by CompositionCommandList.");
 
         bool executed = false;
-        bool sawTextStroke = true;
+        bool sawEdgeMode = false, sawTextOptions = false, sawTextStroke = false;
         var recorded = MicroSugar.Mxui.Rendering.Composition.CompositionCommandList.Record(context, ctx =>
         {
             executed = true;
+            sawEdgeMode = ctx is IEdgeModeDrawingContext;
+            sawTextOptions = ctx is ITextOptionsDrawingContext;
             sawTextStroke = ctx is ITextStrokeDrawingContext;
         });
-        Assert.IsNull(recorded, "Record must return null and run the original painter directly.");
+        Assert.IsNotNull(recorded, "Record must return a frozen command list for HarmonyOS software context.");
         Assert.IsTrue(executed, "Original painter must still execute.");
-        Assert.IsFalse(sawTextStroke, "Painter must observe that the backend does not support ITextStrokeDrawingContext.");
+        Assert.IsTrue(sawEdgeMode, "Recorded context must expose IEdgeModeDrawingContext.");
+        Assert.IsTrue(sawTextOptions, "Recorded context must expose ITextOptionsDrawingContext.");
+        Assert.IsTrue(sawTextStroke, "Recorded context must expose ITextStrokeDrawingContext.");
+    }
+
+    [TestMethod]
+    public void EdgeModeTextOptionsAndTextStrokeValidateArgumentsAndState()
+    {
+        var context = new OhosDrawingSnapshotBackend.OhosDrawingContext(1, new OhosTextCache());
+        var edges = (object)context as IEdgeModeDrawingContext;
+        var textOptions = (object)context as ITextOptionsDrawingContext;
+        var textStroke = (object)context as ITextStrokeDrawingContext;
+
+        Assert.IsNotNull(edges, "HarmonyOS software drawing context must implement IEdgeModeDrawingContext.");
+        Assert.IsNotNull(textOptions, "HarmonyOS software drawing context must implement ITextOptionsDrawingContext.");
+        Assert.IsNotNull(textStroke, "HarmonyOS software drawing context must implement ITextStrokeDrawingContext.");
+
+        // EdgeMode validation and state retention
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => edges.SetEdgeMode((EdgeMode)99));
+        edges.SetEdgeMode(EdgeMode.Aliased);
+        Assert.AreEqual(EdgeMode.Aliased, context.CurrentEdgeMode);
+        edges.SetEdgeMode(EdgeMode.Unspecified);
+        Assert.AreEqual(EdgeMode.Unspecified, context.CurrentEdgeMode);
+
+        // TextOptions validation and state retention
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => textOptions.SetTextOptions(new DrawingTextOptions((TextRenderingMode)99, TextHintingMode.Unspecified, BaselinePixelAlignment.Unspecified)));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => textOptions.SetTextOptions(new DrawingTextOptions(TextRenderingMode.Unspecified, (TextHintingMode)99, BaselinePixelAlignment.Unspecified)));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => textOptions.SetTextOptions(new DrawingTextOptions(TextRenderingMode.Unspecified, TextHintingMode.Unspecified, (BaselinePixelAlignment)99)));
+        var custom = new DrawingTextOptions(TextRenderingMode.Alias, TextHintingMode.None, BaselinePixelAlignment.Aligned);
+        textOptions.SetTextOptions(custom);
+        Assert.AreEqual(custom, context.CurrentTextOptions);
+
+        // TextStroke argument validation and foreign layout rejection
+        var foreign = new ForeignTextLayout();
+        var strokeStyle = new DrawingStrokeStyle(2);
+        Assert.ThrowsExactly<ArgumentNullException>(() => textStroke.StrokeTextLayout(null!, default, Colors.Black, strokeStyle));
+        Assert.ThrowsExactly<ArgumentNullException>(() => textStroke.StrokeTextLayout(foreign, default, Colors.Black, null!));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => textStroke.StrokeTextLayout(foreign, new Point(double.NaN, 0), Colors.Black, strokeStyle));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => textStroke.StrokeTextLayout(foreign, default, Colors.Black, new DrawingStrokeStyle(5000)));
+        Assert.ThrowsExactly<ArgumentException>(() => textStroke.StrokeTextLayout(foreign, default, Colors.Black, strokeStyle));
+
+        // Disposed checks
+        context.Dispose();
+        Assert.ThrowsExactly<ObjectDisposedException>(() => edges.SetEdgeMode(EdgeMode.Aliased));
+        Assert.ThrowsExactly<ObjectDisposedException>(() => textOptions.SetTextOptions(custom));
+        Assert.ThrowsExactly<ObjectDisposedException>(() => textStroke.StrokeTextLayout(foreign, default, Colors.Black, strokeStyle));
     }
 
     private sealed class ForeignTextLayout()

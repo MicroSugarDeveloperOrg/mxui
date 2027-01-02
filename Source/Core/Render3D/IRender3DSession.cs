@@ -37,9 +37,22 @@ public interface IRender3DSession : IGpuSurfaceProducer, IRender3DView
     new event EventHandler? FrameRequested;
 }
 /// <summary>Explicit optional adapter. No default engine is installed or discovered using reflection.</summary>
-public sealed class Render3DSurfaceProducer : IGpuSurfaceProducer, IRenderSurfaceRecoveryFeature
+public sealed class Render3DSurfaceProducer : IGpuSurfaceProducer, IRenderSurfaceRecoveryFeature, IRenderSurfaceContentChangeSource
 {
     public IRender3DSession Session { get; }
+    event EventHandler? IRenderSurfaceContentChangeSource.ContentChanged
+    {
+        add
+        {
+            if (Session is IRenderSurfaceContentChangeSource source) source.ContentChanged += value;
+            else Session.FrameRequested += value;
+        }
+        remove
+        {
+            if (Session is IRenderSurfaceContentChangeSource source) source.ContentChanged -= value;
+            else Session.FrameRequested -= value;
+        }
+    }
     public Render3DSurfaceProducer(IRender3DSession session) => Session = session ?? throw new ArgumentNullException(nameof(session));
     public bool IsRecovering => (Session as IRenderSurfaceRecoveryFeature)?.IsRecovering == true;
     public bool IsRecoveryReady => (Session as IRenderSurfaceRecoveryFeature)?.IsRecoveryReady ?? true;

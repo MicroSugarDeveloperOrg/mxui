@@ -167,6 +167,36 @@ static inline float geomSchlick(float NdotX, float rough) {
     return NdotX / max(NdotX * (1.0 - k) + k, 1e-5f);
 }
 
+static inline float3 evalProceduralStudioEnv(float3 R, float roughness, float3 sky, float3 ground) {
+    float blur = roughness * roughness;
+    float ry = R.y;
+    float domeT = clamp(ry * 0.5f + 0.5f, 0.0f, 1.0f);
+    float wrapSky = mix(smoothstep(0.08f, 0.72f, domeT), domeT, 0.35f + 0.45f * blur);
+    float3 floorColor = mix(ground, sky, 0.22f);
+    float3 baseEnv = mix(floorColor, sky, wrapSky);
+
+    float zenithExp = mix(7.0f, 1.4f, blur);
+    float overhead = pow(clamp(ry, 0.0f, 1.0f), zenithExp) * mix(0.85f, 0.25f, blur);
+
+    float3 keyDir = float3(0.6797f, 0.2199f, 0.6997f);
+    float3 fillDir = float3(-0.7621f, -0.1805f, 0.6217f);
+    float panelExp = mix(6.0f, 1.6f, blur);
+    float keyPanel = pow(clamp(dot(R, keyDir), 0.0f, 1.0f), panelExp) * mix(0.85f, 0.32f, blur);
+    float fillPanel = pow(clamp(dot(R, fillDir), 0.0f, 1.0f), panelExp) * mix(0.55f, 0.24f, blur);
+
+    float band = exp(-(ry + 0.12f) * (ry + 0.12f) * mix(7.0f, 1.8f, blur)) * mix(0.38f, 0.16f, blur);
+    return baseEnv * (1.0f + band) + sky * (overhead + keyPanel) + mix(ground, sky, 0.75f) * fillPanel;
+}
+
+static inline float3 envBrdfApprox(float3 F0, float roughness, float NdotV) {
+    const float4 c0 = float4(-1.0f, -0.0275f, -0.572f, 0.022f);
+    const float4 c1 = float4( 1.0f,  0.0425f,  1.040f, -0.040f);
+    float4 r = roughness * c0 + c1;
+    float a004 = min(r.x * r.x, exp2(-9.28f * NdotV)) * r.x + r.y;
+    float2 ab = float2(-1.04f, 1.04f) * a004 + r.zw;
+    return F0 * ab.x + float3(ab.y);
+}
+
 static inline float3 perturbNormal(float3 N, float3 pos, float2 uv, float3 mapN, float scale) {
     float3 dp1 = dfdx(pos);
     float3 dp2 = dfdy(pos);
@@ -248,14 +278,27 @@ fragment float4 sceneMeshFragment(
         N = perturbNormal(N, in.worldPos, in.uv, normalMap.sample(imageSampler, in.uv).xyz, draw.normalParams.x);
     }
 
-    float hemi = N.y * 0.5 + 0.5;
-    float3 ambient = mix(frame.ambientGround.xyz, frame.ambientSky.xyz, hemi) * frame.ambientSky.w;
-    float3 total = albedo * ambient;
-
     float metallic = clamp(draw.pbrParams.x, 0.0f, 1.0f);
     float roughness = clamp(draw.pbrParams.y, 0.04f, 1.0f);
     float3 F0 = mix(float3(0.04), albedo, metallic);
     float NdotV = max(dot(N, V), 1e-4f);
+
+    float hemi = N.y * 0.5f + 0.5f;
+    float ambInt = max(frame.ambientSky.w, 0.0f);
+    float3 diffuseEnv = mix(frame.ambientGround.xyz, frame.ambientSky.xyz, hemi) * ambInt;
+    float3 total;
+    if (draw.pbrParams.z > 1.5f) {
+        float3 F_env = F0 + (max(float3(1.0f - roughness), F0) - F0) * pow(clamp(1.0f - NdotV, 0.0f, 1.0f), 5.0f);
+        float3 kD_env = (1.0f - F_env) * (1.0f - metallic);
+        float3 R = reflect(-V, N);
+        float3 studioEnv = evalProceduralStudioEnv(R, roughness, frame.ambientSky.xyz, frame.ambientGround.xyz);
+        float3 specBrdf = envBrdfApprox(F0, roughness, NdotV);
+        float envScale = (ambInt * 3.40f) / (1.0f + ambInt * 0.62f);
+        float3 specEnv = studioEnv * specBrdf * envScale;
+        total = kD_env * albedo * diffuseEnv + specEnv;
+    } else {
+        total = albedo * diffuseEnv;
+    }
 
     int lightCount = int(frame.counts.y + 0.5);
     for (int i = 0; i < 4; i++) {

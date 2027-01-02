@@ -5,7 +5,8 @@ namespace MicroSugar.Mxui.Rendering;
 /// convolution or a displacement. Use it like the built-in effects.
 /// </summary>
 /// <remarks>GPU back ends read the layer back and upload the result, so keep the area small and avoid animating it.
-/// On an HDR display the layer is limited to the standard range.</remarks>
+/// On an HDR display the layer is limited to the standard range. Back ends without readable layer pixels (such as
+/// Wasm DOM mode) draw the original content without applying the effect, matching <c>DrawingShaderEffect</c>.</remarks>
 public abstract class DrawingPixelEffect : DrawingEffect
 {
     /// <summary>

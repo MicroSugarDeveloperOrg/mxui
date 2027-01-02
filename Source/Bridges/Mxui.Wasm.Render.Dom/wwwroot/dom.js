@@ -830,6 +830,51 @@ export function popOpacity(s,opacity) {
     layer.node.style.opacity=String(opacity); s.current=layer.parent;
 }
 export function pushRasterEffect(s,filter) { alive(s); s.layers.push({kind:'filter',parent:s.current,node:group(s,{filter})}); }
+function pushSvgColorFilter(s,primitive,linear,bounded,x,y,width,height) {
+    alive(s);
+    if(bounded&&(![x,y,width,height].every(Number.isFinite)||width<0||height<0))
+        throw new RangeError('Invalid DOM color filter bounds.');
+    if(bounded&&(width===0||height===0)) {
+        s.layers.push({kind:'filter',parent:s.current,node:group(s,{clipPath:'polygon(0 0,0 0,0 0)'})});
+        return;
+    }
+    const cached=s.layers.some(layer=>layer.kind==='cache');
+    const id=cached
+        ? `mxui-dom-filter-${s.host.id}-c${s.host.svgFilters=(s.host.svgFilters??0)+1}`
+        : `mxui-dom-filter-${s.host.id}-${++s.resource}`;
+    const region=bounded
+        ? {x:String(x),y:String(y),width:String(width),height:String(height)}
+        : {x:'0',y:'0',width:String(s.width),height:String(s.height)};
+    const filterNode=vnode('filter',{}, {id,filterUnits:'userSpaceOnUse',primitiveUnits:'userSpaceOnUse',
+        ...region,'color-interpolation-filters':linear?'linearRGB':'sRGB'},null,NS);
+    filterNode.children.push(primitive);
+    const defs=vnode('defs',{}, {},null,NS);
+    defs.children.push(filterNode);
+    const svg=append(s,vnode('svg',{width:'0px',height:'0px',overflow:'hidden'},{'aria-hidden':'true'},null,NS));
+    svg.children.push(defs);
+    s.layers.push({kind:'filter',parent:s.current,node:group(s,{filter:`url(#${id})`})});
+}
+export function pushSvgColorMatrix(s,values,linear,bounded,x,y,width,height) {
+    const primitive=vnode('feColorMatrix',{}, {type:'matrix',values},null,NS);
+    pushSvgColorFilter(s,primitive,linear,bounded,x,y,width,height);
+}
+export function pushSvgComponentTransfer(s,channels,linear,bounded,x,y,width,height) {
+    const tags=['feFuncR','feFuncG','feFuncB','feFuncA'];
+    const lines=String(channels).split('\n');
+    if(lines.length!==4)throw new Error('Invalid DOM component transfer channels.');
+    const primitive=vnode('feComponentTransfer',{}, {},null,NS);
+    for(let i=0;i<4;i++) {
+        const parts=lines[i].split('\t');
+        const type=parts[0];
+        const attrs={type};
+        if(type==='table'||type==='discrete')attrs.tableValues=parts[1]??'';
+        else if(type==='linear'){attrs.slope=parts[1]??'1';attrs.intercept=parts[2]??'0';}
+        else if(type==='gamma'){attrs.amplitude=parts[1]??'1';attrs.exponent=parts[2]??'1';attrs.offset=parts[3]??'0';}
+        else if(type!=='identity')throw new Error('Unknown DOM transfer function: '+type);
+        primitive.children.push(vnode(tags[i],{},attrs,null,NS));
+    }
+    pushSvgColorFilter(s,primitive,linear,bounded,x,y,width,height);
+}
 export function popRasterEffect(s) {
     const layer=s.layers.pop(); if(layer?.kind!=='filter')throw new Error('Unbalanced DOM filter.'); s.current=layer.parent;
 }

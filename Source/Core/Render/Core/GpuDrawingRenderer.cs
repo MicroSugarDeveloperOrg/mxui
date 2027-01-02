@@ -3,9 +3,19 @@ namespace MicroSugar.Mxui.Rendering;
 /// <summary>Routes an entire existing renderer (including DrawingScene) through an explicitly
 /// registered GPU 2D backend. Input, layout and frame scheduling remain platform-owned.
 /// Absence of the backend is an error, not implicit software fallback or 3D initialization.</summary>
-public sealed class GpuDrawingRenderer : IRenderSurfaceRenderer
+public sealed class GpuDrawingRenderer : IRenderSurfaceRenderer, IRenderSurfaceContentChangeSource
 {
     private readonly IRenderSurfaceRenderer _inner;
+    event EventHandler? IRenderSurfaceContentChangeSource.ContentChanged
+    {
+        add { if (_inner is IRenderSurfaceContentChangeSource source) source.ContentChanged += value; }
+        remove { if (_inner is IRenderSurfaceContentChangeSource source) source.ContentChanged -= value; }
+    }
+    internal void EnsureFallbackChangeSubscribed()
+    {
+        if (_inner is GpuSurfaceRenderer gpu) gpu.EnsureFallbackChangeSubscribed();
+        else if (_inner is GpuDrawingRenderer nested) nested.EnsureFallbackChangeSubscribed();
+    }
     private DrawingSurface? _surface;
     public GpuDrawingRenderer(IRenderSurfaceRenderer inner)
         => _inner = inner ?? throw new ArgumentNullException(nameof(inner));

@@ -341,7 +341,7 @@ public sealed unsafe partial class Direct3D11Cube
                         NormalTransform = b.NormalTransform,
                         Tint = b.Tint,
                         PbrParams = new Vector4(mat.Metallic, mat.Roughness, (float)mat.ShadingMode, b.AlphaCutoff),
-                        EmissiveBlend = new Vector4(mat.Emissive, blend ? 1f : 0f),
+                        EmissiveBlend = Vector4Factory.Create(mat.Emissive, blend ? 1f : 0f),
                         NormalParams = new Vector4(normalScale, 0f, 0f, 0f)
                     };
                     ((delegate* unmanaged[Stdcall]<nint, nint, uint, void*, void*, uint, uint, void>)Table(_context)[48])(_context, _sceneDrawConstants, 0, null, &drawU, 0, 0);
@@ -384,7 +384,7 @@ public sealed unsafe partial class Direct3D11Cube
                         NormalTransform = Matrix4x4.Identity,
                         Tint = proto.Tint,
                         PbrParams = new Vector4(mat.Metallic, mat.Roughness, (float)mat.ShadingMode, proto.AlphaCutoff),
-                        EmissiveBlend = new Vector4(mat.Emissive, blend ? 1f : 0f),
+                        EmissiveBlend = Vector4Factory.Create(mat.Emissive, blend ? 1f : 0f),
                         NormalParams = new Vector4(normalScale, 0f, 0f, 0f)
                     };
                     ((delegate* unmanaged[Stdcall]<nint, nint, uint, void*, void*, uint, uint, void>)Table(_context)[48])(_context, _sceneDrawConstants, 0, null, &drawU, 0, 0);
@@ -604,9 +604,9 @@ public sealed unsafe partial class Direct3D11Cube
         {
             ViewProjection = s.ViewProjection,
             ShadowViewProjection = shadows ? s.ShadowViewProjection!.Value : Matrix4x4.Identity,
-            CameraPos = new Vector4(s.CameraPosition, 0f),
-            AmbientSky = new Vector4(s.AmbientSkyColor, s.AmbientIntensity),
-            AmbientGround = new Vector4(s.AmbientGroundColor, 0f),
+            CameraPos = Vector4Factory.Create(s.CameraPosition, 0f),
+            AmbientSky = Vector4Factory.Create(s.AmbientSkyColor, s.AmbientIntensity),
+            AmbientGround = Vector4Factory.Create(s.AmbientGroundColor, 0f),
             Counts = new Vector4(Math.Min(6, s.ClipPlanes.Count), Math.Min(4, s.Lights.Count), pointSize, 0f),
             ShadowParams = shadows ? new Vector4(1f, s.ShadowBias, s.ShadowStrength, 1f / SceneShadowMapSize) : Vector4.Zero
         };

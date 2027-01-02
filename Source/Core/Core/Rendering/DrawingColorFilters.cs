@@ -261,6 +261,29 @@ public readonly struct DrawingTransferFunction : IEquatable<DrawingTransferFunct
     /// <summary>True when the function leaves every value unchanged.</summary>
     public bool IsIdentity => _kind == Kind.Identity;
 
+    internal string FormatSvgTransferChannel()
+    {
+        static string Fmt(double value) => value.ToString("G17", System.Globalization.CultureInfo.InvariantCulture);
+        switch (_kind)
+        {
+            case Kind.Table:
+                if (_values!.Length == 1)
+                {
+                    var single = Fmt(_values[0]);
+                    return "table\t" + single + " " + single;
+                }
+                return "table\t" + string.Join(" ", System.Array.ConvertAll(_values, Fmt));
+            case Kind.Discrete:
+                return "discrete\t" + string.Join(" ", System.Array.ConvertAll(_values!, Fmt));
+            case Kind.Linear:
+                return $"linear\t{Fmt(_a)}\t{Fmt(_b)}";
+            case Kind.Gamma:
+                return $"gamma\t{Fmt(_a)}\t{Fmt(_b)}\t{Fmt(_c)}";
+            default:
+                return "identity";
+        }
+    }
+
     /// <summary>Evaluates the function for a channel value in 0–1; the result is clamped to 0–1.</summary>
     public double Evaluate(double value)
     {

@@ -224,6 +224,8 @@ native_drawing OH_Drawing_CreateTextStyle p
 native_drawing OH_Drawing_DestroyTextStyle v p
 native_drawing OH_Drawing_SetTextStyleFontSize v p d
 native_drawing OH_Drawing_SetTextStyleColor v p u
+native_drawing OH_Drawing_SetTextStyleForegroundBrush v p p
+native_drawing OH_Drawing_SetTextStyleForegroundPen v p p
 native_drawing OH_Drawing_TypographyHandlerPushTextStyle v p p
 native_drawing OH_Drawing_TypographyHandlerPopTextStyle v p
 native_drawing OH_Drawing_TypographyHandlerAddText v p p

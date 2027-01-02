@@ -77,11 +77,14 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend(long maximumPixelB
         IPixelEffectLayerDrawingContext,
         IBlendLayerDrawingContext,
         IDrawingRasterScaleContext,
+        IEdgeModeDrawingContext,
+        ITextOptionsDrawingContext,
         IImageSamplingDrawingContext,
         IImageBrushDrawingContext,
         IStyledStrokeDrawingContext,
         IRoundedRectangleClipDrawingContext,
         ITextDrawingContext,
+        ITextStrokeDrawingContext,
         ITextMaskDrawingContext,
         IMultilineTextGeometryContext,
         IDrawingContext,
@@ -200,7 +203,7 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend(long maximumPixelB
         {
             Check();
             if (!string.IsNullOrEmpty(value) && color.A != 0)
-                text.Paint(canvas, value, style ?? FontDescriptor.Default, origin, ToArgb(color));
+                text.Paint(canvas, value, style ?? FontDescriptor.Default, AlignTextOrigin(origin), ToArgb(color), _textOptions);
         }
 
         public TextLayout CreateTextLayout(TextLayoutRequest request)
@@ -219,7 +222,25 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend(long maximumPixelB
         {
             Check();
             if (layout is AdvancedTextLayout advanced) advanced.Draw(this, origin, color);
-            else Native(layout).Paint(canvas, origin, ToArgb(color));
+            else Native(layout).Paint(canvas, AlignTextOrigin(origin), ToArgb(color), _textOptions);
+        }
+
+        public void StrokeTextLayout(TextLayout layout, Point origin, Color color, DrawingStrokeStyle style)
+        {
+            Check();
+            ArgumentNullException.ThrowIfNull(layout);
+            ArgumentNullException.ThrowIfNull(style);
+            _ = DrawingTextStroke.Padding(style);
+            if (!NativeFinite(origin.X) || !NativeFinite(origin.Y))
+                throw new ArgumentOutOfRangeException(nameof(origin));
+            if (layout is AdvancedTextLayout advanced)
+            {
+                advanced.Stroke(this, origin, color, style);
+                return;
+            }
+            var native = Native(layout);
+            if (color.A == 0 || style.Width <= 0) return;
+            native.PaintStroke(canvas, AlignTextOrigin(origin), ToArgb(color), style, _textOptions);
         }
 
         public Rect GetCaretBounds(TextLayout layout, int position) => GetCaretBounds(layout, new TextCaretPosition(position));
@@ -247,6 +268,43 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend(long maximumPixelB
 
         private int _saveDepth;
         private bool _disposed;
+        private EdgeMode _edgeMode;
+        private DrawingTextOptions _textOptions;
+        private readonly Stack<(EdgeMode EdgeMode, DrawingTextOptions TextOptions)> _savedStyles = new();
+
+        internal EdgeMode CurrentEdgeMode => _edgeMode;
+        internal DrawingTextOptions CurrentTextOptions => _textOptions;
+        private byte ShapeAntiAlias => _edgeMode == EdgeMode.Aliased ? (byte)0 : (byte)1;
+
+        public void SetEdgeMode(EdgeMode mode)
+        {
+            Check();
+            if (mode is < EdgeMode.Unspecified or > EdgeMode.Aliased)
+                throw new ArgumentOutOfRangeException(nameof(mode));
+            _edgeMode = mode;
+        }
+
+        public void SetTextOptions(DrawingTextOptions options)
+        {
+            Check();
+            options.Validate();
+            _textOptions = options;
+        }
+
+        private Point AlignTextOrigin(Point origin)
+        {
+            if (_textOptions.Baseline != BaselinePixelAlignment.Aligned) return origin;
+            var scaleY = RasterScale.Y;
+            return new Point(origin.X, Math.Round(origin.Y * scaleY, MidpointRounding.AwayFromZero) / scaleY);
+        }
+
+        private void PushStyle() => _savedStyles.Push((_edgeMode, _textOptions));
+
+        private void PopStyle()
+        {
+            if (_savedStyles.Count > 0)
+                (_edgeMode, _textOptions) = _savedStyles.Pop();
+        }
 
         private void Check() => ObjectDisposedException.ThrowIf(_disposed, this);
 
@@ -254,6 +312,7 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend(long maximumPixelB
         {
             Check();
             Abi.OH_Drawing_CanvasSave(canvas);
+            PushStyle();
             _saveDepth++;
             return new StateScope(this);
         }
@@ -262,6 +321,7 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend(long maximumPixelB
         {
             if (_saveDepth <= 0) return;
             _scale = null;
+            PopStyle();
             if (_shadow is { } shadow && shadow.Depth == _saveDepth)
             {
                 _saveDepth--;
@@ -316,7 +376,7 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend(long maximumPixelB
             try
             {
                 rounded = Require(Abi.OH_Drawing_RoundRectCreate(rect, (float)radius, (float)radius));
-                Abi.OH_Drawing_CanvasClipRoundRect(canvas, rounded, ClipOpIntersect, 1);
+                Abi.OH_Drawing_CanvasClipRoundRect(canvas, rounded, ClipOpIntersect, ShapeAntiAlias);
                 return true;
             }
             finally
@@ -331,7 +391,7 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend(long maximumPixelB
             Check();
             nint r = CreateRect(bounds);
             if (r == 0) return;
-            try { Abi.OH_Drawing_CanvasClipRect(canvas, r, ClipOpIntersect, 1); }
+            try { Abi.OH_Drawing_CanvasClipRect(canvas, r, ClipOpIntersect, ShapeAntiAlias); }
             finally { Abi.OH_Drawing_RectDestroy(r); }
         }
 
@@ -341,7 +401,7 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend(long maximumPixelB
             ArgumentNullException.ThrowIfNull(path);
             nint p = CreatePath(path, fillRule);
             if (p == 0) return;
-            try { Abi.OH_Drawing_CanvasClipPath(canvas, p, ClipOpIntersect, 1); }
+            try { Abi.OH_Drawing_CanvasClipPath(canvas, p, ClipOpIntersect, ShapeAntiAlias); }
             finally { Abi.OH_Drawing_PathDestroy(p); }
         }
 
@@ -360,8 +420,8 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend(long maximumPixelB
             {
                 _solid = Abi.OH_Drawing_BrushCreate();
                 if (_solid == 0) throw new InvalidOperationException("Cannot create brush.");
-                Abi.OH_Drawing_BrushSetAntiAlias(_solid, 1);
             }
+            Abi.OH_Drawing_BrushSetAntiAlias(_solid, ShapeAntiAlias);
             Abi.OH_Drawing_BrushSetColor(_solid, argb);
             Abi.OH_Drawing_CanvasAttachBrush(canvas, _solid);
         }
@@ -393,7 +453,7 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend(long maximumPixelB
             if (brush.Opacity <= 0) return;
 
             using var state = Save();
-            ClipRectRaw(bounds, antiAlias: true);
+            ClipRectRaw(bounds, antiAlias: _edgeMode != EdgeMode.Aliased);
             using var opacity = brush.Opacity < 1
                 ? Layer(brush.Opacity, DrawingBlendMode.SourceOver, bounds, 0, long.MaxValue)
                 : null;
@@ -414,8 +474,8 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend(long maximumPixelB
             try
             {
                 using var state = Save();
-                Abi.OH_Drawing_CanvasClipPath(canvas, nativePath, ClipOpIntersect, 1);
-                ClipRectRaw(brushBounds, antiAlias: true);
+                Abi.OH_Drawing_CanvasClipPath(canvas, nativePath, ClipOpIntersect, ShapeAntiAlias);
+                ClipRectRaw(brushBounds, antiAlias: _edgeMode != EdgeMode.Aliased);
                 using var opacity = brush.Opacity < 1
                     ? Layer(brush.Opacity, DrawingBlendMode.SourceOver, brushBounds, 0, long.MaxValue)
                     : null;
@@ -578,8 +638,8 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend(long maximumPixelB
             {
                 _pen = Abi.OH_Drawing_PenCreate();
                 if (_pen == 0) throw new InvalidOperationException("Cannot create pen.");
-                Abi.OH_Drawing_PenSetAntiAlias(_pen, 1);
             }
+            Abi.OH_Drawing_PenSetAntiAlias(_pen, ShapeAntiAlias);
             Abi.OH_Drawing_PenSetColor(_pen, ToArgb(color));
             Abi.OH_Drawing_PenSetWidth(_pen, (float)width);
             Abi.OH_Drawing_CanvasAttachPen(canvas, _pen);
@@ -647,7 +707,7 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend(long maximumPixelB
             try
             {
                 pen = Require(Abi.OH_Drawing_PenCreate());
-                Abi.OH_Drawing_PenSetAntiAlias(pen, 1);
+                Abi.OH_Drawing_PenSetAntiAlias(pen, ShapeAntiAlias);
                 Abi.OH_Drawing_PenSetWidth(pen, (float)style.Width);
                 Abi.OH_Drawing_PenSetColor(pen, ToArgb(color));
                 Abi.OH_Drawing_PenSetCap(pen, style.Cap switch { DrawingLineCap.Square => 1, DrawingLineCap.Round => 2, _ => 0 });
@@ -867,9 +927,9 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend(long maximumPixelB
             if (_gradient == 0)
             {
                 _gradient = Require(Abi.OH_Drawing_BrushCreate());
-                Abi.OH_Drawing_BrushSetAntiAlias(_gradient, 1);
                 Abi.OH_Drawing_BrushSetColor(_gradient, 0xffffffff);
             }
+            Abi.OH_Drawing_BrushSetAntiAlias(_gradient, ShapeAntiAlias);
             Abi.OH_Drawing_BrushSetShaderEffect(_gradient, shader);
             Abi.OH_Drawing_CanvasAttachBrush(canvas, _gradient);
         }

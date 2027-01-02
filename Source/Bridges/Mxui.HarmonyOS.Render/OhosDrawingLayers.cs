@@ -98,6 +98,7 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend
                 Abi.OH_Drawing_BrushSetBlendMode(brush, Blend(mode));
                 if (sigma > 0) Filter(brush, sigma, sigma, null);
                 Abi.OH_Drawing_CanvasSaveLayer(canvas, rect, brush);
+                PushStyle();
                 _saveDepth++;
                 return new StateScope(this);
             }
@@ -171,6 +172,7 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend
                 Abi.OH_Drawing_CanvasClear(child, 0);
                 Abi.OH_Drawing_CanvasScale(child, (float)RasterScale.X, (float)RasterScale.Y);
                 Abi.OH_Drawing_CanvasTranslate(child, (float)-sourceBounds.X, (float)-sourceBounds.Y);
+                PushStyle();
                 _shadow = new Shadow(_shadow, ++_saveDepth, canvas, bitmap, width, height, sourceBounds, RasterScale, sigma, offsetX, offsetY, color);
                 canvas = child;
                 return new StateScope(this);
@@ -242,6 +244,7 @@ public sealed unsafe partial class OhosDrawingSnapshotBackend
                 Abi.OH_Drawing_CanvasClear(child, 0);
                 Abi.OH_Drawing_CanvasScale(child, (float)RasterScale.X, (float)RasterScale.Y);
                 Abi.OH_Drawing_CanvasTranslate(child, (float)-bounds.X, (float)-bounds.Y);
+                PushStyle();
                 _cpuLayer = new CpuLayer(_cpuLayer, ++_saveDepth, canvas, bitmap, width, height, bounds, RasterScale, process);
                 canvas = child;
                 return new StateScope(this);

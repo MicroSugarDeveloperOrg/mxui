@@ -20,6 +20,19 @@ public static class Scene3DSubmissionBuilder
 
     public static GpuScene3DSubmission Build(Scene3DCompiledFrame frame)
     {
+        try
+        {
+            return BuildCore(frame);
+        }
+        catch (Exception error)
+        {
+            Scene3DContentError.Mark(error);
+            throw;
+        }
+    }
+
+    private static GpuScene3DSubmission BuildCore(Scene3DCompiledFrame frame)
+    {
         if (frame is null) throw new ArgumentNullException(nameof(frame));
 
         var camPos = frame.CameraRelative ? frame.CameraWorldPosition : Vector3d.Zero;
@@ -85,7 +98,10 @@ public static class Scene3DSubmissionBuilder
                 worlds[j] = protoLocal * instWorld;
                 colors[j] = src.InstanceColors[j];
             }
-            var mat = ConvertMaterial(src.Material, isOverlay: false, isSelected: false, isHighlighted: false);
+            var instTransparent = src.Material.IsTransparent
+                || src.Material.BaseColor.W < 0.999f
+                || src.Source.PrototypeMesh.Batch.AlphaMode == GpuMeshAlphaMode.Blend;
+            var mat = ConvertMaterial(src.Material, isOverlay: false, isSelected: false, isHighlighted: false, isTransparent: instTransparent);
             instanced.Add(new(src.Source.PrototypeMesh.Batch, mat, worlds, colors));
         }
 
@@ -137,7 +153,7 @@ public static class Scene3DSubmissionBuilder
                     continue; // Rendered cleanly in overlay pass as wireframe
                 var batch = ResolveMeshBatch(item, frame.CameraRelative, primaryLight, overrideTint: null, forceBlend: false);
                 if (batch is null) continue;
-                var eng = ConvertMaterial(m, isOverlay: false, item.IsSelected, item.IsHighlighted);
+                var eng = ConvertMaterial(m, isOverlay: false, item.IsSelected, item.IsHighlighted, isTransparent: batch.AlphaMode == GpuMeshAlphaMode.Blend);
                 meshes.Add(new(batch, eng, isOverlay: false));
             }
         }
@@ -192,6 +208,35 @@ public static class Scene3DSubmissionBuilder
         }
     }
 
+    internal static GpuTriangleBatch ResolveMeshContentBatch(GpuTriangleBatch src, Matrix4x4 nodeWorld, Material3D material)
+    {
+        var world = src.World * nodeWorld;
+        var useMaterialColor = material.BaseColor != Vector4.One;
+        var tint = useMaterialColor ? material.BaseColor : src.Tint;
+        var texture = material.BaseColorTexture ?? src.Texture;
+        var isTransparent = src.AlphaMode == GpuMeshAlphaMode.Blend || material.IsTransparent || tint.W < 0.999f;
+        var alphaCutoff = isTransparent ? 0f : (material.AlphaMode == MaterialAlphaMode.Mask ? material.AlphaCutoff : src.AlphaCutoff);
+
+        if (!useMaterialColor && ReferenceEquals(texture, src.Texture) && alphaCutoff == src.AlphaCutoff &&
+            (!isTransparent || (src.AlphaMode == GpuMeshAlphaMode.Blend && material.XRayOpacity >= 0.999f)))
+            return src.WithWorld(world);
+
+        GpuMeshAlphaMode alphaMode;
+        if (isTransparent)
+        {
+            alphaMode = GpuMeshAlphaMode.Blend;
+            var alpha = Math.Max(0f, Math.Min(1f, tint.W * material.XRayOpacity));
+            tint = new Vector4(tint.X, tint.Y, tint.Z, alpha);
+        }
+        else
+        {
+            alphaMode = GpuMeshAlphaMode.Opaque;
+            tint = new Vector4(tint.X, tint.Y, tint.Z, 1f);
+        }
+
+        return src.WithMaterial(world, tint, texture, alphaMode, alphaCutoff);
+    }
+
     private static GpuTriangleBatch? ResolveMeshBatch(Scene3DCompiledMesh item, bool cameraRelative, GpuLightParameters primaryLight, Vector4? overrideTint, bool forceBlend)
     {
         var world = cameraRelative ? item.CameraRelativeWorld : item.WorldMatrix.ToMatrix4x4();
@@ -200,15 +245,7 @@ public static class Scene3DSubmissionBuilder
         {
             var src = item.Mesh.Batch;
             if (overrideTint is null)
-            {
-                if (m.XRayOpacity < 0.999f || m.AlphaMode == MaterialAlphaMode.Blend)
-                {
-                    var opacity = Math.Max(0f, Math.Min(1f, src.Tint.W * m.XRayOpacity));
-                    var xrayTint = new Vector4(src.Tint.X, src.Tint.Y, src.Tint.Z, opacity);
-                    return src.WithTint(src.World * world, xrayTint, GpuMeshAlphaMode.Blend, clearTexture: false);
-                }
-                return src.WithWorld(src.World * world);
-            }
+                return ResolveMeshContentBatch(src, world, m);
             var tint = overrideTint.Value;
             var alphaMode = forceBlend || tint.W < 0.999f ? GpuMeshAlphaMode.Blend : GpuMeshAlphaMode.Opaque;
             if (alphaMode == GpuMeshAlphaMode.Opaque) tint = new(tint.X, tint.Y, tint.Z, 1f);
@@ -256,7 +293,7 @@ public static class Scene3DSubmissionBuilder
         return copy;
     }
 
-    private static GpuEngineeringMaterial ConvertMaterial(Material3D m, bool isOverlay, bool isSelected, bool isHighlighted)
+    private static GpuEngineeringMaterial ConvertMaterial(Material3D m, bool isOverlay, bool isSelected, bool isHighlighted, bool isTransparent)
     {
         var shading = m.ShadingModel switch
         {
@@ -281,7 +318,7 @@ public static class Scene3DSubmissionBuilder
             m.DepthBias,
             0f,
             depthTest: true,
-            depthWrite: !m.IsTransparent,
+            depthWrite: !isTransparent,
             outlineColor: m.OutlineColor,
             normalTexture: isOverlay ? null : m.NormalTexture,
             normalScale: isOverlay || m.NormalTexture is null ? 0f : m.NormalScale);
@@ -375,8 +412,8 @@ public static class Scene3DSubmissionBuilder
         if (l.Kind == LightKind3D.Directional)
         {
             return new GpuLightParameters(
-                new Vector4(l.Direction, 0f),
-                new Vector4(l.Color, l.Intensity),
+                Vector4Factory.Create(l.Direction, 0f),
+                Vector4Factory.Create(l.Color, l.Intensity),
                 Vector4.Zero,
                 new Vector4(1f, 0f, 1f, 0f));
         }
@@ -386,9 +423,9 @@ public static class Scene3DSubmissionBuilder
         var innerCos = (float)Math.Cos(l.InnerConeAngle);
         var outerCos = (float)Math.Cos(l.OuterConeAngle);
         return new GpuLightParameters(
-            new Vector4(relPos, kindFlag),
-            new Vector4(l.Color, l.Intensity),
-            new Vector4(l.Direction, l.Range),
+            Vector4Factory.Create(relPos, kindFlag),
+            Vector4Factory.Create(l.Color, l.Intensity),
+            Vector4Factory.Create(l.Direction, l.Range),
             new Vector4(innerCos, outerCos, 1f, 0f));
     }
 
@@ -438,7 +475,7 @@ public static class Scene3DSubmissionBuilder
             {
                 var norm = (scalars[i] - sMin) * invSpan;
                 var rgb = Material3D.EvaluateColormap(map, norm);
-                c = new Vector4(rgb, 1f);
+                c = Vector4Factory.Create(rgb, 1f);
             }
             else if (hasColors)
             {

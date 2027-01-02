@@ -19,7 +19,8 @@ internal sealed partial class BrowserTextLayout : MxuiApplication
         switch (backend)
         {
             case "canvas": builder.UseRender(); break;
-            case "skia" when first: MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaDrawingRegistration.UseWasmSkiaDrawing(builder); break;
+            case "skia" when first || Environment.GetEnvironmentVariable("MXUI_COLOR_FILTERS") == "1" || Environment.GetEnvironmentVariable("MXUI_PIXELS") == "1":
+                MicroSugar.Mxui.Wasm.Rendering.Skia.WasmSkiaDrawingRegistration.UseWasmSkiaDrawing(builder); break;
             case "webgl2": builder.UseRender().UseNativeGPURender(); break;
             case "dom": builder.UseDomRender(); break;
             default:
@@ -41,6 +42,10 @@ internal sealed partial class BrowserTextLayout : MxuiApplication
             return Task.FromResult<IVirtualView?>(new Window { Content = new DrawingContentView(new DrawingScene(this) { Content = new LineEndProbe() }) });
         if (Environment.GetEnvironmentVariable("MXUI_PIXELS") == "1")
             return Task.FromResult<IVirtualView?>(new Window { Content = new DrawingContentView(new DrawingScene(this) { Content = new BrowserPixelEffects() }) });
+        if (Environment.GetEnvironmentVariable("MXUI_COLOR_FILTERS") == "1")
+            return Task.FromResult<IVirtualView?>(new Window { Content = new DrawingContentView(new DrawingScene(this) { Content = new BrowserColorFilters() }) });
+        if (Environment.GetEnvironmentVariable("MXUI_DOM_EFFECTS") is { Length: > 0 } domEffectsMode)
+            return Task.FromResult<IVirtualView?>(BrowserDomEffects.CreateView(this, domEffectsMode));
         var probe = new TextLayoutAccessContract.Probe { ReportsGlyphs = false };
         var scene = new DrawingScene(this) { Content = probe };
         var view = new DrawingContentView(scene);

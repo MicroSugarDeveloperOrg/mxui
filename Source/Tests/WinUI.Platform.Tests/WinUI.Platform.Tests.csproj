@@ -2,11 +2,16 @@
 	<PropertyGroup>
 		<TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
 		<IsPackable>false</IsPackable>
+		<Win2DWarnNoPlatform>false</Win2DWarnNoPlatform>
 	</PropertyGroup>
 	<Import Project="$(BuildToolsDirectory)Directory.build.common.test.props" />
 	<ItemGroup>
 		<ProjectReference Include="../../Core/Core/Core.csproj" />
+		<ProjectReference Include="../../Core/Render/Render.csproj" />
+		<ProjectReference Include="../../Core/Render3D/Render3D.csproj" />
+		<ProjectReference Include="../../Core/Render3D.Direct3D11/Render3D.Direct3D11.csproj" />
 		<ProjectReference Include="../../Bridges/Mxui.WinUI/Mxui.WinUI.csproj" Aliases="MxuiWinUI" />
+		<ProjectReference Include="../../Bridges/Mxui.WinUI.Render3D/Mxui.WinUI.Render3D.csproj" />
 		<PackageReference Include="Microsoft.NET.Test.Sdk" />
 		<PackageReference Include="MSTest.TestAdapter" />
 		<PackageReference Include="MSTest.TestFramework" />

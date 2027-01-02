@@ -1743,6 +1743,8 @@ public sealed partial class DrawingScene : DrawingElement, IDrawingImageResource
                 var handler = scene.EffectHandlers.Resolve(effects[i]);
                 if (handler is BuiltInDrawingEffectHandlers.ShaderHandler &&
                     context is not IShaderEffectLayerDrawingContext { SupportsShaderEffects: true }) continue;
+                if (handler is BuiltInDrawingEffectHandlers.PixelHandler &&
+                    context is not IPixelEffectLayerDrawingContext) continue;
                 if (handler.IsRaster) hasRaster = true;
                 if (handler.SuppressesDrawing(effects[i])) suppresses = true;
                 effectLayers += handler.LayerCount;

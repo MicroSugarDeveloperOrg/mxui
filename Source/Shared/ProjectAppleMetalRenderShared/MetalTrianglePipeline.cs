@@ -385,7 +385,7 @@ internal sealed unsafe class MetalTrianglePipeline : IDisposable
                     NormalTransform = b.NormalTransform,
                     Tint = b.Tint,
                     PbrParams = new Vector4(mat.Metallic, mat.Roughness, (float)mat.ShadingMode, b.AlphaCutoff),
-                    EmissiveBlend = new Vector4(mat.Emissive, blend ? 1f : 0f),
+                    EmissiveBlend = CreateVector4(mat.Emissive, blend ? 1f : 0f),
                     NormalParams = new Vector4(mat.NormalTexture is not null ? mat.NormalScale : 0f, 0f, 0f, 0f)
                 };
                 encoder.SetVertexBytes((nint)(&drawU), drawSize, 2);
@@ -433,7 +433,7 @@ internal sealed unsafe class MetalTrianglePipeline : IDisposable
                     NormalTransform = Matrix4x4.Identity,
                     Tint = proto.Tint,
                     PbrParams = new Vector4(mat.Metallic, mat.Roughness, (float)mat.ShadingMode, proto.AlphaCutoff),
-                    EmissiveBlend = new Vector4(mat.Emissive, blend ? 1f : 0f),
+                    EmissiveBlend = CreateVector4(mat.Emissive, blend ? 1f : 0f),
                     NormalParams = new Vector4(mat.NormalTexture is not null ? mat.NormalScale : 0f, 0f, 0f, 0f)
                 };
                 encoder.SetVertexBytes((nint)(&drawU), drawSize, 2);
@@ -498,15 +498,19 @@ internal sealed unsafe class MetalTrianglePipeline : IDisposable
         _ => MTLCullMode.None
     };
 
+    // Construct Vector4 from four explicit scalars instead of new Vector4(Vector3, float):
+    // under Android Release (Mono AOT arm64), Vector4(Vector3, float) can leave W as 0 (C466).
+    private static Vector4 CreateVector4(Vector3 value, float w) => new(value.X, value.Y, value.Z, w);
+
     private static SceneFrameUniforms BuildFrameUniforms(GpuScene3DSubmission s, float pointSize, bool useShadows)
     {
         var u = new SceneFrameUniforms
         {
             ViewProjection = s.ViewProjection,
             ShadowViewProjection = s.ShadowViewProjection ?? Matrix4x4.Identity,
-            CameraPos = new Vector4(s.CameraPosition, 0f),
-            AmbientSky = new Vector4(s.AmbientSkyColor, s.AmbientIntensity),
-            AmbientGround = new Vector4(s.AmbientGroundColor, 0f),
+            CameraPos = CreateVector4(s.CameraPosition, 0f),
+            AmbientSky = CreateVector4(s.AmbientSkyColor, s.AmbientIntensity),
+            AmbientGround = CreateVector4(s.AmbientGroundColor, 0f),
             Counts = new Vector4(Math.Min(6, s.ClipPlanes.Count), Math.Min(4, s.Lights.Count), pointSize, 0f),
             ShadowParams = new Vector4(useShadows ? 1f : 0f, s.ShadowBias, s.ShadowStrength, 1f / ShadowMapSize)
         };

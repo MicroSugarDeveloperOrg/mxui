@@ -103,16 +103,25 @@ test('feedback removes its own tooltip description and leaves notification actio
 
 test('exports match the shared statically generated interop contract',async()=>{
     const contract=await readFile(new URL('../../Shared/ProjectWasmRenderShared/WasmDrawingInterop.cs',import.meta.url),'utf8');
-    // Check the actual guards before comparing the DOM build's imports with its exports.
-    assert.match(contract, /#if MXUI_WEBGL2\s+\[JSImport\("pushColorFilter"/);
-    assert.match(contract, /#if MXUI_WASM_SKIA\s+\[JSImport\("pushGpuRasterEffect"/);
+    const domColorFilters=await readFile(new URL('../../Bridges/Mxui.Wasm.Render.Dom/DomColorFilters.cs',import.meta.url),'utf8');
     const imports = source => Array.from(source.matchAll(/\[JSImport\("([^"]+)"/g), match => match[1]);
-    const pixelBlock = contract.match(/^#if !MXUI_WASM_DOM\s+[\s\S]*?^#endif/m);
-    assert.ok(pixelBlock, 'Synchronous pixel readback requires a raster backend');
-    assert.deepEqual(imports(pixelBlock[0]), ['pushPixelLayer', 'readPixelLayer', 'popPixelLayer']);
-    for (const name of imports(contract.replace(pixelBlock[0], '')))
-        if (name !== 'pushGpuRasterEffect' && name !== 'pushColorFilter')
-            assert.equal(typeof api[name], 'function', name);
+    const importBlock = guard => {
+        const blocks = Array.from(contract.matchAll(new RegExp(`^#if ${guard}\\r?\\n[\\s\\S]*?^#endif`, 'gm')), match => match[0])
+            .filter(section => section.includes('[JSImport('));
+        assert.equal(blocks.length, 1, `Expected one #if ${guard} [JSImport] block in WasmDrawingInterop.cs`);
+        return blocks[0];
+    };
+    // Check the actual guards before comparing the DOM build's imports with its exports.
+    const skiaBlock = importBlock('MXUI_WASM_SKIA');
+    assert.deepEqual(imports(skiaBlock), ['pushGpuRasterEffect']);
+    const webgl2Block = importBlock('MXUI_WEBGL2');
+    assert.deepEqual(imports(webgl2Block), ['prepareShader', 'pushShader', 'setShaderImage', 'setShaderData', 'pushColorFilter']);
+    const pixelBlock = importBlock('!MXUI_WASM_DOM');
+    assert.deepEqual(imports(pixelBlock), ['pushPixelLayer', 'readPixelLayer', 'popPixelLayer']);
+    let shared = contract;
+    for (const excluded of [skiaBlock, webgl2Block, pixelBlock]) shared = shared.replace(excluded, '');
+    for (const name of [...imports(shared), ...imports(domColorFilters)])
+        assert.equal(typeof api[name], 'function', name);
 });
 globalThis.requestAnimationFrame = callback => { callback(0); return 1; };
 
@@ -2130,4 +2139,52 @@ test('discarded DOM recordings cannot resurrect a retired cache; host disposal c
     assert.equal(api.getCachedLayerCount(),2);api.disposeHost(a.root);assert.equal(api.getCachedLayerCount(),1);
     s=api.begin(b.root,1,1,800,600,[]);assert.equal(api.tryDrawCachedLayer(s,903,1,1),true);api.end(s);
     api.disposeHost(b.root);assert.equal(api.getCachedLayerCount(),0);
+});
+
+test('SVG color matrix and component transfer filters share the raster filter layer and release on repaint',()=>{
+    const f=fixture();
+    const countFilters=node=>(node.tagName==='FILTER'?1:0)+node.children.reduce((n,c)=>n+countFilters(c),0);
+    const paint=(show,phase)=>{
+        const s=api.begin(f.root,1,1,400,200,[]);
+        if(show) {
+            api.pushSvgColorMatrix(s,`0.5 0 0 0 0 0 0.5 0 0 0 0 0 0.5 0 0 0 0 0 1 ${phase*0.01}`,false,true,2,3,80,40);
+            api.fillRectangle(s,2,3,80,40,'red');
+            api.popRasterEffect(s);
+            api.pushSvgComponentTransfer(s,'linear\t0.5\t0.25\ntable\t0.25 0.75\ngamma\t0.5\t2\t0.25\nidentity',true,false,0,0,0,0);
+            api.fillRectangle(s,100,10,60,40,'blue');
+            api.popRasterEffect(s);
+        } else {
+            api.fillRectangle(s,10,10,20,20,'green');
+        }
+        api.end(s);
+    };
+    paint(true,0);
+    assert.equal(countFilters(f.root),2);
+    const [svg1,group1,svg2,group2]=f.root.children;
+    assert.equal(svg1.tagName,'SVG');
+    assert.equal(svg1.attrs['aria-hidden'],'true');
+    const f1=svg1.children[0].children[0];
+    assert.equal(f1.tagName,'FILTER');
+    assert.equal(f1.attrs.filterUnits,'userSpaceOnUse');
+    assert.equal(f1.attrs.x,'2');assert.equal(f1.attrs.y,'3');assert.equal(f1.attrs.width,'80');assert.equal(f1.attrs.height,'40');
+    assert.equal(f1.attrs['color-interpolation-filters'],'sRGB');
+    assert.equal(f1.children[0].tagName,'FECOLORMATRIX');
+    assert.equal(group1.style.filter,`url(#${f1.attrs.id})`);
+    const f2=svg2.children[0].children[0];
+    assert.equal(f2.attrs['color-interpolation-filters'],'linearRGB');
+    assert.equal(f2.attrs.width,'400');assert.equal(f2.attrs.height,'200');
+    assert.equal(f2.children[0].tagName,'FECOMPONENTTRANSFER');
+    assert.deepEqual(f2.children[0].children.map(n=>n.tagName),['FEFUNCR','FEFUNCG','FEFUNCB','FEFUNCA']);
+    assert.equal(f2.children[0].children[0].attrs.type,'linear');
+    assert.equal(f2.children[0].children[1].attrs.tableValues,'0.25 0.75');
+    assert.equal(f2.children[0].children[2].attrs.exponent,'2');
+    assert.equal(f2.children[0].children[3].attrs.type,'identity');
+    assert.equal(group2.style.filter,`url(#${f2.attrs.id})`);
+    for(let i=1;i<=20;i++)paint(true,i);
+    assert.equal(countFilters(f.root),2,'Repeated repaints must reuse filter nodes rather than accumulate them.');
+    assert.equal(f.root.children[0],svg1);
+    paint(false,0);
+    assert.equal(countFilters(f.root),0,'Removing filtered layers must release their SVG filter nodes.');
+    api.disposeHost(f.root);
+    assert.equal(f.root.children.length,0);
 });

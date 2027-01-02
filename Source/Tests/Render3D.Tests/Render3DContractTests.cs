@@ -38,4 +38,130 @@ public sealed partial class Render3DContractTests
             Assert.AreEqual("maximumPixelDimension", Assert.ThrowsExactly<ArgumentOutOfRangeException>(()=>new Render3DViewportOptions(edge)).ParamName);
         Assert.AreEqual("maximumBytes", Assert.ThrowsExactly<ArgumentOutOfRangeException>(()=>new Render3DViewportOptions(maximumBytes:0)).ParamName);
     }
+
+    [TestMethod]
+    public void ProductionCodeForbidsVector4FromVector3FloatConstructor()
+    {
+        // Self-check that the scanner catches new Vector4(Vector3, float) and new Vector4(Vector2, float, float) while allowing 4-scalar and 1-scalar forms.
+        Assert.AreEqual(1, FindForbiddenVector4Constructors("var bad = new Vector4(v, blend ? 1f : 0f);").Count);
+        Assert.AreEqual(1, FindForbiddenVector4Constructors("var bad2 = new Vector4(v2, 0f, 1f);").Count);
+        Assert.AreEqual(0, FindForbiddenVector4Constructors("// new Vector4(v, 1f)\nvar ok = new Vector4(v.X, v.Y, v.Z, 1f); var s = new Vector4(1f);").Count);
+
+        var sourceRoot = FindSourceRoot();
+        var violations = new List<string>();
+        foreach (var file in Directory.EnumerateFiles(sourceRoot, "*.cs", SearchOption.AllDirectories))
+        {
+            var rel = Path.GetRelativePath(sourceRoot, file).Replace('\\', '/');
+            if (rel.StartsWith("Samples/", StringComparison.OrdinalIgnoreCase) ||
+                rel.StartsWith("Tests/", StringComparison.OrdinalIgnoreCase) ||
+                rel.Contains("/obj/", StringComparison.OrdinalIgnoreCase) ||
+                rel.Contains("/bin/", StringComparison.OrdinalIgnoreCase))
+                continue;
+            var text = File.ReadAllText(file);
+            if (!text.Contains("Vector4(", StringComparison.Ordinal)) continue;
+            foreach (var (line, snippet) in FindForbiddenVector4Constructors(text))
+                violations.Add($"Source/{rel}:{line}: {snippet}");
+        }
+        Assert.AreEqual(0, violations.Count,
+            "Production code must not call new Vector4(Vector3, float) (Android Release Mono AOT arm64 drops W; C466). Use explicit 4-scalar construction or Vector4Factory.Create:\n" +
+            string.Join('\n', violations));
+    }
+
+    private static string FindSourceRoot()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null)
+        {
+            var candidate = Path.Combine(dir.FullName, "Source");
+            if (Directory.Exists(candidate) && Directory.Exists(Path.Combine(candidate, "Core")))
+                return candidate;
+            dir = dir.Parent;
+        }
+        throw new DirectoryNotFoundException("Could not locate repository Source directory from " + AppContext.BaseDirectory);
+    }
+
+    private static List<(int Line, string Snippet)> FindForbiddenVector4Constructors(string source)
+    {
+        var cleaned = StripCommentsAndStrings(source);
+        var hits = new List<(int, string)>();
+        const string needle = "new Vector4(";
+        var idx = 0;
+        while ((idx = cleaned.IndexOf(needle, idx, StringComparison.Ordinal)) >= 0)
+        {
+            var openParen = idx + needle.Length - 1;
+            var argCount = CountArguments(cleaned, openParen, out var closeParen);
+            if (argCount is 2 or 3)
+            {
+                var line = 1;
+                for (var k = 0; k < idx; k++) if (source[k] == '\n') line++;
+                var end = Math.Min(source.Length, (closeParen > openParen ? closeParen + 1 : openParen + 48));
+                hits.Add((line, source[idx..end].Replace('\r', ' ').Replace('\n', ' ').Trim()));
+            }
+            idx = openParen + 1;
+        }
+        return hits;
+    }
+
+    private static int CountArguments(string text, int openParen, out int closeParen)
+    {
+        var depth = 0;
+        var commas = 0;
+        var hasToken = false;
+        closeParen = -1;
+        for (var i = openParen + 1; i < text.Length; i++)
+        {
+            var ch = text[i];
+            if (ch is '(' or '[' or '{') { depth++; hasToken = true; }
+            else if (ch is ')' or ']' or '}')
+            {
+                if (depth == 0) { closeParen = i; return hasToken ? commas + 1 : 0; }
+                depth--;
+            }
+            else if (ch == ',' && depth == 0) commas++;
+            else if (!char.IsWhiteSpace(ch)) hasToken = true;
+        }
+        return -1;
+    }
+
+    private static string StripCommentsAndStrings(string text)
+    {
+        var chars = text.ToCharArray();
+        var i = 0;
+        while (i < chars.Length)
+        {
+            if (chars[i] == '/' && i + 1 < chars.Length && chars[i + 1] == '/')
+            {
+                while (i < chars.Length && chars[i] != '\n') chars[i++] = ' ';
+            }
+            else if (chars[i] == '/' && i + 1 < chars.Length && chars[i + 1] == '*')
+            {
+                chars[i++] = ' '; chars[i++] = ' ';
+                while (i < chars.Length)
+                {
+                    if (chars[i] == '*' && i + 1 < chars.Length && chars[i + 1] == '/')
+                    { chars[i++] = ' '; chars[i++] = ' '; break; }
+                    if (chars[i] != '\n') chars[i] = ' ';
+                    i++;
+                }
+            }
+            else if (chars[i] == '"')
+            {
+                var verbatim = i > 0 && chars[i - 1] == '@';
+                chars[i++] = ' ';
+                while (i < chars.Length)
+                {
+                    if (verbatim && chars[i] == '"' && i + 1 < chars.Length && chars[i + 1] == '"')
+                    { chars[i++] = ' '; chars[i++] = ' '; continue; }
+                    if (!verbatim && chars[i] == '\\' && i + 1 < chars.Length)
+                    { chars[i++] = ' '; if (chars[i] != '\n') chars[i] = ' '; i++; continue; }
+                    var done = chars[i] == '"';
+                    if (chars[i] != '\n') chars[i] = ' ';
+                    i++;
+                    if (done) break;
+                }
+            }
+            else i++;
+        }
+        return new string(chars);
+    }
 }

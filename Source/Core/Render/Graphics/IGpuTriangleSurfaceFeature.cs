@@ -98,14 +98,22 @@ public sealed class GpuTriangleBatch
         if (!Finite(tint.X) || !Finite(tint.Y) || !Finite(tint.Z) || tint.X < 0 || tint.Y < 0 || tint.Z < 0 || tint.X > 1 || tint.Y > 1 || tint.Z > 1 ||
             !Finite(tint.W) || tint.W < 0 || tint.W > 1 || (alphaMode == GpuMeshAlphaMode.Opaque && tint.W != 1) || !Enum.IsDefined(typeof(GpuMeshAlphaMode), alphaMode))
             throw new ArgumentOutOfRangeException(nameof(tint));
-        return new(this, world, clearTexture ? null : Texture, tint, alphaMode);
+        return new(this, world, clearTexture ? null : Texture, tint, alphaMode, AlphaCutoff);
+    }
+    internal GpuTriangleBatch WithMaterial(Matrix4x4 world, Vector4 tint, GpuTextureData? texture, GpuMeshAlphaMode alphaMode, float alphaCutoff)
+    {
+        if (!Finite(tint.X) || !Finite(tint.Y) || !Finite(tint.Z) || tint.X < 0 || tint.Y < 0 || tint.Z < 0 || tint.X > 1 || tint.Y > 1 || tint.Z > 1 ||
+            !Finite(tint.W) || tint.W < 0 || tint.W > 1 || (alphaMode == GpuMeshAlphaMode.Opaque && tint.W != 1) ||
+            !Enum.IsDefined(typeof(GpuMeshAlphaMode), alphaMode) || !Finite(alphaCutoff) || alphaCutoff < 0 || alphaCutoff > 1)
+            throw new ArgumentOutOfRangeException(nameof(tint));
+        return new(this, world, texture, tint, alphaMode, alphaCutoff);
     }
     /// <summary>Dynamic updates replace immutable geometry and receive a fresh cache identity.</summary>
     public GpuTriangleBatch WithGeometry(ReadOnlySpan<float> vertices, ReadOnlySpan<uint> indices) =>
         new(vertices, indices, World, Tint, Texture, new Vector3(Light.X, Light.Y, Light.Z), Light.W, Ambient, AlphaCutoff, AlphaMode);
     private GpuTriangleBatch(GpuTriangleBatch source, Matrix4x4 world, GpuTextureData? texture)
-        : this(source, world, texture, source.Tint, source.AlphaMode) { }
-    private GpuTriangleBatch(GpuTriangleBatch source, Matrix4x4 world, GpuTextureData? texture, Vector4 tint, GpuMeshAlphaMode alphaMode)
+        : this(source, world, texture, source.Tint, source.AlphaMode, source.AlphaCutoff) { }
+    private GpuTriangleBatch(GpuTriangleBatch source, Matrix4x4 world, GpuTextureData? texture, Vector4 tint, GpuMeshAlphaMode alphaMode, float alphaCutoff)
     {
         ValidateWorld(world);
         Matrix4x4.Invert(world, out var inverse);
@@ -122,8 +130,7 @@ public sealed class GpuTriangleBatch
         Tint = tint;
         Light = source.Light;
         Ambient = source.Ambient;
-        AlphaCutoff = clearAlphaCutoff(source.AlphaCutoff, alphaMode);
-        static float clearAlphaCutoff(float cutoff, GpuMeshAlphaMode mode) => mode == GpuMeshAlphaMode.Blend ? 0f : cutoff;
+        AlphaCutoff = alphaMode == GpuMeshAlphaMode.Blend ? 0f : alphaCutoff;
     }
 
     public GpuTriangleUniforms Uniforms(Matrix4x4 viewProjection)
@@ -144,7 +151,7 @@ public sealed class GpuTriangleBatch
         var opaque = batches.Where(b => b.AlphaMode == GpuMeshAlphaMode.Opaque);
         var blended = batches.Where(b => b.AlphaMode == GpuMeshAlphaMode.Blend).OrderByDescending(b =>
         {
-            var point = Vector4.Transform(new Vector4(b.GeometryCenter, 1), b.World * projection);
+            var point = Vector4.Transform(Vector4Factory.Create(b.GeometryCenter, 1f), b.World * projection);
             return point.W > 0 ? point.Z / point.W : float.PositiveInfinity;
         });
         return opaque.Concat(blended).ToArray();

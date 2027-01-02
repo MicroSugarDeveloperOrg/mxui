@@ -29,7 +29,7 @@ public sealed class MeshPickOptions
     {
         if (ViewProjection is { } projection)
         {
-            var p = Vector4.Transform(new Vector4(position, 1), projection);
+            var p = Vector4.Transform(Vector4Factory.Create(position, 1f), projection);
             if (p.W <= 0 || p.X < -p.W || p.X > p.W || p.Y < -p.W || p.Y > p.W || p.Z < 0 || p.Z > p.W)
                 return false;
         }

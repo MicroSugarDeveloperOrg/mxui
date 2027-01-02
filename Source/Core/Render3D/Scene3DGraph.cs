@@ -36,6 +36,8 @@ public sealed class Scene3DNode
     private bool _effectivelyVisible = true;
     private bool _visibilityDirty = true;
     private uint _layerMask = 1u;
+    private bool _includeInSceneBounds = true;
+    private int _renderOrder;
     private bool _isPickable = true;
     private bool _isSelected;
     private bool _isHighlighted;
@@ -190,6 +192,33 @@ public sealed class Scene3DNode
         {
             if (_layerMask == value) return;
             _layerMask = value;
+            Owner?.NotifyChanged(structure: false, transform: false);
+        }
+    }
+
+    /// <summary>When false, this node and its descendants are excluded from <see cref="Scene3DGraph.TryGetFitBounds"/>
+    /// while remaining visible and included in <see cref="Scene3DGraph.TryGetWorldBounds"/>.</summary>
+    public bool IncludeInSceneBounds
+    {
+        get => _includeInSceneBounds;
+        set
+        {
+            if (_includeInSceneBounds == value) return;
+            _includeInSceneBounds = value;
+            Owner?.NotifyChanged(structure: false, transform: false);
+        }
+    }
+
+    /// <summary>Explicit draw order for transparent meshes (and instanced batches), ascending.
+    /// Does not inherit to child nodes. Default is 0, preserving far-to-near sorting within the same order.
+    /// Ordinary meshes and instanced meshes are submitted in separate passes and do not interleave.</summary>
+    public int RenderOrder
+    {
+        get => _renderOrder;
+        set
+        {
+            if (_renderOrder == value) return;
+            _renderOrder = value;
             Owner?.NotifyChanged(structure: false, transform: false);
         }
     }
@@ -678,6 +707,32 @@ public sealed class Scene3DGraph : IRender3DContent
             var node = stack.Pop();
             node.EnsureVisibility();
             if (!node.IsEffectivelyVisible) continue;
+            if ((node.LayerMask & layerMask) != 0 && node.TryGetWorldBounds(out var nb))
+            {
+                acc = any ? acc.Union(nb) : nb;
+                any = true;
+            }
+            for (var i = 0; i < node.Children.Count; i++)
+                stack.Push(node.Children[i]);
+        }
+        bounds = acc;
+        return any;
+    }
+
+    /// <summary>Computes camera-fit world bounds, skipping any node (and its entire subtree) whose
+    /// <see cref="Scene3DNode.IncludeInSceneBounds"/> is false. Returns false when all nodes are excluded.</summary>
+    public bool TryGetFitBounds(out Bounds3Dd bounds, uint layerMask = uint.MaxValue)
+    {
+        UpdateWorldTransforms();
+        var any = false;
+        Bounds3Dd acc = default;
+        var stack = new Stack<Scene3DNode>();
+        stack.Push(Root);
+        while (stack.Count > 0)
+        {
+            var node = stack.Pop();
+            node.EnsureVisibility();
+            if (!node.IsEffectivelyVisible || !node.IncludeInSceneBounds) continue;
             if ((node.LayerMask & layerMask) != 0 && node.TryGetWorldBounds(out var nb))
             {
                 acc = any ? acc.Union(nb) : nb;

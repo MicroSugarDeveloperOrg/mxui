@@ -49,7 +49,7 @@ public interface INativeRender3DFeature : IRenderSurfaceFeature
 /// shared camera/content semantics remain independent of toolkit and optional engine.
 /// Options validate the submitted size, not toolkit-owned backbuffer allocations. Metal can
 /// resize its drawable; GLArea/WGL render at the native widget resolution.</summary>
-public sealed class NativeRender3DRenderer : IRenderSurfaceRenderer, IRender3DView
+public sealed class NativeRender3DRenderer : IRenderSurfaceRenderer, IRender3DView, IRenderSurfaceContentChangeSource
 {
     private readonly Render3DViewportOptions _options;
     private INativeRender3DFeature? _feature;
@@ -62,6 +62,12 @@ public sealed class NativeRender3DRenderer : IRenderSurfaceRenderer, IRender3DVi
     public Render3DCapabilities Capabilities { get; private set; } = new("Native GPU viewport / not texture import", false, true, true);
     public Render3DFrameDiagnostics Diagnostics { get; } = new();
     public event EventHandler? FrameRequested;
+    private event EventHandler? ContentChanged;
+    event EventHandler? IRenderSurfaceContentChangeSource.ContentChanged
+    {
+        add => ContentChanged += value;
+        remove => ContentChanged -= value;
+    }
     public NativeRender3DRenderer(Render3DViewportOptions? options = null) => _options = options ?? new();
     private void Check()
     {
@@ -84,7 +90,7 @@ public sealed class NativeRender3DRenderer : IRenderSurfaceRenderer, IRender3DVi
         }
     }
     private void OnSceneGraphChanged(object? sender, EventArgs e) { if (!_disposed) Invalidate(); }
-    private void Invalidate() { _version++; _dirty = true; FrameRequested?.Invoke(this, EventArgs.Empty); }
+    private void Invalidate() { _version++; _dirty = true; ContentChanged?.Invoke(this, EventArgs.Empty); FrameRequested?.Invoke(this, EventArgs.Empty); }
     public void Attach(IRenderSurface surface)
     {
         Check(); if (_feature is not null) throw new InvalidOperationException("Already attached.");
@@ -124,7 +130,7 @@ public sealed class NativeRender3DRenderer : IRenderSurfaceRenderer, IRender3DVi
         Diagnostics.LastSubmitDuration = TimeSpan.FromSeconds((double)(System.Diagnostics.Stopwatch.GetTimestamp() - start) / System.Diagnostics.Stopwatch.Frequency);
     }
     public void Detach() { if (_disposed) return; Check(); try { _feature?.Reset(); } finally { _feature = null; _info = null; _dirty = true; } }
-    public void Dispose() { if (_disposed) return; Check(); try { Detach(); } finally { if (_content is Scene3DGraph graph) graph.Changed -= OnSceneGraphChanged; _disposed = true; FrameRequested = null; } }
+    public void Dispose() { if (_disposed) return; Check(); try { Detach(); } finally { if (_content is Scene3DGraph graph) graph.Changed -= OnSceneGraphChanged; _disposed = true; ContentChanged = null; FrameRequested = null; } }
 }
 
 /// <summary>UI-thread lifecycle shared by native adapters. Platform callbacks own actual GPU drawing;

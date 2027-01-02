@@ -15,10 +15,11 @@ internal interface IOhosGlyphRasterOps
     TextLayout CreateLayout(TextLayoutRequest request, object owner, long generation);
     void Validate(TextLayout layout, object owner, long generation);
     bool RasterizeToArgb(TextLayout layout, Rect region, double scaleX, double scaleY, int width, int height, Color ink, Span<int> argbOut);
+    bool RasterizeStrokeToArgb(TextLayout layout, Rect region, double scaleX, double scaleY, int width, int height, DrawingStrokeStyle style, Span<int> argbOut);
 }
 
 /// <summary>OH_Drawing uses the same paragraph shaping and geometry on CPU and GPU.</summary>
-internal sealed unsafe class OhosGlyphRasterizer : IMultilineDrawingGlyphRasterizer, IDrawingGlyphLayoutValidator, IOpenGlColorTextRasterizer, IFontCoverageSource
+internal sealed unsafe class OhosGlyphRasterizer : IMultilineDrawingGlyphRasterizer, IDrawingGlyphLayoutValidator, IOpenGlColorTextRasterizer, IDrawingGlyphStrokeRasterizer, IFontCoverageSource
 {
     IFontCoverage? IFontCoverageSource.FontCoverage => OhosFonts.Coverage;
 
@@ -72,6 +73,34 @@ internal sealed unsafe class OhosGlyphRasterizer : IMultilineDrawingGlyphRasteri
 
     public DrawingImage Rasterize(TextLayout layout, Rect region, double scaleX, double scaleY, object owner, long generation)
         => RasterizeTile(layout, region, scaleX, scaleY, owner, generation, Colors.White, out _);
+
+    public DrawingImage RasterizeStroke(TextLayout layout, Rect region, double scaleX, double scaleY,
+        DrawingStrokeStyle style, object owner, long generation)
+    {
+        ValidateTextLayout(layout, owner, generation);
+        int width = checked((int)Math.Ceiling(region.Width * scaleX));
+        int height = checked((int)Math.Ceiling(region.Height * scaleY));
+        if (width <= 0 || height <= 0 || width > MaxTilePixels || height > MaxTilePixels)
+            throw new ArgumentOutOfRangeException(nameof(region), $"Glyph tiles must fit {MaxTilePixels} by {MaxTilePixels} physical pixels.");
+
+        int pixelCount = checked(width * height);
+        int[] rentedArgb = ArrayPool<int>.Shared.Rent(pixelCount);
+        try
+        {
+            Span<int> argb = rentedArgb.AsSpan(0, pixelCount);
+            argb.Clear();
+            if (!_ops.RasterizeStrokeToArgb(layout, region, scaleX, scaleY, width, height, style, argb))
+                throw new InvalidOperationException("OH_Drawing glyph stroke rasterization failed.");
+
+            var rgba = new byte[checked(pixelCount * 4)];
+            CopyPixels(argb, rgba, preserveColor: false);
+            return DrawingImage.FromOwnedRgba32(width, height, rgba);
+        }
+        finally
+        {
+            ArrayPool<int>.Shared.Return(rentedArgb);
+        }
+    }
 
     public DrawingImage RasterizeTile(
         TextLayout layout,
@@ -176,6 +205,17 @@ internal sealed unsafe class OhosGlyphRasterizer : IMultilineDrawingGlyphRasteri
             => NativeLayout(layout).Validate(owner, generation);
 
         public bool RasterizeToArgb(TextLayout layout, Rect region, double scaleX, double scaleY, int width, int height, Color ink, Span<int> argbOut)
+            => RasterizeCore(width, height, scaleX, scaleY, argbOut, canvas =>
+            {
+                uint color = ((uint)ink.A << 24) | ((uint)ink.R << 16) | ((uint)ink.G << 8) | ink.B;
+                NativeLayout(layout).Paint(canvas, new Point(-region.X, -region.Y), color);
+            });
+
+        public bool RasterizeStrokeToArgb(TextLayout layout, Rect region, double scaleX, double scaleY, int width, int height, DrawingStrokeStyle style, Span<int> argbOut)
+            => RasterizeCore(width, height, scaleX, scaleY, argbOut, canvas =>
+                NativeLayout(layout).PaintStroke(canvas, new Point(-region.X, -region.Y), 0xffffffffu, style, default));
+
+        private static bool RasterizeCore(int width, int height, double scaleX, double scaleY, Span<int> argbOut, Action<nint> draw)
         {
             nint bitmap = Native.Abi.OH_Drawing_BitmapCreate();
             if (bitmap == 0) return false;
@@ -194,8 +234,7 @@ internal sealed unsafe class OhosGlyphRasterizer : IMultilineDrawingGlyphRasteri
                     Native.Abi.OH_Drawing_CanvasBind(canvas, bitmap);
                     Native.Abi.OH_Drawing_CanvasClear(canvas, 0);
                     Native.Abi.OH_Drawing_CanvasScale(canvas, (float)scaleX, (float)scaleY);
-                    uint color = ((uint)ink.A << 24) | ((uint)ink.R << 16) | ((uint)ink.G << 8) | ink.B;
-                    NativeLayout(layout).Paint(canvas, new Point(-region.X, -region.Y), color);
+                    draw(canvas);
                     nint pixels = Native.Abi.OH_Drawing_BitmapGetPixels(bitmap);
                     if (pixels == 0) return false;
                     new ReadOnlySpan<int>((void*)pixels, checked(width * height)).CopyTo(argbOut);

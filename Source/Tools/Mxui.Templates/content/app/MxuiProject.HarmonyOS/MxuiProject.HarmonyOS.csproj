@@ -1,6 +1,6 @@
 <!--/-:msbuild-conditional:noEmit -->
 <!-- Mxui.Sdk carries the HarmonyOS host, the NativeAOT rules and the packaging target, and references the platform packages. -->
-<Project Sdk="Mxui.Sdk/1.0.0-rc.5">
+<Project Sdk="Mxui.Sdk/1.0.0-rc.6">
 	<PropertyGroup>
 		<RootNamespace>MxuiProject.HarmonyOS</RootNamespace>
 		<OhosHapProjectDir Condition="'$(OhosHapProjectDir)' == ''">$(MSBuildProjectDirectory)/hap</OhosHapProjectDir>

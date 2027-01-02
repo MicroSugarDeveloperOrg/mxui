@@ -17,6 +17,7 @@
     <ProjectReference Include="../../Bridges/Mxui.Wasm.Render.Dom/Mxui.Wasm.Render.Dom.csproj" />
     <PackageReference Include="MSTest.TestFramework" />
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+    <Compile Include="../Shared/ColorFilterPixelContract.cs" Link="ColorFilterPixelContract.cs" />
     <Compile Include="../Shared/PixelEffectPixelContract.cs" Link="PixelEffectPixelContract.cs" />
     <Compile Include="../Shared/TextLineEndContract.cs" Link="TextLineEndContract.cs" />
     <Compile Include="../Shared/TextLayoutAccessContract.cs" Link="TextLayoutAccessContract.cs" />

@@ -8,6 +8,11 @@ internal interface IAnimationContinuation
     bool AnimationOnly { get; }
 }
 
+internal interface IRenderSurfaceContentChangeSource
+{
+    event EventHandler? ContentChanged;
+}
+
 /// <summary>UI-thread-only surface lifecycle and frame coalescing. Hosts supply the actual frame clock.</summary>
 public sealed class RenderSurfaceController : IDisposable
 {
@@ -66,6 +71,12 @@ public sealed class RenderSurfaceController : IDisposable
     {
         if (_currentController is { } owner)
             ContentErrors.GetValue(error, _ => new WeakReference<RenderSurfaceController>(owner)).SetTarget(owner);
+    }
+
+    private void OnRendererContentChanged(object? sender, EventArgs args)
+    {
+        if (_disposed || !_retryOnChange) return;
+        InvalidateVisual();
     }
 
     private void ContentChanged()
@@ -165,8 +176,13 @@ public sealed class RenderSurfaceController : IDisposable
                 if (value is not null) lock (Owners) Owners.Remove(value);
                 throw;
             }
-            if (old is not null) lock (Owners) Owners.Remove(old);
+            if (old is not null)
+            {
+                if (old is IRenderSurfaceContentChangeSource oldSource) oldSource.ContentChanged -= OnRendererContentChanged;
+                lock (Owners) Owners.Remove(old);
+            }
             _renderer = value;
+            if (value is IRenderSurfaceContentChangeSource newSource) newSource.ContentChanged += OnRendererContentChanged;
             _retryOnChange = false; _faulted = false; LastError = null; _dirty = true; _hasDamage = true; _damage = null; _regions = null;
             Update();
         }
@@ -601,6 +617,11 @@ public sealed class RenderSurfaceController : IDisposable
         _retryOnChange = content && ReferenceEquals(error, LastError) && stage == RenderRecoveryStage.Frame &&
             !lossDetected && !_recoveryHeld && RecoveryStatus.Phase is RenderRecoveryPhase.Ready or RenderRecoveryPhase.Faulted &&
             _host.Surface.GetFeature<IRenderSurfaceFailureFeature>()?.LastError is null;
+        if (_retryOnChange)
+        {
+            if (_renderer is GpuSurfaceRenderer gpuRenderer) gpuRenderer.EnsureFallbackChangeSubscribed();
+            else if (_renderer is GpuDrawingRenderer gpuDrawing) gpuDrawing.EnsureFallbackChangeSubscribed();
+        }
         if (lossDetected && RecoverDeviceLoss?.Invoke(LastError!) == true)
         {
             var loss = LastError; LastError = null;
@@ -626,6 +647,7 @@ public sealed class RenderSurfaceController : IDisposable
         try { Detach(); }
         finally
         {
+            if (_renderer is IRenderSurfaceContentChangeSource source) source.ContentChanged -= OnRendererContentChanged;
             if (_renderer is not null) lock (Owners) Owners.Remove(_renderer);
             _renderer = null;
             Recovery(RenderRecoveryPhase.Closed);

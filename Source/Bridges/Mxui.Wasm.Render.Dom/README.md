@@ -104,6 +104,11 @@ Grid／Flex 布局。模板仍以正常工厂创建首个真实、已套用主�
 
 相关协议与生命周期定向测试：
 `node --test Source/Tests/Wasm.Render.Tests/template-layout.test.mjs Source/Tests/Wasm.Render.Tests/dom-render.test.mjs`。
+
+颜色滤镜与像素特效：
+- `DrawingColorMatrixEffect` 与 `DrawingComponentTransferEffect` 通过浏览器原生 SVG 滤镜（`<feColorMatrix>`、`<feComponentTransfer>`，`color-interpolation-filters` 对应 `sRGB`／`linearRGB`）实现，与模糊、阴影共用同一个滤镜图层；滤镜节点随图层和重绘自动复用与释放，不累积孤立节点。
+- `DrawingPixelEffect` 在 DOM 模式下没有可回读的像素缓冲；与 `DrawingShaderEffect` 一致，照常绘制原始内容但不施加像素特效，不抛出异常。需要 CPU 像素特效时请使用 Canvas2D（`UseRender()`）、WebGL2（`UseNativeGPURender()`）或 CanvasKit（`UseSkiaGPURender()`）。
+
 `UseDomRender(enableDataTemplateLayout: false)` 在注册及实际宿主两层关闭布局计划，
 直接使用普通数据模板工厂，保留 DOM 按钮／编辑器呈现。没有运行期全局开关。
 测试 DOM 替身不验证真实浏览器

@@ -816,6 +816,30 @@ public sealed unsafe partial class Gpu2DPixelTests
         Publish(device); Assert.AreEqual(1L, device.TextUploads, "Pixel fitting must not fragment the glyph cache.");
     });
     [TestMethod]
+    public void FractionalHeightAndFittedOriginPreserveBottomGlyphRow() => Run((native, device) =>
+    {
+        var text = new FractionalPitchText();
+        foreach (var scale in new[] { 1.0, 1.46, 1.9, 2.0 })
+        {
+            var info = new RenderSurfaceInfo(new Size(128 / scale, 128 / scale), 128, 128, scale, scale, 1);
+            var tileHeight = (int)Math.Ceiling(10.1 * scale);
+            foreach (var physY in new[] { 7.5, 7.6, 8.0 })
+            {
+                using (var session = device.BeginDraw(info, text, Owner))
+                {
+                    var c = (ITextLayoutContext)session.Context;
+                    using var layout = c.CreateTextLayout(new("Agjpy"));
+                    c.DrawTextLayout(layout, new(4.0 / scale, physY / scale), Red);
+                }
+                Publish(device);
+                var pixels = native.Read();
+                var fittedY = (int)Math.Floor(physY + 0.5);
+                var bottomRow = fittedY + tileHeight - 1;
+                Pixel(pixels, 4, bottomRow, 255, 0, 0, 255);
+            }
+        }
+    });
+    [TestMethod]
     public void ZoomChangesMaskResolutionCachesItsBucketAndRetiresObsoleteMasks() => Run((native,device) =>
     {
         Draw(native,device,c=>{});

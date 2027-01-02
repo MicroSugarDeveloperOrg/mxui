@@ -93,6 +93,7 @@
     <DefineConstants Condition="'$(MxuiRenderMode)' == 'Dom'">$(DefineConstants);MXUI_RENDER_DOM</DefineConstants>
     <DefineConstants Condition="'$(MxuiPlatform)' == 'Wasm' and '$(MxuiWasmCompilation)' == 'NativeAotLlvm'">$(DefineConstants);MXUI_WASM_NATIVEAOT_LLVM</DefineConstants>
     <DefineConstants Condition="'$(MxuiEnableVulkan)' == 'true'">$(DefineConstants);MXUI_RENDER_VULKAN</DefineConstants>
+    <DefineConstants Condition="'$(MxuiEnableRender3D)' == 'true'">$(DefineConstants);MXUI_RENDER_3D</DefineConstants>
   </PropertyGroup>
   <Import Project="$(MxuiExtensionsSourceRoot)/Build/Mxui.Vulkan.MoltenVk.targets" Condition="'$(MxuiSourceRoot)' != '' and '$(MxuiExtensionsSourceRoot)' != '' and '$(MxuiEnableVulkan)' == 'true' and ('$(MxuiPlatform)' == 'macOS' or '$(MxuiPlatform)' == 'iOS')" />
   <Import Project="$(MxuiSourceRoot)/Build/Mxui.Drawing.Style.targets" Condition="'$(MxuiSourceRoot)' != ''" />
@@ -132,6 +133,7 @@
     <Error Code="MXUISDK007" Condition="'$(MxuiRenderMode)' != '$(_MxuiSelectedRenderMode)'" Text="Set MxuiRenderMode in Mxui.Platform.props or -p:MxuiRenderMode before SDK imports so restore and render-mode caches remain isolated." />
     <Error Code="MXUISDK008" Condition="('$(MxuiPlatform)' == 'WinForms' or '$(MxuiPlatform)' == 'WinUI') and (!$([System.Text.RegularExpressions.Regex]::IsMatch('$(MxuiArchitecture)', '^(?i:x64|x86|arm64)$')) or '$(RuntimeIdentifier)' != 'win-$(MxuiArchitecture)' or '$(PlatformTarget)' != '$(MxuiArchitecture)')" Text="MxuiArchitecture='$(MxuiArchitecture)', PlatformTarget='$(PlatformTarget)' and RuntimeIdentifier='$(RuntimeIdentifier)' must select the same supported Windows CPU architecture (x64, x86 or ARM64)." />
     <Error Code="MXUISDK009" Condition="'$(MxuiEnableVulkan)' == 'true' and '$(MxuiPlatform)' == 'Wasm'" Text="Vulkan is an optional native 3D backend and is not available on Wasm. Disable MxuiEnableVulkan explicitly; no backend fallback is performed." />
+    <Error Code="MXUISDK043" Condition="'$(MxuiEnableRender3D)' == 'true' and '$(MxuiEnableVulkan)' != 'true' and ('$(MxuiPlatform)' == 'LinuxDrm' or '$(MxuiPlatform)' == 'HarmonyOS' or ('$(MxuiPlatform)' == 'Wasm' and '$(MxuiRenderMode)' == 'Dom'))" Text="MxuiEnableRender3D has no platform 3D package for $(MxuiPlatform) with MxuiRenderMode=$(MxuiRenderMode). Disable MxuiEnableRender3D, use a non-Dom Wasm render mode, or enable MxuiEnableVulkan on HarmonyOS." />
     <!-- Report a default reference that this release does not publish before NuGet fails with NU1101. -->
     <ItemGroup Condition="'$(MxuiSourceRoot)' == '' and '$(_MxuiHasPublishedPackageList)' == 'true'">
       <_MxuiUnpublishedLibrary Remove="@(_MxuiUnpublishedLibrary)" />

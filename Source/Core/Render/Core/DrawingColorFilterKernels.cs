@@ -18,6 +18,20 @@ public static class DrawingColorFilterKernels
 
     internal static bool AffectsTransparent(DrawingComponentTransfer transfer) => transfer.Alpha.Evaluate(0) > 0;
 
+    internal static string FormatSvgColorMatrix(DrawingColorMatrix matrix)
+    {
+        var values = matrix.ToArray();
+        return string.Join(" ", System.Array.ConvertAll(values,
+            static v => v.ToString("G17", System.Globalization.CultureInfo.InvariantCulture)));
+    }
+
+    internal static string FormatSvgComponentTransfer(DrawingComponentTransfer transfer)
+        => string.Join("\n",
+            transfer.Red.FormatSvgTransferChannel(),
+            transfer.Green.FormatSvgTransferChannel(),
+            transfer.Blue.FormatSvgTransferChannel(),
+            transfer.Alpha.FormatSvgTransferChannel());
+
     internal static DrawingImage Apply(DrawingImage source, DrawingColorMatrix matrix, DrawingColorInterpolation interpolation)
     {
         if (source is null) throw new ArgumentNullException(nameof(source));

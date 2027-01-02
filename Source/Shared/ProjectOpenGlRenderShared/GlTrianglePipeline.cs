@@ -342,8 +342,8 @@ internal sealed unsafe class GlTrianglePipeline : IDisposable
                 lCone[i] = submission.Lights[i].ConeAndFlags;
             }
 
-            var ambSky = new Vector4(submission.AmbientSkyColor, submission.AmbientIntensity);
-            var ambGround = new Vector4(submission.AmbientGroundColor, 0f);
+            var ambSky = CreateVector4(submission.AmbientSkyColor, submission.AmbientIntensity);
+            var ambGround = CreateVector4(submission.AmbientGroundColor, 0f);
             var camPos = submission.CameraPosition;
 
             // Pass 0: Optional directional depth shadow map
@@ -464,7 +464,7 @@ internal sealed unsafe class GlTrianglePipeline : IDisposable
                     var normal = batch.NormalTransform;
                     var tint = batch.Tint;
                     var pbr = new Vector4(mat.Metallic, mat.Roughness, (float)mat.ShadingMode, batch.AlphaCutoff);
-                    var em = new Vector4(mat.Emissive, batch.AlphaMode == GpuMeshAlphaMode.Blend ? 1f : 0f);
+                    var em = CreateVector4(mat.Emissive, batch.AlphaMode == GpuMeshAlphaMode.Blend ? 1f : 0f);
 
                     gl.UniformMatrix4fv(_smU.World, 1, 0, (float*)&world);
                     gl.UniformMatrix4fv(_smU.NormalTransform, 1, 0, (float*)&normal);
@@ -516,7 +516,7 @@ internal sealed unsafe class GlTrianglePipeline : IDisposable
 
                     var tint = proto.Tint;
                     var pbr = new Vector4(mat.Metallic, mat.Roughness, (float)mat.ShadingMode, proto.AlphaCutoff);
-                    var em = new Vector4(mat.Emissive, proto.AlphaMode == GpuMeshAlphaMode.Blend ? 1f : 0f);
+                    var em = CreateVector4(mat.Emissive, proto.AlphaMode == GpuMeshAlphaMode.Blend ? 1f : 0f);
 
                     if (canHardwareInstance)
                     {
@@ -652,6 +652,10 @@ internal sealed unsafe class GlTrianglePipeline : IDisposable
         }
     }
 
+    // Construct Vector4 from four explicit scalars instead of new Vector4(Vector3, float):
+    // under Android Release (Mono AOT arm64), Vector4(Vector3, float) can leave W as 0 (C466).
+    private static Vector4 CreateVector4(Vector3 value, float w) => new(value.X, value.Y, value.Z, w);
+
     private void BeginRenderTarget(uint framebuffer, int width, int height, bool transparent, bool reversedZ)
     {
         var gl = _gl;
@@ -688,7 +692,7 @@ internal sealed unsafe class GlTrianglePipeline : IDisposable
     {
         var gl = _gl;
         fixed (Matrix4x4* pVp = &vp) gl.UniformMatrix4fv(u.ViewProjection, 1, 0, (float*)pVp);
-        var cp = new Vector4(camPos, 0f);
+        var cp = CreateVector4(camPos, 0f);
         if (u.CameraPos >= 0) gl.Uniform4f(u.CameraPos, cp.X, cp.Y, cp.Z, 0f);
         gl.Uniform4fv(u.AmbientSky, 1, (float*)&ambSky);
         gl.Uniform4fv(u.AmbientGround, 1, (float*)&ambGround);

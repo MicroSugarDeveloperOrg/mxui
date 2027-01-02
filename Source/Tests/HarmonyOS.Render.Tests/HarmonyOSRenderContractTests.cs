@@ -207,10 +207,17 @@ public sealed unsafe class HarmonyOSRenderContractTests
         }
         public void Validate(TextLayout layout, object owner, long generation)
             => ((FakeLayout)layout).Validate(owner, generation);
+        public int StrokeCalls;
         public bool RasterizeToArgb(TextLayout layout, Rect region, double scaleX, double scaleY, int width, int height, Color ink, Span<int> argbOut)
         {
             RasterCalls++;
             argbOut.Fill(pixelForInk(ink));
+            return true;
+        }
+        public bool RasterizeStrokeToArgb(TextLayout layout, Rect region, double scaleX, double scaleY, int width, int height, DrawingStrokeStyle style, Span<int> argbOut)
+        {
+            StrokeCalls++;
+            argbOut.Fill(pixelForInk(Colors.White));
             return true;
         }
     }
@@ -242,6 +249,12 @@ public sealed unsafe class HarmonyOSRenderContractTests
         var mask = mono.RasterizeTile(layout, new Rect(0, 0, 1, 1), 1, 1, owner, 1, Colors.Red, out var color);
         Assert.IsFalse(color);
         CollectionAssert.AreEqual(new byte[] { 255, 255, 255, 128 }, mask.CopyRgba32Pixels());
+        var strokeOps = new FakeGlyphOps(_ => unchecked((int)0xc0c0c0c0u));
+        var strokeRaster = new OhosGlyphRasterizer(strokeOps);
+        using var strokeLayout = strokeRaster.Create(request, owner, 1);
+        var strokeMask = strokeRaster.RasterizeStroke(strokeLayout, new Rect(0, 0, 2, 1), 1, 1, new DrawingStrokeStyle(2), owner, 1);
+        Assert.AreEqual(1, strokeOps.StrokeCalls);
+        CollectionAssert.AreEqual(new byte[] { 255, 255, 255, 192, 255, 255, 255, 192 }, strokeMask.CopyRgba32Pixels());
         var emoji = new OhosGlyphRasterizer(new FakeGlyphOps(_ => unchecked((int)0x80804000u)));
         using var emojiLayout = emoji.Create(request, owner, 1);
         var tile = emoji.RasterizeTile(emojiLayout, new Rect(0, 0, 1, 1), 1, 1, owner, 1, Colors.White, out color);
@@ -279,6 +292,92 @@ public sealed unsafe class HarmonyOSRenderContractTests
         // Reject obsolete generation.
         Assert.ThrowsExactly<InvalidOperationException>(() =>
             mono.GetCaretBounds(monoLayout, 1, owner, 999));
+    }
+
+    [TestMethod]
+    public void LineInkBottomPreservesUnroundedDescenderAcrossScales()
+    {
+        // HarmonyOS Sans @ 14pt: OH_Drawing rounds 12.992 + 3.416 = 16.408 down to line.Height = 16.0.
+        const double roundedLineHeight = 16.0;
+        const double ascent = 12.992;
+        const double descent = 3.416;
+        double unrounded = OhosSoftwareTextLayout.LineInkBottom(0, roundedLineHeight, ascent, descent);
+        Assert.AreEqual(16.408, unrounded, 1e-6);
+
+        // Multi-line preserves line spacing while keeping last-line descender height (zero cumulative drift across 200 lines).
+        Assert.AreEqual(32.408, OhosSoftwareTextLayout.LineInkBottom(16.0, roundedLineHeight, ascent, descent), 1e-6);
+        double top = 0, inkHeight = 0;
+        var lines = new TextLineMetrics[200];
+        for (int i = 0; i < 200; i++)
+        {
+            lines[i] = OhosSoftwareTextLayout.MeasureLine("L Agjpy 居中", 0, 10, 0, top, 80, roundedLineHeight, ascent, false, false, 0);
+            inkHeight = Math.Max(inkHeight, OhosSoftwareTextLayout.LineInkBottom(top, roundedLineHeight, ascent, descent));
+            top += roundedLineHeight;
+        }
+        double totalHeight = Math.Max(top, inkHeight);
+        var multiMetrics = new TextLayoutMetrics(new Size(80, totalHeight), lines);
+        Assert.AreEqual(0.0, multiMetrics.Lines[0].Top, 1e-6);
+        Assert.AreEqual(1584.0, multiMetrics.Lines[99].Top, 1e-6);
+        Assert.AreEqual(2384.0, multiMetrics.Lines[149].Top, 1e-6);
+        Assert.AreEqual(2544.0, multiMetrics.Lines[159].Top, 1e-6);
+        Assert.AreEqual(3184.0, multiMetrics.Lines[199].Top, 1e-6);
+        Assert.AreEqual(3200.408, multiMetrics.Size.Height, 1e-6);
+
+        // When OH_Drawing already rounded upward (e.g. 16.6 -> 17.0), keep the larger lineHeight.
+        Assert.AreEqual(17.0, OhosSoftwareTextLayout.LineInkBottom(0, 17.0, 13.0, 3.6), 1e-6);
+
+        // Compare unclipped software ink bottom vs OhosGlyphRasterizer tile ink bottom at 1.0, 1.46, 1.9, 2.0.
+        var owner = new object();
+        var ops = new DescenderRowGlyphOps(ascent + descent);
+        var rasterizer = new OhosGlyphRasterizer(ops);
+        using var layout = rasterizer.Create(new TextLayoutRequest("Agjpy 居中"), owner, 1);
+
+        foreach (double scale in new[] { 1.0, 1.46, 1.9, 2.0 })
+        {
+            int swMaxInkY = (int)Math.Floor((ascent + descent) * scale);
+            var tile = rasterizer.RasterizeTile(layout, new Rect(0, 0, 80, unrounded), scale, scale, owner, 1, Colors.Black, out _);
+            var pixels = tile.CopyRgba32Pixels();
+            int gpuMaxInkY = -1;
+            for (int y = 0; y < tile.PixelHeight; y++)
+                for (int x = 0; x < tile.PixelWidth; x++)
+                    if (pixels[(y * tile.PixelWidth + x) * 4 + 3] > 20)
+                    {
+                        gpuMaxInkY = y;
+                        break;
+                    }
+
+            Assert.IsTrue(Math.Abs(gpuMaxInkY - swMaxInkY) <= 1,
+                $"Scale {scale:F2}: GPU tile max ink row ({gpuMaxInkY}) diverged from SW ({swMaxInkY}) by > 1 physical pixel.");
+            Assert.AreEqual(swMaxInkY, gpuMaxInkY,
+                $"Scale {scale:F2}: expected bottom descender row {swMaxInkY} inside rasterized tile (height={tile.PixelHeight}).");
+        }
+    }
+
+    private sealed class DescenderRowGlyphOps(double descenderBottomDp) : IOhosGlyphRasterOps
+    {
+        public TextLayout CreateLayout(TextLayoutRequest request, object owner, long generation)
+            => new FakeLayout(request);
+
+        public void Validate(TextLayout layout, object owner, long generation) { }
+
+        public bool RasterizeToArgb(TextLayout layout, Rect region, double scaleX, double scaleY, int width, int height, Color ink, Span<int> argbOut)
+        {
+            int inkRow = (int)Math.Floor(descenderBottomDp * scaleY);
+            int argb = unchecked((int)(((uint)ink.A << 24) | ((uint)ink.R << 16) | ((uint)ink.G << 8) | ink.B));
+            for (int y = Math.Min(1, height - 1); y <= Math.Min(inkRow, height - 1); y++)
+                for (int x = 0; x < width; x++)
+                    argbOut[y * width + x] = argb;
+            return true;
+        }
+
+        public bool RasterizeStrokeToArgb(TextLayout layout, Rect region, double scaleX, double scaleY, int width, int height, DrawingStrokeStyle style, Span<int> argbOut)
+            => true;
+
+        private sealed class FakeLayout(TextLayoutRequest request)
+            : TextLayout(request, new TextLayoutMetrics(new Size(80, 16.408), []))
+        {
+            protected override void DisposeCore() { }
+        }
     }
 
     private sealed class RecordingCanvasOps : IOhosDrawingCanvasOps

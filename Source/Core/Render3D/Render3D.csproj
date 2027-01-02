@@ -7,6 +7,7 @@
 		<InternalsVisibleTo Include="Mxui.Render3D.Direct3D11" />
 		<InternalsVisibleTo Include="Mxui.WinUI.Render3D" />
 		<InternalsVisibleTo Include="Mxui.Wasm.Render3D" />
+		<InternalsVisibleTo Include="Core.ContractTests" />
 		<ProjectReference Include="../Render/Render.csproj" />
 	</ItemGroup>
 </Project>
