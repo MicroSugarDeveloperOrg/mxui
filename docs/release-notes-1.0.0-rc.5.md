@@ -1,6 +1,6 @@
 # Mxui 1.0.0-rc.5 发布说明
 
-1.0 的第五个候选版，也是计划中 `1.0.0` 之前的最后一个。新增蓝牙库，修复了迁移和使用中发现的问题。从 rc.4 升级只要改版本号，不需要改代码。
+1.0 的第五个候选版。之后还有一个 1.0.0-rc.6，用来解决这一版留下的问题，然后发布 `1.0.0`。新增蓝牙库，修复了迁移和使用中发现的问题。从 rc.4 升级只要改版本号，不需要改代码。
 
 ## 版本
 
@@ -41,6 +41,9 @@
 除上面已修复的，与 [1.0.0-rc.4](release-notes-1.0.0-rc.4.md) 相同。另外：
 
 - **WinForms 软件渲染时，`g`、`y`、`p` 这类字母可能少最底一行像素**，以前就是这样。GPU 渲染没有这个问题。
-- **鸿蒙的软件渲染**不画文字描边，也不支持边缘模式和文字选项，设置了没有效果，不会报错。GPU 渲染正常。
-- **3D 场景里用 `Mesh3DContent` 的节点不理会 `Material3D` 的颜色、贴图和透明度**。创建网格时直接给 `color`、`texture` 和 `alphaMode`。计划在 1.1.0 解决。
-- **3D 场景超过批次上限（默认 1024）以后，视口不会自己恢复**。换回小场景后调用 `RetryRendering()`；或者用 `new Scene3DGraph(Render3DSceneBudgets.Industrial)` 提高上限。计划在 1.1.0 解决。
+- **浏览器里使用颜色滤镜**（`DrawingColorMatrixEffect`、`DrawingComponentTransferEffect`）时，除了 WebGL2（`NativeGpu`），这个元素和在它后面画的内容都不显示；DOM 模式（`Mxui.Wasm.Render.Dom`）下整个页面是空白，使用 `DrawingPixelEffect` 也一样。以前就是这样。下一个候选版 1.0.0-rc.6 解决。
+- **鸿蒙的软件渲染**不画文字描边，也不支持边缘模式和文字选项，设置了没有效果，不会报错。**鸿蒙的 GPU 渲染**使用文字描边时会出错，那一帧是空白。高度在 24 左右的单行输入框里，`g`、`j`、`p`、`y` 会少最底一行像素。下一个候选版 1.0.0-rc.6 解决。
+- **安卓的 Release 构建里，3D 的半透明材质画成不透明**。下一个候选版 1.0.0-rc.6 解决。
+- **WinUI 的 GPU 渲染（`NativeGpu`）下，用 `UseRender3D()` 注册的 `DrawingViewport3D` 画不出来**，`RenderError` 是 `GPU resource type is not supported by this backend.`。引用 `Mxui.Render3D.Direct3D11`，给视口设 `SessionFactory = () => new Direct3D11Session()` 就正常。下一个候选版 1.0.0-rc.6 解决。
+- **3D 场景里用 `Mesh3DContent` 的节点不理会 `Material3D` 的颜色、贴图和透明度**。创建网格时直接给 `color`、`texture` 和 `alphaMode`。下一个候选版 1.0.0-rc.6 解决。
+- **3D 场景超过批次上限（默认 1024）以后，视口不会自己恢复**。换回小场景后调用 `RetryRendering()`；或者用 `new Scene3DGraph(Render3DSceneBudgets.Industrial)` 提高上限。下一个候选版 1.0.0-rc.6 解决。
